@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 05 — DML e operadores</title>
+<link rel="stylesheet" href="../deck/deck.css?v=2">
+<style>
+  :root { --acento:#D7141D; --acento2:#0A8A94; --frio:#0A8A94; }
+  .slide > .card, .slide > .cx { position:absolute; }
+  .img-full { left:0; top:0; width:1600px; height:900px; object-fit:cover; }
+  .veu { left:0; top:0; width:1600px; height:900px; background:linear-gradient(90deg, rgba(240,240,236,.98) 0%, rgba(240,240,236,.94) 48%, rgba(240,240,236,.55) 66%, rgba(240,240,236,0) 85%); }
+  .term { background:var(--tinta); color:#E8E8E3; font:500 19px/1.5 var(--mono); padding:18px 24px; border-radius:6px; overflow:hidden; }
+  .term .p { color:#7FD1D8; } .term .err { color:#FF6B6B; } .term .ok { color:#7EE2A8; } .term .dim { opacity:.55; } .term .warn { color:#FFC85A; }
+  .bt { font:400 26px/1 var(--tit); padding:14px 20px; border:3px solid var(--tinta); background:#fff; cursor:pointer; transition:background .25s, color .25s; }
+  .bt.on { background:var(--tinta); color:#fff; }
+  .bt.perigo { border-color:var(--acento); color:var(--acento); }
+  .tb { border-collapse:collapse; background:#fff; font:500 18px/1.2 var(--mono); }
+  .tb caption { caption-side:top; text-align:left; font:700 18px/1 var(--mono); padding:0 0 8px; }
+  .tb th, .tb td { border:2px solid var(--linha); padding:8px 12px; text-align:left; white-space:nowrap; transition:background .4s, color .4s, opacity .4s; }
+  .tb th { background:var(--tinta); color:#fff; }
+  .tb td.null { color:#9A5A00; font-style:italic; }
+  .tb tr.novo td { background:#E2F5EC; color:#0F8A4F; }
+  .tb tr.mudou td.m { background:#FFF1D6; color:#9A5A00; }
+  .tb tr.sai td { background:#FCE3E4; color:var(--acento); text-decoration:line-through; }
+  .tb tr.fora { opacity:.18; }
+  .tb tr.dentro td { background:#E8F6F7; }
+  .code { font-size:21px; }
+
+  #capa .olho { left:96px; top:228px; font:700 22px/1 var(--mono); letter-spacing:.3em; color:var(--acento); }
+  #capa h1 { left:88px; top:290px; font-size:150px; }
+  #capa h1 span { display:block; }
+  #capa .sub { left:96px; top:590px; width:640px; font:500 30px/1.35 var(--txt); color:var(--tinta2); }
+  #capa .term-c { left:96px; top:785px; font:500 22px/1 var(--mono); color:var(--tinta2); }
+
+  #crud .grade4 { left:96px; top:300px; width:1408px; }
+  #crud .card b { display:block; font:400 100px/1 var(--tit); color:var(--acento); }
+  #crud .card h3 { font-size:30px; } #crud .card p { font-size:21px; }
+  #crud .card code { font:700 22px/1 var(--mono); color:var(--acento2); }
+  #crud .nota { left:96px; top:720px; width:1408px; font:500 26px/1.4 var(--txt); color:var(--tinta2); }
+
+  #insert .code { left:96px; top:270px; width:900px; }
+  #insert .dica, #insert .dica2 { left:1050px; width:454px; padding:22px 26px; gap:8px; }
+  #insert .dica { top:280px; } #insert .dica2 { top:540px; }
+  #insert .card h3 { font-size:30px; } #insert .card p { font-size:20px; }
+
+  #play .tb { left:96px; top:280px; }
+  #play .tb td, #play .tb th { font-size:20px; padding:10px 16px; }
+  #play .bts { left:820px; top:280px; width:684px; display:flex; flex-direction:column; gap:10px; }
+  #play .bts .bt { text-align:left; font:600 18px/1.3 var(--mono); padding:12px 16px; }
+  #play .term { left:96px; top:640px; width:1408px; height:150px; }
+
+  #perigo h1 { left:96px; top:200px; width:820px; font-size:100px; }
+  #perigo h1 span { display:block; }
+  #perigo .code { left:96px; top:520px; width:700px; font-size:24px; }
+  #perigo .dica { left:96px; top:700px; width:760px; font:500 24px/1.4 var(--txt); }
+
+  #select .code { left:96px; top:270px; width:860px; font-size:20px; }
+  #select .grade2 { left:1010px; top:280px; width:494px; grid-template-columns:1fr; gap:14px; }
+  #select .card { padding:18px 22px; gap:6px; }
+  #select .card h3 { font-size:26px; } #select .card p { font-size:19px; }
+
+  #ops .grade4 { left:96px; top:290px; width:1408px; }
+  #ops .card { padding:24px; gap:10px; }
+  #ops .card h3 { font-size:28px; }
+  #ops .card code { display:block; font:600 22px/1.6 var(--mono); color:var(--acento2); }
+  #ops .card p { font-size:18px; }
+  #ops .nota { left:96px; top:720px; width:1408px; font:500 24px/1.4 var(--txt); color:var(--tinta2); }
+
+  #divisao h1 { left:96px; top:180px; font-size:170px; }
+  #divisao .passos { left:96px; top:450px; width:1408px; display:flex; gap:24px; }
+  #divisao .passos .cx { padding:24px 30px; background:#fff; font:600 30px/1.3 var(--mono); position:relative; }
+  #divisao .passos .cx small { display:block; font:500 18px/1.3 var(--txt); color:var(--cinza); margin-top:6px; }
+  #divisao .nota { left:96px; top:660px; width:1408px; font:500 26px/1.45 var(--txt); }
+
+  #where .texto { left:96px; top:300px; width:640px; font-size:31px; line-height:1.45; }
+  #where .code { left:96px; top:560px; width:640px; font-size:22px; }
+
+  #lab .form { left:96px; top:258px; width:1408px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; font:600 19px/1 var(--mono); }
+  #lab select, #lab input { font:600 19px/1 var(--mono); padding:10px 12px; border:2px solid var(--tinta); background:#fff; border-radius:4px; }
+  #lab input { width:150px; }
+  #lab .form .k { color:var(--acento); }
+  #lab .sql { left:96px; top:362px; width:1408px; font:600 19px/1.45 var(--mono); color:var(--tinta); background:#fff; border-left:6px solid var(--acento2); padding:10px 16px; }
+  #lab .tb { left:96px; top:420px; }
+  #lab .tb td, #lab .tb th { font-size:15px; padding:4px 10px; }
+  #lab .cont { left:1180px; top:430px; width:324px; padding:22px; }
+  #lab .cont b { display:block; font:400 80px/1 var(--tit); color:var(--acento); }
+  #lab .cont p { font-size:19px; }
+
+  #aux .grade3 { left:96px; top:290px; width:1408px; }
+  #aux .card { padding:20px 24px; gap:6px; }
+  #aux .card h3 { font-size:26px; }
+  #aux .card code { font:600 17px/1.45 var(--mono); color:var(--acento2); }
+  #aux .card p { font-size:18px; }
+
+  #null h1 { left:96px; top:190px; width:700px; font-size:96px; }
+  #null h1 span { display:block; }
+  #null .texto { left:96px; top:500px; width:640px; font-size:25px; line-height:1.45; }
+  #null .tv { left:820px; top:240px; width:684px; padding:28px; }
+  #null .tv .lin { display:flex; gap:14px; align-items:center; margin-bottom:14px; font:600 24px/1 var(--mono); }
+  #null .tv .lin button { font:700 24px/1 var(--mono); width:150px; padding:14px 0; border:3px solid var(--tinta); background:#fff; cursor:pointer; }
+  #null .tv .res { display:grid; grid-template-columns:auto 1fr; gap:10px 18px; margin-top:18px; font:600 24px/1.2 var(--mono); }
+  #null .tv .res b { padding:6px 12px; border-radius:4px; text-align:center; width:130px; }
+  .vT { background:#E2F5EC; color:#0F8A4F; } .vF { background:#FCE3E4; color:var(--acento); } .vN { background:#FFF1D6; color:#9A5A00; }
+
+  #enigmas .grade3 { left:96px; top:280px; width:1408px; gap:18px; }
+  #enigmas .card { padding:18px 22px; gap:8px; cursor:pointer; min-height:220px; }
+  #enigmas .card h3 { font:600 21px/1.35 var(--txt); text-transform:none; }
+  #enigmas .card pre { margin:0; font:600 15px/1.45 var(--mono); color:var(--acento2); white-space:pre-wrap; opacity:0; max-height:0; transition:opacity .4s, max-height .4s; }
+  #enigmas .card.aberto pre { opacity:1; max-height:200px; }
+  #enigmas .card .ver { font:700 15px/1 var(--mono); color:var(--cinza); }
+  #enigmas .card.aberto .ver { display:none; }
+
+  /* QUIZ */
+  .quiz .qbox { left:96px; top:290px; width:1408px; display:flex; flex-direction:column; gap:24px; }
+  .quiz .qbox > * { position:static; }
+  .quiz .perg { margin:0; font:600 40px/1.25 var(--txt); }
+  .quiz .ops { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  .quiz .ops button { font:500 27px/1.3 var(--txt); text-align:left; padding:20px 30px 20px 84px; background:#fff; border:3px solid var(--linha); border-radius:8px; cursor:pointer; position:relative; transition:transform .25s var(--ease), border-color .25s, background .25s; }
+  .quiz .ops button code { font-size:23px; }
+  .quiz .ops button::before { content:attr(data-l); position:absolute; left:24px; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:50%; background:var(--tinta); color:#fff; font:700 22px/40px var(--mono); text-align:center; }
+  .quiz .ops button:hover { transform:translateY(-4px); border-color:var(--tinta); }
+  .quiz .ops button.certo { background:#E2F5EC; border-color:#0F8A4F; animation:pulo .5s var(--ease); }
+  .quiz .ops button.certo::before { background:#0F8A4F; content:"✓"; }
+  .quiz .ops button.errado { background:#FCE3E4; border-color:var(--acento); animation:treme .4s; }
+  .quiz .ops button.errado::before { background:var(--acento); content:"✗"; }
+  .quiz.resp .ops button:not(.certo):not(.errado) { opacity:.45; }
+  .quiz .exp { margin:0; font:500 24px/1.4 var(--txt); padding:22px 30px; background:#fff; border-left:8px solid #0F8A4F; opacity:0; transform:translateY(20px); transition:.5s var(--ease); }
+  .quiz.resp .exp { opacity:1; transform:none; }
+  .quiz .selo { left:1380px; top:150px; font:400 34px/1 var(--tit); padding:10px 20px; border:3px solid var(--acento); color:var(--acento); transform:rotate(6deg); }
+  @keyframes pulo { 40% { transform:scale(1.05); } }
+  @keyframes treme { 20%,60% { transform:translateX(-10px); } 40%,80% { transform:translateX(10px); } }
+  #placar-box { position:fixed; right:22px; top:18px; z-index:50; font:700 18px/1 var(--mono); background:var(--tinta); color:#fff; padding:10px 16px; border-radius:30px; }
+  #placar-box b { color:#FFB020; }
+  .confete { position:absolute; width:14px; height:14px; z-index:30; pointer-events:none; animation:cai 1.4s ease-out forwards; }
+  @keyframes cai { to { transform:translate(var(--x), var(--y)) rotate(720deg); opacity:0; } }
+
+  #final .grande { left:96px; top:260px; font:400 260px/1 var(--tit); color:var(--acento); }
+  #final .msg { left:96px; top:560px; width:800px; font:500 34px/1.4 var(--txt); }
+  #final .desafio { left:960px; top:260px; width:544px; padding:34px; }
+  #final .desafio h3 { font:400 44px/1 var(--tit); margin:12px 0; }
+  #final .desafio li { font-size:22px; line-height:1.45; }
+  #fim h1 { left:96px; top:220px; }
+</style>
+</head>
+<body data-titulo="Banco de Dados · Aula 05" data-tema="papel">
+<div id="placar-box">QUIZ <b id="placar">0</b>/<span id="total">0</span></div>
+<div id="stage">
+
+  <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
+    <img class="img-full zoom" src="img/capa.jpg" alt="">
+    <div class="veu"></div>
+    <div class="olho en" style="--d:100">// AULA 05 · DML</div>
+    <h1 class="mega"><span class="en" style="--d:200" data-scr>MEXENDO</span><span class="en destaque" style="--d:380">NOS DADOS</span></h1>
+    <p class="sub en" style="--d:600">INSERT, UPDATE, DELETE e SELECT, e os operadores que filtram exatamente o que você quer.</p>
+    <div class="term-c en term-cursor" style="--d:800">SQL&gt; SELECT * FROM LIVRO WHERE …</div>
+  </section>
+
+  <section class="slide" id="crud" data-nome="CRUD">
+    <header class="cab"><span class="cod">// 01 · CRUD</span><h2 class="tit enx">Todo sistema faz 4 coisas</h2></header>
+    <div class="grade4">
+      <div class="card canto pop" style="--d:100"><b>C</b><h3>Create</h3><p>Criar um registro.</p><code>INSERT</code></div>
+      <div class="card canto pop" style="--d:250"><b>R</b><h3>Read</h3><p>Ler / consultar.</p><code>SELECT</code></div>
+      <div class="card canto pop" style="--d:400"><b>U</b><h3>Update</h3><p>Alterar.</p><code>UPDATE</code></div>
+      <div class="card canto pop" style="--d:550"><b>D</b><h3>Delete</h3><p>Apagar.</p><code>DELETE</code></div>
+    </div>
+    <p class="nota" data-s="1">Cadastro de cliente, carrinho, likes, matrícula… <b>toda tela</b> de um sistema vira um desses 4 comandos por baixo. Isso é a <b>DML</b>.</p>
+  </section>
+
+  <section class="slide" id="insert" data-nome="INSERT">
+    <header class="cab"><span class="cod">// 02 · INSERT</span><h2 class="tit enx">Colocando dados</h2></header>
+<pre class="code en" style="--d:200"><span class="c">-- sempre liste as colunas</span>
+<span class="k">INSERT INTO</span> EDITORA (NOME, CIDADE)
+  <span class="k">VALUES</span> (<span class="s">'Rocco'</span>, <span class="s">'Rio de Janeiro'</span>);
+
+<span class="c">-- e pegue o ID gerado pelo IDENTITY</span>
+<span class="k">INSERT INTO</span> LIVRO (TITULO, ANO, PRECO, ID_EDITORA)
+  <span class="k">VALUES</span> (<span class="s">'Torto Arado'</span>, <span class="n">2019</span>, <span class="n">54.90</span>, <span class="n">3</span>)
+  <span class="k">RETURNING</span> ID_LIVRO;
+
+<span class="c">-- copiar de uma consulta</span>
+<span class="k">INSERT INTO</span> LIVRO_ARQUIVO (ID_LIVRO, TITULO)
+  <span class="k">SELECT</span> ID_LIVRO, TITULO <span class="k">FROM</span> LIVRO <span class="k">WHERE</span> ANO &lt; <span class="n">1900</span>;
+<span class="k">COMMIT</span>;</pre>
+    <div class="dica card canto" data-s="1"><h3>Aspas simples</h3><p>Texto e data vão entre <b>'aspas simples'</b>. Aspas duplas no Firebird são para <b>nomes</b> de tabelas e colunas.</p></div>
+    <div class="dica2 card canto" data-s="2"><h3>RETURNING</h3><p>Recurso do Firebird: devolve o ID recém-criado sem precisar de outro SELECT.</p></div>
+  </section>
+
+  <section class="slide" id="play" data-nome="CRUD ao vivo">
+    <header class="cab"><span class="cod">// 03 · ao vivo</span><h2 class="tit enx">Brinque com a tabela</h2></header>
+    <table class="tb en" style="--d:150" id="tAl"></table>
+    <div class="bts en" style="--d:250">
+      <button class="bt" data-c="ins">INSERT INTO ALUNO (NOME, TURMA) VALUES ('Duda Reis', '2DS-A');</button>
+      <button class="bt" data-c="upd">UPDATE ALUNO SET TURMA = '2DS-B' WHERE MATRICULA = 2;</button>
+      <button class="bt" data-c="del">DELETE FROM ALUNO WHERE MATRICULA = 3;</button>
+      <button class="bt perigo" data-c="all">UPDATE ALUNO SET TURMA = '3DS';  ⚠ sem WHERE</button>
+      <button class="bt" data-c="rb">ROLLBACK;</button>
+    </div>
+    <div class="term en" style="--d:300" id="playterm"><span class="dim">-- clique num comando. Tudo aqui está numa transação: ROLLBACK desfaz.</span></div>
+  </section>
+
+  <section class="slide quiz" id="q1" data-nome="Quiz 1">
+    <header class="cab"><span class="cod">// quiz 01</span><h2 class="tit enx">Valendo ponto!</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">Qual INSERT está escrito corretamente para o Firebird?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A"><code>INSERT INTO ALUNO (NOME) VALUES ("Ana");</code></button>
+      <button data-l="B" data-ok><code>INSERT INTO ALUNO (NOME) VALUES ('Ana');</code></button>
+      <button data-l="C"><code>INSERT ALUNO NOME = 'Ana';</code></button>
+      <button data-l="D"><code>INSERT INTO ALUNO VALUE ('Ana');</code></button>
+    </div>
+    <p class="exp">Texto vai entre <b>aspas simples</b>. Com aspas duplas, o Firebird procura uma <b>coluna</b> chamada Ana e dá erro <i>Column unknown</i>.</p>
+    </div>
+  </section>
+
+  <section class="slide liso" id="perigo" data-nome="Sem WHERE">
+    <img class="img-full zoom" src="img/perigo.jpg" alt="">
+    <div class="veu"></div>
+    <h1 class="mega"><span class="en">Esqueceu o WHERE?</span><span class="en destaque" style="--d:200">Mudou tudo.</span></h1>
+<pre class="code en" style="--d:400"><span class="k">DELETE FROM</span> EMPRESTIMO;  <span class="c">-- 😱 apaga TODOS</span></pre>
+    <p class="dica" data-s="1">Hábito de profissional: escreva o <b>WHERE primeiro</b>, teste com um <b>SELECT</b> igual e só então troque por UPDATE/DELETE. E nunca saia sem decidir entre <b>COMMIT</b> e <b>ROLLBACK</b>.</p>
+  </section>
+
+  <section class="slide" id="select" data-nome="SELECT">
+    <header class="cab"><span class="cod">// 04 · SELECT</span><h2 class="tit enx">Lendo dados</h2></header>
+<pre class="code en" style="--d:200"><span class="k">SELECT</span> * <span class="k">FROM</span> LIVRO;                  <span class="c">-- tudo</span>
+
+<span class="k">SELECT</span> TITULO, PRECO * <span class="n">0.9</span> <span class="k">AS</span> PRECO_PROMO
+  <span class="k">FROM</span> LIVRO;                         <span class="c">-- conta + apelido</span>
+
+<span class="k">SELECT DISTINCT</span> ID_EDITORA <span class="k">FROM</span> LIVRO;  <span class="c">-- sem repetir</span>
+
+<span class="k">SELECT</span> TITULO, ANO <span class="k">FROM</span> LIVRO
+ <span class="k">ORDER BY</span> ANO <span class="k">DESC</span>;                  <span class="c">-- mais novos 1º</span>
+
+<span class="k">SELECT FIRST</span> <span class="n">3</span> <span class="k">SKIP</span> <span class="n">3</span> TITULO <span class="k">FROM</span> LIVRO
+ <span class="k">ORDER BY</span> TITULO;                    <span class="c">-- página 2</span></pre>
+    <div class="grade2">
+      <div class="card canto" data-s="1"><h3>Evite o *</h3><p>Em sistemas reais, peça só as colunas que vai usar.</p></div>
+      <div class="card canto" data-s="2"><h3>FIRST / SKIP</h3><p>Paginação do Firebird. O padrão SQL também funciona: <code>OFFSET 3 ROWS FETCH NEXT 3 ROWS ONLY</code>.</p></div>
+      <div class="card canto" data-s="3"><h3>Sem ORDER BY…</h3><p>…a ordem das linhas <b>não é garantida</b>. Nunca confie nela.</p></div>
+    </div>
+  </section>
+
+  <section class="slide quiz" id="q2" data-nome="Quiz 2">
+    <header class="cab"><span class="cod">// quiz 02</span><h2 class="tit enx">Paginação</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150"><code>SELECT FIRST 5 SKIP 10 * FROM LIVRO ORDER BY TITULO;</code> devolve quais linhas?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">As linhas 1 a 5</button>
+      <button data-l="B">As linhas 5 a 10</button>
+      <button data-l="C" data-ok>As linhas 11 a 15</button>
+      <button data-l="D">As linhas 10 a 15</button>
+    </div>
+    <p class="exp"><b>SKIP 10</b> pula as 10 primeiras e <b>FIRST 5</b> pega as 5 seguintes: 11 a 15. É a página 3 de uma listagem com 5 por página.</p>
+    </div>
+  </section>
+
+  <section class="slide liso" id="where" data-nome="WHERE">
+    <img class="img-full zoom" src="img/funil.jpg" alt="">
+    <div class="veu"></div>
+    <header class="cab"><span class="cod">// 05 · filtro</span><h2 class="tit enx">WHERE = o funil</h2></header>
+    <p class="texto en" style="--d:300">O WHERE testa uma condição em <b>cada linha</b>. Só passam as linhas em que o resultado é <b>verdadeiro</b>. Falso ou desconhecido (NULL)? Fica de fora.</p>
+<pre class="code en" style="--d:450"><span class="k">SELECT</span> TITULO <span class="k">FROM</span> LIVRO
+ <span class="k">WHERE</span> PRECO &lt; <span class="n">30</span>;</pre>
+  </section>
+
+  <section class="slide liso" id="peneira" data-nome="Filtros em série">
+    <img class="img-full zoom" src="img/peneira.jpg" alt="">
+    <div class="veu"></div>
+    <h1 class="mega" style="left:96px;top:220px;width:800px;font-size:100px"><span class="en" style="display:block">Cada operador</span><span class="en destaque" style="--d:200;display:block">é uma peneira.</span></h1>
+    <p class="en" style="--d:400;left:96px;top:520px;width:700px;font:500 30px/1.4 var(--txt);color:var(--tinta2)">Combine várias e só passa exatamente o dado que você procura.</p>
+  </section>
+
+  <section class="slide" id="ops" data-nome="Operadores">
+    <header class="cab"><span class="cod">// 06 · operadores</span><h2 class="tit enx">A caixa de ferramentas</h2></header>
+    <div class="grade4">
+      <div class="card canto pop" style="--d:100"><h3>Aritméticos</h3><code>+  -  *  /</code><code>||  (junta texto)</code><p><code style="display:inline;font-size:17px">NOME || ' - ' || TURMA</code></p></div>
+      <div class="card canto pop" style="--d:220"><h3>Relacionais</h3><code>=  &lt;&gt;  !=</code><code>&lt;  &gt;  &lt;=  &gt;=</code><p>Comparam dois valores.</p></div>
+      <div class="card canto pop" style="--d:340"><h3>Lógicos</h3><code>AND  OR  NOT</code><p>Combinam condições. O AND é avaliado antes do OR: use <b>parênteses</b>!</p></div>
+      <div class="card canto pop" style="--d:460"><h3>Auxiliares</h3><code>BETWEEN  IN</code><code>LIKE  IS NULL</code><p>Atalhos para filtros comuns.</p></div>
+    </div>
+    <p class="nota" data-s="1">⚠ <code>A OR B AND C</code> é lido como <code>A OR (B AND C)</code>. Na dúvida, parênteses sempre.</p>
+  </section>
+
+  <section class="slide" id="divisao" data-nome="Divisão inteira">
+    <h1 class="mega"><span class="en">7 / 2 = <span class="destaque" data-s="1">3</span></span></h1>
+    <div class="passos">
+      <div class="cx canto" data-s="1"><code>SELECT 7 / 2</code> → 3<small>inteiro ÷ inteiro = inteiro (corta)</small></div>
+      <div class="cx canto" data-s="2"><code>SELECT 7.0 / 2</code> → 3.5<small>um lado decimal resolve</small></div>
+      <div class="cx canto" data-s="3"><code>CAST(QTD AS NUMERIC(9,2)) / 2</code><small>com colunas inteiras, converta</small></div>
+    </div>
+    <p class="nota" data-s="4">Bug clássico em média de notas e porcentagens. No Firebird, inteiro dividido por inteiro <b>descarta as casas decimais</b>.</p>
+  </section>
+
+  <section class="slide" id="lab" data-nome="Laboratório WHERE">
+    <header class="cab"><span class="cod">// 07 · laboratório</span><h2 class="tit enx">Monte seu WHERE</h2></header>
+    <div class="form en" style="--d:150">
+      <span class="k">WHERE</span>
+      <select id="c1"></select><select id="o1"></select><input id="v1" placeholder="valor"><input id="v1b" placeholder="e…" style="display:none">
+      <select id="lg"><option value="">—</option><option>AND</option><option>OR</option></select>
+      <select id="c2"></select><select id="o2"></select><input id="v2" placeholder="valor"><input id="v2b" placeholder="e…" style="display:none">
+      <span class="k">ORDER BY</span><select id="ord"></select>
+    </div>
+    <div class="sql en" style="--d:250" id="labsql"></div>
+    <table class="tb en" style="--d:300" id="tLab"></table>
+    <div class="cont card canto en" style="--d:350"><b id="labn">12</b><p>linhas passaram no filtro</p><p style="font-size:16px;color:var(--cinza)">LIKE diferencia maiúsculas; CONTAINING não. NULL nunca passa num “=”.</p></div>
+  </section>
+
+  <section class="slide quiz" id="q3" data-nome="Quiz 3">
+    <header class="cab"><span class="cod">// quiz 03</span><h2 class="tit enx">O coringa</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">Qual filtro encontra títulos que <b>começam</b> com “O ”?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A"><code>TITULO LIKE '%O %'</code></button>
+      <button data-l="B" data-ok><code>TITULO LIKE 'O %'</code></button>
+      <button data-l="C"><code>TITULO = 'O%'</code></button>
+      <button data-l="D"><code>TITULO LIKE '_O'</code></button>
+    </div>
+    <p class="exp"><b>%</b> = qualquer sequência, <b>_</b> = exatamente 1 caractere. <code>'O %'</code> exige que o texto comece com “O ”. Com <code>%</code> no início, “O” poderia estar em qualquer lugar. No Firebird, <code>STARTING WITH 'O '</code> faz o mesmo.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="aux" data-nome="Operadores auxiliares">
+    <header class="cab"><span class="cod">// 08 · atalhos</span><h2 class="tit enx">Os auxiliares</h2></header>
+    <div class="grade3">
+      <div class="card canto pop" style="--d:100"><h3>BETWEEN</h3><code>ANO BETWEEN 1900 AND 1999</code><p>Intervalo <b>inclusivo</b> (1900 e 1999 entram).</p></div>
+      <div class="card canto pop" style="--d:200"><h3>IN</h3><code>ID_EDITORA IN (1, 3, 5)</code><p>Igual a qualquer valor da lista.</p></div>
+      <div class="card canto pop" style="--d:300"><h3>LIKE</h3><code>TITULO LIKE '%Harry%'</code><p>Padrão com % e _. Diferencia maiúsculas.</p></div>
+      <div class="card canto pop" style="--d:400"><h3>CONTAINING</h3><code>TITULO CONTAINING 'harry'</code><p>Do Firebird: “contém”, <b>sem</b> diferenciar maiúsculas.</p></div>
+      <div class="card canto pop" style="--d:500"><h3>STARTING WITH</h3><code>NOME STARTING WITH 'An'</code><p>Do Firebird: começa com. Pode usar índice.</p></div>
+      <div class="card canto pop" style="--d:600"><h3>IS NULL</h3><code>DT_DEVOLUCAO IS NULL</code><p>Empréstimos <b>em aberto</b>. Nunca use <code>= NULL</code>.</p></div>
+    </div>
+  </section>
+
+  <section class="slide" id="null" data-nome="NULL">
+    <h1 class="mega"><span class="en">NULL não é zero.</span><span class="en destaque" style="--d:200">É “não sei”.</span></h1>
+    <p class="texto en" style="--d:400">Qualquer comparação com NULL dá <b>desconhecido</b>, inclusive <code>NULL = NULL</code>. É a lógica de <b>três valores</b>: verdadeiro, falso e desconhecido. Teste ao lado →</p>
+    <div class="tv card canto en" style="--d:500">
+      <div class="lin">A = <button id="tvA" class="vT">TRUE</button></div>
+      <div class="lin">B = <button id="tvB" class="vN">NULL</button></div>
+      <div class="res" id="tvRes"></div>
+    </div>
+  </section>
+
+  <section class="slide quiz" id="q4" data-nome="Quiz 4">
+    <header class="cab"><span class="cod">// quiz 04</span><h2 class="tit enx">A pegadinha do NULL</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">Existem 4 empréstimos em aberto (DT_DEVOLUCAO nula). Quantas linhas <code>WHERE DT_DEVOLUCAO = NULL</code> devolve?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">4</button>
+      <button data-l="B" data-ok>0</button>
+      <button data-l="C">Todas</button>
+      <button data-l="D">Dá erro de sintaxe</button>
+    </div>
+    <p class="exp"><code>algo = NULL</code> é sempre <b>desconhecido</b>, e o WHERE só deixa passar o que é verdadeiro. Resultado: <b>0 linhas</b>, sem erro. O certo é <code>IS NULL</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide liso" id="enigmas" data-nome="Enigmas">
+    <header class="cab"><span class="cod">// 09 · desafios</span><h2 class="tit enx">Escreva a consulta</h2></header>
+    <div class="grade3">
+      <div class="card canto pop" style="--d:100"><h3>1. Livros publicados no século XX, do mais antigo ao mais novo.</h3><span class="ver">👆 clique para ver</span><pre>SELECT TITULO, ANO FROM LIVRO
+ WHERE ANO BETWEEN 1901 AND 2000
+ ORDER BY ANO;</pre></div>
+      <div class="card canto pop" style="--d:200"><h3>2. Empréstimos ainda não devolvidos.</h3><span class="ver">👆 clique para ver</span><pre>SELECT * FROM EMPRESTIMO
+ WHERE DT_DEVOLUCAO IS NULL;</pre></div>
+      <div class="card canto pop" style="--d:300"><h3>3. Livros com “amor” no título, ignorando maiúsculas.</h3><span class="ver">👆 clique para ver</span><pre>SELECT TITULO FROM LIVRO
+ WHERE TITULO CONTAINING 'amor';</pre></div>
+      <div class="card canto pop" style="--d:400"><h3>4. Os 3 livros mais caros.</h3><span class="ver">👆 clique para ver</span><pre>SELECT FIRST 3 TITULO, PRECO
+  FROM LIVRO
+ WHERE PRECO IS NOT NULL
+ ORDER BY PRECO DESC;</pre></div>
+      <div class="card canto pop" style="--d:500"><h3>5. Empréstimos atrasados hoje.</h3><span class="ver">👆 clique para ver</span><pre>SELECT * FROM EMPRESTIMO
+ WHERE DT_DEVOLUCAO IS NULL
+   AND DT_PREVISTA &lt; CURRENT_DATE;</pre></div>
+      <div class="card canto pop" style="--d:600"><h3>6. Aumente 10% o preço dos livros da editora 2.</h3><span class="ver">👆 clique para ver</span><pre>UPDATE LIVRO
+   SET PRECO = PRECO * 1.10
+ WHERE ID_EDITORA = 2;</pre></div>
+    </div>
+  </section>
+
+  <section class="slide quiz" id="q5" data-nome="Quiz 5">
+    <header class="cab"><span class="cod">// quiz 05</span><h2 class="tit enx">Última rodada</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">Queremos livros da editora 1 <b>ou</b> 2 que custem menos de 30. Qual WHERE está certo?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A"><code>ID_EDITORA = 1 OR ID_EDITORA = 2 AND PRECO &lt; 30</code></button>
+      <button data-l="B" data-ok><code>ID_EDITORA IN (1, 2) AND PRECO &lt; 30</code></button>
+      <button data-l="C"><code>ID_EDITORA = 1 AND 2 AND PRECO &lt; 30</code></button>
+      <button data-l="D"><code>PRECO &lt; 30 OR ID_EDITORA IN (1, 2)</code></button>
+    </div>
+    <p class="exp">Na A, o AND é avaliado primeiro e qualquer livro da editora 1 passa, até os caros. O <b>IN</b> (ou parênteses: <code>(ED = 1 OR ED = 2) AND …</code>) resolve.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="final" data-nome="Placar e desafio">
+    <div class="grande zoom"><span id="placar-final">0</span><small style="font-size:120px;color:var(--tinta)">/<span id="total-final">5</span></small></div>
+    <p class="msg en" style="--d:300" id="msg-final">Seu placar no quiz de hoje.</p>
+    <div class="desafio card canto enr" style="--d:400"><div class="icw" data-ic="foguete"></div><h3>Desafio</h3>
+      <ol><li>Popule a biblioteca com o script de dados de exemplo.</li><li>Resolva as 20 consultas da lista (pasta de pesquisa da aula 5).</li><li><b>Missão solo:</b> crie 3 enigmas novos e troque com um colega.</li></ol>
+    </div>
+  </section>
+
+  <section class="slide" id="fim" data-nome="Fim" data-sem-hud>
+    <h1 class="mega"><span class="en">Dados na mão!</span><br><span class="en destaque" style="--d:200" data-digita="próxima: funções e GROUP BY" data-atraso="600"></span></h1>
+  </section>
+
+</div>
+<script src="../deck/deck.js?v=2"></script>
+<script>
+{
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+  // ---- Quiz ----
+  const quizzes = $$(".quiz");
+  let pontos = 0;
+  $("#total").textContent = quizzes.length; $("#total-final").textContent = quizzes.length;
+  function confete(btn) {
+    const r = btn.getBoundingClientRect(), s = btn.closest(".slide"), sr = s.getBoundingClientRect(), k = sr.width / 1600;
+    const cores = ["#D7141D", "#0A8A94", "#FFB020", "#0F8A4F", "#111"];
+    for (let i = 0; i < 40; i++) {
+      const c = document.createElement("i"); c.className = "confete";
+      c.style.left = ((r.left - sr.left) / k + r.width / k / 2) + "px"; c.style.top = ((r.top - sr.top) / k) + "px";
+      c.style.background = cores[i % cores.length]; c.style.borderRadius = i % 2 ? "50%" : "2px";
+      c.style.setProperty("--x", (Math.random() * 700 - 350) + "px"); c.style.setProperty("--y", (Math.random() * -400 + 150) + "px");
+      s.appendChild(c); setTimeout(() => c.remove(), 1500);
+    }
+  }
+  quizzes.forEach(q => q.querySelectorAll(".ops button").forEach(b => b.addEventListener("click", e => {
+    e.stopPropagation();
+    if (q.classList.contains("resp")) return;
+    q.classList.add("resp");
+    const ok = b.hasAttribute("data-ok");
+    b.classList.add(ok ? "certo" : "errado");
+    if (!ok) q.querySelector("[data-ok]").classList.add("certo");
+    else { pontos++; confete(b); }
+    $("#placar").textContent = pontos;
+  })));
+  Deck.on("final", { entra() {
+    const el = $("#placar-final"); let n = 0;
+    const t = setInterval(() => { el.textContent = n; if (n++ >= pontos) clearInterval(t); }, 180);
+    $("#msg-final").textContent = pontos === quizzes.length ? "Gabaritou! 🔥 WHERE nota = 5." : pontos >= 3 ? "Mandou bem! Revise os pontos que errou." : "Bora revisar: volte nos slides e tente de novo.";
+  }});
+
+  // ---- CRUD ao vivo ----
+  const base = [[1, "Ana Souza", "2DS-A"], [2, "Beto Lima", "2DS-A"], [3, "Carla Dias", "2DS-B"]];
+  let al = base.map(r => r.slice()), prox = 4;
+  function desenhaAl(marca = {}) {
+    $("#tAl").innerHTML = `<caption>ALUNO</caption><tr><th>MATRICULA</th><th>NOME</th><th>TURMA</th></tr>` +
+      al.map(r => `<tr class="${marca[r[0]] || ""}"><td>${r[0]}</td><td>${esc(r[1])}</td><td class="m">${esc(r[2])}</td></tr>`).join("");
+  }
+  const pt = $("#playterm");
+  const diz = (sql, out, cls = "ok") => pt.innerHTML = `<span class="p">SQL&gt;</span> ${esc(sql)}<br><span class="${cls}">${out}</span>`;
+  $$("#play .bt").forEach(b => b.addEventListener("click", e => {
+    e.stopPropagation();
+    const c = b.dataset.c, sql = b.textContent.replace("  ⚠ sem WHERE", "");
+    if (c === "ins") { const m = prox++; al.push([m, "Duda Reis", "2DS-A"]); desenhaAl({ [m]: "novo" }); diz(sql, `✓ 1 linha inserida. RETURNING MATRICULA → ${m}`); }
+    if (c === "upd") { const r = al.find(r => r[0] === 2); if (r) { r[2] = "2DS-B"; desenhaAl({ 2: "mudou" }); diz(sql, "✓ 1 linha alterada."); } else diz(sql, "0 linhas alteradas (a matrícula 2 não existe).", "warn"); }
+    if (c === "del") { if (al.some(r => r[0] === 3)) { desenhaAl({ 3: "sai" }); setTimeout(() => { al = al.filter(r => r[0] !== 3); desenhaAl(); }, 900); diz(sql, "✓ 1 linha apagada."); } else diz(sql, "0 linhas apagadas.", "warn"); }
+    if (c === "all") { al.forEach(r => r[2] = "3DS"); const m = {}; al.forEach(r => m[r[0]] = "mudou"); desenhaAl(m); diz(sql, `⚠ ${al.length} linhas alteradas! Todo mundo foi para o 3DS. Corre pro ROLLBACK…`, "err"); }
+    if (c === "rb") { al = base.map(r => r.slice()); prox = 4; desenhaAl(); diz("ROLLBACK;", "✓ Transação desfeita. A tabela voltou ao estado do último COMMIT."); }
+  }));
+  desenhaAl();
+
+  // ---- Laboratório WHERE ----
+  const LIV = [
+    [1, "Dom Casmurro", 1899, 29.90, "Ática", 3], [2, "O Cortiço", 1890, 24.50, "Ática", 2],
+    [3, "Memórias Póstumas de Brás Cubas", 1881, 32.00, "Penguin", 1], [4, "Capitães da Areia", 1937, 39.90, "Cia das Letras", 4],
+    [5, "Vidas Secas", 1938, null, "Record", 2], [6, "A Hora da Estrela", 1977, 35.00, "Rocco", 0],
+    [7, "O Alquimista", 1988, 42.00, "Paralela", 5], [8, "Harry Potter e a Pedra Filosofal", 1997, 59.90, "Rocco", 6],
+    [9, "Torto Arado", 2019, 54.90, "Todavia", 3], [10, "Quarto de Despejo", 1960, null, "Ática", 1],
+    [11, "Ensaio sobre a Cegueira", 1995, 49.90, "Cia das Letras", 2], [12, "O Pequeno Príncipe", 1943, 19.90, "Agir", 7]
+  ];
+  const COLS = [["ID_LIVRO", "n"], ["TITULO", "s"], ["ANO", "n"], ["PRECO", "n"], ["EDITORA", "s"], ["QTD", "n"]];
+  const OPS = ["=", "<>", ">", "<", ">=", "<=", "BETWEEN", "IN", "LIKE", "CONTAINING", "STARTING WITH", "IS NULL", "IS NOT NULL"];
+  const opt = (sel, arr) => sel.innerHTML = arr.map(a => `<option>${esc(a)}</option>`).join("");
+  ["c1", "c2"].forEach(id => opt($("#" + id), COLS.map(c => c[0])));
+  ["o1", "o2"].forEach(id => opt($("#" + id), OPS));
+  opt($("#ord"), ["—", "TITULO", "ANO", "ANO DESC", "PRECO", "PRECO DESC"]);
+  $("#c1").value = "PRECO"; $("#o1").value = "<"; $("#v1").value = "30";
+  $("#c2").value = "ANO"; $("#o2").value = ">"; $("#v2").value = "1900";
+  const fmt = (v, t) => v === null ? "NULL" : t === "s" ? `'${v}'` : v;
+  function cond(i, ci, op, v, vb) {
+    const t = COLS[ci][1], x = LIV[i][ci];
+    const num = s => t === "n" ? parseFloat(String(s).replace(",", ".")) : String(s);
+    if (op === "IS NULL") return x === null;
+    if (op === "IS NOT NULL") return x !== null;
+    if (x === null) return null;
+    const a = num(v);
+    switch (op) {
+      case "=": return x == a; case "<>": return x != a; case ">": return x > a; case "<": return x < a; case ">=": return x >= a; case "<=": return x <= a;
+      case "BETWEEN": return x >= a && x <= num(vb);
+      case "IN": return String(v).split(",").map(s => num(s.trim().replace(/^'|'$/g, ""))).some(y => y == x);
+      case "LIKE": { const re = new RegExp("^" + String(v).replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/%/g, ".*").replace(/_/g, ".") + "$"); return re.test(String(x)); }
+      case "CONTAINING": return String(x).toLowerCase().includes(String(v).toLowerCase());
+      case "STARTING WITH": return String(x).startsWith(String(v));
+    }
+  }
+  const E = (a, b, lg) => lg === "AND" ? (a === false || b === false ? false : a === null || b === null ? null : true)
+                                       : (a === true || b === true ? true : a === null || b === null ? null : false);
+  function txtCond(c, o, v, vb) {
+    const ci = COLS.findIndex(x => x[0] === c), t = COLS[ci][1];
+    if (o.startsWith("IS")) return `${c} ${o}`;
+    if (o === "BETWEEN") return `${c} BETWEEN ${fmt(v, t)} AND ${fmt(vb, t)}`;
+    if (o === "IN") return `${c} IN (${String(v).split(",").map(s => fmt(s.trim().replace(/^'|'$/g, ""), t)).join(", ")})`;
+    return `${c} ${o} ${fmt(v, ["LIKE", "CONTAINING", "STARTING WITH"].includes(o) ? "s" : t)}`;
+  }
+  function lab() {
+    const g = id => $("#" + id).value;
+    ["1", "2"].forEach(n => { const o = g("o" + n); $("#v" + n).style.display = o.startsWith("IS") ? "none" : ""; $("#v" + n + "b").style.display = o === "BETWEEN" ? "" : "none"; });
+    const lg = g("lg"), usa2 = !!lg;
+    ["c2", "o2", "v2", "v2b"].forEach(id => $("#" + id).style.opacity = usa2 ? 1 : .35);
+    const c1i = COLS.findIndex(c => c[0] === g("c1")), c2i = COLS.findIndex(c => c[0] === g("c2"));
+    let linhas = LIV.map((r, i) => {
+      const a = cond(i, c1i, g("o1"), g("v1"), g("v1b"));
+      const r2 = usa2 ? E(a, cond(i, c2i, g("o2"), g("v2"), g("v2b")), lg) : a;
+      return { r, ok: r2 === true };
+    });
+    const ord = g("ord");
+    if (ord !== "—") {
+      const [c, d] = ord.split(" "), ci = COLS.findIndex(x => x[0] === c);
+      linhas.sort((A, B) => { const x = A.r[ci], y = B.r[ci]; if (x === null) return 1; if (y === null) return -1; return (x > y ? 1 : x < y ? -1 : 0) * (d ? -1 : 1); });
+    }
+    let sql = `SELECT * FROM LIVRO WHERE ${txtCond(g("c1"), g("o1"), g("v1"), g("v1b"))}`;
+    if (usa2) sql += ` ${lg} ${txtCond(g("c2"), g("o2"), g("v2"), g("v2b"))}`;
+    if (ord !== "—") sql += ` ORDER BY ${ord}`;
+    $("#labsql").textContent = sql + ";";
+    $("#tLab").innerHTML = `<tr>${COLS.map(c => `<th>${c[0]}</th>`).join("")}</tr>` + linhas.map(({ r, ok }) => `<tr class="${ok ? "dentro" : "fora"}">${r.map(v => v === null ? `<td class="null">NULL</td>` : `<td>${esc(typeof v === "number" && v % 1 ? v.toFixed(2) : v)}</td>`).join("")}</tr>`).join("");
+    $("#labn").textContent = linhas.filter(l => l.ok).length;
+  }
+  $$("#lab select, #lab input").forEach(el => { el.addEventListener("input", lab); el.addEventListener("change", lab); el.addEventListener("keydown", e => e.stopPropagation()); el.addEventListener("click", e => e.stopPropagation()); });
+  lab();
+
+  // ---- Tabela-verdade ----
+  const cic = ["TRUE", "FALSE", "NULL"], val = { TRUE: true, FALSE: false, NULL: null };
+  const cls = v => v === true ? "vT" : v === false ? "vF" : "vN", nome = v => v === true ? "TRUE" : v === false ? "FALSE" : "NULL";
+  function tv() {
+    const a = val[$("#tvA").textContent], b = val[$("#tvB").textContent];
+    const neg = a === null ? null : !a, eq = a === null || b === null ? null : a === b;
+    const linhas = [["A AND B", E(a, b, "AND")], ["A OR B", E(a, b, "OR")], ["NOT A", neg], ["A = B", eq]];
+    $("#tvRes").innerHTML = linhas.map(([t, v]) => `<span>${t}</span><b class="${cls(v)}">${nome(v)}</b>`).join("");
+  }
+  ["#tvA", "#tvB"].forEach(id => $(id).addEventListener("click", e => {
+    e.stopPropagation(); const b = e.currentTarget, n = cic[(cic.indexOf(b.textContent) + 1) % 3];
+    b.textContent = n; b.className = cls(val[n]); tv();
+  }));
+  tv();
+
+  // ---- Enigmas ----
+  $$("#enigmas .card").forEach(c => { c.setAttribute("data-sem-clique", ""); c.addEventListener("click", e => { e.stopPropagation(); c.classList.toggle("aberto"); }); });
+}
+</script>
+</body>
+</html>
