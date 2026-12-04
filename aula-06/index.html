@@ -1,0 +1,676 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 06 — Funções e agrupamento</title>
+<link rel="stylesheet" href="../deck/deck.css?v=2">
+<style>
+  :root { --acento:#D7141D; --acento2:#0A8A94; --frio:#0A8A94; }
+  .slide > .card, .slide > .cx { position:absolute; }
+  .img-full { left:0; top:0; width:1600px; height:900px; object-fit:cover; }
+  .veu { left:0; top:0; width:1600px; height:900px; background:linear-gradient(90deg, rgba(240,240,236,.98) 0%, rgba(240,240,236,.94) 48%, rgba(240,240,236,.55) 66%, rgba(240,240,236,0) 85%); }
+  .code { font-size:21px; }
+  .fb { font:600 18px/1.2 var(--mono); padding:12px 14px; border:2px solid var(--tinta); background:#fff; cursor:pointer; text-align:left; transition:background .25s, color .25s, transform .2s; }
+  .fb:hover { transform:translateY(-2px); }
+  .fb.on { background:var(--tinta); color:#fff; }
+  .sqlbar { font:600 20px/1.4 var(--mono); background:#fff; border-left:6px solid var(--acento2); padding:12px 18px; }
+  input[type=range] { accent-color:var(--acento); }
+
+  #capa .olho { left:96px; top:228px; font:700 22px/1 var(--mono); letter-spacing:.3em; color:var(--acento); }
+  #capa h1 { left:88px; top:290px; font-size:150px; }
+  #capa h1 span { display:block; }
+  #capa .sub { left:96px; top:590px; width:640px; font:500 30px/1.35 var(--txt); color:var(--tinta2); }
+  #capa .term-c { left:96px; top:785px; font:500 22px/1 var(--mono); color:var(--tinta2); }
+
+  #caixa h1 { left:96px; top:190px; width:800px; font-size:100px; }
+  #caixa h1 span { display:block; }
+  #caixa .fam { left:96px; top:450px; width:760px; display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  #caixa .fam .cx { position:relative; background:#fff; padding:16px 20px; border-left:6px solid var(--acento); }
+  #caixa .fam b { display:block; font:400 30px/1 var(--tit); margin-bottom:6px; }
+  #caixa .fam code { font:600 16px/1.4 var(--mono); color:var(--acento2); }
+
+  /* máquina de texto */
+  #texto .entrada { left:96px; top:262px; display:flex; gap:14px; align-items:center; font:600 22px/1 var(--mono); }
+  #texto .entrada input { font:600 22px/1 var(--mono); padding:10px 14px; width:520px; border:2px solid var(--tinta); }
+  #texto .fbs { left:96px; top:336px; width:660px; display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  #texto .saida { left:810px; top:336px; width:694px; padding:28px; gap:14px; }
+  #texto .saida .q { font:600 19px/1.4 var(--mono); color:var(--acento2); word-break:break-all; }
+  #texto .saida .r { font:700 40px/1.2 var(--mono); color:var(--acento); word-break:break-all; min-height:50px; white-space:pre-wrap; }
+  #texto .saida p { font-size:20px; }
+  #texto .nota { left:96px; top:740px; width:1408px; font:500 22px/1.4 var(--txt); color:var(--tinta2); }
+
+  /* datas */
+  #datas .code { left:96px; top:262px; width:860px; font-size:20px; }
+  #datas .grade2 { left:1010px; top:272px; right:auto; width:494px; grid-template-columns:1fr; gap:14px; }
+  #datas .card { padding:18px 22px; gap:6px; }
+  #datas .card h3 { font-size:26px; } #datas .card p { font-size:19px; }
+
+  /* atraso */
+  #atraso .ctl { left:96px; top:262px; width:1408px; display:flex; gap:20px; align-items:center; font:600 22px/1 var(--mono); }
+  #atraso .ctl input { width:760px; }
+  #atraso .linha { left:96px; top:330px; width:1408px; display:grid; grid-template-columns:repeat(31, 1fr); gap:3px; }
+  #atraso .linha i { position:relative; height:70px; background:#fff; border:2px solid var(--linha); font:600 13px/1 var(--mono); font-style:normal; display:flex; align-items:flex-end; justify-content:center; padding-bottom:6px; transition:background .3s, color .3s; }
+  #atraso .linha i.emp { background:var(--acento2); color:#fff; border-color:var(--acento2); }
+  #atraso .linha i.ok { background:#E2F5EC; color:#0F8A4F; }
+  #atraso .linha i.prev { background:#0F8A4F; color:#fff; border-color:#0F8A4F; }
+  #atraso .linha i.atr { background:#FCE3E4; color:var(--acento); }
+  #atraso .linha i.dev { outline:4px solid var(--tinta); outline-offset:-2px; }
+  #atraso .linha i.dev::after { content:"▲"; position:absolute; top:-26px; font-size:18px; color:var(--tinta); }
+  #atraso .leg { left:96px; top:416px; font:600 17px/1 var(--mono); color:var(--tinta2); display:flex; gap:26px; }
+  #atraso .code { left:96px; top:460px; width:900px; font-size:19px; }
+  #atraso .multa { left:1050px; top:460px; width:454px; padding:26px; gap:8px; }
+  #atraso .multa b { font:400 96px/1 var(--tit); color:var(--acento); }
+  #atraso .multa p { font-size:20px; }
+
+  /* matemática */
+  #mat .ctl { left:96px; top:262px; width:1408px; display:flex; gap:16px; align-items:center; font:600 22px/1 var(--mono); }
+  #mat .ctl input[type=range] { width:560px; }
+  #mat .ctl .x { font:400 64px/1 var(--tit); color:var(--acento); min-width:180px; }
+  #mat .ctl .fb { padding:8px 12px; }
+  #mat .g6 { left:96px; top:370px; width:1408px; display:grid; grid-template-columns:repeat(3, 1fr); gap:18px; }
+  #mat .g6 .cx { position:relative; background:#fff; padding:18px 22px; border-top:6px solid var(--acento2); }
+  #mat .g6 code { font:600 19px/1 var(--mono); }
+  #mat .g6 b { display:block; font:400 54px/1.1 var(--tit); margin-top:8px; color:var(--tinta); }
+  #mat .g6 small { display:block; font:500 16px/1.3 var(--txt); color:var(--cinza); }
+  #mat .nota { left:96px; top:752px; width:1408px; font:500 22px/1.4 var(--txt); color:var(--tinta2); }
+
+  /* null */
+  #nulos .code { left:96px; top:262px; width:900px; font-size:20px; }
+  #nulos .grade2 { left:1040px; top:272px; right:auto; width:464px; grid-template-columns:1fr; gap:14px; }
+  #nulos .card { padding:18px 22px; gap:6px; }
+  #nulos .card h3 { font-size:26px; } #nulos .card p { font-size:19px; }
+
+  /* agregação */
+  #agreg .col { left:96px; top:262px; width:380px; }
+  #agreg .col .v { display:flex; justify-content:space-between; font:600 18px/1 var(--mono); padding:7px 14px; background:#fff; border:2px solid var(--linha); margin-bottom:3px; transition:background .3s, opacity .3s, transform .3s; }
+  #agreg .col .v.null { color:#9A5A00; font-style:italic; }
+  #agreg .col .v.usa { background:#E8F6F7; border-color:var(--acento2); }
+  #agreg .col .v.ign { opacity:.3; }
+  #agreg .col .v.mx { background:#FCE3E4; border-color:var(--acento); transform:translateX(14px); }
+  #agreg .fbs { left:530px; top:262px; width:380px; display:flex; flex-direction:column; gap:10px; }
+  #agreg .res { left:960px; top:262px; width:544px; padding:28px; gap:12px; }
+  #agreg .res .q { font:600 20px/1.4 var(--mono); color:var(--acento2); }
+  #agreg .res b { font:400 110px/1 var(--tit); color:var(--acento); }
+  #agreg .res p { font-size:20px; }
+
+  /* group by ao vivo */
+  #grupo .ctl { left:96px; top:258px; width:1408px; display:flex; gap:10px; align-items:center; font:600 18px/1 var(--mono); flex-wrap:wrap; }
+  #grupo .ctl .fb { padding:9px 12px; font-size:16px; }
+  #grupo .ctl .k { color:var(--acento); margin-left:10px; }
+  #grupo .sqlbar { left:96px; top:312px; width:1408px; font-size:18px; padding:9px 16px; }
+  #grupo .area { left:96px; top:372px; width:1408px; height:460px; display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; align-content:start; }
+  #grupo .area.monte { grid-template-columns:repeat(3, 1fr); }
+  #grupo .bx { position:relative; background:#fff; border:2px solid var(--linha); padding:10px 12px; min-height:120px; display:flex; flex-direction:column; gap:4px; transition:opacity .4s, border-color .4s; }
+  #grupo .bx h4 { margin:0 0 4px; font:700 15px/1 var(--mono); color:var(--acento2); display:flex; justify-content:space-between; }
+  #grupo .bx h4 b { color:var(--acento); font-size:17px; }
+  #grupo .bx.fora { opacity:.25; }
+  #grupo .chip { font:600 13px/1.2 var(--mono); padding:4px 8px; background:#F4F4F0; border-left:4px solid var(--acento2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+  /* pipeline */
+  #having .pipe { left:96px; top:270px; width:1408px; display:grid; grid-template-columns:repeat(6, 1fr); gap:14px; }
+  #having .pipe .cx { position:relative; background:#fff; padding:16px; border-top:6px solid var(--acento2); min-height:180px; }
+  #having .pipe .cx small { display:block; font:700 15px/1 var(--mono); color:var(--cinza); }
+  #having .pipe .cx b { display:block; font:400 30px/1.1 var(--tit); margin:6px 0; }
+  #having .pipe .cx p { margin:0; font:500 16px/1.35 var(--txt); }
+  #having .pipe .cx .n { font:400 46px/1 var(--tit); color:var(--acento); margin-top:8px; display:block; }
+  #having .pipe .cx.h { border-top-color:var(--acento); }
+  #having .code { left:96px; top:530px; width:820px; font-size:19px; }
+  #having .nota { left:970px; top:550px; width:534px; padding:24px; gap:8px; }
+  #having .nota h3 { font-size:28px; } #having .nota p { font-size:20px; }
+
+  #erro .code { left:96px; top:262px; width:900px; font-size:20px; }
+  #erro .term { left:96px; top:520px; width:900px; background:var(--tinta); color:#FF6B6B; font:500 18px/1.5 var(--mono); padding:18px 24px; border-radius:6px; }
+  #erro .card { left:1040px; top:272px; width:464px; padding:24px; gap:10px; }
+  #erro .card h3 { font-size:28px; } #erro .card p { font-size:20px; }
+
+  /* union */
+  #union .ctl { left:96px; top:262px; display:flex; gap:12px; }
+  #union .ctl .fb { font-size:22px; padding:12px 20px; }
+  #union .sqlbar { left:96px; top:336px; width:1408px; font-size:19px; }
+  #union .lst { top:420px; width:300px; }
+  #union .lst h4 { margin:0 0 8px; font:700 17px/1 var(--mono); color:var(--acento2); }
+  #union .lst div, #union .res div { font:600 18px/1 var(--mono); padding:9px 12px; background:#fff; border:2px solid var(--linha); margin-bottom:5px; }
+  #union #uA { left:96px; } #union #uB { left:426px; }
+  #union .seta { left:760px; top:520px; font:400 80px/1 var(--tit); color:var(--acento); }
+  #union .res { left:860px; top:420px; width:340px; }
+  #union .res h4 { margin:0 0 8px; font:700 17px/1 var(--mono); color:var(--acento); }
+  #union .res div { animation:entra .45s var(--ease) both; }
+  #union .res div.dup { background:#FFF1D6; color:#9A5A00; }
+  #union .regras { left:1240px; top:420px; width:264px; padding:20px; gap:8px; }
+  #union .regras h3 { font-size:24px; } #union .regras p { font-size:16px; }
+  @keyframes entra { from { opacity:0; transform:translateX(-40px); } }
+
+  #uniao h1 { left:96px; top:220px; width:800px; font-size:100px; }
+  #uniao h1 span { display:block; }
+  #uniao p { left:96px; top:520px; width:700px; font:500 30px/1.4 var(--txt); color:var(--tinta2); }
+  #caixas h1 { left:96px; top:200px; width:800px; font-size:100px; }
+  #caixas h1 span { display:block; }
+  #caixas p { left:96px; top:480px; width:700px; font:500 28px/1.45 var(--txt); color:var(--tinta2); }
+
+  #enigmas .grade2 { left:96px; top:270px; width:1408px; right:auto; gap:18px; }
+  #enigmas .card { padding:18px 22px; gap:8px; cursor:pointer; min-height:230px; }
+  #enigmas .card h3 { font:600 22px/1.35 var(--txt); text-transform:none; }
+  #enigmas .card pre { margin:0; font:600 16px/1.45 var(--mono); color:var(--acento2); white-space:pre-wrap; opacity:0; max-height:0; transition:opacity .4s, max-height .4s; }
+  #enigmas .card.aberto pre { opacity:1; max-height:200px; }
+  #enigmas .card .ver { font:700 15px/1 var(--mono); color:var(--cinza); }
+  #enigmas .card.aberto .ver { display:none; }
+
+  /* QUIZ */
+  .quiz .qbox { left:96px; top:290px; width:1408px; display:flex; flex-direction:column; gap:24px; }
+  .quiz .qbox > * { position:static; }
+  .quiz .perg { margin:0; font:600 40px/1.25 var(--txt); }
+  .quiz .ops { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  .quiz .ops button { font:500 27px/1.3 var(--txt); text-align:left; padding:20px 30px 20px 84px; background:#fff; border:3px solid var(--linha); border-radius:8px; cursor:pointer; position:relative; transition:transform .25s var(--ease), border-color .25s, background .25s; }
+  .quiz .ops button code { font-size:23px; }
+  .quiz .ops button::before { content:attr(data-l); position:absolute; left:24px; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:50%; background:var(--tinta); color:#fff; font:700 22px/40px var(--mono); text-align:center; }
+  .quiz .ops button:hover { transform:translateY(-4px); border-color:var(--tinta); }
+  .quiz .ops button.certo { background:#E2F5EC; border-color:#0F8A4F; animation:pulo .5s var(--ease); }
+  .quiz .ops button.certo::before { background:#0F8A4F; content:"✓"; }
+  .quiz .ops button.errado { background:#FCE3E4; border-color:var(--acento); animation:treme .4s; }
+  .quiz .ops button.errado::before { background:var(--acento); content:"✗"; }
+  .quiz.resp .ops button:not(.certo):not(.errado) { opacity:.45; }
+  .quiz .exp { margin:0; font:500 24px/1.4 var(--txt); padding:22px 30px; background:#fff; border-left:8px solid #0F8A4F; opacity:0; transform:translateY(20px); transition:.5s var(--ease); }
+  .quiz.resp .exp { opacity:1; transform:none; }
+  .quiz .selo { left:1380px; top:150px; font:400 34px/1 var(--tit); padding:10px 20px; border:3px solid var(--acento); color:var(--acento); transform:rotate(6deg); }
+  @keyframes pulo { 40% { transform:scale(1.05); } }
+  @keyframes treme { 20%,60% { transform:translateX(-10px); } 40%,80% { transform:translateX(10px); } }
+  #placar-box { position:fixed; right:22px; top:18px; z-index:50; font:700 18px/1 var(--mono); background:var(--tinta); color:#fff; padding:10px 16px; border-radius:30px; }
+  #placar-box b { color:#FFB020; }
+  .confete { position:absolute; width:14px; height:14px; z-index:30; pointer-events:none; animation:cai 1.4s ease-out forwards; }
+  @keyframes cai { to { transform:translate(var(--x), var(--y)) rotate(720deg); opacity:0; } }
+
+  #final .grande { left:96px; top:260px; font:400 260px/1 var(--tit); color:var(--acento); }
+  #final .msg { left:96px; top:560px; width:800px; font:500 34px/1.4 var(--txt); }
+  #final .desafio { left:960px; top:260px; width:544px; padding:34px; }
+  #final .desafio h3 { font:400 44px/1 var(--tit); margin:12px 0; }
+  #final .desafio li { font-size:22px; line-height:1.45; }
+  #fim h1 { left:96px; top:220px; }
+</style>
+</head>
+<body data-titulo="Banco de Dados · Aula 06" data-tema="papel">
+<div id="placar-box">QUIZ <b id="placar">0</b>/<span id="total">0</span></div>
+<div id="stage">
+
+  <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
+    <img class="img-full zoom" src="img/capa.jpg" alt="">
+    <div class="veu"></div>
+    <div class="olho en" style="--d:100">// AULA 06 · FUNÇÕES</div>
+    <h1 class="mega"><span class="en" style="--d:200" data-scr>RESUMINDO</span><span class="en destaque" style="--d:380">OS DADOS</span></h1>
+    <p class="sub en" style="--d:600">Funções de texto, data e número, totais com COUNT/SUM/AVG, grupos com GROUP BY e listas unidas com UNION.</p>
+    <div class="term-c en term-cursor" style="--d:800">SQL&gt; SELECT EDITORA, COUNT(*) FROM LIVRO GROUP BY …</div>
+  </section>
+
+  <section class="slide liso" id="caixa" data-nome="Funções">
+    <img class="img-full zoom" src="img/calculadora.jpg" alt="">
+    <div class="veu"></div>
+    <h1 class="mega"><span class="en">Funções são</span><span class="en destaque" style="--d:200">ferramentas.</span></h1>
+    <div class="fam">
+      <div class="cx pop" style="--d:400"><b>Texto</b><code>UPPER · TRIM · SUBSTRING · ||</code></div>
+      <div class="cx pop" style="--d:520"><b>Data e hora</b><code>CURRENT_DATE · EXTRACT · DATEDIFF</code></div>
+      <div class="cx pop" style="--d:640"><b>Números</b><code>ROUND · TRUNC · ABS · MOD</code></div>
+      <div class="cx pop" style="--d:760"><b>Agregação</b><code>COUNT · SUM · AVG · MIN · MAX</code></div>
+    </div>
+  </section>
+
+  <section class="slide" id="texto" data-nome="Funções de texto">
+    <header class="cab"><span class="cod">// 01 · texto</span><h2 class="tit enx">A máquina de texto</h2></header>
+    <div class="entrada en" style="--d:150">TITULO = <input id="txIn" value="  Dom Casmurro  "></div>
+    <div class="fbs en" style="--d:250" id="txFbs"></div>
+    <div class="saida card canto en" style="--d:350"><div class="q" id="txQ"></div><div class="r" id="txR"></div><p id="txP"></p></div>
+    <p class="nota" data-s="1">Funções <b>não alteram a tabela</b>: elas transformam o valor só no resultado da consulta. Para gravar, use dentro de um UPDATE: <code>UPDATE ALUNO SET NOME = UPPER(NOME);</code></p>
+  </section>
+
+  <section class="slide quiz" id="q1" data-nome="Quiz 1">
+    <header class="cab"><span class="cod">// quiz 01</span><h2 class="tit enx">Juntando texto</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">O aluno não tem sobrenome cadastrado (NULL). O que <code>NOME || ' ' || SOBRENOME</code> devolve?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A"><code>'Ana '</code></button>
+      <button data-l="B"><code>'Ana NULL'</code></button>
+      <button data-l="C" data-ok><code>NULL</code></button>
+      <button data-l="D">Um erro de tipo</button>
+    </div>
+    <p class="exp">Qualquer operação com NULL dá <b>NULL</b>, inclusive juntar texto. Proteja com <code>COALESCE(SOBRENOME, '')</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="datas" data-nome="Datas">
+    <header class="cab"><span class="cod">// 02 · data e hora</span><h2 class="tit enx">Calendário no SQL</h2></header>
+<pre class="code en" style="--d:200"><span class="k">SELECT</span> <span class="k">CURRENT_DATE</span>, <span class="k">CURRENT_TIMESTAMP</span>
+  <span class="k">FROM</span> RDB$DATABASE;            <span class="c">-- tabela de 1 linha</span>
+
+<span class="k">SELECT</span> <span class="k">EXTRACT</span>(<span class="k">YEAR</span> <span class="k">FROM</span> DT_EMPRESTIMO),
+       <span class="k">EXTRACT</span>(<span class="k">MONTH</span> <span class="k">FROM</span> DT_EMPRESTIMO)
+  <span class="k">FROM</span> EMPRESTIMO;
+
+<span class="c">-- soma / diferença de datas</span>
+<span class="k">SELECT</span> <span class="k">DATEADD</span>(<span class="n">7</span> <span class="k">DAY TO</span> DT_EMPRESTIMO),
+       <span class="k">DATEDIFF</span>(<span class="k">DAY FROM</span> DT_PREVISTA <span class="k">TO</span> <span class="k">CURRENT_DATE</span>)
+  <span class="k">FROM</span> EMPRESTIMO;
+
+<span class="k">SELECT</span> <span class="k">CURRENT_DATE</span> + <span class="n">30</span> <span class="k">FROM</span> RDB$DATABASE;</pre>
+    <div class="grade2">
+      <div class="card canto" data-s="1"><h3>RDB$DATABASE</h3><p>Tabela de sistema com exatamente 1 linha. Usada para testar funções sem tocar em tabelas.</p></div>
+      <div class="card canto" data-s="2"><h3>Data + número</h3><p>Em DATE, somar um inteiro soma <b>dias</b>. Data − data devolve o número de dias.</p></div>
+      <div class="card canto" data-s="3"><h3>Formato literal</h3><p>Use <code>'2026-12-04'</code> (ano-mês-dia): é o formato que o Firebird sempre entende.</p></div>
+    </div>
+  </section>
+
+  <section class="slide" id="atraso" data-nome="Atraso ao vivo">
+    <header class="cab"><span class="cod">// 03 · ao vivo</span><h2 class="tit enx">Calcule a multa</h2></header>
+    <div class="ctl en" style="--d:150">Devolvido em: <input type="range" id="atDia" min="1" max="30" value="12"> <span id="atTxt"></span></div>
+    <div class="linha en" style="--d:250" id="atLinha"></div>
+    <div class="leg en" style="--d:300"><span style="color:var(--acento2)">■ empréstimo</span><span style="color:#0F8A4F">■ prazo (7 dias)</span><span style="color:var(--acento)">■ atraso</span><span>▲ devolução</span></div>
+    <pre class="code en" style="--d:350" id="atCode"></pre>
+    <div class="multa card canto en" style="--d:400"><p>Multa (R$ 0,50 por dia)</p><b id="atMulta">R$ 0</b><p id="atDias"></p></div>
+  </section>
+
+  <section class="slide" id="mat" data-nome="Funções numéricas">
+    <header class="cab"><span class="cod">// 04 · números</span><h2 class="tit enx">Arredondar não é cortar</h2></header>
+    <div class="ctl en" style="--d:150"><span class="x" id="mX">2.57</span><input type="range" id="mR" min="-999" max="999" value="257">
+      <button class="fb" data-v="2.50">2.50</button><button class="fb" data-v="-2.50">-2.50</button><button class="fb" data-v="7.45">7.45</button><button class="fb" data-v="3.99">3.99</button></div>
+    <div class="g6 en" style="--d:250" id="mG"></div>
+    <p class="nota" data-s="1">No Firebird, <b>ROUND</b> e <b>TRUNC</b> mantêm as casas do valor original: <code>ROUND(123.654, 1)</code> devolve <b>123.700</b>. E <b>CAST para INTEGER arredonda</b>, não corta.</p>
+  </section>
+
+  <section class="slide quiz" id="q2" data-nome="Quiz 2">
+    <header class="cab"><span class="cod">// quiz 02</span><h2 class="tit enx">Arredondando</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">O que <code>SELECT ROUND(7.45, 1), TRUNC(7.45, 1) FROM RDB$DATABASE</code> mostra?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A"><code>7.4</code> e <code>7.4</code></button>
+      <button data-l="B" data-ok><code>7.50</code> e <code>7.40</code></button>
+      <button data-l="C"><code>7.5</code> e <code>7.5</code></button>
+      <button data-l="D"><code>8</code> e <code>7</code></button>
+    </div>
+    <p class="exp"><b>ROUND</b> arredonda (o 5 sobe) e <b>TRUNC</b> só corta. Os dois mantêm as 2 casas do valor original, por isso aparecem com um zero no fim.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="nulos" data-nome="COALESCE e CASE">
+    <header class="cab"><span class="cod">// 05 · decisões</span><h2 class="tit enx">Tratando NULL e condições</h2></header>
+<pre class="code en" style="--d:200"><span class="c">-- primeiro valor que não é NULL</span>
+<span class="k">SELECT</span> TITULO, <span class="k">COALESCE</span>(PRECO, <span class="n">0</span>) <span class="k">FROM</span> LIVRO;
+
+<span class="c">-- IIF: o "se" curto do Firebird</span>
+<span class="k">SELECT</span> TITULO,
+       <span class="k">IIF</span>(QTD = <span class="n">0</span>, <span class="s">'esgotado'</span>, <span class="s">'disponível'</span>)
+  <span class="k">FROM</span> LIVRO;
+
+<span class="c">-- CASE: várias faixas</span>
+<span class="k">SELECT</span> TITULO,
+  <span class="k">CASE WHEN</span> PRECO &lt; <span class="n">30</span> <span class="k">THEN</span> <span class="s">'barato'</span>
+       <span class="k">WHEN</span> PRECO &lt; <span class="n">50</span> <span class="k">THEN</span> <span class="s">'médio'</span>
+       <span class="k">ELSE</span> <span class="s">'caro'</span> <span class="k">END AS</span> FAIXA
+  <span class="k">FROM</span> LIVRO;</pre>
+    <div class="grade2">
+      <div class="card canto" data-s="1"><h3>COALESCE</h3><p>Troca NULL por um valor padrão. Aceita vários: <code>COALESCE(CEL, FONE, 'sem')</code>.</p></div>
+      <div class="card canto" data-s="2"><h3>NULLIF(a, b)</h3><p>Devolve NULL se a = b. Evita divisão por zero: <code>X / NULLIF(Y, 0)</code>.</p></div>
+      <div class="card canto" data-s="3"><h3>Pegadinha do CASE</h3><p>PRECO NULL cai no <b>ELSE</b>: livro sem preço vira “caro”. Trate antes com <code>WHEN PRECO IS NULL</code>.</p></div>
+    </div>
+  </section>
+
+  <section class="slide" id="agreg" data-nome="Agregação">
+    <header class="cab"><span class="cod">// 06 · agregação</span><h2 class="tit enx">Muitas linhas → 1 número</h2></header>
+    <div class="col en" style="--d:150" id="agCol"></div>
+    <div class="fbs en" style="--d:250" id="agFbs"></div>
+    <div class="res card canto en" style="--d:350"><div class="q" id="agQ"></div><b id="agR">12</b><p id="agP"></p></div>
+  </section>
+
+  <section class="slide quiz" id="q3" data-nome="Quiz 3">
+    <header class="cab"><span class="cod">// quiz 03</span><h2 class="tit enx">Contando</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">A tabela LIVRO tem 12 linhas e 2 delas têm PRECO nulo. Quanto dão <code>COUNT(*)</code> e <code>COUNT(PRECO)</code>?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">12 e 12</button>
+      <button data-l="B">10 e 10</button>
+      <button data-l="C" data-ok>12 e 10</button>
+      <button data-l="D">12 e 2</button>
+    </div>
+    <p class="exp"><b>COUNT(*)</b> conta linhas. <b>COUNT(coluna)</b> conta só os valores que não são NULL. SUM, AVG, MIN e MAX também ignoram os NULLs.</p>
+    </div>
+  </section>
+
+  <section class="slide liso" id="caixas" data-nome="GROUP BY">
+    <img class="img-full zoom" src="img/caixas.jpg" alt="">
+    <div class="veu"></div>
+    <h1 class="mega"><span class="en">GROUP BY</span><span class="en destaque" style="--d:200">separa em caixas.</span></h1>
+    <p class="en" style="--d:400">Cada valor diferente da coluna vira uma caixa. A função de agregação roda <b>dentro de cada caixa</b> e devolve <b>uma linha por grupo</b>.</p>
+  </section>
+
+  <section class="slide" id="grupo" data-nome="GROUP BY ao vivo">
+    <header class="cab"><span class="cod">// 07 · ao vivo</span><h2 class="tit enx">Agrupe os livros</h2></header>
+    <div class="ctl en" style="--d:150">
+      <span class="k" style="margin-left:0">GROUP BY</span><button class="fb" data-g="">nada</button><button class="fb" data-g="EDITORA">EDITORA</button><button class="fb" data-g="SECULO">ANO / 100 + 1</button>
+      <span class="k">função</span><button class="fb" data-f="COUNT">COUNT(*)</button><button class="fb" data-f="SUM">SUM(QTD)</button><button class="fb" data-f="AVG">AVG(PRECO)</button><button class="fb" data-f="MAX">MAX(PRECO)</button>
+      <span class="k">HAVING</span><button class="fb" data-h="1">COUNT(*) &gt; 1</button>
+    </div>
+    <div class="sqlbar en" style="--d:200" id="gSql"></div>
+    <div class="area en" style="--d:250" id="gArea"></div>
+  </section>
+
+  <section class="slide" id="having" data-nome="WHERE × HAVING">
+    <header class="cab"><span class="cod">// 08 · ordem</span><h2 class="tit enx">A ordem em que o banco pensa</h2></header>
+    <div class="pipe">
+      <div class="cx" data-s="1"><small>1</small><b>FROM</b><p>pega a tabela</p><span class="n">12</span><p>linhas</p></div>
+      <div class="cx" data-s="2"><small>2</small><b>WHERE</b><p>filtra <b>linhas</b></p><span class="n">10</span><p>com preço</p></div>
+      <div class="cx" data-s="3"><small>3</small><b>GROUP BY</b><p>monta caixas</p><span class="n">7</span><p>editoras</p></div>
+      <div class="cx h" data-s="4"><small>4</small><b>HAVING</b><p>filtra <b>grupos</b></p><span class="n">3</span><p>com 2+ livros</p></div>
+      <div class="cx" data-s="5"><small>5</small><b>SELECT</b><p>calcula colunas</p><span class="n">3</span><p>linhas</p></div>
+      <div class="cx" data-s="6"><small>6</small><b>ORDER BY</b><p>ordena</p><span class="n">↓</span><p>por média</p></div>
+    </div>
+<pre class="code en" style="--d:200"><span class="k">SELECT</span> EDITORA, <span class="k">COUNT</span>(*), <span class="k">AVG</span>(PRECO)
+  <span class="k">FROM</span> LIVRO
+ <span class="k">WHERE</span> PRECO <span class="k">IS NOT NULL</span>      <span class="c">-- linhas</span>
+ <span class="k">GROUP BY</span> EDITORA
+<span class="k">HAVING</span> <span class="k">COUNT</span>(*) &gt; <span class="n">1</span>            <span class="c">-- grupos</span>
+ <span class="k">ORDER BY</span> <span class="n">3</span> <span class="k">DESC</span>;</pre>
+    <div class="nota card canto" data-s="7"><h3>Regra de bolso</h3><p>Condição com <b>COUNT/SUM/AVG…</b> vai no <b>HAVING</b>. Condição sobre a linha vai no <b>WHERE</b>, que é mais rápido porque descarta antes de agrupar.</p></div>
+  </section>
+
+  <section class="slide" id="erro" data-nome="Erro clássico">
+    <header class="cab"><span class="cod">// 09 · erro</span><h2 class="tit enx">O erro que todo mundo comete</h2></header>
+<pre class="code en" style="--d:200"><span class="k">SELECT</span> EDITORA, TITULO, <span class="k">COUNT</span>(*)
+  <span class="k">FROM</span> LIVRO
+ <span class="k">GROUP BY</span> EDITORA;</pre>
+    <div class="term en" style="--d:400">Invalid expression in the select list (not contained in either an aggregate function or the GROUP BY clause)</div>
+    <div class="card canto" data-s="1"><h3>Por quê?</h3><p>A caixa “Ática” tem 3 títulos. Qual dos 3 o banco deveria mostrar numa linha só? Ele não adivinha.</p><p><b>Regra:</b> toda coluna do SELECT ou está no GROUP BY ou está dentro de uma função de agregação.</p></div>
+  </section>
+
+  <section class="slide quiz" id="q4" data-nome="Quiz 4">
+    <header class="cab"><span class="cod">// quiz 04</span><h2 class="tit enx">WHERE ou HAVING?</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">Listar as editoras com <b>mais de 2 livros</b>. Qual consulta está certa?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A"><code>… WHERE COUNT(*) &gt; 2 GROUP BY EDITORA</code></button>
+      <button data-l="B" data-ok><code>… GROUP BY EDITORA HAVING COUNT(*) &gt; 2</code></button>
+      <button data-l="C"><code>… GROUP BY EDITORA WHERE COUNT(*) &gt; 2</code></button>
+      <button data-l="D"><code>… HAVING EDITORA &gt; 2</code></button>
+    </div>
+    <p class="exp">O WHERE roda <b>antes</b> dos grupos existirem, então não pode usar COUNT. Filtro sobre o resultado da agregação é com <b>HAVING</b>, depois do GROUP BY.</p>
+    </div>
+  </section>
+
+  <section class="slide liso" id="uniao" data-nome="UNION">
+    <img class="img-full zoom" src="img/uniao.jpg" alt="">
+    <div class="veu"></div>
+    <h1 class="mega"><span class="en">UNION</span><span class="en destaque" style="--d:200">empilha resultados.</span></h1>
+    <p class="en" style="--d:400">Duas consultas, uma lista só. Por padrão, os repetidos se fundem.</p>
+  </section>
+
+  <section class="slide" id="union" data-nome="UNION ao vivo">
+    <header class="cab"><span class="cod">// 10 · ao vivo</span><h2 class="tit enx">UNION × UNION ALL</h2></header>
+    <div class="ctl en" style="--d:150"><button class="fb on" data-u="UNION">UNION</button><button class="fb" data-u="UNION ALL">UNION ALL</button></div>
+    <div class="sqlbar en" style="--d:200" id="uSql"></div>
+    <div class="lst en" style="--d:250" id="uA"></div>
+    <div class="lst en" style="--d:300" id="uB"></div>
+    <div class="seta en" style="--d:350">→</div>
+    <div class="res" id="uR"></div>
+    <div class="regras card canto en" style="--d:400"><h3>Regras</h3><p>1. Mesmo <b>número</b> de colunas.</p><p>2. Tipos <b>compatíveis</b>, na mesma ordem.</p><p>3. Nomes vêm da 1ª consulta.</p><p>4. <b>ORDER BY</b> só no final.</p></div>
+  </section>
+
+  <section class="slide quiz" id="q5" data-nome="Quiz 5">
+    <header class="cab"><span class="cod">// quiz 05</span><h2 class="tit enx">Última rodada</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">O que acontece com <code>SELECT NOME, CIDADE FROM ALUNO UNION SELECT NOME FROM AUTOR;</code>?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">A CIDADE dos autores vem como NULL</button>
+      <button data-l="B" data-ok>Erro: as consultas têm número diferente de colunas</button>
+      <button data-l="C">Funciona, mas repete os nomes</button>
+      <button data-l="D">Só mostra os alunos</button>
+    </div>
+    <p class="exp">Todas as consultas do UNION precisam ter o <b>mesmo número de colunas</b>, com tipos compatíveis. Para completar, use um valor fixo: <code>SELECT NOME, CAST(NULL AS VARCHAR(60)) FROM AUTOR</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide liso" id="enigmas" data-nome="Desafios">
+    <header class="cab"><span class="cod">// 11 · desafios</span><h2 class="tit enx">Escreva a consulta</h2></header>
+    <div class="grade2">
+      <div class="card canto pop" style="--d:100"><h3>1. Alunos que pegaram 3 ou mais livros emprestados.</h3><span class="ver">👆 clique para ver</span><pre>SELECT ID_ALUNO, COUNT(*) AS QTD
+  FROM EMPRESTIMO
+ GROUP BY ID_ALUNO
+HAVING COUNT(*) &gt;= 3;</pre></div>
+      <div class="card canto pop" style="--d:200"><h3>2. Quantos empréstimos houve em cada mês de 2026.</h3><span class="ver">👆 clique para ver</span><pre>SELECT EXTRACT(MONTH FROM DT_EMPRESTIMO) AS MES, COUNT(*)
+  FROM EMPRESTIMO
+ WHERE EXTRACT(YEAR FROM DT_EMPRESTIMO) = 2026
+ GROUP BY EXTRACT(MONTH FROM DT_EMPRESTIMO);</pre></div>
+      <div class="card canto pop" style="--d:300"><h3>3. Títulos em maiúsculas com o número de letras, do maior para o menor.</h3><span class="ver">👆 clique para ver</span><pre>SELECT UPPER(TITULO), CHAR_LENGTH(TITULO)
+  FROM LIVRO
+ ORDER BY 2 DESC;</pre></div>
+      <div class="card canto pop" style="--d:400"><h3>4. Uma lista única com o nome de todos os alunos e autores.</h3><span class="ver">👆 clique para ver</span><pre>SELECT NOME FROM ALUNO
+UNION
+SELECT NOME FROM AUTOR
+ORDER BY 1;</pre></div>
+    </div>
+  </section>
+
+  <section class="slide" id="final" data-nome="Placar e desafio">
+    <div class="grande zoom"><span id="placar-final">0</span><small style="font-size:120px;color:var(--tinta)">/<span id="total-final">5</span></small></div>
+    <p class="msg en" style="--d:300" id="msg-final">Seu placar no quiz de hoje.</p>
+    <div class="desafio card canto enr" style="--d:400"><div class="icw" data-ic="foguete"></div><h3>Desafio</h3>
+      <ol><li>Relatório de empréstimos com dias de atraso e multa (DATEDIFF + IIF).</li><li>Totais por editora e por século com GROUP BY + HAVING.</li><li><b>Missão solo:</b> monte uma lista de contatos única com UNION.</li></ol>
+    </div>
+  </section>
+
+  <section class="slide" id="fim" data-nome="Fim" data-sem-hud>
+    <h1 class="mega"><span class="en">Dados resumidos!</span><br><span class="en destaque" style="--d:200" data-digita="próxima: JOINs" data-atraso="600"></span></h1>
+  </section>
+
+</div>
+<script src="../deck/deck.js?v=2"></script>
+<script>
+{
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const para = el => { el.addEventListener("click", e => e.stopPropagation()); el.addEventListener("keydown", e => e.stopPropagation()); };
+
+  // ---- Quiz ----
+  const quizzes = $$(".quiz");
+  let pontos = 0;
+  $("#total").textContent = quizzes.length; $("#total-final").textContent = quizzes.length;
+  function confete(btn) {
+    const r = btn.getBoundingClientRect(), s = btn.closest(".slide"), sr = s.getBoundingClientRect(), k = sr.width / 1600;
+    const cores = ["#D7141D", "#0A8A94", "#FFB020", "#0F8A4F", "#111"];
+    for (let i = 0; i < 40; i++) {
+      const c = document.createElement("i"); c.className = "confete";
+      c.style.left = ((r.left - sr.left) / k + r.width / k / 2) + "px"; c.style.top = ((r.top - sr.top) / k) + "px";
+      c.style.background = cores[i % cores.length]; c.style.borderRadius = i % 2 ? "50%" : "2px";
+      c.style.setProperty("--x", (Math.random() * 700 - 350) + "px"); c.style.setProperty("--y", (Math.random() * -400 + 150) + "px");
+      s.appendChild(c); setTimeout(() => c.remove(), 1500);
+    }
+  }
+  quizzes.forEach(q => q.querySelectorAll(".ops button").forEach(b => b.addEventListener("click", e => {
+    e.stopPropagation();
+    if (q.classList.contains("resp")) return;
+    q.classList.add("resp");
+    const ok = b.hasAttribute("data-ok");
+    b.classList.add(ok ? "certo" : "errado");
+    if (!ok) q.querySelector("[data-ok]").classList.add("certo");
+    else { pontos++; confete(b); }
+    $("#placar").textContent = pontos;
+  })));
+  Deck.on("final", { entra() {
+    const el = $("#placar-final"); let n = 0;
+    const t = setInterval(() => { el.textContent = n; if (n++ >= pontos) clearInterval(t); }, 180);
+    $("#msg-final").textContent = pontos === quizzes.length ? "Gabaritou! 🔥 COUNT(acertos) = 5." : pontos >= 3 ? "Mandou bem! Revise os pontos que errou." : "Bora revisar: volte nos slides e tente de novo.";
+  }});
+
+  // ---- Máquina de texto ----
+  const FT = [
+    ["UPPER(TITULO)", s => s.toUpperCase(), "Tudo em maiúsculas."],
+    ["LOWER(TITULO)", s => s.toLowerCase(), "Tudo em minúsculas."],
+    ["TRIM(TITULO)", s => s.trim(), "Tira os espaços do começo e do fim."],
+    ["CHAR_LENGTH(TITULO)", s => s.length, "Conta caracteres, incluindo os espaços."],
+    ["SUBSTRING(TITULO FROM 3 FOR 3)", s => s.substr(2, 3), "A partir da posição 3, pega 3 caracteres. A contagem começa em 1."],
+    ["POSITION('Cas' IN TITULO)", s => s.indexOf("Cas") + 1, "Posição onde o trecho começa. 0 = não encontrou."],
+    ["REPLACE(TITULO, 'o', '0')", s => s.split("o").join("0"), "Troca todas as ocorrências. Diferencia maiúsculas."],
+    ["LEFT(TRIM(TITULO), 3)", s => s.trim().slice(0, 3), "Os 3 primeiros caracteres. RIGHT pega os últimos."],
+    ["LPAD(TRIM(TITULO), 16, '*')", s => { const t = s.trim(); return t.length >= 16 ? t.slice(0, 16) : "*".repeat(16 - t.length) + t; }, "Completa à esquerda até 16 caracteres."],
+    ["TRIM(TITULO) || ' - Machado'", s => s.trim() + " - Machado", "O operador || junta textos."]
+  ];
+  let ftSel = 0;
+  $("#txFbs").innerHTML = FT.map((f, i) => `<button class="fb" data-i="${i}">${esc(f[0])}</button>`).join("");
+  function tx() {
+    const s = $("#txIn").value, f = FT[ftSel], r = f[1](s);
+    $$("#txFbs .fb").forEach((b, i) => b.classList.toggle("on", i === ftSel));
+    $("#txQ").textContent = `SELECT ${f[0]} FROM LIVRO;`;
+    $("#txR").textContent = typeof r === "number" ? r : `'${r}'`;
+    $("#txP").textContent = f[2];
+  }
+  $$("#txFbs .fb").forEach(b => { para(b); b.addEventListener("click", () => { ftSel = +b.dataset.i; tx(); }); });
+  para($("#txIn")); $("#txIn").addEventListener("input", tx);
+  tx();
+
+  // ---- Atraso ----
+  const D0 = new Date(2026, 10, 2), dd = d => String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0");
+  const iso = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+  const mais = n => new Date(D0.getFullYear(), D0.getMonth(), D0.getDate() + n);
+  $("#atLinha").innerHTML = Array.from({ length: 31 }, (_, i) => `<i>${mais(i).getDate()}</i>`).join("");
+  function atr() {
+    const n = +$("#atDia").value, dev = mais(n), prev = mais(7), dias = Math.max(0, n - 7), multa = (dias * 0.5).toFixed(2);
+    $$("#atLinha i").forEach((c, i) => {
+      c.className = i === 0 ? "emp" : i === 7 ? "prev" : i < 7 ? (i <= n ? "ok" : "") : (i <= n ? "atr" : "");
+      if (i === n) c.classList.add("dev");
+    });
+    $("#atTxt").textContent = dd(dev) + "/2026";
+    $("#atCode").innerHTML =
+`<span class="k">SELECT</span> DT_EMPRESTIMO,                    <span class="c">-- ${iso(D0)}</span>
+       <span class="k">DATEADD</span>(<span class="n">7</span> <span class="k">DAY TO</span> DT_EMPRESTIMO),  <span class="c">-- ${iso(prev)}</span>
+       <span class="k">DATEDIFF</span>(<span class="k">DAY FROM</span> DT_PREVISTA
+                <span class="k">TO</span> DT_DEVOLUCAO) <span class="k">AS</span> DIAS,  <span class="c">-- ${n - 7}</span>
+       <span class="k">IIF</span>(DT_DEVOLUCAO &gt; DT_PREVISTA,
+           <span class="k">DATEDIFF</span>(<span class="k">DAY FROM</span> DT_PREVISTA <span class="k">TO</span> DT_DEVOLUCAO) * <span class="n">0.50</span>,
+           <span class="n">0</span>) <span class="k">AS</span> MULTA                    <span class="c">-- ${multa}</span>
+  <span class="k">FROM</span> EMPRESTIMO;`;
+    $("#atMulta").textContent = "R$ " + multa.replace(".", ",");
+    $("#atDias").textContent = dias ? `${dias} dia(s) de atraso` : n - 7 < 0 ? `Devolvido ${7 - n} dia(s) antes do prazo. DATEDIFF dá negativo!` : "Devolvido no último dia do prazo.";
+  }
+  para($("#atDia")); $("#atDia").addEventListener("input", atr); atr();
+
+  // ---- Funções numéricas ----
+  const rnd = (x, c = 0) => { const p = 10 ** c; return Math.sign(x) * Math.round(Math.abs(x) * p + 1e-9) / p; };
+  const trc = (x, c = 0) => { const p = 10 ** c; return Math.trunc(x * p + Math.sign(x) * 1e-9) / p; };
+  const f2 = v => v.toFixed(2);
+  const FN = [
+    ["ROUND(X)", x => f2(rnd(x)), "arredonda; o .5 se afasta do zero"],
+    ["ROUND(X, 1)", x => f2(rnd(x, 1)), "1 casa, mas mantém a escala"],
+    ["TRUNC(X)", x => f2(trc(x)), "só corta as decimais"],
+    ["CEILING(X)", x => Math.ceil(x - 1e-9), "próximo inteiro para cima"],
+    ["FLOOR(X)", x => Math.floor(x + 1e-9), "próximo inteiro para baixo"],
+    ["CAST(X AS INTEGER)", x => rnd(x), "converte arredondando"]
+  ];
+  $("#mG").innerHTML = FN.map(f => `<div class="cx"><code>${f[0]}</code><b>0</b><small>${f[2]}</small></div>`).join("");
+  function mat() {
+    const x = +$("#mR").value / 100;
+    $("#mX").textContent = f2(x);
+    $$("#mG .cx b").forEach((b, i) => b.textContent = FN[i][1](x));
+  }
+  para($("#mR")); $("#mR").addEventListener("input", mat);
+  $$("#mat .ctl .fb").forEach(b => { para(b); b.addEventListener("click", () => { $("#mR").value = Math.round(+b.dataset.v * 100); mat(); }); });
+  mat();
+
+  // ---- Dados dos livros ----
+  const LIV = [
+    ["Dom Casmurro", 1899, 29.90, "Ática", 3], ["O Cortiço", 1890, 24.50, "Ática", 2],
+    ["Memórias Póstumas", 1881, 32.00, "Penguin", 1], ["Capitães da Areia", 1937, 39.90, "Cia das Letras", 4],
+    ["Vidas Secas", 1938, null, "Record", 2], ["A Hora da Estrela", 1977, 35.00, "Rocco", 0],
+    ["O Alquimista", 1988, 42.00, "Paralela", 5], ["Harry Potter", 1997, 59.90, "Rocco", 6],
+    ["Torto Arado", 2019, 54.90, "Todavia", 3], ["Quarto de Despejo", 1960, null, "Ática", 1],
+    ["Ensaio sobre a Cegueira", 1995, 49.90, "Cia das Letras", 2], ["O Pequeno Príncipe", 1943, 19.90, "Agir", 7]
+  ];
+  const br = v => v === null ? "NULL" : v.toFixed(2);
+  const media = a => { const v = a.filter(x => x !== null); return v.length ? Math.trunc(v.reduce((s, x) => s + x, 0) / v.length * 100 + 1e-9) / 100 : null; };
+
+  // ---- Agregação ----
+  const AG = [
+    ["COUNT(*)", "Conta todas as linhas, com ou sem NULL."],
+    ["COUNT(PRECO)", "Conta só os preços preenchidos: os 2 NULLs ficam de fora."],
+    ["SUM(PRECO)", "Soma os 10 preços. NULL é ignorado, não vira zero."],
+    ["AVG(PRECO)", "Soma ÷ 10, não ÷ 12. Quem é NULL não entra na média."],
+    ["MIN(PRECO)", "O menor valor preenchido."],
+    ["MAX(PRECO)", "O maior valor preenchido."]
+  ];
+  const precos = LIV.map(r => r[2]), nn = precos.filter(x => x !== null);
+  $("#agCol").innerHTML = `<div class="v" style="background:var(--tinta);color:#fff;border-color:var(--tinta)"><span>TITULO</span><span>PRECO</span></div>` +
+    LIV.map(r => `<div class="v${r[2] === null ? " null" : ""}"><span>${esc(r[0].slice(0, 16))}</span><span>${br(r[2])}</span></div>`).join("");
+  $("#agFbs").innerHTML = AG.map((a, i) => `<button class="fb" data-i="${i}">${a[0]}</button>`).join("");
+  let agT;
+  function ag(i) {
+    $$("#agFbs .fb").forEach((b, j) => b.classList.toggle("on", i === j));
+    const vs = $$("#agCol .v").slice(1);
+    const val = [12, nn.length, nn.reduce((s, x) => s + x, 0), media(precos), Math.min(...nn), Math.max(...nn)][i];
+    vs.forEach((v, k) => {
+      const p = precos[k];
+      v.className = "v" + (p === null ? " null" : "") + (i === 0 ? " usa" : p === null ? " ign" : " usa") + ((i === 4 && p === val) || (i === 5 && p === val) ? " mx" : "");
+    });
+    $("#agQ").textContent = `SELECT ${AG[i][0]} FROM LIVRO;`;
+    $("#agP").textContent = AG[i][1];
+    clearInterval(agT); let t = 0; const el = $("#agR"), dec = i >= 2;
+    agT = setInterval(() => { t++; const v = val * Math.min(1, t / 15); el.textContent = dec ? v.toFixed(2) : Math.round(v); if (t >= 15) clearInterval(agT); }, 40);
+  }
+  $$("#agFbs .fb").forEach(b => { para(b); b.addEventListener("click", () => ag(+b.dataset.i)); });
+  ag(0);
+
+  // ---- GROUP BY ao vivo ----
+  let gG = "EDITORA", gF = "COUNT", gH = false;
+  const seculo = a => Math.trunc(a / 100) + 1;
+  const chaves = { "": () => "(tudo)", EDITORA: r => r[3], SECULO: r => "século " + ["XIX", "XX", "XXI"][seculo(r[1]) - 19] };
+  const calc = (rs, f) => f === "COUNT" ? rs.length : f === "SUM" ? rs.reduce((s, r) => s + r[4], 0) : f === "AVG" ? br(media(rs.map(r => r[2]))) : br(rs.map(r => r[2]).filter(x => x !== null).reduce((m, x) => Math.max(m, x), -1) < 0 ? null : Math.max(...rs.map(r => r[2]).filter(x => x !== null)));
+  const FTX = { COUNT: "COUNT(*)", SUM: "SUM(QTD)", AVG: "AVG(PRECO)", MAX: "MAX(PRECO)" };
+  function grupo() {
+    $$("#grupo [data-g]").forEach(b => b.classList.toggle("on", b.dataset.g === gG));
+    $$("#grupo [data-f]").forEach(b => b.classList.toggle("on", b.dataset.f === gF));
+    $("#grupo [data-h]").classList.toggle("on", gH);
+    const col = gG === "SECULO" ? "ANO / 100 + 1 AS SECULO" : gG;
+    let sql = gG ? `SELECT ${col}, ${FTX[gF]} FROM LIVRO GROUP BY ${gG === "SECULO" ? "ANO / 100 + 1" : gG}` : `SELECT ${FTX[gF]} FROM LIVRO`;
+    if (gH) sql += " HAVING COUNT(*) > 1";
+    $("#gSql").textContent = sql + ";";
+    // FLIP: guarda posições
+    const area = $("#gArea"), antes = {};
+    area.querySelectorAll(".chip").forEach(c => antes[c.dataset.k] = c.getBoundingClientRect());
+    const grupos = new Map();
+    LIV.forEach((r, i) => { const k = chaves[gG](r); if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push([r, i]); });
+    area.classList.toggle("monte", gG !== "EDITORA");
+    area.innerHTML = [...grupos].map(([k, rs]) => {
+      const fora = gH && rs.length <= 1;
+      return `<div class="bx${fora ? " fora" : ""}"${gG === "" ? ' style="grid-column:1 / -1;flex-direction:row;flex-wrap:wrap;align-content:flex-start"' : ""}><h4${gG === "" ? ' style="width:100%"' : ""}><span>${esc(k)}</span><b>${calc(rs.map(x => x[0]), gF)}</b></h4>${rs.map(([r, i]) => `<div class="chip" data-k="${i}">${esc(r[0])}${gF === "SUM" ? " · " + r[4] : gF === "COUNT" ? "" : " · " + br(r[2])}</div>`).join("")}</div>`;
+    }).join("");
+    area.querySelectorAll(".chip").forEach(c => {
+      const a = antes[c.dataset.k]; if (!a) return;
+      const b = c.getBoundingClientRect(), k = area.getBoundingClientRect().width / 1408 || 1;
+      c.animate([{ transform: `translate(${(a.left - b.left) / k}px, ${(a.top - b.top) / k}px)` }, { transform: "none" }], { duration: 650, easing: "cubic-bezier(.2,.8,.2,1)", delay: +c.dataset.k * 25, fill: "backwards" });
+    });
+  }
+  $$("#grupo .fb").forEach(b => { para(b); b.addEventListener("click", () => {
+    if ("g" in b.dataset) gG = b.dataset.g; if (b.dataset.f) gF = b.dataset.f; if (b.dataset.h) gH = !gH; grupo();
+  }); });
+  grupo();
+
+  // ---- UNION ----
+  const UA = ["Porto Alegre", "Canoas", "Porto Alegre", "Novo Hamburgo"], UB = ["São Paulo", "Rio de Janeiro", "Porto Alegre", "São Paulo"];
+  $("#uA").innerHTML = `<h4>ALUNO.CIDADE</h4>` + UA.map(c => `<div>${c}</div>`).join("");
+  $("#uB").innerHTML = `<h4>EDITORA.CIDADE</h4>` + UB.map(c => `<div>${c}</div>`).join("");
+  function uni(tipo) {
+    $$("#union [data-u]").forEach(b => b.classList.toggle("on", b.dataset.u === tipo));
+    $("#uSql").textContent = `SELECT CIDADE FROM ALUNO ${tipo} SELECT CIDADE FROM EDITORA ORDER BY 1;`;
+    let lista = [...UA, ...UB].sort((a, b) => a.localeCompare(b));
+    const cont = {}; lista.forEach(c => cont[c] = (cont[c] || 0) + 1);
+    if (tipo === "UNION") lista = [...new Set(lista)];
+    $("#uR").innerHTML = `<h4>${tipo} → ${lista.length} linhas</h4>` + lista.map((c, i) => `<div class="${tipo === "UNION ALL" && cont[c] > 1 ? "dup" : ""}" style="animation-delay:${i * 70}ms">${c}</div>`).join("");
+  }
+  $$("#union [data-u]").forEach(b => { para(b); b.addEventListener("click", () => uni(b.dataset.u)); });
+  uni("UNION");
+
+  // ---- Enigmas ----
+  $$("#enigmas .card").forEach(c => { c.setAttribute("data-sem-clique", ""); c.addEventListener("click", e => { e.stopPropagation(); c.classList.toggle("aberto"); }); });
+}
+</script>
+</body>
+</html>
