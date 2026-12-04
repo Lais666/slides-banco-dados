@@ -1,0 +1,489 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 03 — Modelo lógico e normalização</title>
+<link rel="stylesheet" href="../deck/deck.css?v=2">
+<style>
+  :root { --acento:#D7141D; --acento2:#0A8A94; --frio:#0A8A94; }
+  .slide > .card, .slide > .cx { position:absolute; }
+  .img-full { left:0; top:0; width:1600px; height:900px; object-fit:cover; }
+  .veu { left:0; top:0; width:1600px; height:900px; background:linear-gradient(90deg, rgba(240,240,236,.98) 0%, rgba(240,240,236,.94) 48%, rgba(240,240,236,.55) 66%, rgba(240,240,236,0) 85%); }
+
+  /* mini tabelas */
+  .tb { border-collapse:collapse; background:#fff; font:500 17px/1.2 var(--mono); }
+  .tb caption { caption-side:top; text-align:left; font:700 18px/1 var(--mono); color:var(--tinta); padding:0 0 8px; }
+  .tb th, .tb td { border:2px solid var(--linha); padding:8px 12px; text-align:left; white-space:nowrap; transition:background .35s var(--ease), color .35s; }
+  .tb th { background:var(--tinta); color:#fff; font-weight:700; }
+  .tb th.pk::before { content:"🔑 "; } .tb th.fk { background:var(--acento2); } .tb th.fk::before { content:"↗ "; }
+  .tb td.dup { background:#FCE3E4; color:var(--acento); }
+  .tb td.mv { background:#FFF1D6; color:#9A5A00; }
+  .tb tr.hl td { background:#D7F0F2; color:var(--acento2); }
+
+  #capa .olho { left:96px; top:228px; font:700 22px/1 var(--mono); letter-spacing:.3em; color:var(--acento); }
+  #capa h1 { left:88px; top:290px; font-size:140px; }
+  #capa h1 span { display:block; }
+  #capa .sub { left:96px; top:620px; width:640px; font:500 30px/1.35 var(--txt); color:var(--tinta2); }
+  #capa .term { left:96px; top:760px; font:500 22px/1 var(--mono); color:var(--tinta2); }
+
+  #planilha .tb { left:96px; top:290px; }
+  #planilha .tb td, #planilha .tb th { font-size:19px; padding:12px 16px; }
+  #planilha .acao { left:96px; top:620px; }
+  #planilha .acao button { font:400 34px/1 var(--tit); padding:18px 30px; border:3px solid var(--tinta); background:#fff; cursor:pointer; }
+  #planilha .acao button.on { background:var(--acento); border-color:var(--acento); color:#fff; }
+  #planilha .msg { left:500px; top:610px; width:1004px; font:500 25px/1.45 var(--txt); color:var(--tinta2); }
+
+  #mapear .grade4 { left:96px; top:300px; width:1408px; }
+  #mapear .card h3 { font-size:30px; } #mapear .card p { font-size:21px; }
+  #mapear .card code { font:600 18px/1.4 var(--mono); color:var(--acento2); }
+  #mapear .nota { left:96px; top:700px; width:1408px; font:500 26px/1.4 var(--txt); color:var(--tinta2); }
+
+  #transforma .ent { left:140px; top:380px; width:300px; height:120px; border:3px solid var(--tinta); background:#fff; display:grid; place-items:center; font:700 34px var(--mono); }
+  #transforma .seta { left:500px; top:400px; font:700 70px/1 var(--mono); color:var(--acento); }
+  #transforma .tb { left:640px; top:330px; }
+  #transforma .tb td, #transforma .tb th { font-size:20px; padding:12px 18px; }
+  #transforma .nota { left:96px; top:700px; width:1408px; font:500 26px/1.4 var(--txt); color:var(--tinta2); }
+
+  #chaves .grade4 { left:96px; top:300px; width:900px; grid-template-columns:1fr 1fr; }
+  #chaves .card { padding:24px 28px; gap:8px; }
+  #chaves .card h3 { font-size:32px; } #chaves .card p { font-size:21px; }
+  #chaves .foto { left:1050px; top:300px; width:454px; height:500px; }
+
+  #pkfk .t1 { left:96px; top:290px; } #pkfk .t2 { left:760px; top:290px; }
+  #pkfk .tb td, #pkfk .tb th { font-size:19px; padding:10px 16px; }
+  #pkfk .tb tr[data-a] { cursor:pointer; }
+  #pkfk .botoes { left:96px; top:580px; display:flex; gap:16px; }
+  #pkfk .botoes button { font:400 28px/1 var(--tit); padding:16px 24px; border:3px solid var(--tinta); background:#fff; cursor:pointer; }
+  #pkfk .term { left:96px; top:670px; width:1408px; min-height:90px; padding:18px 26px; background:var(--tinta); color:#E8E8E3; font:500 21px/1.5 var(--mono); border-radius:6px; }
+  #pkfk .term .err { color:#FF6B6B; } #pkfk .term .ok { color:#7EE2A8; }
+
+  #anomalias .grade3 { left:96px; top:300px; width:1408px; }
+  #anomalias .card h3 { font-size:34px; } #anomalias .card p { font-size:22px; }
+  #anomalias .nota { left:96px; top:700px; width:1408px; font:500 26px/1.4 var(--txt); }
+
+  #impacto h1 { left:96px; top:200px; width:820px; font-size:100px; }
+  #impacto h1 span { display:block; }
+  #impacto .sub { left:96px; top:560px; width:760px; font:500 32px/1.4 var(--txt); color:var(--tinta2); }
+
+  #df .exemplo { left:96px; top:310px; display:flex; align-items:center; gap:30px; font:700 44px/1 var(--mono); }
+  #df .exemplo .seta { color:var(--acento); }
+  #df .exemplo .cx { padding:22px 30px; background:#fff; position:relative; }
+  #df .lista { left:96px; top:470px; width:1408px; }
+  #df .lista li { font-size:27px; }
+
+  #escada .btns { left:96px; top:270px; display:flex; gap:14px; }
+  #escada .btns button { font:400 34px/1 var(--tit); padding:14px 26px; border:3px solid var(--tinta); background:#fff; cursor:pointer; }
+  #escada .btns button.on { background:var(--tinta); color:#fff; }
+  #escada .regra { left:760px; top:262px; width:744px; font:500 22px/1.4 var(--txt); color:var(--tinta2); }
+  #escada .area { left:96px; top:370px; width:1408px; height:460px; display:flex; flex-wrap:wrap; gap:22px 28px; align-content:flex-start; }
+  #escada .area .tb { position:relative; animation:nasce .55s var(--ease) both; }
+  #escada .area .tb td, #escada .area .tb th { font-size:19px; padding:8px 13px; }
+  #escada .area .tb caption { font-size:19px; }
+  @keyframes nasce { from { opacity:0; transform:translateY(24px) scale(.96); } }
+
+  #desnorm .col { top:300px; width:600px; min-height:380px; padding:40px; }
+  #desnorm .col h3 { font:400 48px/1 var(--tit); margin:0 0 18px; }
+  #desnorm .col ul { margin:0; padding-left:28px; font-size:25px; line-height:1.6; }
+  #desnorm .a { left:96px; } #desnorm .b { left:824px; }
+  #desnorm .a h3 { color:#0F8A4F; } #desnorm .b h3 { color:var(--acento); }
+
+  #dicio .texto { left:96px; top:300px; width:640px; font-size:32px; line-height:1.45; }
+
+  #dicex .tb { left:96px; top:280px; }
+  #dicex .tb td, #dicex .tb th { font-size:22px; padding:13px 16px; }
+  #dicex .tb td:last-child { white-space:normal; width:380px; font-family:var(--txt); }
+
+  #meta .code { left:96px; top:280px; width:900px; font-size:21px; }
+  #meta .dica { left:1050px; top:290px; width:454px; padding:26px 30px; gap:10px; }
+  #meta .dica .icw { width:48px; height:48px; }
+  #meta .dica h3 { font-size:34px; }
+
+  /* QUIZ */
+  .quiz .qbox { left:96px; top:290px; width:1408px; display:flex; flex-direction:column; gap:24px; }
+  .quiz .qbox > * { position:static; }
+  .quiz .perg { margin:0; font:600 40px/1.25 var(--txt); }
+  .quiz .ops { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  .quiz .ops button { font:500 27px/1.3 var(--txt); text-align:left; padding:20px 30px 20px 84px; background:#fff; border:3px solid var(--linha); border-radius:8px; cursor:pointer; position:relative; transition:transform .25s var(--ease), border-color .25s, background .25s; }
+  .quiz .ops button::before { content:attr(data-l); position:absolute; left:24px; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:50%; background:var(--tinta); color:#fff; font:700 22px/40px var(--mono); text-align:center; }
+  .quiz .ops button:hover { transform:translateY(-4px); border-color:var(--tinta); }
+  .quiz .ops button.certo { background:#E2F5EC; border-color:#0F8A4F; animation:pulo .5s var(--ease); }
+  .quiz .ops button.certo::before { background:#0F8A4F; content:"✓"; }
+  .quiz .ops button.errado { background:#FCE3E4; border-color:var(--acento); animation:treme .4s; }
+  .quiz .ops button.errado::before { background:var(--acento); content:"✗"; }
+  .quiz.resp .ops button:not(.certo):not(.errado) { opacity:.45; }
+  .quiz .exp { margin:0; font:500 24px/1.4 var(--txt); padding:22px 30px; background:#fff; border-left:8px solid #0F8A4F; opacity:0; transform:translateY(20px); transition:.5s var(--ease); }
+  .quiz.resp .exp { opacity:1; transform:none; }
+  .quiz .selo { left:1380px; top:150px; font:400 34px/1 var(--tit); padding:10px 20px; border:3px solid var(--acento); color:var(--acento); transform:rotate(6deg); }
+  @keyframes pulo { 40% { transform:scale(1.05); } }
+  @keyframes treme { 20%,60% { transform:translateX(-10px); } 40%,80% { transform:translateX(10px); } }
+  #placar-box { position:fixed; right:22px; top:18px; z-index:50; font:700 18px/1 var(--mono); background:var(--tinta); color:#fff; padding:10px 16px; border-radius:30px; }
+  #placar-box b { color:#FFB020; }
+  .confete { position:absolute; width:14px; height:14px; z-index:30; pointer-events:none; animation:cai 1.4s ease-out forwards; }
+  @keyframes cai { to { transform:translate(var(--x), var(--y)) rotate(720deg); opacity:0; } }
+
+  #final .grande { left:96px; top:260px; font:400 260px/1 var(--tit); color:var(--acento); }
+  #final .msg { left:96px; top:560px; width:800px; font:500 34px/1.4 var(--txt); }
+  #final .desafio { left:960px; top:260px; width:544px; padding:34px; }
+  #final .desafio h3 { font:400 44px/1 var(--tit); margin:12px 0; }
+  #final .desafio li { font-size:22px; line-height:1.45; }
+  #fim h1 { left:96px; top:220px; }
+</style>
+</head>
+<body data-titulo="Banco de Dados · Aula 03" data-tema="papel">
+<div id="placar-box">QUIZ <b id="placar">0</b>/<span id="total">0</span></div>
+<div id="stage">
+
+  <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
+    <img class="img-full zoom" src="img/capa.jpg" alt="">
+    <div class="veu"></div>
+    <div class="olho en" style="--d:100">// AULA 03 · MODELO LÓGICO</div>
+    <h1 class="mega"><span class="en" style="--d:200" data-scr>ARRUMANDO</span><span class="en destaque" style="--d:380">A BAGUNÇA</span></h1>
+    <p class="sub en" style="--d:600">Do DER às tabelas: chaves, normalização e dicionário de dados.</p>
+    <div class="term en term-cursor" style="--d:800">&gt; 1FN → 2FN → 3FN</div>
+  </section>
+
+  <section class="slide" id="planilha" data-nome="A planilha do caos">
+    <header class="cab"><span class="cod">// 01 · problema</span><h2 class="tit enx">A planilha da biblioteca</h2></header>
+    <table class="tb en" style="--d:150">
+      <tr><th>EMP</th><th>DATA</th><th>ALUNO</th><th>TURMA</th><th>TELEFONES</th><th>LIVRO</th><th>EDITORA</th></tr>
+      <tr><td>1</td><td>03/03</td><td class="x-d">Ana Souza</td><td class="x-d">2DS-A</td><td class="x-m">9911-1111, 9822-2222</td><td>Dom Casmurro</td><td class="x-d">Ática</td></tr>
+      <tr><td>2</td><td>05/03</td><td class="x-d">Ana Souza</td><td class="x-d">2DS-A</td><td class="x-m">9911-1111, 9822-2222</td><td>O Cortiço</td><td class="x-d">Ática</td></tr>
+      <tr><td>3</td><td>05/03</td><td>Beto Lima</td><td class="x-e">2DS-B</td><td>9733-3333</td><td>Dom Casmurro</td><td class="x-d">Atica</td></tr>
+    </table>
+    <div class="acao en" style="--d:300"><button id="achar">Caçar problemas</button></div>
+    <p class="msg en" style="--d:400" id="msgplan">Funciona… até a escola ter 2.000 alunos. Onde estão os problemas?</p>
+  </section>
+
+  <section class="slide" id="mapear" data-nome="Do DER às tabelas">
+    <header class="cab"><span class="cod">// 02 · mapeamento</span><h2 class="tit enx">Do DER às tabelas</h2></header>
+    <div class="grade4">
+      <div class="card canto pop" style="--d:100"><div class="icw" data-ic="quadro"></div><h3>Entidade</h3><p>vira <b>tabela</b>.</p><code>ALUNO → tabela ALUNO</code></div>
+      <div class="card canto" data-s="1"><div class="icw" data-ic="caneta"></div><h3>Atributo</h3><p>vira <b>coluna</b>; o identificador vira <b>PK</b>.</p><code>matricula → PK</code></div>
+      <div class="card canto" data-s="2"><div class="icw" data-ic="seta"></div><h3>1 : N</h3><p>a <b>FK</b> vai para o lado <b>N</b>.</p><code>EMPRESTIMO.matricula</code></div>
+      <div class="card canto" data-s="3"><div class="icw" data-ic="repete"></div><h3>N : N</h3><p>vira <b>tabela associativa</b> com 2 FKs.</p><code>LIVRO_AUTOR</code></div>
+    </div>
+    <p class="nota" data-s="4">E o 1:1? A FK vai para um dos lados, de preferência o que tem participação obrigatória, ou as duas tabelas viram uma só.</p>
+  </section>
+
+  <section class="slide" id="transforma" data-nome="Entidade vira tabela">
+    <header class="cab"><span class="cod">// 03 · na prática</span><h2 class="tit enx">O retângulo vira tabela</h2></header>
+    <div class="ent en" style="--d:150">ALUNO</div>
+    <div class="seta" data-s="1">→</div>
+    <table class="tb" data-s="1">
+      <caption>ALUNO</caption>
+      <tr><th class="pk">MATRICULA</th><th>NOME</th><th>EMAIL</th><th>NASCIMENTO</th></tr>
+      <tr><td>2026001</td><td>Ana Souza</td><td>ana@escola.br</td><td>2008-04-12</td></tr>
+      <tr><td>2026002</td><td>Beto Lima</td><td>beto@escola.br</td><td>2007-11-30</td></tr>
+    </table>
+    <p class="nota" data-s="2">Cada <b>instância</b> da entidade vira uma <b>linha</b>. A chave primária (🔑) garante que ninguém se repita.</p>
+  </section>
+
+  <section class="slide quiz" id="q1" data-nome="Quiz 1">
+    <header class="cab"><span class="cod">// quiz 01</span><h2 class="tit enx">Valendo ponto!</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">ALUNO (1) realiza EMPRÉSTIMO (N). Onde fica a chave estrangeira?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">Em ALUNO, apontando para EMPRÉSTIMO</button>
+      <button data-l="B" data-ok>Em EMPRÉSTIMO, apontando para ALUNO</button>
+      <button data-l="C">Nas duas tabelas</button>
+      <button data-l="D">Numa tabela nova obrigatória</button>
+    </div>
+    <p class="exp">No 1:N a FK fica no lado <b>N</b>: cada empréstimo guarda a matrícula do <b>seu</b> aluno. Se fosse em ALUNO, um aluno precisaria de várias colunas de empréstimo.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="chaves" data-nome="Chaves">
+    <header class="cab"><span class="cod">// 04 · chaves</span><h2 class="tit enx">Tipos de chave</h2></header>
+    <div class="grade4">
+      <div class="card canto pop" style="--d:100"><h3>Primária (PK)</h3><p>Identifica cada linha. <b>Única</b> e <b>nunca nula</b>.</p></div>
+      <div class="card canto" data-s="1"><h3>Estrangeira (FK)</h3><p>Aponta para a PK de outra tabela. É ela que <b>liga</b> as tabelas.</p></div>
+      <div class="card canto" data-s="2"><h3>Candidata</h3><p>Poderia ser PK: CPF, e-mail, matrícula. Vira <b>UNIQUE</b>.</p></div>
+      <div class="card canto" data-s="3"><h3>Composta</h3><p>PK com 2+ colunas: <code>(id_livro, id_autor)</code>.</p></div>
+    </div>
+    <figure class="foto zoom" style="--d:300; margin:0"><img src="img/chaves.jpg" alt=""><span class="tag">PK 🔑 · FK ↗</span></figure>
+  </section>
+
+  <section class="slide" id="pkfk" data-nome="Integridade referencial">
+    <header class="cab"><span class="cod">// 05 · integridade</span><h2 class="tit enx">A FK protege os dados</h2></header>
+    <table class="tb t1 en" style="--d:150" id="tAluno">
+      <caption>ALUNO</caption>
+      <tr><th class="pk">MATRICULA</th><th>NOME</th></tr>
+      <tr data-m="2026001"><td>2026001</td><td>Ana Souza</td></tr>
+      <tr data-m="2026002"><td>2026002</td><td>Beto Lima</td></tr>
+      <tr data-m="2026003"><td>2026003</td><td>Carla Dias</td></tr>
+    </table>
+    <table class="tb t2 en" style="--d:300" id="tEmp">
+      <caption>EMPRESTIMO</caption>
+      <tr><th class="pk">ID</th><th>DATA</th><th class="fk">MATRICULA</th></tr>
+      <tr data-a="2026001"><td>1</td><td>2026-03-03</td><td>2026001</td></tr>
+      <tr data-a="2026001"><td>2</td><td>2026-03-05</td><td>2026001</td></tr>
+      <tr data-a="2026002"><td>3</td><td>2026-03-05</td><td>2026002</td></tr>
+    </table>
+    <div class="botoes en" style="--d:450">
+      <button id="bDelAna">DELETE aluno Ana</button>
+      <button id="bDelCarla">DELETE aluno Carla</button>
+      <button id="bInsFant">INSERT empréstimo do aluno 9999</button>
+    </div>
+    <div class="term en" style="--d:500" id="pkterm">SQL&gt; <span style="opacity:.6">clique numa linha de EMPRESTIMO ou num botão…</span></div>
+  </section>
+
+  <section class="slide quiz" id="q2" data-nome="Quiz 2">
+    <header class="cab"><span class="cod">// quiz 02</span><h2 class="tit enx">Qual chave?</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">O CPF do aluno é único, mas escolhemos a matrícula como PK. O CPF passa a ser…</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">Chave estrangeira</button>
+      <button data-l="B">Chave composta</button>
+      <button data-l="C" data-ok>Chave candidata (UNIQUE)</button>
+      <button data-l="D">Um campo qualquer, sem regra</button>
+    </div>
+    <p class="exp">Ele <b>poderia</b> ser a PK, então é uma chave <b>candidata</b>. No Firebird, declare <code>UNIQUE</code> para continuar bloqueando CPF repetido.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="anomalias" data-nome="Anomalias">
+    <header class="cab"><span class="cod">// 06 · anomalias</span><h2 class="tit enx">Os 3 bugs da planilha</h2></header>
+    <div class="grade3">
+      <div class="card canto pop" style="--d:100"><div class="icw" data-ic="x"></div><h3>Inserção</h3><p>Não dá para cadastrar um livro novo <b>sem inventar um empréstimo</b>.</p></div>
+      <div class="card canto pop" style="--d:250"><div class="icw" data-ic="repete"></div><h3>Atualização</h3><p>Ana mudou de turma? Edite <b>todas</b> as linhas… e torça para não esquecer nenhuma.</p></div>
+      <div class="card canto pop" style="--d:400"><div class="icw" data-ic="olho"></div><h3>Exclusão</h3><p>Apagou o único empréstimo do Beto? O <b>Beto sumiu</b> do sistema.</p></div>
+    </div>
+    <p class="nota" data-s="1">A cura para os três tem nome: <b>normalização</b>.</p>
+  </section>
+
+  <section class="slide liso" id="impacto" data-nome="Ideia central">
+    <img class="img-full zoom" src="img/bagunca.jpg" alt="">
+    <div class="veu"></div>
+    <h1 class="mega"><span class="en">Cada dado mora</span><span class="en destaque" style="--d:200">em um só lugar.</span></h1>
+    <p class="sub" data-s="1">Normalizar é dividir tabelas para eliminar repetição e dependências erradas, sem perder nenhuma informação. Proposta por <b>E. F. Codd</b> nos anos 1970.</p>
+  </section>
+
+  <section class="slide" id="df" data-nome="Dependência funcional">
+    <header class="cab"><span class="cod">// 07 · base da teoria</span><h2 class="tit enx">Dependência funcional</h2></header>
+    <div class="exemplo en" style="--d:150"><div class="cx canto">matricula</div><span class="seta">→</span><div class="cx canto">nome, turma</div></div>
+    <ul class="lista">
+      <li data-s="1">Lê-se: “a matrícula <b>determina</b> o nome”. Sabendo uma, você sabe a outra.</li>
+      <li data-s="2"><b>Parcial</b>: depende de só <b>parte</b> de uma chave composta → resolve na <b>2FN</b>.</li>
+      <li data-s="3"><b>Transitiva</b>: depende de outro campo que <b>não é chave</b> (editora → cidade) → resolve na <b>3FN</b>.</li>
+    </ul>
+  </section>
+
+  <section class="slide" id="escada" data-nome="Escada da normalização">
+    <header class="cab"><span class="cod">// 08 · passo a passo</span><h2 class="tit enx">Suba a escada</h2></header>
+    <div class="btns en" style="--d:150">
+      <button data-f="0">0FN</button><button data-f="1">1FN</button><button data-f="2">2FN</button><button data-f="3">3FN</button>
+    </div>
+    <p class="regra en" style="--d:250" id="regra">Clique em cada degrau e veja a planilha se transformar.</p>
+    <div class="area" id="area"></div>
+  </section>
+
+  <section class="slide quiz" id="q3" data-nome="Quiz 3">
+    <header class="cab"><span class="cod">// quiz 03</span><h2 class="tit enx">Qual forma normal?</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">A coluna TELEFONES guarda “9911-1111, 9822-2222”. Qual forma normal ela quebra?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A" data-ok>1FN</button>
+      <button data-l="B">2FN</button>
+      <button data-l="C">3FN</button>
+      <button data-l="D">Nenhuma, está certo</button>
+    </div>
+    <p class="exp">A <b>1FN</b> exige valores <b>atômicos</b>: um valor por célula. Os telefones vão para uma tabela ALUNO_TELEFONE, uma linha por número.</p>
+    </div>
+  </section>
+
+  <section class="slide quiz" id="q4" data-nome="Quiz 4">
+    <header class="cab"><span class="cod">// quiz 04</span><h2 class="tit enx">Encontre a transitiva</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">Em LIVRO(<u>isbn</u>, titulo, editora, cidade_editora), o que impede a 3FN?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">isbn → titulo</button>
+      <button data-l="B" data-ok>editora → cidade_editora</button>
+      <button data-l="C">titulo → isbn</button>
+      <button data-l="D">Ter mais de 3 colunas</button>
+    </div>
+    <p class="exp">A cidade depende da <b>editora</b>, que não é chave: dependência <b>transitiva</b>. A solução é criar a tabela EDITORA e deixar em LIVRO só a FK id_editora.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="desnorm" data-nome="Quando desnormalizar">
+    <header class="cab"><span class="cod">// 09 · bom senso</span><h2 class="tit enx">Normalizar sempre?</h2></header>
+    <div class="col cx canto a enx" style="--d:150"><h3>Normalize quando…</h3><ul><li>o sistema grava e altera muito (OLTP)</li><li>a consistência é obrigatória</li><li>é o seu caso em 95% das vezes</li></ul></div>
+    <div class="col cx canto b enr" data-s="1"><h3>Desnormalize quando…</h3><ul><li>relatórios pesados precisam de velocidade</li><li>houver medição que justifique</li><li>for uma decisão <b>consciente</b> e documentada</li></ul></div>
+  </section>
+
+  <section class="slide liso" id="dicio" data-nome="Dicionário de dados">
+    <img class="img-full zoom" src="img/dicionario.jpg" alt="">
+    <div class="veu"></div>
+    <header class="cab"><span class="cod">// 10 · documentação</span><h2 class="tit enx">Dicionário de dados</h2></header>
+    <p class="texto en" style="--d:300">É o “manual” do banco: cada tabela e cada campo com <b>tipo</b>, <b>tamanho</b>, se aceita <b>nulo</b>, <b>chaves</b>, <b>regras</b> e o <b>significado</b>. Sem ele, ninguém entende o banco depois de seis meses, nem você.</p>
+  </section>
+
+  <section class="slide" id="dicex" data-nome="Exemplo de dicionário">
+    <header class="cab"><span class="cod">// 11 · exemplo</span><h2 class="tit enx">Tabela EMPRESTIMO</h2></header>
+    <table class="tb en" style="--d:150">
+      <tr><th>CAMPO</th><th>TIPO (Firebird)</th><th>NULO?</th><th>CHAVE</th><th>PADRÃO</th><th>DESCRIÇÃO / REGRA</th></tr>
+      <tr><td>ID_EMPRESTIMO</td><td>INTEGER</td><td>NÃO</td><td>PK</td><td>identity</td><td>Código gerado automaticamente</td></tr>
+      <tr><td>MATRICULA</td><td>INTEGER</td><td>NÃO</td><td>FK → ALUNO</td><td>—</td><td>Aluno que retirou</td></tr>
+      <tr><td>ID_LIVRO</td><td>INTEGER</td><td>NÃO</td><td>FK → LIVRO</td><td>—</td><td>Livro emprestado</td></tr>
+      <tr><td>DT_RETIRADA</td><td>DATE</td><td>NÃO</td><td>—</td><td>CURRENT_DATE</td><td>Dia da retirada</td></tr>
+      <tr><td>DT_PREVISTA</td><td>DATE</td><td>NÃO</td><td>—</td><td>—</td><td>Deve ser ≥ DT_RETIRADA</td></tr>
+      <tr><td>DT_DEVOLUCAO</td><td>DATE</td><td>SIM</td><td>—</td><td>NULL</td><td>Nulo = ainda não devolvido</td></tr>
+    </table>
+  </section>
+
+  <section class="slide" id="meta" data-nome="Dicionário no Firebird">
+    <header class="cab"><span class="cod">// 12 · no Firebird</span><h2 class="tit enx">O banco se documenta</h2></header>
+<pre class="code en" style="--d:200"><span class="c">-- grava a descrição dentro do banco</span>
+<span class="k">COMMENT ON TABLE</span> EMPRESTIMO <span class="k">IS</span>
+  <span class="s">'Retiradas de livros pelos alunos'</span>;
+<span class="k">COMMENT ON COLUMN</span> EMPRESTIMO.DT_DEVOLUCAO <span class="k">IS</span>
+  <span class="s">'Nulo = livro ainda não devolvido'</span>;
+
+<span class="c">-- consulta as colunas pelo catálogo do sistema</span>
+<span class="k">SELECT</span> RDB$FIELD_NAME, RDB$DESCRIPTION
+  <span class="k">FROM</span> RDB$RELATION_FIELDS
+ <span class="k">WHERE</span> RDB$RELATION_NAME = <span class="s">'EMPRESTIMO'</span>;</pre>
+    <div class="dica card canto" data-s="1"><div class="icw" data-ic="livro"></div><h3>Tabelas RDB$</h3><p>O Firebird guarda a estrutura do banco em tabelas de sistema que começam com <b>RDB$</b>. O dicionário de dados mora dentro do próprio banco!</p></div>
+  </section>
+
+  <section class="slide quiz" id="q5" data-nome="Quiz 5">
+    <header class="cab"><span class="cod">// quiz 05</span><h2 class="tit enx">Última rodada</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">Apagar o único empréstimo do Beto fez o Beto sumir do sistema. Isso é uma anomalia de…</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">Inserção</button>
+      <button data-l="B">Atualização</button>
+      <button data-l="C" data-ok>Exclusão</button>
+      <button data-l="D">Integridade referencial</button>
+    </div>
+    <p class="exp">Anomalia de <b>exclusão</b>: ao apagar um fato (o empréstimo), perdemos outro (o aluno). Com ALUNO em tabela própria, isso não acontece.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="final" data-nome="Placar e desafio">
+    <div class="grande zoom"><span id="placar-final">0</span><small style="font-size:120px;color:var(--tinta)">/<span id="total-final">5</span></small></div>
+    <p class="msg en" style="--d:300" id="msg-final">Seu placar no quiz de hoje.</p>
+    <div class="desafio card canto enr" style="--d:400"><div class="icw" data-ic="foguete"></div><h3>Desafio</h3>
+      <ol><li>Converta o DER da <b>academia</b> (aula 2) em tabelas com PK e FK.</li><li>Aplique 1FN, 2FN e 3FN e justifique cada divisão.</li><li>Monte o <b>dicionário de dados</b> com tipos do Firebird.</li></ol>
+    </div>
+  </section>
+
+  <section class="slide" id="fim" data-nome="Fim" data-sem-hud>
+    <h1 class="mega"><span class="en">Tabelas no papel!</span><br><span class="en destaque" style="--d:200" data-digita="próxima: CREATE TABLE no Firebird" data-atraso="600"></span></h1>
+  </section>
+
+</div>
+<script src="../deck/deck.js?v=2"></script>
+<script>
+{
+  // ---- Quiz ----
+  const quizzes = [...document.querySelectorAll(".quiz")];
+  let pontos = 0;
+  document.getElementById("total").textContent = quizzes.length;
+  document.getElementById("total-final").textContent = quizzes.length;
+  function confete(btn) {
+    const r = btn.getBoundingClientRect(), s = btn.closest(".slide"), sr = s.getBoundingClientRect(), k = sr.width / 1600;
+    const cores = ["#D7141D", "#0A8A94", "#FFB020", "#0F8A4F", "#111"];
+    for (let i = 0; i < 40; i++) {
+      const c = document.createElement("i"); c.className = "confete";
+      c.style.left = ((r.left - sr.left) / k + r.width / k / 2) + "px"; c.style.top = ((r.top - sr.top) / k) + "px";
+      c.style.background = cores[i % cores.length]; c.style.borderRadius = i % 2 ? "50%" : "2px";
+      c.style.setProperty("--x", (Math.random() * 700 - 350) + "px"); c.style.setProperty("--y", (Math.random() * -400 + 150) + "px");
+      s.appendChild(c); setTimeout(() => c.remove(), 1500);
+    }
+  }
+  quizzes.forEach(q => q.querySelectorAll(".ops button").forEach(b => b.addEventListener("click", e => {
+    e.stopPropagation();
+    if (q.classList.contains("resp")) return;
+    q.classList.add("resp");
+    const ok = b.hasAttribute("data-ok");
+    b.classList.add(ok ? "certo" : "errado");
+    if (!ok) q.querySelector("[data-ok]").classList.add("certo");
+    else { pontos++; confete(b); }
+    document.getElementById("placar").textContent = pontos;
+  })));
+  Deck.on("final", { entra() {
+    const el = document.getElementById("placar-final"); let n = 0;
+    const t = setInterval(() => { el.textContent = n; if (n++ >= pontos) clearInterval(t); }, 180);
+    const m = pontos === quizzes.length ? "Gabaritou! 🔥 Normalizou até o placar." : pontos >= 3 ? "Mandou bem! Revise os pontos que errou." : "Bora revisar: volte nos slides e tente de novo.";
+    document.getElementById("msg-final").textContent = m;
+  }});
+
+  // ---- Planilha: caçar problemas ----
+  document.getElementById("achar").addEventListener("click", e => {
+    e.stopPropagation();
+    e.currentTarget.classList.add("on");
+    document.querySelectorAll("#planilha .x-d, #planilha .x-e").forEach(c => c.classList.add("dup"));
+    document.querySelectorAll("#planilha .x-m").forEach(c => c.classList.add("mv"));
+    document.getElementById("msgplan").innerHTML = "<b style='color:var(--acento)'>Vermelho</b>: dados repetidos (e “Atica” sem acento já é uma inconsistência!). <b style='color:#9A5A00'>Amarelo</b>: vários valores numa célula só.";
+  });
+
+  // ---- PK/FK interativo ----
+  const term = document.getElementById("pkterm");
+  const limpa = () => document.querySelectorAll("#pkfk tr.hl").forEach(t => t.classList.remove("hl"));
+  document.querySelectorAll("#tEmp tr[data-a]").forEach(tr => tr.addEventListener("click", e => {
+    e.stopPropagation(); limpa();
+    tr.classList.add("hl"); document.querySelector(`#tAluno tr[data-m="${tr.dataset.a}"]`).classList.add("hl");
+    term.innerHTML = `SQL&gt; -- a FK ${tr.dataset.a} aponta para a PK de ALUNO <span class="ok">✓ ${document.querySelector(`#tAluno tr[data-m="${tr.dataset.a}"] td:last-child`).textContent}</span>`;
+  }));
+  const msg = {
+    bDelAna: `SQL&gt; DELETE FROM ALUNO WHERE MATRICULA = 2026001;<br><span class="err">violation of FOREIGN KEY constraint "FK_EMP_ALUNO" on table "EMPRESTIMO"</span> — Ana tem empréstimos!`,
+    bDelCarla: `SQL&gt; DELETE FROM ALUNO WHERE MATRICULA = 2026003;<br><span class="ok">✓ 1 linha apagada</span> — Carla não tinha empréstimos, nada ficou órfão.`,
+    bInsFant: `SQL&gt; INSERT INTO EMPRESTIMO VALUES (4, '2026-03-06', 9999);<br><span class="err">violation of FOREIGN KEY constraint "FK_EMP_ALUNO"</span> — o aluno 9999 não existe.`
+  };
+  Object.keys(msg).forEach(id => document.getElementById(id).addEventListener("click", e => {
+    e.stopPropagation(); limpa();
+    if (id === "bDelAna") document.querySelectorAll('#tEmp tr[data-a="2026001"], #tAluno tr[data-m="2026001"]').forEach(t => t.classList.add("hl"));
+    if (id === "bDelCarla") document.querySelector('#tAluno tr[data-m="2026003"]').classList.add("hl");
+    term.innerHTML = msg[id];
+  }));
+
+  // ---- Escada da normalização ----
+  const T = (nome, cols, linhas) => ({ nome, cols, linhas });
+  const fases = [
+    { r: "<b>0FN</b>: tudo numa tabela só, com repetição e vários valores por célula.", t: [
+      T("EMPRESTIMO_PLANILHA", ["*id_emp", "*isbn", "data", "matricula", "aluno", "telefones", "titulo", "editora", "cidade"],
+        [["1","978-01","03/03","26001","Ana","9911, 9822","Dom Casmurro","Ática","SP"],["1","978-02","03/03","26001","Ana","9911, 9822","O Cortiço","Ática","SP"],["2","978-01","05/03","26002","Beto","9733","Dom Casmurro","Ática","SP"]]) ] },
+    { r: "<b>1FN</b>: valores <b>atômicos</b>. Os telefones saem e viram uma linha por número.", t: [
+      T("EMPRESTIMO_PLANILHA", ["*id_emp", "*isbn", "data", "matricula", "aluno", "titulo", "editora", "cidade"],
+        [["1","978-01","03/03","26001","Ana","Dom Casmurro","Ática","SP"],["1","978-02","03/03","26001","Ana","O Cortiço","Ática","SP"],["2","978-01","05/03","26002","Beto","Dom Casmurro","Ática","SP"]]),
+      T("ALUNO_TELEFONE", ["*matricula", "*telefone"], [["26001","9911"],["26001","9822"],["26002","9733"]]) ] },
+    { r: "<b>2FN</b>: sem dependência <b>parcial</b>. O título depende só do isbn, e a data só do id_emp.", t: [
+      T("EMPRESTIMO", ["*id_emp", "data", "matricula", "aluno"], [["1","03/03","26001","Ana"],["2","05/03","26002","Beto"]]),
+      T("ITEM_EMPRESTIMO", ["*id_emp", "*isbn"], [["1","978-01"],["1","978-02"],["2","978-01"]]),
+      T("LIVRO", ["*isbn", "titulo", "editora", "cidade"], [["978-01","Dom Casmurro","Ática","SP"],["978-02","O Cortiço","Ática","SP"]]),
+      T("ALUNO_TELEFONE", ["*matricula", "*telefone"], [["26001","9911"],["26001","9822"]]) ] },
+    { r: "<b>3FN</b>: sem dependência <b>transitiva</b>. Aluno e editora ganham tabelas próprias.", t: [
+      T("ALUNO", ["*matricula", "nome"], [["26001","Ana"],["26002","Beto"]]),
+      T("EMPRESTIMO", ["*id_emp", "data", "↗matricula"], [["1","03/03","26001"],["2","05/03","26002"]]),
+      T("ITEM_EMPRESTIMO", ["*↗id_emp", "*↗isbn"], [["1","978-01"],["1","978-02"]]),
+      T("LIVRO", ["*isbn", "titulo", "↗id_editora"], [["978-01","Dom Casmurro","1"],["978-02","O Cortiço","1"]]),
+      T("EDITORA", ["*id_editora", "nome", "cidade"], [["1","Ática","SP"]]),
+      T("ALUNO_TELEFONE", ["*↗matricula", "*telefone"], [["26001","9911"],["26001","9822"]]) ] }
+  ];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  function fase(n) {
+    const f = fases[n];
+    document.getElementById("regra").innerHTML = f.r;
+    document.getElementById("area").innerHTML = f.t.map((t, i) => {
+      const th = t.cols.map(c => { const pk = c.includes("*"), fk = c.includes("↗"); const nome = c.replace(/[*↗]/g, ""); return `<th class="${pk ? "pk" : fk ? "fk" : ""}${pk && fk ? " fk" : ""}">${esc(nome)}</th>`; }).join("");
+      const tr = t.linhas.map(l => "<tr>" + l.map(v => `<td>${esc(v)}</td>`).join("") + "</tr>").join("");
+      return `<table class="tb" style="animation-delay:${i * 110}ms"><caption>${esc(t.nome)}</caption><tr>${th}</tr>${tr}</table>`;
+    }).join("");
+  }
+  document.querySelectorAll("#escada .btns button").forEach(b => b.addEventListener("click", e => {
+    e.stopPropagation();
+    document.querySelectorAll("#escada .btns button").forEach(x => x.classList.toggle("on", x === b));
+    fase(+b.dataset.f);
+  }));
+}
+</script>
+</body>
+</html>
