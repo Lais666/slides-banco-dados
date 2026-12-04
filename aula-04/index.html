@@ -1,0 +1,631 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 04 — DDL no Firebird</title>
+<link rel="stylesheet" href="../deck/deck.css?v=2">
+<style>
+  :root { --acento:#D7141D; --acento2:#0A8A94; --frio:#0A8A94; }
+  .slide > .card, .slide > .cx { position:absolute; }
+  .img-full { left:0; top:0; width:1600px; height:900px; object-fit:cover; }
+  .veu { left:0; top:0; width:1600px; height:900px; background:linear-gradient(90deg, rgba(240,240,236,.98) 0%, rgba(240,240,236,.94) 48%, rgba(240,240,236,.55) 66%, rgba(240,240,236,0) 85%); }
+  .term { background:var(--tinta); color:#E8E8E3; font:500 20px/1.55 var(--mono); padding:22px 28px; border-radius:6px; overflow:hidden; }
+  .term .p { color:#7FD1D8; } .term .err { color:#FF6B6B; } .term .ok { color:#7EE2A8; } .term .dim { opacity:.55; }
+  .bt { font:400 28px/1 var(--tit); padding:16px 22px; border:3px solid var(--tinta); background:#fff; cursor:pointer; transition:background .25s, color .25s; }
+  .bt.on, .bt:active { background:var(--tinta); color:#fff; }
+  .tb { border-collapse:collapse; background:#fff; font:500 19px/1.2 var(--mono); }
+  .tb caption { caption-side:top; text-align:left; font:700 19px/1 var(--mono); padding:0 0 8px; }
+  .tb th, .tb td { border:2px solid var(--linha); padding:9px 14px; text-align:left; white-space:nowrap; transition:background .4s, opacity .4s; }
+  .tb th { background:var(--tinta); color:#fff; }
+  .tb tr.some td { background:#FCE3E4; color:var(--acento); text-decoration:line-through; }
+  .tb td.nulo { background:#FFF1D6; color:#9A5A00; }
+
+  #capa .olho { left:96px; top:228px; font:700 22px/1 var(--mono); letter-spacing:.3em; color:var(--acento); }
+  #capa h1 { left:88px; top:290px; font-size:150px; }
+  #capa h1 span { display:block; }
+  #capa .sub { left:96px; top:590px; width:640px; font:500 30px/1.35 var(--txt); color:var(--tinta2); }
+  #capa .term-c { left:96px; top:785px; font:500 22px/1 var(--mono); color:var(--tinta2); }
+
+  #gancho h1 { left:96px; top:200px; width:800px; font-size:104px; }
+  #gancho h1 span { display:block; }
+  #gancho .resp { left:96px; top:560px; width:720px; font:500 30px/1.4 var(--txt); color:var(--tinta2); }
+
+  #familia .grade4 { left:96px; top:300px; width:1408px; }
+  #familia .card b { display:block; font:400 90px/1 var(--tit); }
+  #familia .card h3 { font-size:26px; } #familia .card p { font-size:21px; }
+  #familia .card code { font:600 17px/1.5 var(--mono); color:var(--acento2); }
+  #familia .ddl { border:4px solid var(--acento); } #familia .ddl b { color:var(--acento); }
+  #familia .nota { left:96px; top:730px; width:1408px; font:500 26px/1.4 var(--txt); color:var(--tinta2); }
+
+  #criabanco .code { left:96px; top:280px; width:900px; font-size:22px; }
+  #criabanco .dica, #criabanco .dica2 { left:1050px; width:454px; padding:24px 28px; gap:8px; }
+  #criabanco .dica { top:280px; } #criabanco .dica2 { top:540px; }
+  #criabanco .card .icw { width:48px; height:48px; }
+  #criabanco .card h3 { font-size:32px; }
+
+  #anatomia .code { left:96px; top:280px; width:860px; font-size:23px; }
+  #anatomia .code .mk { border-radius:4px; transition:background .4s, box-shadow .4s; }
+  #anatomia .notas { left:1010px; top:280px; width:494px; display:flex; flex-direction:column; gap:16px; }
+  #anatomia .notas .card { position:relative; padding:18px 22px; gap:6px; }
+  #anatomia .notas h3 { font-size:28px; } #anatomia .notas p { font-size:20px; }
+  #anatomia .n1 h3 { color:var(--acento); } #anatomia .n2 h3 { color:var(--acento2); } #anatomia .n3 h3 { color:#9A5A00; }
+
+  #montador .chips { left:96px; top:270px; width:1408px; display:flex; flex-wrap:wrap; gap:14px; }
+  #montador .chips button { font:600 19px/1 var(--mono); padding:12px 16px; border:2px solid var(--tinta); background:#fff; cursor:pointer; border-radius:30px; }
+  #montador .chips button.on { background:var(--acento2); border-color:var(--acento2); color:#fff; }
+  #montador .chips button.on::before { content:"✓ "; }
+  #montador .code { left:96px; top:395px; width:1000px; font-size:18px; line-height:1.42; min-height:280px; }
+  #montador .code .novo { background:rgba(126,226,168,.18); box-shadow:inset 3px 0 0 #7EE2A8; animation:brilha 1s; }
+  @keyframes brilha { from { background:rgba(126,226,168,.55); } }
+  #montador .dica { left:1150px; top:395px; width:354px; padding:24px; }
+  #montador .dica p { font-size:21px; }
+
+  #constraints .grade3 { left:96px; top:290px; width:960px; }
+  #constraints .card { padding:22px 24px; gap:6px; }
+  #constraints .card h3 { font-size:27px; } #constraints .card p { font-size:19px; }
+  #constraints .card code { font:600 16px/1.4 var(--mono); color:var(--acento2); }
+  #constraints .foto { left:1100px; top:290px; width:404px; height:520px; }
+
+  #guarda .tb { left:96px; top:280px; }
+  #guarda .tb td, #guarda .tb th { font-size:18px; padding:8px 12px; }
+  #guarda .regras { left:96px; top:470px; width:820px; font:500 17px/1.5 var(--mono); color:var(--tinta2); }
+  #guarda .bts { left:960px; top:270px; width:544px; display:flex; flex-direction:column; gap:9px; }
+  #guarda .bts .bt { text-align:left; font:600 17px/1.25 var(--mono); padding:10px 16px; }
+  #guarda .term { left:96px; top:650px; width:1408px; height:150px; font-size:18px; line-height:1.45; padding:14px 22px; }
+
+  #ondelete .t1 { left:96px; top:280px; } #ondelete .t2 { left:560px; top:280px; }
+  #ondelete .bts { left:1110px; top:280px; width:394px; display:flex; flex-direction:column; gap:14px; }
+  #ondelete .bts .bt { text-align:left; }
+  #ondelete .term { left:96px; top:600px; width:1408px; height:165px; font-size:19px; }
+
+  #identity .code { left:96px; top:280px; width:860px; font-size:21px; }
+  #identity .dica { left:1010px; top:280px; width:494px; padding:26px; }
+  #identity .dica h3 { font-size:32px; } #identity .dica p { font-size:21px; }
+  #identity .dica2 { left:1010px; top:560px; width:494px; padding:26px; }
+  #identity .dica2 p { font-size:21px; }
+
+  #alter .tabs { left:96px; top:270px; display:flex; gap:12px; }
+  #alter .tabs .bt { font-size:26px; padding:14px 20px; }
+  #alter .code { left:96px; top:360px; width:900px; font-size:24px; min-height:200px; }
+  #alter .exp { left:96px; top:620px; width:960px; font:500 26px/1.45 var(--txt); }
+  #alter .aviso { left:1170px; top:360px; width:334px; padding:26px; }
+  #alter .aviso h3 { font-size:32px; color:var(--acento); } #alter .aviso p { font-size:20px; }
+
+  #drop h1 { left:96px; top:180px; width:1408px; font-size:120px; }
+  #drop .code { left:96px; top:470px; width:760px; font-size:24px; }
+  #drop .lista { left:920px; top:470px; width:584px; }
+  #drop .lista li { font-size:24px; }
+
+  #indice .texto { left:96px; top:300px; width:640px; font-size:30px; line-height:1.45; }
+
+  #corrida .pista { left:96px; width:1408px; display:grid; grid-template-columns:repeat(20, 1fr); gap:6px; }
+  #corrida .p1 { top:340px; } #corrida .p2 { top:540px; }
+  #corrida .pista i { display:grid; place-items:center; height:64px; background:#fff; border:2px solid var(--linha); font:600 15px/1 var(--mono); font-style:normal; color:var(--cinza); transition:background .15s, color .15s, transform .2s; }
+  #corrida .pista i.olhou { background:#FFF1D6; color:#9A5A00; }
+  #corrida .pista i.achou { background:#0F8A4F; color:#fff; transform:scale(1.12); }
+  #corrida .rot { left:96px; font:700 24px/1 var(--mono); }
+  #corrida .r1 { top:300px; } #corrida .r2 { top:500px; }
+  #corrida .rot b { color:var(--acento); }
+  #corrida .acao { left:96px; top:680px; display:flex; gap:20px; align-items:center; }
+  #corrida .acao p { font:500 24px/1.4 var(--txt); color:var(--tinta2); width:1000px; margin:0; }
+
+  #criaindice .code { left:96px; top:280px; width:860px; font-size:21px; }
+  #criaindice .grade2 { left:1010px; top:280px; width:494px; grid-template-columns:1fr; gap:16px; }
+  #criaindice .card { padding:20px 24px; gap:6px; }
+  #criaindice .card h3 { font-size:28px; } #criaindice .card p { font-size:20px; }
+  #criaindice .ok h3 { color:#0F8A4F; } #criaindice .nao h3 { color:var(--acento); }
+
+  #isql .term { left:96px; top:265px; width:1408px; height:400px; font-size:19px; line-height:1.5; }
+  #isql .acao { left:96px; top:715px; display:flex; gap:16px; align-items:center; }
+  #isql .acao span { font:500 20px/1 var(--txt); color:var(--cinza); }
+
+  /* QUIZ */
+  .quiz .qbox { left:96px; top:290px; width:1408px; display:flex; flex-direction:column; gap:24px; }
+  .quiz .qbox > * { position:static; }
+  .quiz .perg { margin:0; font:600 40px/1.25 var(--txt); }
+  .quiz .ops { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  .quiz .ops button { font:500 27px/1.3 var(--txt); text-align:left; padding:20px 30px 20px 84px; background:#fff; border:3px solid var(--linha); border-radius:8px; cursor:pointer; position:relative; transition:transform .25s var(--ease), border-color .25s, background .25s; }
+  .quiz .ops button code { font-size:24px; }
+  .quiz .ops button::before { content:attr(data-l); position:absolute; left:24px; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:50%; background:var(--tinta); color:#fff; font:700 22px/40px var(--mono); text-align:center; }
+  .quiz .ops button:hover { transform:translateY(-4px); border-color:var(--tinta); }
+  .quiz .ops button.certo { background:#E2F5EC; border-color:#0F8A4F; animation:pulo .5s var(--ease); }
+  .quiz .ops button.certo::before { background:#0F8A4F; content:"✓"; }
+  .quiz .ops button.errado { background:#FCE3E4; border-color:var(--acento); animation:treme .4s; }
+  .quiz .ops button.errado::before { background:var(--acento); content:"✗"; }
+  .quiz.resp .ops button:not(.certo):not(.errado) { opacity:.45; }
+  .quiz .exp { margin:0; font:500 24px/1.4 var(--txt); padding:22px 30px; background:#fff; border-left:8px solid #0F8A4F; opacity:0; transform:translateY(20px); transition:.5s var(--ease); }
+  .quiz.resp .exp { opacity:1; transform:none; }
+  .quiz .selo { left:1380px; top:150px; font:400 34px/1 var(--tit); padding:10px 20px; border:3px solid var(--acento); color:var(--acento); transform:rotate(6deg); }
+  @keyframes pulo { 40% { transform:scale(1.05); } }
+  @keyframes treme { 20%,60% { transform:translateX(-10px); } 40%,80% { transform:translateX(10px); } }
+  #placar-box { position:fixed; right:22px; top:18px; z-index:50; font:700 18px/1 var(--mono); background:var(--tinta); color:#fff; padding:10px 16px; border-radius:30px; }
+  #placar-box b { color:#FFB020; }
+  .confete { position:absolute; width:14px; height:14px; z-index:30; pointer-events:none; animation:cai 1.4s ease-out forwards; }
+  @keyframes cai { to { transform:translate(var(--x), var(--y)) rotate(720deg); opacity:0; } }
+
+  #final .grande { left:96px; top:260px; font:400 260px/1 var(--tit); color:var(--acento); }
+  #final .msg { left:96px; top:560px; width:800px; font:500 34px/1.4 var(--txt); }
+  #final .desafio { left:960px; top:260px; width:544px; padding:34px; }
+  #final .desafio h3 { font:400 44px/1 var(--tit); margin:12px 0; }
+  #final .desafio li { font-size:22px; line-height:1.45; }
+  #fim h1 { left:96px; top:220px; }
+</style>
+</head>
+<body data-titulo="Banco de Dados · Aula 04" data-tema="papel">
+<div id="placar-box">QUIZ <b id="placar">0</b>/<span id="total">0</span></div>
+<div id="stage">
+
+  <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
+    <img class="img-full zoom" src="img/capa.jpg" alt="">
+    <div class="veu"></div>
+    <div class="olho en" style="--d:100">// AULA 04 · DDL</div>
+    <h1 class="mega"><span class="en" style="--d:200" data-scr>CONSTRUINDO</span><span class="en destaque" style="--d:380">O BANCO</span></h1>
+    <p class="sub en" style="--d:600">CREATE, ALTER e DROP: as tabelas da biblioteca saem do papel e vão para o Firebird.</p>
+    <div class="term-c en term-cursor" style="--d:800">SQL&gt; CREATE TABLE LIVRO (…);</div>
+  </section>
+
+  <section class="slide liso" id="gancho" data-nome="Da planta à obra">
+    <img class="img-full zoom" src="img/planta-obra.jpg" alt="">
+    <div class="veu"></div>
+    <h1 class="mega"><span class="en">A planta está pronta.</span><span class="en destaque" style="--d:200">Hora da obra.</span></h1>
+    <p class="resp" data-s="1">Nas aulas 2 e 3 desenhamos e normalizamos. Hoje cada tabela vira <b>código SQL</b> e ganha regras que o próprio banco faz cumprir.</p>
+  </section>
+
+  <section class="slide" id="familia" data-nome="A família SQL">
+    <header class="cab"><span class="cod">// 01 · SQL</span><h2 class="tit enx">A família SQL</h2></header>
+    <div class="grade4">
+      <div class="card canto ddl pop" style="--d:100"><b>DDL</b><h3>Definição</h3><p>Cria e muda a <b>estrutura</b>.</p><code>CREATE · ALTER · DROP</code></div>
+      <div class="card canto pop" style="--d:250"><b>DML</b><h3>Manipulação</h3><p>Mexe nos <b>dados</b>.</p><code>INSERT · UPDATE · DELETE · SELECT</code></div>
+      <div class="card canto pop" style="--d:400"><b>DCL</b><h3>Controle</h3><p>Quem pode o quê.</p><code>GRANT · REVOKE</code></div>
+      <div class="card canto pop" style="--d:550"><b>TCL</b><h3>Transação</h3><p>Confirma ou desfaz.</p><code>COMMIT · ROLLBACK</code></div>
+    </div>
+    <p class="nota" data-s="1">SQL = <b>S</b>tructured <b>Q</b>uery <b>L</b>anguage. Hoje é dia de <b style="color:var(--acento)">DDL</b>: é ela que constrói as “paredes” do banco.</p>
+  </section>
+
+  <section class="slide" id="criabanco" data-nome="CREATE DATABASE">
+    <header class="cab"><span class="cod">// 02 · o banco</span><h2 class="tit enx">Criar e conectar</h2></header>
+<pre class="code en" style="--d:200"><span class="c">-- no isql: cria o arquivo do banco</span>
+<span class="k">CREATE DATABASE</span> <span class="s">'C:\aulas\biblioteca.fdb'</span>
+  <span class="k">USER</span> <span class="s">'SYSDBA'</span> <span class="k">PASSWORD</span> <span class="s">'SuaSenha'</span>
+  <span class="k">PAGE_SIZE</span> <span class="n">16384</span>
+  <span class="k">DEFAULT CHARACTER SET</span> UTF8;
+
+<span class="c">-- depois, para voltar a usar o banco:</span>
+<span class="k">CONNECT</span> <span class="s">'C:\aulas\biblioteca.fdb'</span>
+  <span class="k">USER</span> <span class="s">'SYSDBA'</span> <span class="k">PASSWORD</span> <span class="s">'SuaSenha'</span>;
+
+<span class="c">-- apagar o banco inteiro (cuidado!)</span>
+<span class="k">DROP DATABASE</span>;</pre>
+    <div class="dica card canto" data-s="1"><div class="icw" data-ic="terminal"></div><h3>E o USE?</h3><p>Firebird não tem <code>USE</code>. Cada banco é um arquivo: você <b>conecta</b> nele com <code>CONNECT</code>.</p></div>
+    <div class="dica2 card canto" data-s="2"><div class="icw" data-ic="pasta"></div><h3>Alias</h3><p>Em <code>databases.conf</code>: <code>biblioteca = C:\aulas\biblioteca.fdb</code> → conecte em <code>localhost:biblioteca</code>.</p></div>
+  </section>
+
+  <section class="slide quiz" id="q1" data-nome="Quiz 1">
+    <header class="cab"><span class="cod">// quiz 01</span><h2 class="tit enx">Valendo ponto!</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">No MySQL você escreve <code>USE biblioteca;</code>. No isql do Firebird, o equivalente é…</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A"><code>USE 'biblioteca.fdb';</code></button>
+      <button data-l="B" data-ok><code>CONNECT 'biblioteca.fdb' …;</code></button>
+      <button data-l="C"><code>OPEN DATABASE biblioteca;</code></button>
+      <button data-l="D"><code>SELECT DATABASE biblioteca;</code></button>
+    </div>
+    <p class="exp">No Firebird, cada banco é um arquivo <code>.fdb</code> e você se <b>conecta</b> a ele com <code>CONNECT</code>, informando usuário e senha (ou um alias do <code>databases.conf</code>).</p>
+    </div>
+  </section>
+
+  <section class="slide" id="anatomia" data-nome="Anatomia do CREATE TABLE">
+    <header class="cab"><span class="cod">// 03 · CREATE TABLE</span><h2 class="tit enx">Anatomia de uma tabela</h2></header>
+<pre class="code en" style="--d:200"><span class="k">CREATE TABLE</span> ALUNO (
+  <span class="mk m1">MATRICULA</span>  <span class="mk m2"><span class="f">INTEGER</span></span>      <span class="mk m3"><span class="k">NOT NULL</span></span>,
+  <span class="mk m1">NOME</span>       <span class="mk m2"><span class="f">VARCHAR</span>(<span class="n">80</span>)</span>  <span class="mk m3"><span class="k">NOT NULL</span></span>,
+  <span class="mk m1">EMAIL</span>      <span class="mk m2"><span class="f">VARCHAR</span>(<span class="n">120</span>)</span>,
+  <span class="mk m1">ATIVO</span>      <span class="mk m2"><span class="f">BOOLEAN</span></span>      <span class="mk m3"><span class="k">DEFAULT TRUE</span></span>,
+  <span class="mk m4"><span class="k">CONSTRAINT</span> PK_ALUNO <span class="k">PRIMARY KEY</span> (MATRICULA)</span>,
+  <span class="mk m4"><span class="k">CONSTRAINT</span> UQ_ALUNO_EMAIL <span class="k">UNIQUE</span> (EMAIL)</span>
+);
+<span class="k">COMMIT</span>;</pre>
+    <div class="notas">
+      <div class="card canto n1" data-s="1"><h3>1 · Nome da coluna</h3><p>Maiúsculas, sem espaço nem acento. Até 63 caracteres.</p></div>
+      <div class="card canto n2" data-s="2"><h3>2 · Tipo</h3><p>Aquele que você escolheu no dicionário de dados.</p></div>
+      <div class="card canto n3" data-s="3"><h3>3 · Regras da coluna</h3><p><code>NOT NULL</code>, <code>DEFAULT</code>, <code>CHECK</code>…</p></div>
+      <div class="card canto" data-s="4"><h3>4 · Constraints com nome</h3><p>Nomeie (PK_, FK_, UQ_, CK_): o erro fica legível.</p></div>
+    </div>
+  </section>
+
+  <section class="slide" id="montador" data-nome="Montador de tabela">
+    <header class="cab"><span class="cod">// 04 · monte você</span><h2 class="tit enx">Monte o CREATE TABLE</h2></header>
+    <div class="chips en" style="--d:150">
+      <button data-o="id">ID com IDENTITY</button>
+      <button data-o="pk">PRIMARY KEY</button>
+      <button data-o="nn">TITULO NOT NULL</button>
+      <button data-o="isbn">ISBN UNIQUE</button>
+      <button data-o="ck">CHECK no ano</button>
+      <button data-o="df">DEFAULT na qtd</button>
+      <button data-o="fk">FK para EDITORA</button>
+    </div>
+<pre class="code en" style="--d:250" id="montcode"></pre>
+    <div class="dica card canto en" style="--d:350"><div class="icw" data-ic="lampada"></div><p>Ligue as opções e veja o SQL se reescrever. Pergunte à turma: <b>o que cada regra impede?</b></p></div>
+  </section>
+
+  <section class="slide" id="constraints" data-nome="Constraints">
+    <header class="cab"><span class="cod">// 05 · regras</span><h2 class="tit enx">Constraints: o banco vigia</h2></header>
+    <div class="grade3">
+      <div class="card canto pop" style="--d:100"><h3>NOT NULL</h3><p>Campo obrigatório.</p><code>NOME … NOT NULL</code></div>
+      <div class="card canto pop" style="--d:200"><h3>DEFAULT</h3><p>Valor padrão quando não informado.</p><code>DEFAULT CURRENT_DATE</code></div>
+      <div class="card canto pop" style="--d:300"><h3>PRIMARY KEY</h3><p>Única e não nula.</p><code>PRIMARY KEY (ID)</code></div>
+      <div class="card canto pop" style="--d:400"><h3>UNIQUE</h3><p>Sem repetição (chave candidata).</p><code>UNIQUE (EMAIL)</code></div>
+      <div class="card canto pop" style="--d:500"><h3>CHECK</h3><p>Regra de negócio.</p><code>CHECK (ANO &gt;= 1450)</code></div>
+      <div class="card canto pop" style="--d:600"><h3>FOREIGN KEY</h3><p>Liga a outra tabela.</p><code>REFERENCES EDITORA</code></div>
+    </div>
+    <figure class="foto zoom" style="--d:300; margin:0"><img src="img/cadeado.jpg" alt=""><span class="tag">regras no banco</span></figure>
+  </section>
+
+  <section class="slide" id="guarda" data-nome="Teste as constraints">
+    <header class="cab"><span class="cod">// 06 · tente quebrar</span><h2 class="tit enx">Tente burlar o banco</h2></header>
+    <table class="tb en" style="--d:150">
+      <caption>ALUNO (já tem 2 linhas)</caption>
+      <tr><th>MATRICULA</th><th>NOME</th><th>EMAIL</th></tr>
+      <tr><td>2026001</td><td>Ana Souza</td><td>ana@escola.br</td></tr>
+      <tr><td>2026002</td><td>Beto Lima</td><td>beto@escola.br</td></tr>
+    </table>
+    <p class="regras en" style="--d:250">PK_ALUNO (MATRICULA) · NOME NOT NULL · UQ_ALUNO_EMAIL (EMAIL)<br>EMPRESTIMO: CK_EMP_DATAS (DT_PREVISTA &gt;= DT_RETIRADA) · FK_EMP_ALUNO → ALUNO</p>
+    <div class="bts en" style="--d:300">
+      <button class="bt" data-t="nn">INSERT aluno sem NOME</button>
+      <button class="bt" data-t="pk">INSERT matrícula 2026001 de novo</button>
+      <button class="bt" data-t="uq">INSERT com e-mail da Ana</button>
+      <button class="bt" data-t="ck">INSERT empréstimo devolvendo antes de retirar</button>
+      <button class="bt" data-t="fk">INSERT empréstimo do aluno 9999</button>
+      <button class="bt" data-t="ok">INSERT correto da Carla</button>
+    </div>
+    <div class="term en" style="--d:350" id="guardaterm">SQL&gt; <span class="dim">escolha um INSERT ao lado…</span></div>
+  </section>
+
+  <section class="slide quiz" id="q2" data-nome="Quiz 2">
+    <header class="cab"><span class="cod">// quiz 02</span><h2 class="tit enx">Qual constraint?</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">A regra “a quantidade de exemplares nunca pode ser negativa” deve virar…</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">NOT NULL</button>
+      <button data-l="B">UNIQUE</button>
+      <button data-l="C" data-ok><code>CHECK (QTD &gt;= 0)</code></button>
+      <button data-l="D">FOREIGN KEY</button>
+    </div>
+    <p class="exp"><b>CHECK</b> valida uma condição a cada INSERT e UPDATE. Se for falsa, o Firebird recusa a operação com o erro <i>Operation violates CHECK constraint</i>.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="ondelete" data-nome="ON DELETE">
+    <header class="cab"><span class="cod">// 07 · FK com ação</span><h2 class="tit enx">E se apagar a editora?</h2></header>
+    <table class="tb t1 en" style="--d:150" id="tEd"></table>
+    <table class="tb t2 en" style="--d:250" id="tLv"></table>
+    <div class="bts en" style="--d:350">
+      <button class="bt" data-m="NO ACTION">ON DELETE NO ACTION</button>
+      <button class="bt" data-m="CASCADE">ON DELETE CASCADE</button>
+      <button class="bt" data-m="SET NULL">ON DELETE SET NULL</button>
+    </div>
+    <div class="term en" style="--d:400" id="odterm">SQL&gt; <span class="dim">escolha a regra da FK e veja o que acontece com DELETE FROM EDITORA WHERE ID_EDITORA = 1;</span></div>
+  </section>
+
+  <section class="slide" id="identity" data-nome="Auto-incremento">
+    <header class="cab"><span class="cod">// 08 · números automáticos</span><h2 class="tit enx">ID que se gera sozinho</h2></header>
+<pre class="code en" style="--d:200"><span class="c">-- jeito moderno (Firebird 3+)</span>
+<span class="k">CREATE TABLE</span> EDITORA (
+  ID_EDITORA <span class="f">INTEGER</span> <span class="k">GENERATED BY DEFAULT AS IDENTITY</span>,
+  NOME       <span class="f">VARCHAR</span>(<span class="n">60</span>) <span class="k">NOT NULL</span>,
+  <span class="k">CONSTRAINT</span> PK_EDITORA <span class="k">PRIMARY KEY</span> (ID_EDITORA)
+);
+
+<span class="c">-- jeito clássico: SEQUENCE (ou GENERATOR)</span>
+<span class="k">CREATE SEQUENCE</span> SEQ_AUTOR;
+<span class="k">INSERT INTO</span> AUTOR (ID_AUTOR, NOME)
+  <span class="k">VALUES</span> (<span class="k">NEXT VALUE FOR</span> SEQ_AUTOR, <span class="s">'Machado de Assis'</span>);</pre>
+    <div class="dica card canto" data-s="1"><h3>IDENTITY</h3><p>Não informe o ID no INSERT: o Firebird gera 1, 2, 3… sozinho.</p></div>
+    <div class="dica2 card canto" data-s="2"><p>💡 Em sistemas antigos você vai ver <b>GENERATOR + TRIGGER</b>. É o “avô” do IDENTITY, e ainda funciona.</p></div>
+  </section>
+
+  <section class="slide quiz" id="q3" data-nome="Quiz 3">
+    <header class="cab"><span class="cod">// quiz 03</span><h2 class="tit enx">Gerando IDs</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">Com <code>ID GENERATED BY DEFAULT AS IDENTITY</code>, o que acontece em <code>INSERT INTO EDITORA (NOME) VALUES ('Rocco')</code>?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">Erro: faltou o ID</button>
+      <button data-l="B" data-ok>O Firebird gera o próximo ID</button>
+      <button data-l="C">O ID fica NULL</button>
+      <button data-l="D">O ID vira 0</button>
+    </div>
+    <p class="exp">A coluna IDENTITY usa uma sequência interna e preenche o próximo número. Com <b>BY DEFAULT</b>, você ainda pode informar um ID manualmente, se precisar.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="alter" data-nome="ALTER TABLE">
+    <header class="cab"><span class="cod">// 09 · reforma</span><h2 class="tit enx">ALTER TABLE</h2></header>
+    <div class="tabs en" style="--d:150">
+      <button class="bt" data-a="add">ADD coluna</button>
+      <button class="bt" data-a="type">Mudar tipo</button>
+      <button class="bt" data-a="ren">Renomear</button>
+      <button class="bt" data-a="drop">DROP coluna</button>
+      <button class="bt" data-a="cons">ADD CONSTRAINT</button>
+    </div>
+<pre class="code en" style="--d:250" id="altcode"><span class="c">-- escolha uma reforma acima</span></pre>
+    <p class="exp en" style="--d:300" id="altexp">A tabela já existe e tem dados? Não precisa apagar: <b>altere</b>.</p>
+    <div class="aviso card canto en" style="--d:400"><h3>Cuidado</h3><p>Diminuir o tamanho de um VARCHAR ou mudar o tipo pode falhar se já existirem dados incompatíveis. Teste antes em uma cópia do banco.</p></div>
+  </section>
+
+  <section class="slide" id="drop" data-nome="DROP TABLE">
+    <h1 class="mega"><span class="en">DROP não tem</span><span class="en destaque" style="--d:200">Ctrl+Z.</span></h1>
+<pre class="code en" style="--d:400"><span class="k">DROP TABLE</span> LIVRO_AUTOR;
+<span class="k">DROP INDEX</span> IX_LIVRO_TITULO;
+<span class="k">COMMIT</span>;  <span class="c">-- depois disso, já era</span></pre>
+    <ul class="lista">
+      <li data-s="1">No Firebird a DDL é <b>transacional</b>. O isql confirma DDL sozinho (AUTODDL ON); com <code>SET AUTODDL OFF</code>, antes do COMMIT ainda dá <code>ROLLBACK</code>.</li>
+      <li data-s="2">Tabela referenciada por FK? O DROP <b>falha</b>. Apague as dependentes primeiro.</li>
+      <li data-s="3">Sempre faça <b>backup</b> (gbak) antes de mexer em produção.</li>
+    </ul>
+  </section>
+
+  <section class="slide quiz" id="q4" data-nome="Quiz 4">
+    <header class="cab"><span class="cod">// quiz 04</span><h2 class="tit enx">Ordem importa</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">LIVRO tem uma FK para EDITORA. Qual ordem de criação funciona?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">LIVRO, depois EDITORA</button>
+      <button data-l="B" data-ok>EDITORA, depois LIVRO</button>
+      <button data-l="C">Tanto faz</button>
+      <button data-l="D">As duas no mesmo comando</button>
+    </div>
+    <p class="exp">A FK só pode apontar para uma tabela que <b>já existe</b>. Crie primeiro as tabelas “pai” (EDITORA, ALUNO, AUTOR) e depois as “filhas”. Para apagar, a ordem é a inversa.</p>
+    </div>
+  </section>
+
+  <section class="slide liso" id="indice" data-nome="Índices">
+    <img class="img-full zoom" src="img/indice.jpg" alt="">
+    <div class="veu"></div>
+    <header class="cab"><span class="cod">// 10 · índices</span><h2 class="tit enx">Índice = sumário</h2></header>
+    <p class="texto en" style="--d:300">Sem índice, o banco lê a tabela <b>linha por linha</b>. Com índice, ele vai direto ao ponto, como o índice remissivo de um livro. A PK, a FK e o UNIQUE <b>já criam</b> índices sozinhos.</p>
+  </section>
+
+  <section class="slide" id="corrida" data-nome="Corrida do índice">
+    <header class="cab"><span class="cod">// 11 · veja a diferença</span><h2 class="tit enx">Busca: com × sem índice</h2></header>
+    <div class="rot r1 en">SEM ÍNDICE · leituras: <b id="c1">0</b></div>
+    <div class="pista p1 en" style="--d:100" id="p1"></div>
+    <div class="rot r2 en" style="--d:150">COM ÍNDICE · leituras: <b id="c2">0</b></div>
+    <div class="pista p2 en" style="--d:200" id="p2"></div>
+    <div class="acao en" style="--d:300"><button class="bt" id="corre">Buscar o livro 17</button><p id="cmsg">Com 20 linhas a diferença é pequena. Com 2 milhões, são ~2 milhões de leituras contra ~21.</p></div>
+  </section>
+
+  <section class="slide" id="criaindice" data-nome="CREATE INDEX">
+    <header class="cab"><span class="cod">// 12 · na prática</span><h2 class="tit enx">CREATE INDEX</h2></header>
+<pre class="code en" style="--d:200"><span class="c">-- busca por título fica rápida</span>
+<span class="k">CREATE INDEX</span> IX_LIVRO_TITULO <span class="k">ON</span> LIVRO (TITULO);
+
+<span class="c">-- índice único e decrescente</span>
+<span class="k">CREATE UNIQUE INDEX</span> UX_ALUNO_EMAIL <span class="k">ON</span> ALUNO (EMAIL);
+<span class="k">CREATE DESCENDING INDEX</span> IX_EMP_DATA
+  <span class="k">ON</span> EMPRESTIMO (DT_RETIRADA);
+
+<span class="c">-- desligar / religar / apagar</span>
+<span class="k">ALTER INDEX</span> IX_LIVRO_TITULO <span class="k">INACTIVE</span>;
+<span class="k">ALTER INDEX</span> IX_LIVRO_TITULO <span class="k">ACTIVE</span>;
+<span class="k">DROP INDEX</span> IX_LIVRO_TITULO;</pre>
+    <div class="grade2">
+      <div class="card canto ok" data-s="1"><h3>✓ Indexe</h3><p>Colunas usadas em WHERE, JOIN e ORDER BY com frequência.</p></div>
+      <div class="card canto nao" data-s="2"><h3>✗ Evite</h3><p>Tabela minúscula, coluna com poucos valores (ex.: BOOLEAN) e índice em tudo: cada índice deixa INSERT e UPDATE mais lentos.</p></div>
+    </div>
+  </section>
+
+  <section class="slide" id="isql" data-nome="isql ao vivo">
+    <header class="cab"><span class="cod">// 13 · terminal</span><h2 class="tit enx">Uma sessão no isql</h2></header>
+    <div class="term en" style="--d:150" id="isqlterm"></div>
+    <div class="acao en" style="--d:250"><button class="bt" id="isqlprox">▶ Próximo comando</button><button class="bt" id="isqlzera">↺ Recomeçar</button><span>saída simplificada para a aula</span></div>
+  </section>
+
+  <section class="slide quiz" id="q5" data-nome="Quiz 5">
+    <header class="cab"><span class="cod">// quiz 05</span><h2 class="tit enx">Última rodada</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">No isql você usou <code>SET AUTODDL OFF</code>, criou uma tabela e saiu com <code>QUIT</code>. Ao reconectar, a tabela sumiu. O que faltou?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">SAVE TABLE</button>
+      <button data-l="B" data-ok>COMMIT</button>
+      <button data-l="C">CREATE INDEX</button>
+      <button data-l="D">GRANT</button>
+    </div>
+    <p class="exp">No Firebird a DDL é <b>transacional</b>. Com AUTODDL desligado, nada é confirmado sem <code>COMMIT</code>, e o <code>QUIT</code> sai <b>desfazendo</b> o que está pendente (o <code>EXIT</code> sai confirmando). Regra de ouro: <b>COMMIT sempre</b>.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="final" data-nome="Placar e desafio">
+    <div class="grande zoom"><span id="placar-final">0</span><small style="font-size:120px;color:var(--tinta)">/<span id="total-final">5</span></small></div>
+    <p class="msg en" style="--d:300" id="msg-final">Seu placar no quiz de hoje.</p>
+    <div class="desafio card canto enr" style="--d:400"><div class="icw" data-ic="foguete"></div><h3>Desafio</h3>
+      <ol><li>Crie <code>biblioteca.fdb</code> e as 7 tabelas da aula 3, com todas as constraints nomeadas.</li><li>Use IDENTITY nos IDs e crie 2 índices úteis.</li><li>Salve tudo em <b>biblioteca.sql</b> e rode com <code>INPUT</code> no isql.</li></ol>
+    </div>
+  </section>
+
+  <section class="slide" id="fim" data-nome="Fim" data-sem-hud>
+    <h1 class="mega"><span class="en">Banco de pé!</span><br><span class="en destaque" style="--d:200" data-digita="próxima: INSERT, UPDATE, DELETE, SELECT" data-atraso="600"></span></h1>
+  </section>
+
+</div>
+<script src="../deck/deck.js?v=2"></script>
+<script>
+{
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const calar = el => el.addEventListener("click", e => e.stopPropagation());
+
+  // ---- Quiz ----
+  const quizzes = $$(".quiz");
+  let pontos = 0;
+  $("#total").textContent = quizzes.length; $("#total-final").textContent = quizzes.length;
+  function confete(btn) {
+    const r = btn.getBoundingClientRect(), s = btn.closest(".slide"), sr = s.getBoundingClientRect(), k = sr.width / 1600;
+    const cores = ["#D7141D", "#0A8A94", "#FFB020", "#0F8A4F", "#111"];
+    for (let i = 0; i < 40; i++) {
+      const c = document.createElement("i"); c.className = "confete";
+      c.style.left = ((r.left - sr.left) / k + r.width / k / 2) + "px"; c.style.top = ((r.top - sr.top) / k) + "px";
+      c.style.background = cores[i % cores.length]; c.style.borderRadius = i % 2 ? "50%" : "2px";
+      c.style.setProperty("--x", (Math.random() * 700 - 350) + "px"); c.style.setProperty("--y", (Math.random() * -400 + 150) + "px");
+      s.appendChild(c); setTimeout(() => c.remove(), 1500);
+    }
+  }
+  quizzes.forEach(q => q.querySelectorAll(".ops button").forEach(b => b.addEventListener("click", e => {
+    e.stopPropagation();
+    if (q.classList.contains("resp")) return;
+    q.classList.add("resp");
+    const ok = b.hasAttribute("data-ok");
+    b.classList.add(ok ? "certo" : "errado");
+    if (!ok) q.querySelector("[data-ok]").classList.add("certo");
+    else { pontos++; confete(b); }
+    $("#placar").textContent = pontos;
+  })));
+  Deck.on("final", { entra() {
+    const el = $("#placar-final"); let n = 0;
+    const t = setInterval(() => { el.textContent = n; if (n++ >= pontos) clearInterval(t); }, 180);
+    $("#msg-final").textContent = pontos === quizzes.length ? "Gabaritou! 🔥 COMMIT na sua nota." : pontos >= 3 ? "Mandou bem! Revise os pontos que errou." : "Bora revisar: volte nos slides e tente de novo.";
+  }});
+
+  // ---- Anatomia: realça partes conforme os passos ----
+  const cores = { m1: "rgba(255,107,107,.28)", m2: "rgba(127,209,216,.28)", m3: "rgba(255,200,90,.3)", m4: "rgba(126,226,168,.25)" };
+  document.addEventListener("deck:passo", () => {
+    const s = $("#anatomia"); if (!s) return;
+    const on = n => s.querySelector(`.notas [data-s="${n}"]`)?.classList.contains("on");
+    ["m1", "m2", "m3", "m4"].forEach((m, i) => s.querySelectorAll("." + m).forEach(x => x.style.background = on(i + 1) ? cores[m] : "transparent"));
+  });
+
+  // ---- Montador ----
+  const op = new Set(), novo = new Set();
+  function monta() {
+    const L = [];
+    const linha = (txt, chave) => L.push(novo.has(chave) ? `<span class="novo">${txt}</span>` : txt);
+    linha(`  ID_LIVRO   <span class="f">INTEGER</span>${op.has("id") ? ' <span class="k">GENERATED BY DEFAULT AS IDENTITY</span>' : ""}`, "id");
+    linha(`  TITULO     <span class="f">VARCHAR</span>(<span class="n">150</span>)${op.has("nn") ? ' <span class="k">NOT NULL</span>' : ""}`, "nn");
+    linha(`  ISBN       <span class="f">CHAR</span>(<span class="n">13</span>)`, "x");
+    linha(`  ANO        <span class="f">SMALLINT</span>${op.has("ck") ? ' <span class="k">CHECK</span> (ANO &gt;= <span class="n">1450</span>)' : ""}`, "ck");
+    linha(`  QTD        <span class="f">SMALLINT</span>${op.has("df") ? ' <span class="k">DEFAULT</span> <span class="n">1</span>' : ""}`, "df");
+    linha(`  ID_EDITORA <span class="f">INTEGER</span>`, "x");
+    if (op.has("pk")) linha(`  <span class="k">CONSTRAINT</span> PK_LIVRO <span class="k">PRIMARY KEY</span> (ID_LIVRO)`, "pk");
+    if (op.has("isbn")) linha(`  <span class="k">CONSTRAINT</span> UQ_LIVRO_ISBN <span class="k">UNIQUE</span> (ISBN)`, "isbn");
+    if (op.has("fk")) linha(`  <span class="k">CONSTRAINT</span> FK_LIVRO_EDITORA <span class="k">FOREIGN KEY</span> (ID_EDITORA)\n    <span class="k">REFERENCES</span> EDITORA (ID_EDITORA)`, "fk");
+    $("#montcode").innerHTML = `<span class="k">CREATE TABLE</span> LIVRO (\n` + L.join(",\n") + `\n);`;
+  }
+  $$("#montador .chips button").forEach(b => b.addEventListener("click", e => {
+    e.stopPropagation();
+    const o = b.dataset.o; novo.clear();
+    if (op.has(o)) op.delete(o); else { op.add(o); novo.add(o); }
+    b.classList.toggle("on", op.has(o)); monta();
+  }));
+  monta();
+
+  // ---- Guarda das constraints ----
+  const G = {
+    nn: ["INSERT INTO ALUNO (MATRICULA, EMAIL) VALUES (2026003, 'carla@escola.br');", 'err', 'validation error for column "ALUNO"."NOME", value "*** null ***"'],
+    pk: ["INSERT INTO ALUNO VALUES (2026001, 'Ana Clara', 'clara@escola.br');", 'err', 'violation of PRIMARY or UNIQUE KEY constraint "PK_ALUNO" on table "ALUNO"'],
+    uq: ["INSERT INTO ALUNO VALUES (2026003, 'Carla Dias', 'ana@escola.br');", 'err', 'violation of PRIMARY or UNIQUE KEY constraint "UQ_ALUNO_EMAIL" on table "ALUNO"'],
+    ck: ["INSERT INTO EMPRESTIMO (MATRICULA, ID_LIVRO, DT_RETIRADA, DT_PREVISTA) VALUES (2026001, 1, '2026-03-10', '2026-03-01');", 'err', 'Operation violates CHECK constraint CK_EMP_DATAS on view or table EMPRESTIMO'],
+    fk: ["INSERT INTO EMPRESTIMO (MATRICULA, ID_LIVRO, DT_RETIRADA, DT_PREVISTA) VALUES (9999, 1, '2026-03-10', '2026-03-17');", 'err', 'violation of FOREIGN KEY constraint "FK_EMP_ALUNO" on table "EMPRESTIMO"'],
+    ok: ["INSERT INTO ALUNO VALUES (2026003, 'Carla Dias', 'carla@escola.br');", 'ok', '✓ 1 linha inserida. Todas as regras foram respeitadas.']
+  };
+  $$("#guarda .bts .bt").forEach(b => b.addEventListener("click", e => {
+    e.stopPropagation();
+    $$("#guarda .bts .bt").forEach(x => x.classList.toggle("on", x === b));
+    const [sql, t, msg] = G[b.dataset.t];
+    $("#guardaterm").innerHTML = `<span class="p">SQL&gt;</span> ${esc(sql)}<br><span class="${t}">${t === "err" ? "Statement failed, SQLSTATE = 23000<br>" : ""}${esc(msg)}</span>`;
+  }));
+
+  // ---- ON DELETE ----
+  const eds = [[1, "Ática"], [2, "Rocco"]], lvs = [[10, "Dom Casmurro", 1], [11, "O Cortiço", 1], [12, "Harry Potter", 2]];
+  function tabelas(modo) {
+    $("#tEd").innerHTML = `<caption>EDITORA</caption><tr><th>ID_EDITORA</th><th>NOME</th></tr>` + eds.map(([i, n]) => `<tr class="${modo && modo !== "NO ACTION" && i === 1 ? "some" : ""}"><td>${i}</td><td>${n}</td></tr>`).join("");
+    $("#tLv").innerHTML = `<caption>LIVRO</caption><tr><th>ID_LIVRO</th><th>TITULO</th><th>ID_EDITORA</th></tr>` + lvs.map(([i, t, e]) => {
+      const afetado = e === 1 && modo && modo !== "NO ACTION";
+      const cls = afetado && modo === "CASCADE" ? "some" : "";
+      const ed = afetado && modo === "SET NULL" ? `<td class="nulo">NULL</td>` : `<td>${e}</td>`;
+      return `<tr class="${cls}"><td>${i}</td><td>${t}</td>${ed}</tr>`;
+    }).join("");
+  }
+  const odmsg = {
+    "NO ACTION": ['err', 'violation of FOREIGN KEY constraint "FK_LIVRO_EDITORA" on table "LIVRO" — a Ática tem livros, o DELETE foi recusado.'],
+    "CASCADE": ['ok', '✓ Editora apagada. Os 2 livros da Ática foram apagados JUNTO (em cascata). Útil, mas perigoso!'],
+    "SET NULL": ['ok', '✓ Editora apagada. Os livros ficaram sem editora: ID_EDITORA = NULL.']
+  };
+  $$("#ondelete .bts .bt").forEach(b => b.addEventListener("click", e => {
+    e.stopPropagation();
+    $$("#ondelete .bts .bt").forEach(x => x.classList.toggle("on", x === b));
+    const m = b.dataset.m; tabelas(m);
+    $("#odterm").innerHTML = `<span class="p">SQL&gt;</span> -- FK_LIVRO_EDITORA ... ON DELETE ${m}<br><span class="p">SQL&gt;</span> DELETE FROM EDITORA WHERE ID_EDITORA = 1;<br><span class="${odmsg[m][0]}">${esc(odmsg[m][1])}</span>`;
+  }));
+  tabelas(null);
+
+  // ---- ALTER TABLE ----
+  const A = {
+    add: [`<span class="k">ALTER TABLE</span> ALUNO <span class="k">ADD</span> TELEFONE <span class="f">VARCHAR</span>(<span class="n">20</span>);`, "Acrescenta uma coluna nova. As linhas existentes ficam com NULL (ou com o DEFAULT, se houver)."],
+    type: [`<span class="k">ALTER TABLE</span> ALUNO <span class="k">ALTER COLUMN</span> NOME <span class="k">TYPE</span> <span class="f">VARCHAR</span>(<span class="n">120</span>);`, "Aumenta o tamanho do campo. Aumentar é tranquilo; diminuir pode ser recusado."],
+    ren: [`<span class="k">ALTER TABLE</span> ALUNO <span class="k">ALTER COLUMN</span> EMAIL <span class="k">TO</span> EMAIL_PESSOAL;`, "Renomeia a coluna sem perder os dados. Atenção: views e procedures que usam o nome antigo quebram."],
+    drop: [`<span class="k">ALTER TABLE</span> ALUNO <span class="k">DROP</span> TELEFONE;`, "Remove a coluna e todos os dados dela. Não dá para recuperar depois do COMMIT."],
+    cons: [`<span class="k">ALTER TABLE</span> LIVRO <span class="k">ADD CONSTRAINT</span> CK_LIVRO_ANO\n  <span class="k">CHECK</span> (ANO &gt;= <span class="n">1450</span>);\n\n<span class="k">ALTER TABLE</span> LIVRO <span class="k">DROP CONSTRAINT</span> CK_LIVRO_ANO;`, "Cria ou remove regras depois que a tabela existe. Por isso dar nome à constraint é tão útil."]
+  };
+  $$("#alter .tabs .bt").forEach(b => b.addEventListener("click", e => {
+    e.stopPropagation();
+    $$("#alter .tabs .bt").forEach(x => x.classList.toggle("on", x === b));
+    const [c, t] = A[b.dataset.a];
+    $("#altcode").innerHTML = c; $("#altexp").textContent = t;
+  }));
+
+  // ---- Corrida do índice ----
+  const p1 = $("#p1"), p2 = $("#p2");
+  const cria = p => { p.innerHTML = Array.from({ length: 20 }, (_, i) => `<i>${i + 1}</i>`).join(""); };
+  cria(p1); cria(p2);
+  let correndo = false;
+  $("#corre").addEventListener("click", e => {
+    e.stopPropagation(); if (correndo) return; correndo = true;
+    cria(p1); cria(p2); $("#c1").textContent = 0; $("#c2").textContent = 0;
+    const alvo = 17, c1 = [...p1.children], c2 = [...p2.children];
+    let i = 0;
+    const t1 = setInterval(() => {
+      c1[i].classList.add(i + 1 === alvo ? "achou" : "olhou"); $("#c1").textContent = i + 1;
+      if (i + 1 === alvo) { clearInterval(t1); correndo = false; } i++;
+    }, 160);
+    let lo = 1, hi = 20, n = 0;
+    const t2 = setInterval(() => {
+      const mid = Math.floor((lo + hi) / 2); n++; $("#c2").textContent = n;
+      c2[mid - 1].classList.add(mid === alvo ? "achou" : "olhou");
+      if (mid === alvo) clearInterval(t2); else if (mid < alvo) lo = mid + 1; else hi = mid - 1;
+    }, 420);
+  });
+
+  // ---- isql ----
+  const passos = [
+    ["CONNECT 'localhost:biblioteca' USER 'SYSDBA' PASSWORD '********';", "Database: localhost:biblioteca, User: SYSDBA"],
+    ["CREATE TABLE EDITORA (ID_EDITORA INTEGER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY, NOME VARCHAR(60) NOT NULL);", ""],
+    ["COMMIT;", ""],
+    ["SHOW TABLES;", "       EDITORA"],
+    ["SHOW TABLE EDITORA;", "ID_EDITORA      INTEGER Not Null Identity (by default)\nNOME            VARCHAR(60) Not Null\nCONSTRAINT INTEG_2:\n  Primary key (ID_EDITORA)"],
+    ["ALTER TABLE EDITORA ADD CIDADE VARCHAR(40);", ""],
+    ["COMMIT;", ""],
+    ["INPUT 'C:\\aulas\\biblioteca.sql';", "-- executa o script com todas as outras tabelas"],
+    ["EXIT;", ""]
+  ];
+  let ps = 0;
+  const term = $("#isqlterm");
+  const zera = () => { ps = 0; term.innerHTML = `<span class="dim">C:\\Program Files\\Firebird\\Firebird_5_0&gt; isql</span><br><span class="dim">Use CONNECT or CREATE DATABASE to specify a database</span>`; };
+  $("#isqlprox").addEventListener("click", e => {
+    e.stopPropagation(); if (ps >= passos.length) return;
+    const [c, o] = passos[ps++];
+    term.innerHTML += `<br><span class="p">SQL&gt;</span> ${esc(c)}` + (o ? `<br><span class="ok">${esc(o).replace(/\n/g, "<br>")}</span>` : "");
+    while (term.scrollHeight > term.clientHeight && term.children.length) term.removeChild(term.firstChild);
+    term.scrollTop = term.scrollHeight;
+  });
+  $("#isqlzera").addEventListener("click", e => { e.stopPropagation(); zera(); });
+  zera();
+}
+</script>
+</body>
+</html>

@@ -5,5 +5,6 @@ Slides interativos das aulas da UC Banco de Dados.
 - [Aula 01 — O que é um SGBD + Firebird](aula-01/)
 - [Aula 02 — Modelagem: MER e DER](aula-02/)
 - [Aula 03 — Modelo lógico e normalização](aula-03/)
+- [Aula 04 — DDL no Firebird](aula-04/)
 
 Navegação: → avança · O visão geral · F tela cheia · L laser.
