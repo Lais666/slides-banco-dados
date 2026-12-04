@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 02 — Modelagem: MER e DER</title>
+<link rel="stylesheet" href="../deck/deck.css?v=2">
+<style>
+  :root { --acento:#D7141D; --acento2:#0A8A94; --frio:#0A8A94; }
+  .slide > .card, .slide > .cx { position:absolute; }
+  .img-full { left:0; top:0; width:1600px; height:900px; object-fit:cover; }
+  .veu { left:0; top:0; width:1600px; height:900px; background:linear-gradient(90deg, rgba(240,240,236,.98) 0%, rgba(240,240,236,.94) 48%, rgba(240,240,236,.55) 66%, rgba(240,240,236,0) 85%); }
+  svg text { font-family:var(--txt); }
+  .er-ent { fill:#fff; stroke:var(--tinta); stroke-width:3; }
+  .er-rel { fill:#FCE3E4; stroke:var(--acento); stroke-width:3; }
+  .er-att { fill:#fff; stroke:var(--acento2); stroke-width:2.5; }
+  .er-lin { stroke:var(--tinta); stroke-width:2.5; fill:none; }
+  .er-t { font:700 24px var(--mono); fill:var(--tinta); text-anchor:middle; dominant-baseline:middle; }
+  .er-ts { font:600 19px var(--txt); fill:var(--tinta); text-anchor:middle; dominant-baseline:middle; }
+  .er-cap { font:600 16px var(--mono); fill:var(--acento2); text-anchor:middle; letter-spacing:.05em; }
+  .er-card { font:700 24px var(--mono); fill:var(--acento); text-anchor:middle; }
+
+  #capa .olho { left:96px; top:228px; font:700 22px/1 var(--mono); letter-spacing:.3em; color:var(--acento); }
+  #capa h1 { left:88px; top:300px; font-size:150px; }
+  #capa h1 span { display:block; }
+  #capa .sub { left:96px; top:640px; width:640px; font:500 30px/1.35 var(--txt); color:var(--tinta2); }
+  #capa .term { left:96px; top:770px; font:500 22px/1 var(--mono); color:var(--tinta2); }
+
+  #caso .texto { left:96px; top:300px; width:620px; font-size:34px; line-height:1.4; }
+  #conex h1 span { display:block; }
+  #gancho h1 { left:96px; top:200px; width:760px; font-size:104px; }
+  #gancho .resp { left:96px; top:560px; width:700px; font:500 32px/1.4 var(--txt); color:var(--tinta2); }
+
+  #niveis .passo { top:300px; width:400px; min-height:330px; padding:34px; }
+  #niveis .passo h3 { font:400 46px/1 var(--tit); margin:16px 0 12px; }
+  #niveis .passo p { font-size:23px; line-height:1.4; color:var(--tinta2); }
+  #niveis .passo .ex { font:500 18px/1.4 var(--mono); color:var(--acento2); margin-top:8px; }
+  #niveis .p1 { left:96px; border:3px solid var(--acento); } #niveis .p2 { left:600px; } #niveis .p3 { left:1104px; }
+  #niveis .seta { top:450px; font:700 60px/1 var(--mono); color:var(--acento); }
+  #niveis .s1 { left:516px; } #niveis .s2 { left:1020px; }
+  #niveis .rodape { left:96px; top:700px; width:1408px; font:500 28px/1.4 var(--txt); }
+
+  #merder .col { top:300px; width:600px; min-height:420px; padding:40px; }
+  #merder .col h3 { font:400 64px/1 var(--tit); margin:0 0 8px; }
+  #merder .col .nome { font:600 22px/1.3 var(--mono); color:var(--cinza); margin-bottom:22px; }
+  #merder .col p { font-size:27px; line-height:1.45; margin:0; }
+  #merder .mer { left:96px; } #merder .der { left:824px; }
+  #merder .mer h3 { color:var(--acento); } #merder .der h3 { color:var(--acento2); }
+  #merder .rodape { left:96px; top:760px; width:1408px; font:500 26px/1.4 var(--txt); color:var(--tinta2); }
+
+  #entidade svg { left:96px; top:290px; width:820px; height:500px; }
+  #entidade .lado { left:980px; top:300px; width:524px; display:flex; flex-direction:column; gap:20px; }
+  #entidade .lado .card { position:relative; padding:24px 28px; gap:8px; }
+  #entidade .lado h3 { font-size:32px; }
+  #entidade .lado p { font-size:21px; }
+
+  #atributos svg { left:96px; top:270px; width:1408px; height:560px; }
+
+  #relac svg { left:96px; top:300px; width:1408px; height:300px; }
+  #relac .texto { left:96px; top:640px; width:1408px; font-size:30px; line-height:1.45; }
+
+  #card .btns { left:96px; top:290px; display:flex; gap:18px; }
+  #card .btns button { font:400 46px/1 var(--tit); padding:18px 34px; border:3px solid var(--tinta); background:#fff; cursor:pointer; }
+  #card .btns button.on { background:var(--tinta); color:#fff; }
+  #card svg { left:96px; top:440px; width:700px; height:380px; }
+  #card .exp { left:880px; top:440px; width:624px; padding:34px; }
+  #card .exp h3 { font:400 44px/1 var(--tit); color:var(--acento); margin:0 0 14px; }
+  #card .exp p { font-size:25px; line-height:1.45; margin:0 0 12px; }
+  #card .exp .ex { font:500 21px/1.45 var(--mono); color:var(--acento2); }
+  #card .pt { fill:var(--tinta); } #card .pt2 { fill:var(--acento2); }
+  #card .lk { stroke:var(--acento); stroke-width:4; stroke-linecap:round; stroke-dasharray:600; stroke-dashoffset:600; animation:liga .7s var(--ease) forwards; }
+  @keyframes liga { to { stroke-dashoffset:0; } }
+  #card .rot { font:700 22px var(--mono); fill:var(--tinta); text-anchor:middle; }
+
+  #nn h1 { left:96px; top:150px; width:1408px; font-size:110px; }
+  #nn svg { left:96px; top:430px; width:1408px; height:260px; }
+  #nn .nota { left:96px; top:710px; width:1408px; font:500 26px/1.4 var(--txt); color:var(--tinta2); }
+
+  #notacoes .pn { top:290px; width:620px; height:300px; padding:30px; }
+  #notacoes .pn h3 { font:400 40px/1 var(--tit); margin:0 0 6px; }
+  #notacoes .pn svg { width:600px; height:200px; display:block; }
+  #notacoes .chen { left:96px; } #notacoes .pe { left:824px; }
+  #notacoes .leg { left:96px; top:620px; width:1408px; display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  #notacoes .leg .card { position:relative; padding:18px 22px; gap:6px; align-items:center; text-align:center; }
+  #notacoes .leg svg { width:200px; height:60px; }
+  #notacoes .leg p { font-size:20px; }
+
+  #cacador .req { left:96px; top:290px; width:1000px; font:500 31px/1.65 var(--txt); padding:36px 40px; }
+  #cacador .req span { padding:0 4px; border-radius:4px; transition:background .4s var(--ease), color .4s, box-shadow .4s; }
+  #cacador .req.ve .e { background:var(--tinta); color:#fff; }
+  #cacador .req.va .a { background:#D7F0F2; color:var(--acento2); box-shadow:inset 0 -3px 0 var(--acento2); }
+  #cacador .req.vr .r { background:#FCE3E4; color:var(--acento); box-shadow:inset 0 -3px 0 var(--acento); }
+  #cacador .btns { left:1150px; top:290px; width:354px; display:flex; flex-direction:column; gap:16px; }
+  #cacador .btns button { font:400 28px/1.1 var(--tit); padding:20px; border:3px solid var(--tinta); background:#fff; cursor:pointer; text-align:left; }
+  #cacador .btns button[data-v=e].on { background:var(--tinta); color:#fff; }
+  #cacador .btns button[data-v=a].on { background:var(--acento2); border-color:var(--acento2); color:#fff; }
+  #cacador .btns button[data-v=r].on { background:var(--acento); border-color:var(--acento); color:#fff; }
+  #cacador .dica { left:1150px; top:690px; width:354px; font:500 22px/1.4 var(--txt); color:var(--tinta2); }
+
+  #der svg { left:96px; top:270px; width:1408px; height:540px; }
+
+  #ferram .grade3 { left:96px; top:300px; width:1408px; }
+  #ferram .card p { font-size:22px; }
+  #ferram .card code { font:500 18px/1.4 var(--mono); color:var(--acento2); }
+  #ferram .nota { left:96px; top:700px; width:1408px; font:500 26px/1.4 var(--txt); color:var(--tinta2); }
+
+  /* QUIZ (igual à aula 01) */
+  .quiz .qbox { left:96px; top:290px; width:1408px; display:flex; flex-direction:column; gap:24px; }
+  .quiz .qbox > * { position:static; }
+  .quiz .perg { margin:0; font:600 40px/1.25 var(--txt); }
+  .quiz .ops { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  .quiz .ops button { font:500 27px/1.3 var(--txt); text-align:left; padding:20px 30px 20px 84px; background:#fff; border:3px solid var(--linha); border-radius:8px; cursor:pointer; position:relative; transition:transform .25s var(--ease), border-color .25s, background .25s; }
+  .quiz .ops button::before { content:attr(data-l); position:absolute; left:24px; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:50%; background:var(--tinta); color:#fff; font:700 22px/40px var(--mono); text-align:center; }
+  .quiz .ops button:hover { transform:translateY(-4px); border-color:var(--tinta); }
+  .quiz .ops button.certo { background:#E2F5EC; border-color:#0F8A4F; animation:pulo .5s var(--ease); }
+  .quiz .ops button.certo::before { background:#0F8A4F; content:"✓"; }
+  .quiz .ops button.errado { background:#FCE3E4; border-color:var(--acento); animation:treme .4s; }
+  .quiz .ops button.errado::before { background:var(--acento); content:"✗"; }
+  .quiz.resp .ops button:not(.certo):not(.errado) { opacity:.45; }
+  .quiz .exp { margin:0; font:500 24px/1.4 var(--txt); padding:22px 30px; background:#fff; border-left:8px solid #0F8A4F; opacity:0; transform:translateY(20px); transition:.5s var(--ease); }
+  .quiz.resp .exp { opacity:1; transform:none; }
+  .quiz .selo { left:1380px; top:150px; font:400 34px/1 var(--tit); padding:10px 20px; border:3px solid var(--acento); color:var(--acento); transform:rotate(6deg); }
+  @keyframes pulo { 40% { transform:scale(1.05); } }
+  @keyframes treme { 20%,60% { transform:translateX(-10px); } 40%,80% { transform:translateX(10px); } }
+  #placar-box { position:fixed; right:22px; top:18px; z-index:50; font:700 18px/1 var(--mono); background:var(--tinta); color:#fff; padding:10px 16px; border-radius:30px; }
+  #placar-box b { color:#FFB020; }
+  .confete { position:absolute; width:14px; height:14px; z-index:30; pointer-events:none; animation:cai 1.4s ease-out forwards; }
+  @keyframes cai { to { transform:translate(var(--x), var(--y)) rotate(720deg); opacity:0; } }
+
+  #final .grande { left:96px; top:260px; font:400 260px/1 var(--tit); color:var(--acento); }
+  #final .msg { left:96px; top:560px; width:800px; font:500 34px/1.4 var(--txt); }
+  #final .desafio { left:960px; top:260px; width:544px; padding:34px; }
+  #final .desafio h3 { font:400 44px/1 var(--tit); margin:12px 0; }
+  #final .desafio li { font-size:22px; line-height:1.45; }
+  #fim h1 { left:96px; top:220px; }
+</style>
+</head>
+<body data-titulo="Banco de Dados · Aula 02" data-tema="papel">
+<div id="placar-box">QUIZ <b id="placar">0</b>/<span id="total">0</span></div>
+<div id="stage">
+
+  <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
+    <img class="img-full zoom" src="img/capa.jpg" alt="">
+    <div class="veu"></div>
+    <div class="olho en" style="--d:100">// AULA 02 · MODELAGEM</div>
+    <h1 class="mega"><span class="en" style="--d:200" data-scr>DESENHANDO</span><span class="en destaque" style="--d:380">O BANCO</span></h1>
+    <p class="sub en" style="--d:600">MER e DER: a planta do seu banco de dados antes de escrever uma linha de SQL.</p>
+    <div class="term en term-cursor" style="--d:800">&gt; ENTIDADE ─◇─ RELACIONAMENTO</div>
+  </section>
+
+  <section class="slide liso" id="gancho" data-nome="Pergunta">
+    <img class="img-full zoom" src="img/planta.jpg" alt="">
+    <div class="veu"></div>
+    <h1 class="mega"><span class="en">Você construiria</span><span class="en destaque" style="--d:200">uma casa sem planta?</span></h1>
+    <p class="resp" data-s="1">Banco sem modelagem é igual: <b>retrabalho</b>, dados duplicados e tabelas que não conversam. Primeiro a planta, depois o tijolo.</p>
+  </section>
+
+  <section class="slide" id="niveis" data-nome="Níveis de modelagem">
+    <header class="cab"><span class="cod">// 01 · níveis</span><h2 class="tit enx">Do papel ao banco</h2></header>
+    <div class="passo card canto p1 en" style="--d:150"><div class="icw" data-ic="lampada"></div><h3>CONCEITUAL</h3><p>O <b>quê</b> guardar. Fala a língua do cliente.</p><div class="ex">MER / DER ← hoje</div></div>
+    <div class="seta s1 en" style="--d:300">→</div>
+    <div class="passo card canto p2" data-s="1"><div class="icw" data-ic="quadro"></div><h3>LÓGICO</h3><p><b>Como</b> organizar: tabelas, chaves PK e FK.</p><div class="ex">Aula 03</div></div>
+    <div class="seta s2" data-s="2">→</div>
+    <div class="passo card canto p3" data-s="2"><div class="icw" data-ic="banco"></div><h3>FÍSICO</h3><p>O SQL de verdade no <b>Firebird</b>: tipos, índices.</p><div class="ex">Aula 04</div></div>
+    <p class="rodape" data-s="3">Cada nível <b>detalha</b> o anterior. Errar no conceitual custa caro lá no físico.</p>
+  </section>
+
+  <section class="slide" id="merder" data-nome="MER × DER">
+    <header class="cab"><span class="cod">// 02 · siglas</span><h2 class="tit enx">MER × DER</h2></header>
+    <div class="col cx canto mer enx" style="--d:150"><h3>MER</h3><div class="nome">Modelo Entidade-Relacionamento</div><p>O <b>conceito</b>: as regras e ideias de como os dados se relacionam. Criado por <b>Peter Chen</b> em 1976.</p></div>
+    <div class="col cx canto der enr" data-s="1"><h3>DER</h3><div class="nome">Diagrama Entidade-Relacionamento</div><p>O <b>desenho</b>: a representação gráfica do MER com retângulos, losangos e linhas.</p></div>
+    <p class="rodape" data-s="2">MER é a ideia, DER é o desenho dela. Nas empresas, as duas siglas costumam ser usadas como sinônimos.</p>
+  </section>
+
+  <section class="slide quiz" id="q1" data-nome="Quiz 1">
+    <header class="cab"><span class="cod">// quiz 01</span><h2 class="tit enx">Valendo ponto!</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">Em qual nível de modelagem fazemos o DER?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A" data-ok>Conceitual</button>
+      <button data-l="B">Lógico</button>
+      <button data-l="C">Físico</button>
+      <button data-l="D">Direto no SQL</button>
+    </div>
+    <p class="exp">O DER é <b>conceitual</b>: descreve o que existe e como se relaciona, sem pensar ainda em tabelas, tipos ou SGBD.</p>
+    </div>
+  </section>
+
+  <section class="slide liso" id="caso" data-nome="Nosso caso">
+    <img class="img-full zoom" src="img/biblioteca.jpg" alt="">
+    <div class="veu"></div>
+    <header class="cab"><span class="cod">// caso da aula</span><h2 class="tit enx">A biblioteca da escola</h2></header>
+    <p class="texto en" style="--d:300">Livros, autores, alunos e empréstimos. Vamos <b>modelar</b> esse sistema juntos, e ele vai nos acompanhar até a última aula.</p>
+  </section>
+
+  <section class="slide" id="entidade" data-nome="Entidade">
+    <header class="cab"><span class="cod">// 03 · entidade</span><h2 class="tit enx">Entidade = retângulo</h2></header>
+    <svg viewBox="0 0 820 500">
+      <g class="desenha"><rect class="er-ent" x="230" y="80" width="360" height="130"/></g>
+      <text class="er-t en" x="410" y="145" style="font-size:40px;--d:300">ALUNO</text>
+      <g data-s="2">
+        <rect class="er-ent" x="230" y="300" width="360" height="130"/>
+        <rect class="er-ent" x="242" y="312" width="336" height="106" style="stroke-width:2"/>
+        <text class="er-t" x="410" y="365" style="font-size:34px">DEPENDENTE</text>
+        <text class="er-cap" x="410" y="470">ENTIDADE FRACA (borda dupla)</text>
+      </g>
+    </svg>
+    <div class="lado">
+      <div class="card canto en" style="--d:400"><h3>O que é?</h3><p>Algo do mundo real sobre o qual queremos <b>guardar dados</b>: pessoa, objeto, evento. Sempre um substantivo.</p></div>
+      <div class="card canto" data-s="1"><h3>Instância</h3><p>Cada ocorrência: “Ana”, “Beto”. A entidade é o molde, a instância é o item.</p></div>
+      <div class="card canto" data-s="2"><h3>Forte × Fraca</h3><p>A fraca <b>depende</b> de outra para existir: sem funcionário, não há dependente.</p></div>
+    </div>
+  </section>
+
+  <section class="slide" id="atributos" data-nome="Atributos">
+    <header class="cab"><span class="cod">// 04 · atributos</span><h2 class="tit enx">Atributos = elipses</h2></header>
+    <svg viewBox="0 0 1408 560">
+      <rect class="er-ent" x="584" y="230" width="240" height="90"/>
+      <text class="er-t" x="704" y="275" style="font-size:32px">ALUNO</text>
+      <g data-s="1"><path class="er-lin" d="M584 250 L380 110"/><ellipse class="er-att" cx="300" cy="90" rx="120" ry="44"/><text class="er-ts" x="300" y="90" style="text-decoration:underline">matricula</text><text class="er-cap" x="300" y="160">CHAVE (sublinhado)</text></g>
+      <g data-s="2"><path class="er-lin" d="M584 275 L420 275"/><ellipse class="er-att" cx="300" cy="275" rx="120" ry="44"/><text class="er-ts" x="300" y="275">nome</text><text class="er-cap" x="300" y="345">SIMPLES</text></g>
+      <g data-s="3"><path class="er-lin" d="M824 250 L990 120"/><ellipse class="er-att" cx="1080" cy="100" rx="120" ry="44"/><text class="er-ts" x="1080" y="100">endereco</text>
+        <path class="er-lin" d="M1170 80 L1250 40 M1170 120 L1250 170"/><ellipse class="er-att" cx="1310" cy="36" rx="78" ry="30"/><text class="er-ts" x="1310" y="36" style="font-size:17px">rua</text><ellipse class="er-att" cx="1310" cy="176" rx="78" ry="30"/><text class="er-ts" x="1310" y="176" style="font-size:17px">cidade</text><text class="er-cap" x="1080" y="170">COMPOSTO</text></g>
+      <g data-s="4"><path class="er-lin" d="M824 275 L960 300"/><ellipse class="er-att" cx="1080" cy="310" rx="120" ry="44"/><ellipse class="er-att" cx="1080" cy="310" rx="108" ry="34"/><text class="er-ts" x="1080" y="310">telefones</text><text class="er-cap" x="1080" y="380">MULTIVALORADO (borda dupla)</text></g>
+      <g data-s="5"><path class="er-lin" d="M824 300 L990 450"/><ellipse class="er-att" cx="1080" cy="470" rx="120" ry="44" style="stroke-dasharray:10 8"/><text class="er-ts" x="1080" y="470">idade</text><text class="er-cap" x="1080" y="540">DERIVADO (tracejado)</text></g>
+      <g data-s="5"><path class="er-lin" d="M584 300 L420 450"/><ellipse class="er-att" cx="300" cy="470" rx="120" ry="44"/><text class="er-ts" x="300" y="470">nascimento</text><text class="er-cap" x="300" y="540">a idade sai daqui →</text></g>
+    </svg>
+  </section>
+
+  <section class="slide quiz" id="q2" data-nome="Quiz 2">
+    <header class="cab"><span class="cod">// quiz 02</span><h2 class="tit enx">Que atributo é esse?</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">Um cliente pode ter <b>vários e-mails</b> cadastrados. O atributo <code>email</code> é…</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">Derivado</button>
+      <button data-l="B" data-ok>Multivalorado</button>
+      <button data-l="C">Composto</button>
+      <button data-l="D">Chave</button>
+    </div>
+    <p class="exp"><b>Multivalorado</b>: guarda vários valores para a mesma instância. No modelo lógico, ele costuma virar uma tabela à parte.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="relac" data-nome="Relacionamento">
+    <header class="cab"><span class="cod">// 05 · relacionamento</span><h2 class="tit enx">Relacionamento = losango</h2></header>
+    <svg viewBox="0 0 1408 300">
+      <g class="desenha"><path class="er-lin" d="M330 150 H590 M820 150 H1080"/></g>
+      <rect class="er-ent en" style="--d:100" x="40" y="95" width="290" height="110"/><text class="er-t en" style="--d:100;font-size:32px" x="185" y="150">ALUNO</text>
+      <g class="pop" style="--d:400"><polygon class="er-rel" points="705,70 820,150 705,230 590,150"/><text class="er-t" x="705" y="150">realiza</text></g>
+      <rect class="er-ent en" style="--d:200" x="1080" y="95" width="290" height="110"/><text class="er-t en" style="--d:200;font-size:30px" x="1225" y="150">EMPRESTIMO</text>
+      <g data-s="1"><text class="er-card" x="380" y="130">1</text><text class="er-card" x="1040" y="130">N</text></g>
+    </svg>
+    <p class="texto en" style="--d:500">O relacionamento é a <b>ação</b> que liga entidades, quase sempre um <b>verbo</b>. Leia em voz alta: “Aluno <b>realiza</b> empréstimo”.</p>
+  </section>
+
+  <section class="slide liso" id="conex" data-nome="Conexões">
+    <img class="img-full zoom" src="img/conexoes.jpg" alt="">
+    <div class="veu"></div>
+    <h1 class="mega" style="left:96px;top:240px;width:760px;font-size:100px"><span class="en">Um com um?</span><span class="en" style="--d:150">Um com vários?</span><span class="en destaque" style="--d:300">Vários com vários?</span></h1>
+  </section>
+
+  <section class="slide" id="card" data-nome="Cardinalidade">
+    <header class="cab"><span class="cod">// 06 · cardinalidade</span><h2 class="tit enx">Quantos com quantos?</h2></header>
+    <div class="btns en" style="--d:200">
+      <button data-v="11">1 : 1</button>
+      <button data-v="1n">1 : N</button>
+      <button data-v="nn">N : N</button>
+    </div>
+    <svg viewBox="0 0 700 400" id="cardsvg"></svg>
+    <div class="exp card canto en" style="--d:300" id="cardexp"><h3>Clique em um tipo</h3><p>Veja como as instâncias se ligam de cada lado.</p></div>
+  </section>
+
+  <section class="slide quiz" id="q3" data-nome="Quiz 3">
+    <header class="cab"><span class="cod">// quiz 03</span><h2 class="tit enx">Qual a cardinalidade?</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">Um livro pode ter vários autores, e um autor pode escrever vários livros. A cardinalidade LIVRO–AUTOR é…</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">1 : 1</button>
+      <button data-l="B">1 : N</button>
+      <button data-l="C" data-ok>N : N</button>
+      <button data-l="D">Não tem relação</button>
+    </div>
+    <p class="exp"><b>N:N</b> (muitos para muitos): leia nos dois sentidos. Se os dois lados dizem “vários”, é N:N.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="nn" data-nome="N:N vira tabela">
+    <h1 class="mega"><span class="en">Todo N:N vira</span><span class="en destaque" style="--d:200">uma tabela extra.</span></h1>
+    <svg viewBox="0 0 1408 260">
+      <rect class="er-ent" x="20" y="80" width="300" height="100"/><text class="er-t" x="170" y="130" style="font-size:30px">LIVRO</text>
+      <rect class="er-ent" x="1088" y="80" width="300" height="100"/><text class="er-t" x="1238" y="130" style="font-size:30px">AUTOR</text>
+      <g data-s="1"><path class="er-lin" d="M320 130 H520 M888 130 H1088"/><rect class="er-ent" x="520" y="60" width="368" height="140" style="stroke:var(--acento)"/><polygon class="er-rel" points="704,76 860,130 704,184 548,130"/><text class="er-t" x="704" y="130" style="font-size:22px">LIVRO_AUTOR</text>
+        <text class="er-card" x="360" y="112">1</text><text class="er-card" x="480" y="112">N</text><text class="er-card" x="928" y="112">N</text><text class="er-card" x="1048" y="112">1</text></g>
+    </svg>
+    <p class="nota" data-s="2">Essa é a <b>entidade associativa</b>: ela quebra o N:N em dois 1:N. Você vai usar isso no modelo lógico da próxima aula.</p>
+  </section>
+
+  <section class="slide" id="notacoes" data-nome="Notações">
+    <header class="cab"><span class="cod">// 07 · notações</span><h2 class="tit enx">Chen × Pé de galinha</h2></header>
+    <div class="pn cx canto chen enx" style="--d:150"><h3>Chen (acadêmica)</h3>
+      <svg viewBox="0 0 620 200"><rect class="er-ent" x="10" y="70" width="160" height="70"/><text class="er-ts" x="90" y="105">ALUNO</text><path class="er-lin" d="M170 105 H230 M390 105 H450"/><polygon class="er-rel" points="310,55 390,105 310,155 230,105"/><text class="er-ts" x="310" y="105">realiza</text><rect class="er-ent" x="450" y="70" width="160" height="70"/><text class="er-ts" x="530" y="105" style="font-size:16px">EMPRÉSTIMO</text><text class="er-card" x="200" y="90">1</text><text class="er-card" x="420" y="90">N</text></svg></div>
+    <div class="pn cx canto pe enr" data-s="1"><h3>Pé de galinha (mercado)</h3>
+      <svg viewBox="0 0 620 200"><rect class="er-ent" x="10" y="70" width="180" height="70"/><text class="er-ts" x="100" y="105">ALUNO</text><rect class="er-ent" x="430" y="70" width="180" height="70"/><text class="er-ts" x="520" y="105" style="font-size:16px">EMPRÉSTIMO</text><path class="er-lin" d="M190 105 H430 M210 85 V125 M222 85 V125 M430 105 L400 85 M430 105 L400 125 M392 85 V125"/><text class="er-ts" x="310" y="85" style="font-size:16px;fill:var(--cinza)">realiza</text></svg></div>
+    <div class="leg">
+      <div class="card canto" data-s="2"><svg viewBox="0 0 200 60"><path class="er-lin" d="M10 30 H190 M140 10 V50 M155 10 V50"/></svg><p><b>Um e só um</b></p></div>
+      <div class="card canto" data-s="3"><svg viewBox="0 0 200 60"><path class="er-lin" d="M10 30 H190 M160 10 V50"/><circle cx="135" cy="30" r="11" fill="#fff" class="er-lin"/></svg><p><b>Zero ou um</b></p></div>
+      <div class="card canto" data-s="4"><svg viewBox="0 0 200 60"><path class="er-lin" d="M10 30 H190 M190 30 L160 10 M190 30 L160 50 M150 10 V50"/></svg><p><b>Um ou muitos</b></p></div>
+      <div class="card canto" data-s="5"><svg viewBox="0 0 200 60"><path class="er-lin" d="M10 30 H190 M190 30 L160 10 M190 30 L160 50"/><circle cx="140" cy="30" r="11" fill="#fff" class="er-lin"/></svg><p><b>Zero ou muitos</b></p></div>
+    </div>
+  </section>
+
+  <section class="slide quiz" id="q4" data-nome="Quiz 4">
+    <header class="cab"><span class="cod">// quiz 04</span><h2 class="tit enx">Leia o símbolo</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">Na notação pé de galinha, o “tridente” (três risquinhos) na ponta da linha significa…</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">Zero</button>
+      <button data-l="B">Exatamente um</button>
+      <button data-l="C" data-ok>Muitos</button>
+      <button data-l="D">Chave primária</button>
+    </div>
+    <p class="exp">O <b>pé de galinha</b> é o “muitos” (N). Um risco reto indica “um”, e o círculo indica “zero” (participação opcional).</p>
+    </div>
+  </section>
+
+  <section class="slide" id="cacador" data-nome="Caçador de entidades">
+    <header class="cab"><span class="cod">// 08 · da conversa ao DER</span><h2 class="tit enx">Caçador de entidades</h2></header>
+    <p class="req cx canto en" style="--d:150">A escola quer controlar os <span class="e">empréstimos</span> da biblioteca. Cada <span class="e">aluno</span> tem <span class="a">matrícula</span>, <span class="a">nome</span> e <span class="a">e-mail</span>. Cada <span class="e">livro</span> tem <span class="a">ISBN</span>, <span class="a">título</span> e <span class="a">ano</span>, e é <span class="r">escrito por</span> um ou mais <span class="e">autores</span>. Um aluno pode <span class="r">realizar</span> vários empréstimos, e cada empréstimo <span class="r">contém</span> um livro, com <span class="a">data de retirada</span> e <span class="a">data de devolução</span>.</p>
+    <div class="btns en" style="--d:300">
+      <button data-v="e">Substantivos → ENTIDADES</button>
+      <button data-v="a">Características → ATRIBUTOS</button>
+      <button data-v="r">Verbos → RELACIONAMENTOS</button>
+    </div>
+    <p class="dica en" style="--d:500">👆 Pergunte para a turma antes de clicar: o que é entidade aqui?</p>
+  </section>
+
+  <section class="slide" id="der" data-nome="DER da biblioteca">
+    <header class="cab"><span class="cod">// 09 · resultado</span><h2 class="tit enx">O DER da biblioteca</h2></header>
+    <svg viewBox="0 0 1408 540">
+      <g class="en" style="--d:100"><rect class="er-ent" x="20" y="60" width="220" height="90"/><text class="er-t" x="130" y="105">ALUNO</text></g>
+      <g data-s="1"><path class="er-lin" d="M240 105 H330 M490 105 H560"/><polygon class="er-rel" points="410,60 490,105 410,150 330,105"/><text class="er-ts" x="410" y="105">realiza</text>
+        <rect class="er-ent" x="560" y="60" width="260" height="90"/><text class="er-t" x="690" y="105">EMPRESTIMO</text><text class="er-card" x="275" y="90">1</text><text class="er-card" x="530" y="90">N</text></g>
+      <g data-s="2"><path class="er-lin" d="M820 105 H900 M1060 105 H1140"/><polygon class="er-rel" points="980,60 1060,105 980,150 900,105"/><text class="er-ts" x="980" y="105">contém</text>
+        <rect class="er-ent" x="1140" y="60" width="240" height="90"/><text class="er-t" x="1260" y="105">LIVRO</text><text class="er-card" x="860" y="90">N</text><text class="er-card" x="1110" y="90">1</text></g>
+      <g data-s="3"><path class="er-lin" d="M1260 150 V230 M1260 320 V400"/><polygon class="er-rel" points="1260,230 1350,275 1260,320 1170,275"/><text class="er-ts" x="1260" y="275" style="font-size:16px">escrito por</text>
+        <rect class="er-ent" x="1140" y="400" width="240" height="90"/><text class="er-t" x="1260" y="445">AUTOR</text><text class="er-card" x="1290" y="190">N</text><text class="er-card" x="1290" y="380">N</text></g>
+      <g data-s="4"><path class="er-lin" d="M1170 150 L980 230 M900 320 L790 400"/><polygon class="er-rel" points="940,230 1030,275 940,320 850,275"/><text class="er-ts" x="940" y="275">publica</text>
+        <rect class="er-ent" x="560" y="400" width="260" height="90"/><text class="er-t" x="690" y="445">EDITORA</text><text class="er-card" x="1110" y="200">N</text><text class="er-card" x="830" y="380">1</text></g>
+      <g data-s="5"><text class="er-cap" x="130" y="185">matrícula · nome · e-mail</text><text class="er-cap" x="690" y="185">retirada · devolução</text><text class="er-cap" x="1260" y="185" style="text-anchor:end" dx="-30">ISBN · título · ano</text><text class="er-cap" x="1260" y="525">nome · nacionalidade</text><text class="er-cap" x="690" y="525">nome · cidade</text></g>
+    </svg>
+  </section>
+
+  <section class="slide" id="ferram" data-nome="Ferramentas">
+    <header class="cab"><span class="cod">// 10 · ferramentas</span><h2 class="tit enx">Onde desenhar</h2></header>
+    <div class="grade3">
+      <div class="card canto pop" style="--d:100"><div class="icw" data-ic="caneta"></div><h3>brModelo</h3><p>Gratuito e brasileiro, feito para o ensino. Roda no navegador: conceitual → lógico.</p><code>brmodeloweb.com</code></div>
+      <div class="card canto pop" style="--d:250"><div class="icw" data-ic="quadro"></div><h3>draw.io</h3><p>No navegador, tem bibliotecas de ER (Chen e pé de galinha).</p><code>app.diagrams.net</code></div>
+      <div class="card canto pop" style="--d:400"><div class="icw" data-ic="codigo"></div><h3>dbdiagram.io</h3><p>Desenha o diagrama a partir de texto. Ótimo para o modelo lógico.</p><code>dbdiagram.io</code></div>
+    </div>
+    <p class="nota" data-s="1">💡 Na prática de hoje: papel e lápis primeiro, depois passe a limpo no <b>brModelo</b>.</p>
+  </section>
+
+  <section class="slide quiz" id="q5" data-nome="Quiz 5">
+    <header class="cab"><span class="cod">// quiz 05</span><h2 class="tit enx">Última rodada</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">No texto de requisitos, os <b>verbos</b> (“realiza”, “contém”) geralmente viram…</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">Entidades</button>
+      <button data-l="B">Atributos</button>
+      <button data-l="C" data-ok>Relacionamentos</button>
+      <button data-l="D">Tabelas do Firebird</button>
+    </div>
+    <p class="exp">Substantivos → entidades, características → atributos, <b>verbos → relacionamentos</b>. É uma regra prática, não uma lei: sempre confira o sentido.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="final" data-nome="Placar e desafio">
+    <div class="grande zoom"><span id="placar-final">0</span><small style="font-size:120px;color:var(--tinta)">/<span id="total-final">5</span></small></div>
+    <p class="msg en" style="--d:300" id="msg-final">Seu placar no quiz de hoje.</p>
+    <div class="desafio card canto enr" style="--d:400"><div class="icw" data-ic="foguete"></div><h3>Desafio</h3>
+      <ol><li>Desenhe no <b>brModelo</b> o DER de uma <b>academia</b>: aluno, plano, instrutor, treino.</li><li>Marque as cardinalidades e pelo menos 1 atributo chave por entidade.</li><li><b>Missão solo:</b> encontre um N:N no seu app favorito.</li></ol>
+    </div>
+  </section>
+
+  <section class="slide" id="fim" data-nome="Fim" data-sem-hud>
+    <h1 class="mega"><span class="en">Planta pronta!</span><br><span class="en destaque" style="--d:200" data-digita="próxima: tabelas e normalização" data-atraso="600"></span></h1>
+  </section>
+
+</div>
+<script src="../deck/deck.js?v=2"></script>
+<script>
+{
+  // ---- Quiz ----
+  const quizzes = [...document.querySelectorAll(".quiz")];
+  let pontos = 0;
+  document.getElementById("total").textContent = quizzes.length;
+  document.getElementById("total-final").textContent = quizzes.length;
+  function confete(btn) {
+    const r = btn.getBoundingClientRect(), s = btn.closest(".slide"), sr = s.getBoundingClientRect(), k = sr.width / 1600;
+    const cores = ["#D7141D", "#0A8A94", "#FFB020", "#0F8A4F", "#111"];
+    for (let i = 0; i < 40; i++) {
+      const c = document.createElement("i"); c.className = "confete";
+      c.style.left = ((r.left - sr.left) / k + r.width / k / 2) + "px"; c.style.top = ((r.top - sr.top) / k) + "px";
+      c.style.background = cores[i % cores.length]; c.style.borderRadius = i % 2 ? "50%" : "2px";
+      c.style.setProperty("--x", (Math.random() * 700 - 350) + "px"); c.style.setProperty("--y", (Math.random() * -400 + 150) + "px");
+      s.appendChild(c); setTimeout(() => c.remove(), 1500);
+    }
+  }
+  quizzes.forEach(q => q.querySelectorAll(".ops button").forEach(b => b.addEventListener("click", e => {
+    e.stopPropagation();
+    if (q.classList.contains("resp")) return;
+    q.classList.add("resp");
+    const ok = b.hasAttribute("data-ok");
+    b.classList.add(ok ? "certo" : "errado");
+    if (!ok) q.querySelector("[data-ok]").classList.add("certo");
+    else { pontos++; confete(b); }
+    document.getElementById("placar").textContent = pontos;
+  })));
+  Deck.on("final", { entra() {
+    const el = document.getElementById("placar-final"); let n = 0;
+    const t = setInterval(() => { el.textContent = n; if (n++ >= pontos) clearInterval(t); }, 180);
+    const m = pontos === quizzes.length ? "Gabaritou! 🔥 Arquiteto de dados confirmado." : pontos >= 3 ? "Mandou bem! Revise os pontos que errou." : "Bora revisar: volte nos slides e tente de novo.";
+    document.getElementById("msg-final").textContent = m;
+  }});
+
+  // ---- Cardinalidade interativa ----
+  const svg = document.getElementById("cardsvg"), exp = document.getElementById("cardexp");
+  const L = [80, 200, 320], R = [80, 200, 320];
+  const modos = {
+    "11": { lig: [[0,0],[1,1],[2,2]], a: "PESSOA", b: "CPF", t: "1 : 1 — um para um", p: "Cada pessoa tem <b>um</b> CPF, e cada CPF pertence a <b>uma</b> pessoa.", ex: "PESSOA ─ possui ─ CPF" },
+    "1n": { lig: [[0,0],[0,1],[0,2],[2,2]], a: "ALUNO", b: "EMPRÉSTIMO", t: "1 : N — um para muitos", p: "Um aluno faz <b>vários</b> empréstimos, mas cada empréstimo é de <b>um</b> aluno só.", ex: "ALUNO 1 ─ realiza ─ N EMPRÉSTIMO" },
+    "nn": { lig: [[0,0],[0,1],[1,1],[1,2],[2,0],[2,2]], a: "LIVRO", b: "AUTOR", t: "N : N — muitos para muitos", p: "Um livro tem <b>vários</b> autores, e um autor escreve <b>vários</b> livros.", ex: "LIVRO N ─ escrito por ─ N AUTOR" }
+  };
+  function desenha(m) {
+    const d = modos[m];
+    let h = `<text class="rot" x="120" y="30">${d.a}</text><text class="rot" x="580" y="30">${d.b}</text>`;
+    d.lig.forEach(([i, j], n) => { h += `<line class="lk" x1="140" y1="${L[i]}" x2="560" y2="${R[j]}" style="animation-delay:${n * 120}ms"/>`; });
+    L.forEach(y => h += `<circle class="pt" cx="120" cy="${y}" r="20"/>`);
+    R.forEach(y => h += `<circle class="pt2" cx="580" cy="${y}" r="20"/>`);
+    svg.innerHTML = h;
+    exp.innerHTML = `<h3>${d.t}</h3><p>${d.p}</p><div class="ex">${d.ex}</div>`;
+  }
+  document.querySelectorAll("#card .btns button").forEach(b => b.addEventListener("click", e => {
+    e.stopPropagation();
+    document.querySelectorAll("#card .btns button").forEach(x => x.classList.toggle("on", x === b));
+    desenha(b.dataset.v);
+  }));
+
+  // ---- Caçador de entidades ----
+  const req = document.querySelector("#cacador .req");
+  document.querySelectorAll("#cacador .btns button").forEach(b => b.addEventListener("click", e => {
+    e.stopPropagation();
+    b.classList.toggle("on");
+    req.classList.toggle("v" + b.dataset.v, b.classList.contains("on"));
+  }));
+}
+</script>
+</body>
+</html>
