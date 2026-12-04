@@ -1,0 +1,434 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 01 — O que é um SGBD + Firebird</title>
+<link rel="stylesheet" href="../deck/deck.css?v=2">
+<style>
+  :root { --acento:#D7141D; --acento2:#0A8A94; --frio:#0A8A94; }
+  .slide > .card, .slide > .cx { position:absolute; }
+  .img-full { left:0; top:0; width:1600px; height:900px; object-fit:cover; }
+  .veu { left:0; top:0; width:1600px; height:900px; background:linear-gradient(90deg, rgba(240,240,236,.98) 0%, rgba(240,240,236,.94) 48%, rgba(240,240,236,.55) 66%, rgba(240,240,236,0) 85%); }
+
+  /* capa */
+  #capa .olho { left:96px; top:250px; font:700 22px/1 var(--mono); letter-spacing:.3em; color:var(--acento); }
+  #capa h1 { left:88px; top:300px; font-size:150px; }
+  #capa h1 span { display:block; }
+  #capa .sub { left:96px; top:640px; width:640px; font:500 30px/1.35 var(--txt); color:var(--tinta2); }
+  #capa .term { left:96px; top:780px; font:500 22px/1 var(--mono); color:var(--tinta2); }
+
+  /* gancho */
+  #gancho h1 { left:96px; top:180px; width:1400px; font-size:120px; }
+  #gancho .apps { left:96px; top:560px; width:1408px; display:flex; gap:22px; }
+  #gancho .apps .chip { font-size:26px; padding:14px 24px; background:#fff; }
+  #gancho .resp { left:96px; top:700px; font:500 34px/1.3 var(--txt); color:var(--tinta2); width:1300px; }
+
+  #mundo .texto { left:96px; top:400px; width:620px; font-size:34px; line-height:1.4; }
+
+  #caos .lista { left:96px; top:300px; width:700px; }
+  #caos .lista li { font-size:30px; }
+
+  /* definição: fluxo */
+  #definicao .passo { top:310px; width:400px; min-height:340px; padding:36px; }
+  #definicao .passo h3 { font:400 46px/1 var(--tit); margin:18px 0 14px; }
+  #definicao .passo p { font-size:24px; line-height:1.4; color:var(--tinta2); }
+  #definicao .p1 { left:96px; } #definicao .p2 { left:600px; } #definicao .p3 { left:1104px; border:3px solid var(--acento); }
+  #definicao .seta { top:470px; font:700 60px/1 var(--mono); color:var(--acento); }
+  #definicao .s1 { left:516px; } #definicao .s2 { left:1020px; }
+  #definicao .rodape { left:96px; top:700px; width:1408px; font:500 28px/1.4 var(--txt); }
+
+  /* comparação */
+  #tipos .col { top:290px; width:680px; height:520px; padding:40px; }
+  #tipos .col h3 { font:400 56px/1 var(--tit); margin:0 0 20px; }
+  #tipos .col ul { margin:0; padding-left:28px; font-size:26px; line-height:1.6; }
+  #tipos .rel { left:96px; } #tipos .nrel { left:824px; }
+  #tipos .rel h3 { color:var(--acento); } #tipos .nrel h3 { color:var(--acento2); }
+  #tipos .ex { font:500 20px/1.4 var(--mono); color:var(--cinza); margin-top:22px; }
+
+  #nosql .grade4 { left:96px; top:520px; width:1408px; }
+  #nosql .card h3 { font-size:30px; } #nosql .card p { font-size:20px; }
+  #nosql .faixa { left:96px; top:290px; width:1408px; height:200px; object-fit:cover; border-radius:6px; }
+
+  /* ACID */
+  #acid .grade4 { left:96px; top:300px; width:1408px; }
+  #acid .card b { display:block; font:400 120px/1 var(--tit); color:var(--acento); }
+  #acid .card h3 { font-size:30px; } #acid .card p { font-size:21px; }
+  #acid .extra { left:96px; top:730px; width:1408px; font:500 24px/1.4 var(--txt); color:var(--tinta2); }
+
+  #pix h1 { left:96px; top:200px; width:1408px; font-size:110px; }
+  #pix .cena { left:96px; top:560px; width:1408px; display:flex; align-items:center; gap:30px; font:600 30px/1.3 var(--txt); }
+  #pix .cena .cx { padding:22px 30px; background:#fff; }
+  #pix .cena .falha { color:var(--acento); }
+
+  /* tabela interativa */
+  #estrutura .tab { left:96px; top:300px; width:900px; border-collapse:collapse; font:500 24px/1 var(--mono); background:#fff; }
+  #estrutura .tab th, #estrutura .tab td { border:2px solid var(--linha); padding:18px 20px; text-align:left; transition:background .35s var(--ease), color .35s; }
+  #estrutura .tab th { background:var(--tinta); color:#fff; }
+  #estrutura .tab caption { caption-side:top; text-align:left; font:700 22px/1 var(--mono); color:var(--cinza); padding-bottom:12px; }
+  #estrutura .tab.hl-tabela { outline:6px solid var(--acento); outline-offset:6px; }
+  #estrutura .tab tr.hl td { background:#FCE3E4; color:var(--acento); }
+  #estrutura .tab .hlc { background:#D7F0F2 !important; color:var(--acento2) !important; }
+  #estrutura .btns { left:1060px; top:300px; width:444px; display:flex; flex-direction:column; gap:18px; }
+  #estrutura .btns button { font:400 40px/1 var(--tit); padding:22px; border:3px solid var(--tinta); background:#fff; cursor:pointer; text-align:left; letter-spacing:.02em; }
+  #estrutura .btns button.on { background:var(--tinta); color:#fff; }
+  #estrutura .def { left:1060px; top:640px; width:444px; font:500 24px/1.4 var(--txt); min-height:120px; }
+
+  /* tipos firebird */
+  #tiposfb .grade4 { left:96px; top:290px; width:1408px; }
+  #tiposfb .card { padding:26px; }
+  #tiposfb .card h3 { font-size:28px; margin:8px 0; }
+  #tiposfb .card code { display:block; font:500 19px/1.55 var(--mono); color:var(--tinta2); }
+  #tiposfb .nota { left:96px; top:765px; width:1408px; font:500 22px/1.4 var(--txt); color:var(--tinta2); }
+
+  /* história */
+  #historia .linha { left:96px; top:489px; width:1408px; height:4px; background:var(--tinta); }
+  #historia .marco { top:330px; width:310px; }
+  #historia .marco > b { display:block; font:400 64px/1 var(--tit); color:var(--acento); }
+  #historia .marco p { font-size:24px; line-height:1.4; margin-top:120px; }
+  #historia .marco::after { content:""; position:absolute; left:0; top:150px; width:22px; height:22px; border-radius:50%; background:var(--acento); }
+  #historia .m1{left:96px} #historia .m2{left:446px} #historia .m3{left:796px} #historia .m4{left:1146px}
+
+  /* instalação */
+  #instala .lista { left:96px; top:290px; width:760px; }
+  #instala .lista li { font-size:26px; }
+  #instala .foto { left:920px; top:290px; width:584px; height:520px; }
+
+  #codigo .code { left:96px; top:290px; width:900px; font-size:22px; }
+  #codigo .dica, #codigo .dica2 { width:454px; padding:24px 28px; gap:10px; }
+  #codigo .dica .icw, #codigo .dica2 .icw { width:48px; height:48px; }
+  #codigo .dica h3, #codigo .dica2 h3 { font-size:34px; }
+  #codigo .dica { left:1050px; top:290px; }
+  #codigo .dica2 { left:1050px; top:540px; }
+
+  /* QUIZ */
+  .quiz .qbox { left:96px; top:290px; width:1408px; display:flex; flex-direction:column; gap:24px; }
+  .quiz .qbox > * { position:static; }
+  .quiz .perg { margin:0; font:600 40px/1.25 var(--txt); }
+  .quiz .ops { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  .quiz .ops button { font:500 27px/1.3 var(--txt); text-align:left; padding:20px 30px 20px 84px; background:#fff; border:3px solid var(--linha); border-radius:8px; cursor:pointer; position:relative; transition:transform .25s var(--ease), border-color .25s, background .25s; }
+  .quiz .ops button::before { content:attr(data-l); position:absolute; left:24px; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:50%; background:var(--tinta); color:#fff; font:700 22px/40px var(--mono); text-align:center; }
+  .quiz .ops button:hover { transform:translateY(-4px); border-color:var(--tinta); }
+  .quiz .ops button.certo { background:#E2F5EC; border-color:#0F8A4F; animation:pulo .5s var(--ease); }
+  .quiz .ops button.certo::before { background:#0F8A4F; content:"✓"; }
+  .quiz .ops button.errado { background:#FCE3E4; border-color:var(--acento); animation:treme .4s; }
+  .quiz .ops button.errado::before { background:var(--acento); content:"✗"; }
+  .quiz.resp .ops button:not(.certo):not(.errado) { opacity:.45; }
+  .quiz .exp { margin:0; font:500 24px/1.4 var(--txt); padding:22px 30px; background:#fff; border-left:8px solid #0F8A4F; opacity:0; transform:translateY(20px); transition:.5s var(--ease); }
+  .quiz.resp .exp { opacity:1; transform:none; }
+  .quiz .selo { left:1380px; top:150px; font:400 34px/1 var(--tit); padding:10px 20px; border:3px solid var(--acento); color:var(--acento); transform:rotate(6deg); }
+  @keyframes pulo { 40% { transform:scale(1.05); } }
+  @keyframes treme { 20%,60% { transform:translateX(-10px); } 40%,80% { transform:translateX(10px); } }
+  #placar-box { position:fixed; right:22px; top:18px; z-index:50; font:700 18px/1 var(--mono); background:var(--tinta); color:#fff; padding:10px 16px; border-radius:30px; }
+  #placar-box b { color:#FFB020; }
+  .confete { position:absolute; width:14px; height:14px; z-index:30; pointer-events:none; animation:cai 1.4s ease-out forwards; }
+  @keyframes cai { to { transform:translate(var(--x), var(--y)) rotate(720deg); opacity:0; } }
+
+  /* final */
+  #final .grande { left:96px; top:260px; font:400 260px/1 var(--tit); color:var(--acento); }
+  #final .msg { left:96px; top:560px; width:900px; font:500 34px/1.4 var(--txt); }
+  #final .desafio { left:1000px; top:260px; width:504px; padding:36px; }
+  #final .desafio h3 { font:400 44px/1 var(--tit); margin:12px 0; }
+  #final .desafio p, #final .desafio li { font-size:22px; line-height:1.45; }
+  #fim h1 { left:96px; top:220px; }
+</style>
+</head>
+<body data-titulo="Banco de Dados · Aula 01" data-tema="papel">
+<div id="placar-box">QUIZ <b id="placar">0</b>/<span id="total">0</span></div>
+<div id="stage">
+
+  <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
+    <img class="img-full zoom" src="img/capa.jpg" alt="">
+    <div class="veu"></div>
+    <div class="olho en" style="--d:100">// AULA 01 · BANCO DE DADOS</div>
+    <h1 class="mega"><span class="en" style="--d:200" data-scr>O QUE É UM</span><span class="en destaque" style="--d:380">SGBD?</span></h1>
+    <p class="sub en" style="--d:600">Dos dados soltos ao <b>Firebird</b> rodando na sua máquina.</p>
+    <div class="term en term-cursor" style="--d:800">&gt; SQL&gt; CONNECT 'aula01.fdb';</div>
+  </section>
+
+  <section class="slide" id="gancho" data-nome="Pergunta">
+    <h1 class="mega"><span class="en">Quantos bancos de dados</span><span class="en destaque" style="--d:200">você usou hoje?</span></h1>
+    <div class="apps">
+      <span class="chip pop" data-s="1">📱 WhatsApp</span><span class="chip pop" data-s="1" style="--d:100">💳 PIX</span><span class="chip pop" data-s="1" style="--d:200">🎵 Spotify</span><span class="chip pop" data-s="1" style="--d:300">🛒 iFood</span><span class="chip pop" data-s="1" style="--d:400">🎮 Steam</span><span class="chip pop" data-s="1" style="--d:500">🏫 Diário escolar</span>
+    </div>
+    <p class="resp" data-s="2">Cada mensagem, música e compra é um <b>registro</b> guardado em algum banco. Você usou <b>dezenas</b> antes do café.</p>
+  </section>
+
+  <section class="slide liso" id="mundo" data-nome="No mundo real">
+    <img class="img-full zoom" src="img/mundo-real.jpg" alt="">
+    <div class="veu"></div>
+    <header class="cab"><span class="cod">// 01 · contexto</span><h2 class="tit enx">Tudo vive<br>em um banco</h2></header>
+    <p class="texto en" style="--d:300">Banco, hospital, loja, escola: todos precisam <b>guardar</b>, <b>encontrar</b> e <b>proteger</b> informação — milhões de vezes por segundo, sem errar.</p>
+  </section>
+
+  <section class="slide liso" id="caos" data-nome="O problema">
+    <img class="img-full zoom" src="img/caos-planilhas.jpg" alt="">
+    <div class="veu"></div>
+    <header class="cab"><span class="cod">// 02 · problema</span><h2 class="tit enx">Por que não só planilha?</h2></header>
+    <ul class="lista">
+      <li data-s="1">Dados <b>duplicados</b> e inconsistentes</li>
+      <li data-s="2">Duas pessoas editando = <b>conflito</b></li>
+      <li data-s="3">Sem controle de <b>quem</b> acessa</li>
+      <li data-s="4">Arquivo corrompeu? <b>Perdeu tudo</b></li>
+    </ul>
+  </section>
+
+  <section class="slide" id="definicao" data-nome="Definição">
+    <header class="cab"><span class="cod">// 03 · conceito</span><h2 class="tit enx">Dado → Banco → SGBD</h2></header>
+    <div class="passo card canto p1 en" style="--d:150"><div class="icw" data-ic="caneta"></div><h3>DADO</h3><p>Fato bruto: <code>"Ana"</code>, <code>17</code>, <code>2026-03-01</code>.</p></div>
+    <div class="seta s1 en" style="--d:300">→</div>
+    <div class="passo card canto p2" data-s="1"><div class="icw" data-ic="pasta"></div><h3>BANCO DE DADOS</h3><p>Coleção <b>organizada</b> de dados relacionados.</p></div>
+    <div class="seta s2" data-s="2">→</div>
+    <div class="passo card canto p3" data-s="2"><div class="icw" data-ic="banco"></div><h3>SGBD</h3><p><b>Software</b> que cria, consulta, protege e mantém o banco.</p></div>
+    <p class="rodape" data-s="3">SGBD = <b>S</b>istema <b>G</b>erenciador de <b>B</b>anco de <b>D</b>ados. Ex.: <b>Firebird</b>, PostgreSQL, MySQL, Oracle, SQL Server.</p>
+  </section>
+
+  <section class="slide quiz" id="q1" data-nome="Quiz 1">
+    <header class="cab"><span class="cod">// quiz 01</span><h2 class="tit enx">Valendo ponto!</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox"><p class="perg en" style="--d:150">O Firebird é…</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">Um banco de dados</button>
+      <button data-l="B" data-ok>Um SGBD</button>
+      <button data-l="C">Uma linguagem de programação</button>
+      <button data-l="D">Uma planilha avançada</button>
+    </div>
+    <p class="exp">O Firebird é o <b>software</b> (SGBD) que gerencia bancos. O banco em si é o arquivo <code>.fdb</code> que ele administra.</p></div>
+  </section>
+
+  <section class="slide" id="tipos" data-nome="Relacional × Não relacional">
+    <header class="cab"><span class="cod">// 04 · tipos</span><h2 class="tit enx">Dois grandes mundos</h2></header>
+    <div class="col cx canto rel enx" style="--d:150">
+      <h3>Relacional (SQL)</h3>
+      <ul><li>Dados em <b>tabelas</b> (linhas × colunas)</li><li>Esquema fixo e definido</li><li>Relacionamentos por chaves</li><li>Consultas em <b>SQL</b>, transações ACID</li></ul>
+      <div class="ex">Firebird · PostgreSQL · MySQL · Oracle</div>
+    </div>
+    <div class="col cx canto nrel enr" data-s="1">
+      <h3>Não relacional (NoSQL)</h3>
+      <ul><li>Documentos, chave-valor, colunas, grafos</li><li>Esquema <b>flexível</b></li><li>Escala horizontal fácil</li><li>Ótimo para grande volume e variedade</li></ul>
+      <div class="ex">MongoDB · Redis · Cassandra · Neo4j</div>
+    </div>
+  </section>
+
+  <section class="slide" id="nosql" data-nome="Famílias NoSQL">
+    <header class="cab"><span class="cod">// 05 · NoSQL</span><h2 class="tit enx">As 4 famílias NoSQL</h2></header>
+    <img class="faixa zoom" src="img/nosql.jpg" alt="">
+    <div class="grade4">
+      <div class="card canto" data-s="1"><h3>Documento</h3><p>JSON flexível. <b>MongoDB</b> — catálogos, perfis.</p></div>
+      <div class="card canto" data-s="2"><h3>Chave-valor</h3><p>Ultra-rápido. <b>Redis</b> — cache, sessões.</p></div>
+      <div class="card canto" data-s="3"><h3>Colunar</h3><p>Volumes gigantes. <b>Cassandra</b> — logs, IoT.</p></div>
+      <div class="card canto" data-s="4"><h3>Grafo</h3><p>Conexões. <b>Neo4j</b> — redes sociais, fraude.</p></div>
+    </div>
+  </section>
+
+  <section class="slide quiz" id="q2" data-nome="Quiz 2">
+    <header class="cab"><span class="cod">// quiz 02</span><h2 class="tit enx">Qual tipo usar?</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox"><p class="perg en" style="--d:150">Uma rede social quer sugerir “amigos de amigos”. Qual tipo de banco combina melhor?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">Chave-valor</button>
+      <button data-l="B">Colunar</button>
+      <button data-l="C" data-ok>Grafo</button>
+      <button data-l="D">Planilha Excel</button>
+    </div>
+    <p class="exp">Bancos de <b>grafo</b> guardam nós (pessoas) e arestas (amizades): percorrer conexões é exatamente o forte deles.</p></div>
+  </section>
+
+  <section class="slide" id="acid" data-nome="Características">
+    <header class="cab"><span class="cod">// 06 · características</span><h2 class="tit enx">O superpoder: ACID</h2></header>
+    <div class="grade4">
+      <div class="card canto pop" style="--d:100"><b>A</b><h3>Atomicidade</h3><p>Tudo ou nada: a transação não fica pela metade.</p></div>
+      <div class="card canto" data-s="1"><b>C</b><h3>Consistência</h3><p>Só entram dados que respeitam as regras.</p></div>
+      <div class="card canto" data-s="2"><b>I</b><h3>Isolamento</h3><p>Usuários simultâneos não se atrapalham.</p></div>
+      <div class="card canto" data-s="3"><b>D</b><h3>Durabilidade</h3><p>Confirmou (COMMIT)? Fica gravado, mesmo se a luz cair.</p></div>
+    </div>
+    <p class="extra" data-s="4">E mais: <b>segurança</b> (usuários e permissões) · <b>integridade</b> (chaves e regras) · <b>independência dos dados</b> · <b>backup</b> e recuperação · <b>concorrência</b>.</p>
+  </section>
+
+  <section class="slide" id="pix" data-nome="E se…?">
+    <h1 class="mega"><span class="en">E se a luz cair</span><span class="en destaque" style="--d:200">no meio do PIX?</span></h1>
+    <div class="cena">
+      <div class="cx canto" data-s="1">1. Tira R$100 da Ana</div>
+      <div class="falha" data-s="2">⚡ queda!</div>
+      <div class="cx canto" data-s="3">2. <s>Credita no Beto</s></div>
+      <div data-s="4">→ <b>ROLLBACK</b>: o SGBD desfaz o passo 1. Ninguém perde dinheiro.</div>
+    </div>
+  </section>
+
+  <section class="slide quiz" id="q3" data-nome="Quiz 3">
+    <header class="cab"><span class="cod">// quiz 03</span><h2 class="tit enx">Qual letra do ACID?</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox"><p class="perg en" style="--d:150">Duas pessoas compram o último ingresso no mesmo segundo, e só uma consegue. Isso é garantido por…</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">Atomicidade</button>
+      <button data-l="B" data-ok>Isolamento</button>
+      <button data-l="C">Durabilidade</button>
+      <button data-l="D">Backup</button>
+    </div>
+    <p class="exp"><b>Isolamento</b> controla transações concorrentes. O Firebird faz isso com <b>MVCC</b>: cada transação enxerga sua própria “versão” dos dados.</p></div>
+  </section>
+
+  <section class="slide" id="estrutura" data-nome="Tabela, registro, campo">
+    <header class="cab"><span class="cod">// 07 · estrutura</span><h2 class="tit enx">Anatomia de uma tabela</h2></header>
+    <table class="tab en" style="--d:150">
+      <caption>TABELA: ALUNO</caption>
+      <tr><th data-c="0">ID</th><th data-c="1">NOME</th><th data-c="2">NASCIMENTO</th><th data-c="3">ATIVO</th></tr>
+      <tr><td>1</td><td>Ana Souza</td><td>2008-04-12</td><td>TRUE</td></tr>
+      <tr class="alvo"><td>2</td><td>Beto Lima</td><td>2007-11-30</td><td>TRUE</td></tr>
+      <tr><td>3</td><td>Carla Dias</td><td>2008-01-05</td><td>FALSE</td></tr>
+    </table>
+    <div class="btns en" style="--d:300">
+      <button data-v="tabela">TABELA</button>
+      <button data-v="registro">REGISTRO (linha)</button>
+      <button data-v="campo">CAMPO (coluna)</button>
+    </div>
+    <p class="def">👆 Clique para ver cada parte.</p>
+  </section>
+
+  <section class="slide" id="tiposfb" data-nome="Tipos de dados">
+    <header class="cab"><span class="cod">// 08 · tipos no Firebird</span><h2 class="tit enx">Cada campo tem um tipo</h2></header>
+    <div class="grade4">
+      <div class="card canto pop" style="--d:100"><div class="icw" data-ic="alvo"></div><h3>Inteiros</h3><code>SMALLINT</code><code>INTEGER</code><code>BIGINT</code><code>INT128</code></div>
+      <div class="card canto pop" style="--d:220"><div class="icw" data-ic="dinheiro"></div><h3>Decimais</h3><code>NUMERIC(p,s)</code><code>DECIMAL(p,s)</code><code>FLOAT / DOUBLE</code><code>DECFLOAT</code></div>
+      <div class="card canto pop" style="--d:340"><div class="icw" data-ic="caneta"></div><h3>Texto</h3><code>CHAR(n)</code><code>VARCHAR(n)</code><code>BLOB SUB_TYPE TEXT</code><code>BLOB (binário)</code></div>
+      <div class="card canto pop" style="--d:460"><div class="icw" data-ic="relogio"></div><h3>Data / lógico</h3><code>DATE · TIME</code><code>TIMESTAMP</code><code>… WITH TIME ZONE</code><code>BOOLEAN</code></div>
+    </div>
+    <p class="nota" data-s="1">💡 Dinheiro? <b>NUMERIC(10,2)</b>, nunca FLOAT. CPF? <b>CHAR(11)</b> — não se faz conta com CPF e o zero à esquerda importa.</p>
+  </section>
+
+  <section class="slide quiz" id="q4" data-nome="Quiz 4">
+    <header class="cab"><span class="cod">// quiz 04</span><h2 class="tit enx">Escolha o tipo</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox"><p class="perg en" style="--d:150">Qual o melhor tipo para o campo <code>PRECO</code> de um produto?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">FLOAT</button>
+      <button data-l="B">VARCHAR(10)</button>
+      <button data-l="C" data-ok>NUMERIC(10,2)</button>
+      <button data-l="D">INTEGER</button>
+    </div>
+    <p class="exp"><b>NUMERIC(10,2)</b> guarda valores exatos com 2 casas decimais. FLOAT é aproximado (0,1 + 0,2 ≠ 0,3!) e VARCHAR não permite contas.</p></div>
+  </section>
+
+  <section class="slide" id="historia" data-nome="Firebird">
+    <header class="cab"><span class="cod">// 09 · nosso SGBD</span><h2 class="tit enx">A fênix dos bancos</h2></header>
+    <div class="linha cortina" style="--d:100"></div>
+    <div class="marco m1" data-s="1"><b>Anos 80</b><p>Jim Starkey cria o <b>InterBase</b>, pioneiro do MVCC.</p></div>
+    <div class="marco m2" data-s="2"><b>2000</b><p>Borland abre o código → nasce o <b>Firebird</b>, livre e gratuito.</p></div>
+    <div class="marco m3" data-s="3"><b>2016</b><p>Firebird 3: arquitetura unificada, novo modelo de segurança.</p></div>
+    <div class="marco m4" data-s="4"><b>2024</b><p>Firebird 5: consultas paralelas, mais desempenho. Usado em ERPs pelo Brasil.</p></div>
+  </section>
+
+  <section class="slide" id="instala" data-nome="Instalação">
+    <header class="cab"><span class="cod">// 10 · mão na massa</span><h2 class="tit enx">Instalando o Firebird 5</h2></header>
+    <ul class="lista">
+      <li data-s="1">Baixe em <b>firebirdsql.org</b> (Windows x64)</li>
+      <li data-s="2">Modo <b>SuperServer</b> + rodar como serviço</li>
+      <li data-s="3">Defina a senha do usuário <b>SYSDBA</b></li>
+      <li data-s="4">Servidor escuta na porta <b>3050</b></li>
+      <li data-s="5">Config.: <code>firebird.conf</code> e <code>databases.conf</code></li>
+      <li data-s="6">Cliente: <b>isql</b>, FlameRobin ou DBeaver</li>
+    </ul>
+    <figure class="foto zoom" style="--d:300; margin:0"><img src="img/servidor.jpg" alt=""><span class="tag">porta 3050</span></figure>
+  </section>
+
+  <section class="slide" id="codigo" data-nome="Primeiro banco">
+    <header class="cab"><span class="cod">// 11 · isql</span><h2 class="tit enx">Seu primeiro banco</h2></header>
+<pre class="code en" style="--d:200"><span class="c">-- abra o isql (pasta do Firebird)</span>
+<span class="k">CREATE DATABASE</span> <span class="s">'C:\aulas\escola.fdb'</span>
+  <span class="k">USER</span> <span class="s">'SYSDBA'</span> <span class="k">PASSWORD</span> <span class="s">'SuaSenha'</span>
+  <span class="k">DEFAULT CHARACTER SET</span> UTF8;
+
+<span class="k">CREATE TABLE</span> ALUNO (
+  ID         <span class="f">INTEGER</span> <span class="k">NOT NULL PRIMARY KEY</span>,
+  NOME       <span class="f">VARCHAR</span>(<span class="n">80</span>) <span class="k">NOT NULL</span>,
+  NASCIMENTO <span class="f">DATE</span>,
+  ATIVO      <span class="f">BOOLEAN</span> <span class="k">DEFAULT</span> <span class="k">TRUE</span>
+);
+<span class="k">SHOW TABLES</span>;</pre>
+    <div class="dica card canto" data-s="1"><div class="icw" data-ic="lampada"></div><h3>.fdb</h3><p>No Firebird o banco inteiro é <b>um único arquivo</b>. Fácil de copiar e de fazer backup.</p></div>
+    <div class="dica2 card canto" data-s="2"><div class="icw" data-ic="olho"></div><h3>Atenção</h3><p>Use a senha do <b>SYSDBA</b> definida na instalação — e uma conta própria nas aplicações.</p></div>
+  </section>
+
+  <section class="slide quiz" id="q5" data-nome="Quiz 5">
+    <header class="cab"><span class="cod">// quiz 05</span><h2 class="tit enx">Última rodada</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox"><p class="perg en" style="--d:150">Em qual porta o servidor Firebird escuta por padrão?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">3306</button>
+      <button data-l="B">5432</button>
+      <button data-l="C">1433</button>
+      <button data-l="D" data-ok>3050</button>
+    </div>
+    <p class="exp"><b>3050</b> é a porta do Firebird. 3306 é o MySQL, 5432 o PostgreSQL e 1433 o SQL Server.</p></div>
+  </section>
+
+  <section class="slide" id="final" data-nome="Placar e desafio">
+    <div class="grande zoom"><span id="placar-final">0</span><small style="font-size:120px;color:var(--tinta)">/<span id="total-final">5</span></small></div>
+    <p class="msg en" style="--d:300" id="msg-final">Seu placar no quiz de hoje.</p>
+    <div class="desafio card canto enr" style="--d:400"><div class="icw" data-ic="foguete"></div><h3>Desafio</h3>
+      <ol><li>Instale o Firebird 5 e crie <code>biblioteca.fdb</code>.</li><li>Crie a tabela <b>LIVRO</b> com 5 campos e tipos corretos.</li><li><b>Missão solo:</b> pesquise 3 sistemas que usam Firebird.</li></ol>
+    </div>
+  </section>
+
+  <section class="slide" id="fim" data-nome="Fim" data-sem-hud>
+    <h1 class="mega"><span class="en">Banco criado!</span><br><span class="en destaque" style="--d:200" data-digita="próxima: modelagem MER/DER" data-atraso="600"></span></h1>
+  </section>
+
+</div>
+<script src="../deck/deck.js?v=2"></script>
+<script>
+  // ---- Quiz ----
+  const quizzes = [...document.querySelectorAll(".quiz")];
+  let pontos = 0;
+  document.getElementById("total").textContent = quizzes.length;
+  document.getElementById("total-final").textContent = quizzes.length;
+  function confete(btn) {
+    const st = document.getElementById("stage").querySelector(".slide.ativo, .slide.on") || btn.closest(".slide");
+    const r = btn.getBoundingClientRect(), s = btn.closest(".slide"), sr = s.getBoundingClientRect(), k = sr.width / 1600;
+    const cores = ["#D7141D", "#0A8A94", "#FFB020", "#0F8A4F", "#111"];
+    for (let i = 0; i < 40; i++) {
+      const c = document.createElement("i"); c.className = "confete";
+      c.style.left = ((r.left - sr.left) / k + r.width / k / 2) + "px"; c.style.top = ((r.top - sr.top) / k) + "px";
+      c.style.background = cores[i % cores.length]; c.style.borderRadius = i % 2 ? "50%" : "2px";
+      c.style.setProperty("--x", (Math.random() * 700 - 350) + "px"); c.style.setProperty("--y", (Math.random() * -400 + 150) + "px");
+      s.appendChild(c); setTimeout(() => c.remove(), 1500);
+    }
+  }
+  quizzes.forEach(q => q.querySelectorAll(".ops button").forEach(b => b.addEventListener("click", e => {
+    e.stopPropagation();
+    if (q.classList.contains("resp")) return;
+    q.classList.add("resp");
+    const ok = b.hasAttribute("data-ok");
+    b.classList.add(ok ? "certo" : "errado");
+    if (!ok) q.querySelector("[data-ok]").classList.add("certo");
+    else { pontos++; confete(b); }
+    document.getElementById("placar").textContent = pontos;
+  })));
+  Deck.on("final", { entra() {
+    const el = document.getElementById("placar-final"); let n = 0;
+    const t = setInterval(() => { el.textContent = n; if (n++ >= pontos) clearInterval(t); }, 180);
+    const m = pontos === quizzes.length ? "Gabaritou! 🔥 Você é o SGBD da turma." : pontos >= 3 ? "Mandou bem! Revise os pontos que errou." : "Bora revisar: volte nos slides e tente de novo.";
+    document.getElementById("msg-final").textContent = m;
+  }});
+
+  // ---- Tabela interativa ----
+  const tab = document.querySelector("#estrutura .tab"), def = document.querySelector("#estrutura .def");
+  const defs = {
+    tabela: "<b>Tabela</b>: o conjunto todo. Guarda dados de <b>um assunto</b> (ex.: alunos).",
+    registro: "<b>Registro</b> (linha/tupla): <b>um</b> aluno completo — o Beto.",
+    campo: "<b>Campo</b> (coluna/atributo): <b>uma característica</b> de todos — o NOME. Cada campo tem um <b>tipo</b>."
+  };
+  document.querySelectorAll("#estrutura .btns button").forEach(b => b.addEventListener("click", e => {
+    e.stopPropagation();
+    document.querySelectorAll("#estrutura .btns button").forEach(x => x.classList.toggle("on", x === b));
+    tab.classList.remove("hl-tabela"); tab.querySelectorAll(".hl").forEach(x => x.classList.remove("hl")); tab.querySelectorAll(".hlc").forEach(x => x.classList.remove("hlc"));
+    const v = b.dataset.v;
+    if (v === "tabela") tab.classList.add("hl-tabela");
+    if (v === "registro") tab.querySelector("tr.alvo").classList.add("hl");
+    if (v === "campo") tab.querySelectorAll("tr").forEach(tr => tr.children[1].classList.add("hlc"));
+    def.innerHTML = defs[v];
+  }));
+</script>
+</body>
+</html>
