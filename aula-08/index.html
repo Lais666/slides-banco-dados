@@ -550,7 +550,7 @@ COMMIT;  -- ou ROLLBACK se algo falhar</pre></div>
     const ok = b.dataset.c === "OK", t = $("#ckTerm");
     $("#ckAno").textContent = ok ? "2024" : "1990";
     t.className = "term" + (ok ? " ok" : "");
-    t.innerHTML = ok ? "1 row inserted · ANO 2024 satisfaz ANO &gt;= 2020 ✔" : "Operation violates CHECK constraint on view or table VW_LIVROS_NOVOS ✘";
+    t.innerHTML = ok ? "1 row inserted · ANO 2024 satisfaz ANO &gt;= 2020 ✔" : "Operation violates CHECK constraint … on view or table VW_LIVROS_NOVOS ✘";
   }); });
 
   // ---- TCL ----
