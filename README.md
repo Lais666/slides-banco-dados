@@ -8,5 +8,6 @@ Slides interativos das aulas da UC Banco de Dados.
 - [Aula 04 — DDL no Firebird](aula-04/)
 - [Aula 05 — DML e operadores](aula-05/)
 - [Aula 06 — Funções e agrupamento](aula-06/)
+- [Aula 07 — JOINs](aula-07/)
 
 Navegação: → avança · O visão geral · F tela cheia · L laser.

@@ -1,0 +1,579 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 07 — JOINs</title>
+<link rel="stylesheet" href="../deck/deck.css?v=2">
+<style>
+  :root { --acento:#D7141D; --acento2:#0A8A94; --frio:#0A8A94; }
+  .slide > .card, .slide > .cx { position:absolute; }
+  .img-full { left:0; top:0; width:1600px; height:900px; object-fit:cover; }
+  .veu { left:0; top:0; width:1600px; height:900px; background:linear-gradient(90deg, rgba(240,240,236,.98) 0%, rgba(240,240,236,.94) 48%, rgba(240,240,236,.55) 66%, rgba(240,240,236,0) 85%); }
+  .code { font-size:21px; }
+  .code mark { background:#FFE7A8; color:#111; padding:0 4px; border-radius:3px; }
+  .code mark * { color:#111 !important; }
+  .fb { font:600 18px/1.2 var(--mono); padding:12px 16px; border:2px solid var(--tinta); background:#fff; cursor:pointer; transition:background .25s, color .25s, transform .2s; }
+  .fb:hover { transform:translateY(-2px); }
+  .fb.on { background:var(--tinta); color:#fff; }
+  .sqlbar { font:600 19px/1.4 var(--mono); background:#fff; border-left:6px solid var(--acento2); padding:10px 16px; }
+  .tb { border-collapse:collapse; background:#fff; font:500 17px/1.2 var(--mono); }
+  .tb caption { caption-side:top; text-align:left; font:700 17px/1 var(--mono); padding:0 0 8px; color:var(--acento2); }
+  .tb th, .tb td { border:2px solid var(--linha); padding:8px 12px; text-align:left; white-space:nowrap; transition:background .35s, opacity .35s, color .35s; }
+  .tb th { background:var(--tinta); color:#fff; }
+  .tb td.null { color:#9A5A00; font-style:italic; }
+  .tb tr.par td { background:#E8F6F7; }
+  .tb tr.solo td { background:#FFF1D6; }
+  .tb tr.fora { opacity:.25; }
+  .tb .pk { color:var(--acento); font-weight:700; }
+  .term { background:var(--tinta); color:#FF6B6B; font:500 18px/1.5 var(--mono); padding:16px 22px; border-radius:6px; }
+
+  #capa .olho { left:96px; top:228px; font:700 22px/1 var(--mono); letter-spacing:.3em; color:var(--acento); }
+  #capa h1 { left:88px; top:290px; font-size:150px; }
+  #capa h1 span { display:block; }
+  #capa .sub { left:96px; top:590px; width:640px; font:500 30px/1.35 var(--txt); color:var(--tinta2); }
+  #capa .term-c { left:96px; top:785px; font:500 22px/1 var(--mono); color:var(--tinta2); }
+
+  #espalhado .tA { left:96px; top:290px; } #espalhado .tE { left:500px; top:290px; }
+  #espalhado .card { left:1070px; top:290px; width:434px; padding:26px; gap:10px; }
+  #espalhado .card h3 { font-size:30px; } #espalhado .card p { font-size:21px; }
+  #espalhado .nota { left:96px; top:640px; width:900px; font:500 26px/1.4 var(--txt); color:var(--tinta2); }
+
+  #cross .grade { left:96px; top:270px; width:840px; display:grid; grid-template-columns:repeat(4, 1fr); gap:10px; }
+  #cross .grade i { position:relative; font:600 16px/1.3 var(--mono); font-style:normal; padding:12px; background:#fff; border:2px solid var(--linha); transition:background .4s, border-color .4s, opacity .4s; }
+  #cross .grade i small { display:block; color:var(--cinza); font-size:13px; }
+  #cross.mostra .grade i { opacity:.3; }
+  #cross.mostra .grade i.ok { opacity:1; background:#E8F6F7; border-color:var(--acento2); }
+  #cross .conta { left:96px; top:640px; font:400 70px/1 var(--tit); color:var(--acento); }
+  #cross .conta small { font:500 22px/1.3 var(--txt); color:var(--tinta2); display:block; }
+  #cross .code { left:990px; top:270px; width:514px; font-size:19px; }
+  #cross .card { left:990px; top:560px; width:514px; padding:22px; gap:8px; }
+  #cross .card h3 { font-size:26px; } #cross .card p { font-size:19px; }
+
+  #inner .code { left:96px; top:262px; width:880px; font-size:21px; }
+  #inner .code .hl { transition:background .35s; border-radius:3px; }
+  #inner .code .hl.on { background:#FFE7A8; }
+  #inner .grade2 { left:1020px; top:272px; right:auto; width:484px; grid-template-columns:1fr; gap:14px; }
+  #inner .card { padding:18px 22px; gap:6px; }
+  #inner .card h3 { font-size:26px; } #inner .card p { font-size:19px; }
+
+  /* laboratório */
+  #lab .ctl { left:96px; top:258px; display:flex; gap:10px; }
+  #lab .ctl .fb { font-size:20px; padding:11px 18px; }
+  #lab .tA { left:96px; top:330px; } #lab .tE { left:600px; top:330px; }
+  #lab .tA td, #lab .tE td, #lab .tA th, #lab .tE th { height:44px; padding:0 12px; }
+  #lab svg.fios { left:96px; top:300px; width:900px; height:300px; pointer-events:none; overflow:visible; }
+  #lab svg.fios line { stroke:var(--acento2); stroke-width:3; stroke-linecap:round; stroke-dasharray:600; stroke-dashoffset:600; animation:fio .6s var(--ease) forwards; }
+  #lab svg.fios line.x { stroke:#B8B8B0; stroke-width:1.5; }
+  @keyframes fio { to { stroke-dashoffset:0; } }
+  #lab .sqlbar { left:96px; top:600px; width:850px; font-size:17px; }
+  #lab .exp { left:96px; top:700px; width:850px; font:500 21px/1.4 var(--txt); color:var(--tinta2); }
+  #lab .res { left:1000px; top:258px; }
+  #lab .res td, #lab .res th { font-size:14px; padding:4px 9px; }
+  #lab .res tr { animation:entra .35s var(--ease) both; }
+  @keyframes entra { from { opacity:0; transform:translateX(30px); } }
+  #lab .venn { left:1380px; top:150px; width:124px; height:80px; }
+
+  #ponte h1, #solitarios h1, #espelho h1 { left:96px; top:200px; width:800px; font-size:100px; }
+  #ponte h1 span, #solitarios h1 span, #espelho h1 span { display:block; }
+  #ponte p, #solitarios p { left:96px; top:500px; width:700px; font:500 29px/1.45 var(--txt); color:var(--tinta2); }
+
+  #outer .code { left:96px; top:262px; width:880px; font-size:20px; }
+  #outer .grade2 { left:1020px; top:272px; right:auto; width:484px; grid-template-columns:1fr; gap:14px; }
+  #outer .card { padding:18px 22px; gap:6px; }
+  #outer .card h3 { font-size:26px; } #outer .card p { font-size:19px; }
+
+  #onwhere .ctl { left:96px; top:262px; display:flex; gap:10px; }
+  #onwhere .ctl .fb { font-size:20px; }
+  #onwhere .code { left:96px; top:330px; width:800px; font-size:20px; }
+  #onwhere .tb { left:960px; top:262px; }
+  #onwhere .tb td, #onwhere .tb th { font-size:16px; }
+  #onwhere .card { left:960px; top:560px; width:544px; padding:22px; gap:8px; }
+  #onwhere .card h3 { font-size:26px; } #onwhere .card p { font-size:19px; }
+
+  #multi .cadeia { left:96px; top:280px; width:1408px; display:flex; align-items:center; gap:0; }
+  #multi .cadeia .t { position:relative; background:#fff; border:3px solid var(--tinta); padding:18px 22px; font:400 34px/1 var(--tit); min-width:230px; text-align:center; }
+  #multi .cadeia .t small { display:block; font:600 14px/1.3 var(--mono); color:var(--cinza); margin-top:6px; }
+  #multi .cadeia .k { position:relative; flex:1; text-align:center; font:700 15px/1 var(--mono); color:var(--acento2); border-bottom:4px solid var(--acento2); padding-bottom:8px; margin:0 6px; }
+  #multi .code { left:96px; top:460px; width:960px; font-size:20px; }
+  #multi .card { left:1100px; top:470px; width:404px; padding:22px; gap:8px; }
+  #multi .card h3 { font-size:26px; } #multi .card p { font-size:19px; }
+
+  #contagem .ctl { left:96px; top:262px; display:flex; gap:10px; }
+  #contagem .ctl .fb { font-size:20px; }
+  #contagem .code { left:96px; top:330px; width:760px; font-size:19px; }
+  #contagem .barras { left:920px; top:262px; width:584px; display:flex; flex-direction:column; gap:16px; }
+  #contagem .barras .b { display:grid; grid-template-columns:110px 1fr 60px; gap:14px; align-items:center; font:600 22px/1 var(--mono); }
+  #contagem .barras .b span.f { height:44px; background:var(--acento2); transition:width .6s var(--ease), background .4s; }
+  #contagem .barras .b span.f.z { background:var(--acento); }
+  #contagem .barras .b b { font:400 40px/1 var(--tit); }
+  #contagem .card { left:920px; top:560px; width:584px; padding:22px; gap:8px; }
+  #contagem .card p { font-size:20px; }
+
+  #espelho .code { left:96px; top:440px; width:760px; font-size:19px; }
+  #espelho .tb { left:96px; top:690px; }
+  #espelho .tb td, #espelho .tb th { font-size:15px; padding:5px 10px; }
+
+  #atalhos .grade3 { left:96px; top:272px; width:1408px; gap:18px; }
+  #atalhos .card { padding:20px 24px; gap:8px; }
+  #atalhos .card h3 { font-size:26px; }
+  #atalhos .card code { font:600 16px/1.45 var(--mono); color:var(--acento2); white-space:pre-wrap; display:block; }
+  #atalhos .card p { font-size:18px; }
+  #atalhos .term { left:96px; top:650px; width:1408px; }
+
+  #enigmas .grade2 { left:96px; top:270px; width:1408px; right:auto; gap:18px; }
+  #enigmas .card { padding:18px 22px; gap:8px; cursor:pointer; min-height:230px; }
+  #enigmas .card h3 { font:600 22px/1.35 var(--txt); text-transform:none; }
+  #enigmas .card pre { margin:0; font:600 16px/1.45 var(--mono); color:var(--acento2); white-space:pre-wrap; opacity:0; max-height:0; transition:opacity .4s, max-height .4s; }
+  #enigmas .card.aberto pre { opacity:1; max-height:200px; }
+  #enigmas .card .ver { font:700 15px/1 var(--mono); color:var(--cinza); }
+  #enigmas .card.aberto .ver { display:none; }
+
+  /* QUIZ */
+  .quiz .qbox { left:96px; top:290px; width:1408px; display:flex; flex-direction:column; gap:24px; }
+  .quiz .qbox > * { position:static; }
+  .quiz .perg { margin:0; font:600 40px/1.25 var(--txt); }
+  .quiz .ops { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  .quiz .ops button { font:500 27px/1.3 var(--txt); text-align:left; padding:20px 30px 20px 84px; background:#fff; border:3px solid var(--linha); border-radius:8px; cursor:pointer; position:relative; transition:transform .25s var(--ease), border-color .25s, background .25s; }
+  .quiz .ops button code { font-size:23px; }
+  .quiz .ops button::before { content:attr(data-l); position:absolute; left:24px; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:50%; background:var(--tinta); color:#fff; font:700 22px/40px var(--mono); text-align:center; }
+  .quiz .ops button:hover { transform:translateY(-4px); border-color:var(--tinta); }
+  .quiz .ops button.certo { background:#E2F5EC; border-color:#0F8A4F; animation:pulo .5s var(--ease); }
+  .quiz .ops button.certo::before { background:#0F8A4F; content:"✓"; }
+  .quiz .ops button.errado { background:#FCE3E4; border-color:var(--acento); animation:treme .4s; }
+  .quiz .ops button.errado::before { background:var(--acento); content:"✗"; }
+  .quiz.resp .ops button:not(.certo):not(.errado) { opacity:.45; }
+  .quiz .exp { margin:0; font:500 24px/1.4 var(--txt); padding:22px 30px; background:#fff; border-left:8px solid #0F8A4F; opacity:0; transform:translateY(20px); transition:.5s var(--ease); }
+  .quiz.resp .exp { opacity:1; transform:none; }
+  .quiz .selo { left:1380px; top:150px; font:400 34px/1 var(--tit); padding:10px 20px; border:3px solid var(--acento); color:var(--acento); transform:rotate(6deg); }
+  @keyframes pulo { 40% { transform:scale(1.05); } }
+  @keyframes treme { 20%,60% { transform:translateX(-10px); } 40%,80% { transform:translateX(10px); } }
+  #placar-box { position:fixed; right:22px; top:18px; z-index:50; font:700 18px/1 var(--mono); background:var(--tinta); color:#fff; padding:10px 16px; border-radius:30px; }
+  #placar-box b { color:#FFB020; }
+  .confete { position:absolute; width:14px; height:14px; z-index:30; pointer-events:none; animation:cai 1.4s ease-out forwards; }
+  @keyframes cai { to { transform:translate(var(--x), var(--y)) rotate(720deg); opacity:0; } }
+
+  #final .grande { left:96px; top:260px; font:400 260px/1 var(--tit); color:var(--acento); }
+  #final .msg { left:96px; top:560px; width:800px; font:500 34px/1.4 var(--txt); }
+  #final .desafio { left:960px; top:260px; width:544px; padding:34px; }
+  #final .desafio h3 { font:400 44px/1 var(--tit); margin:12px 0; }
+  #final .desafio li { font-size:22px; line-height:1.45; }
+  #fim h1 { left:96px; top:220px; }
+</style>
+</head>
+<body data-titulo="Banco de Dados · Aula 07" data-tema="papel">
+<div id="placar-box">QUIZ <b id="placar">0</b>/<span id="total">0</span></div>
+<div id="stage">
+
+  <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
+    <img class="img-full zoom" src="img/capa.jpg" alt="">
+    <div class="veu"></div>
+    <div class="olho en" style="--d:100">// AULA 07 · JOINS</div>
+    <h1 class="mega"><span class="en" style="--d:200" data-scr>JUNTANDO</span><span class="en destaque" style="--d:380">AS PEÇAS</span></h1>
+    <p class="sub en" style="--d:600">Os dados foram separados na normalização. Agora o JOIN junta tudo de volta numa só consulta.</p>
+    <div class="term-c en term-cursor" style="--d:800">SQL&gt; SELECT … FROM ALUNO A JOIN EMPRESTIMO E ON …</div>
+  </section>
+
+  <section class="slide" id="espalhado" data-nome="Dados espalhados">
+    <header class="cab"><span class="cod">// 01 · problema</span><h2 class="tit enx">Quem pegou o quê?</h2></header>
+    <table class="tb tA en" style="--d:150"><caption>ALUNO</caption><tr><th>MATRICULA</th><th>NOME</th></tr><tr><td class="pk">1</td><td>Ana</td></tr><tr><td class="pk">2</td><td>Beto</td></tr><tr><td class="pk">3</td><td>Carla</td></tr><tr><td class="pk">4</td><td>Duda</td></tr></table>
+    <table class="tb tE en" style="--d:250"><caption>EMPRESTIMO</caption><tr><th>ID</th><th>LIVRO</th><th>MATRICULA</th></tr><tr><td>101</td><td>Dom Casmurro</td><td class="pk">1</td></tr><tr><td>102</td><td>O Cortiço</td><td class="pk">1</td></tr><tr><td>103</td><td>Torto Arado</td><td class="pk">3</td></tr><tr><td>104</td><td>Vidas Secas</td><td class="null">NULL</td></tr></table>
+    <div class="card canto" data-s="1"><h3>A pista é a chave</h3><p>EMPRESTIMO.MATRICULA é a <b>chave estrangeira</b> que aponta para ALUNO.MATRICULA. O JOIN usa essa igualdade para formar pares.</p></div>
+    <p class="nota" data-s="2">O empréstimo 104 foi feito no balcão, sem aluno cadastrado. Guarde esse caso: ele vai fazer diferença.</p>
+  </section>
+
+  <section class="slide" id="cross" data-nome="CROSS JOIN">
+    <header class="cab"><span class="cod">// 02 · produto cartesiano</span><h2 class="tit enx">Todo mundo com todo mundo</h2></header>
+    <div class="grade" id="crGrade"></div>
+    <div class="conta en" style="--d:500">4 × 4 = 16<small>linhas no CROSS JOIN. Só 3 pares fazem sentido.</small></div>
+<pre class="code en" style="--d:300"><span class="c">-- moderno</span>
+<span class="k">SELECT</span> * <span class="k">FROM</span> ALUNO <span class="k">CROSS JOIN</span> EMPRESTIMO;
+
+<span class="c">-- antigo: vírgula no FROM</span>
+<span class="k">SELECT</span> * <span class="k">FROM</span> ALUNO, EMPRESTIMO;
+
+<span class="c">-- antigo + filtro = junção</span>
+<span class="k">SELECT</span> * <span class="k">FROM</span> ALUNO A, EMPRESTIMO E
+ <span class="k">WHERE</span> A.MATRICULA = E.MATRICULA;</pre>
+    <div class="card canto" data-s="2"><h3>Cuidado</h3><p>Esquecer a condição na sintaxe antiga gera um CROSS sem querer. 1.000 alunos × 50.000 empréstimos = 50 milhões de linhas.</p></div>
+  </section>
+
+  <section class="slide quiz" id="q1" data-nome="Quiz 1">
+    <header class="cab"><span class="cod">// quiz 01</span><h2 class="tit enx">Multiplicação</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">LIVRO tem 200 linhas e EDITORA tem 15. Quantas linhas <code>SELECT * FROM LIVRO, EDITORA;</code> devolve?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">200</button>
+      <button data-l="B">215</button>
+      <button data-l="C" data-ok>3.000</button>
+      <button data-l="D">15</button>
+    </div>
+    <p class="exp">Sem condição de junção, cada livro é combinado com cada editora: <b>200 × 15 = 3.000</b>. É o produto cartesiano (CROSS JOIN).</p>
+    </div>
+  </section>
+
+  <section class="slide liso" id="ponte" data-nome="INNER JOIN">
+    <img class="img-full zoom" src="img/ponte.jpg" alt="">
+    <div class="veu"></div>
+    <h1 class="mega"><span class="en">INNER JOIN</span><span class="en destaque" style="--d:200">só forma pares.</span></h1>
+    <p class="en" style="--d:400">Só atravessa a ponte quem tem par do outro lado. Quem não tem correspondência fica de fora do resultado.</p>
+  </section>
+
+  <section class="slide" id="inner" data-nome="Anatomia do INNER">
+    <header class="cab"><span class="cod">// 03 · inner join</span><h2 class="tit enx">Anatomia</h2></header>
+<pre class="code en" style="--d:200"><span class="k">SELECT</span> <span class="hl" id="h1">A.NOME, E.ID_EMPRESTIMO</span>
+  <span class="k">FROM</span> <span class="hl" id="h2">ALUNO A</span>
+ <span class="k">INNER JOIN</span> <span class="hl" id="h3">EMPRESTIMO E</span>
+    <span class="k">ON</span> <span class="hl" id="h4">E.MATRICULA = A.MATRICULA</span>
+ <span class="k">ORDER BY</span> A.NOME;
+
+<span class="c">-- INNER é opcional: JOIN sozinho já é INNER</span></pre>
+    <div class="grade2">
+      <div class="card canto" data-s="1"><h3>1 · Alias</h3><p><code>ALUNO A</code>: apelido curto para a tabela. Depois use <code>A.NOME</code>.</p></div>
+      <div class="card canto" data-s="2"><h3>2 · Tabela que entra</h3><p>A segunda tabela da junção vem depois do JOIN.</p></div>
+      <div class="card canto" data-s="3"><h3>3 · ON = a ponte</h3><p>A condição que liga as duas. Quase sempre: <b>FK = PK</b>.</p></div>
+    </div>
+  </section>
+
+  <section class="slide" id="lab" data-nome="Laboratório de JOIN">
+    <header class="cab"><span class="cod">// 04 · laboratório</span><h2 class="tit enx">Teste cada JOIN</h2></header>
+    <svg class="venn en" style="--d:150" id="venn" viewBox="0 0 124 80"></svg>
+    <div class="ctl en" style="--d:150"><button class="fb" data-j="INNER">INNER</button><button class="fb" data-j="LEFT">LEFT</button><button class="fb" data-j="RIGHT">RIGHT</button><button class="fb" data-j="FULL">FULL</button><button class="fb" data-j="CROSS">CROSS</button></div>
+    <table class="tb tA en" style="--d:200" id="lA"></table>
+    <table class="tb tE en" style="--d:250" id="lE"></table>
+    <svg class="fios" id="fios"></svg>
+    <div class="sqlbar en" style="--d:300" id="lSql"></div>
+    <p class="exp en" style="--d:350" id="lExp"></p>
+    <table class="tb res" id="lRes"></table>
+  </section>
+
+  <section class="slide quiz" id="q2" data-nome="Quiz 2">
+    <header class="cab"><span class="cod">// quiz 02</span><h2 class="tit enx">Contando pares</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">Ana tem 2 empréstimos, Carla tem 1 e Beto e Duda não têm nenhum. Quantas linhas o <code>ALUNO INNER JOIN EMPRESTIMO</code> devolve?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">4: uma por aluno</button>
+      <button data-l="B" data-ok>3: uma por par</button>
+      <button data-l="C">2: Ana e Carla</button>
+      <button data-l="D">5</button>
+    </div>
+    <p class="exp">O resultado tem <b>uma linha por par</b>: Ana aparece 2 vezes, Carla 1 vez. Beto e Duda não têm par, então ficam de fora.</p>
+    </div>
+  </section>
+
+  <section class="slide liso" id="solitarios" data-nome="OUTER JOIN">
+    <img class="img-full zoom" src="img/solitarios.jpg" alt="">
+    <div class="veu"></div>
+    <h1 class="mega"><span class="en">OUTER JOIN</span><span class="en destaque" style="--d:200">não deixa ninguém.</span></h1>
+    <p class="en" style="--d:400">Quem ficou sem par também aparece, e as colunas do outro lado vêm preenchidas com <b>NULL</b>.</p>
+  </section>
+
+  <section class="slide" id="outer" data-nome="LEFT RIGHT FULL">
+    <header class="cab"><span class="cod">// 05 · outer join</span><h2 class="tit enx">LEFT, RIGHT e FULL</h2></header>
+<pre class="code en" style="--d:200"><span class="c">-- todos os alunos, com ou sem empréstimo</span>
+<span class="k">SELECT</span> A.NOME, E.ID_EMPRESTIMO
+  <span class="k">FROM</span> ALUNO A
+  <span class="k">LEFT JOIN</span> EMPRESTIMO E <span class="k">ON</span> E.MATRICULA = A.MATRICULA;
+
+<span class="c">-- só quem NUNCA pegou livro</span>
+<span class="k">SELECT</span> A.NOME
+  <span class="k">FROM</span> ALUNO A
+  <span class="k">LEFT JOIN</span> EMPRESTIMO E <span class="k">ON</span> E.MATRICULA = A.MATRICULA
+ <span class="k">WHERE</span> E.ID_EMPRESTIMO <span class="k">IS NULL</span>;</pre>
+    <div class="grade2">
+      <div class="card canto" data-s="1"><h3>LEFT</h3><p>Todos da tabela da <b>esquerda</b> (antes do JOIN).</p></div>
+      <div class="card canto" data-s="2"><h3>RIGHT</h3><p>Todos da tabela da <b>direita</b>. É o LEFT com as tabelas trocadas; na prática, prefira o LEFT.</p></div>
+      <div class="card canto" data-s="3"><h3>FULL</h3><p>Todos dos <b>dois lados</b>, com NULL onde faltar par.</p></div>
+    </div>
+  </section>
+
+  <section class="slide" id="onwhere" data-nome="ON × WHERE">
+    <header class="cab"><span class="cod">// 06 · pegadinha</span><h2 class="tit enx">ON ou WHERE?</h2></header>
+    <div class="ctl en" style="--d:150"><button class="fb on" data-w="ON">filtro no ON</button><button class="fb" data-w="WHERE">filtro no WHERE</button></div>
+    <pre class="code en" style="--d:200" id="owCode"></pre>
+    <table class="tb en" style="--d:250" id="owTb"></table>
+    <div class="card canto en" style="--d:300"><h3 id="owT"></h3><p id="owP"></p></div>
+  </section>
+
+  <section class="slide quiz" id="q3" data-nome="Quiz 3">
+    <header class="cab"><span class="cod">// quiz 03</span><h2 class="tit enx">Lendo a consulta</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">O que esta consulta lista? <code>SELECT L.TITULO FROM LIVRO L LEFT JOIN EMPRESTIMO E ON E.ID_LIVRO = L.ID_LIVRO WHERE E.ID_EMPRESTIMO IS NULL;</code></p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">Todos os livros</button>
+      <button data-l="B">Livros emprestados agora</button>
+      <button data-l="C" data-ok>Livros que nunca foram emprestados</button>
+      <button data-l="D">Nada: dá erro</button>
+    </div>
+    <p class="exp">O LEFT mantém todos os livros. Os que não têm nenhum empréstimo recebem NULL nas colunas de E, e o <code>WHERE … IS NULL</code> deixa <b>só esses</b>. É o padrão “quem não tem par”.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="multi" data-nome="Várias tabelas">
+    <header class="cab"><span class="cod">// 07 · em cadeia</span><h2 class="tit enx">Três, quatro, cinco tabelas</h2></header>
+    <div class="cadeia">
+      <div class="t pop" style="--d:100">ALUNO<small>A</small></div>
+      <div class="k" data-s="1">MATRICULA</div>
+      <div class="t" data-s="1">EMPRESTIMO<small>E</small></div>
+      <div class="k" data-s="2">ID_LIVRO</div>
+      <div class="t" data-s="2">LIVRO<small>L</small></div>
+      <div class="k" data-s="3">ID_EDITORA</div>
+      <div class="t" data-s="3">EDITORA<small>ED</small></div>
+    </div>
+<pre class="code en" style="--d:200"><span class="k">SELECT</span> A.NOME, L.TITULO, ED.NOME <span class="k">AS</span> EDITORA, E.DT_EMPRESTIMO
+  <span class="k">FROM</span> ALUNO A
+  <span class="k">JOIN</span> EMPRESTIMO E <span class="k">ON</span> E.MATRICULA  = A.MATRICULA
+  <span class="k">JOIN</span> LIVRO L      <span class="k">ON</span> L.ID_LIVRO   = E.ID_LIVRO
+  <span class="k">JOIN</span> EDITORA ED   <span class="k">ON</span> ED.ID_EDITORA = L.ID_EDITORA
+ <span class="k">ORDER BY</span> E.DT_EMPRESTIMO <span class="k">DESC</span>;</pre>
+    <div class="card canto" data-s="4"><h3>Um JOIN por ligação</h3><p>N tabelas precisam de <b>N − 1</b> condições de junção. Faltou uma? Volta o produto cartesiano.</p></div>
+  </section>
+
+  <section class="slide" id="contagem" data-nome="Contando com JOIN">
+    <header class="cab"><span class="cod">// 08 · contando</span><h2 class="tit enx">Ranking de leitores</h2></header>
+    <div class="ctl en" style="--d:150"><button class="fb on" data-c="E">COUNT(E.ID_EMPRESTIMO)</button><button class="fb" data-c="X">COUNT(*)</button></div>
+    <pre class="code en" style="--d:200" id="ctCode"></pre>
+    <div class="barras en" style="--d:250" id="ctBar"></div>
+    <div class="card canto en" style="--d:300"><p id="ctP"></p></div>
+  </section>
+
+  <section class="slide quiz" id="q4" data-nome="Quiz 4">
+    <header class="cab"><span class="cod">// quiz 04</span><h2 class="tit enx">O zero que virou um</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">Com <code>ALUNO LEFT JOIN EMPRESTIMO … GROUP BY A.NOME</code>, quanto <code>COUNT(*)</code> mostra para o Beto, que nunca pegou livro?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">0</button>
+      <button data-l="B" data-ok>1</button>
+      <button data-l="C">NULL</button>
+      <button data-l="D">O Beto não aparece</button>
+    </div>
+    <p class="exp">O LEFT cria <b>uma linha</b> para o Beto, com NULL do lado do empréstimo. COUNT(*) conta essa linha: 1. Use <code>COUNT(E.ID_EMPRESTIMO)</code>, que ignora NULL e dá 0.</p>
+    </div>
+  </section>
+
+  <section class="slide liso" id="espelho" data-nome="Self join">
+    <img class="img-full zoom" src="img/espelho.jpg" alt="">
+    <div class="veu"></div>
+    <h1 class="mega" style="top:180px;font-size:90px"><span class="en">Self join:</span><span class="en destaque" style="--d:200">a tabela com ela mesma.</span></h1>
+<pre class="code en" style="--d:400"><span class="c">-- cada calouro tem um padrinho veterano</span>
+<span class="k">SELECT</span> C.NOME <span class="k">AS</span> CALOURO, V.NOME <span class="k">AS</span> PADRINHO
+  <span class="k">FROM</span> ALUNO C
+  <span class="k">LEFT JOIN</span> ALUNO V <span class="k">ON</span> V.MATRICULA = C.ID_PADRINHO;</pre>
+    <table class="tb en" style="--d:550"><tr><th>CALOURO</th><th>PADRINHO</th></tr><tr><td>Duda</td><td>Ana</td></tr><tr><td>Beto</td><td>Carla</td></tr><tr><td>Ana</td><td class="null">NULL</td></tr></table>
+  </section>
+
+  <section class="slide" id="atalhos" data-nome="Atalhos e erros">
+    <header class="cab"><span class="cod">// 09 · atalhos</span><h2 class="tit enx">Atalhos e um erro clássico</h2></header>
+    <div class="grade3">
+      <div class="card canto pop" style="--d:100"><h3>USING</h3><code>FROM ALUNO
+JOIN EMPRESTIMO
+  USING (MATRICULA)</code><p>Quando a coluna tem o <b>mesmo nome</b> nas duas tabelas.</p></div>
+      <div class="card canto pop" style="--d:220"><h3>NATURAL JOIN</h3><code>FROM ALUNO
+NATURAL JOIN EMPRESTIMO</code><p>Liga por <b>todas</b> as colunas de mesmo nome. Perigoso: uma coluna NOME nas duas e a junção muda.</p></div>
+      <div class="card canto pop" style="--d:340"><h3>Coluna ambígua</h3><code>SELECT MATRICULA
+  FROM ALUNO A
+  JOIN EMPRESTIMO E ON …</code><p>MATRICULA existe nas duas tabelas. De qual delas? Use <b>A.MATRICULA</b>.</p></div>
+    </div>
+    <div class="term" data-s="1">Dynamic SQL Error · SQL error code = -204 · Ambiguous field name between table ALUNO and table EMPRESTIMO · MATRICULA</div>
+  </section>
+
+  <section class="slide quiz" id="q5" data-nome="Quiz 5">
+    <header class="cab"><span class="cod">// quiz 05</span><h2 class="tit enx">Última rodada</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">Queremos <b>todos</b> os alunos e, quando houver, os empréstimos de 2026. Onde vai o filtro de data?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">No WHERE, depois do LEFT JOIN</button>
+      <button data-l="B" data-ok>No ON do LEFT JOIN, junto da ligação</button>
+      <button data-l="C">Em um INNER JOIN</button>
+      <button data-l="D">Tanto faz</button>
+    </div>
+    <p class="exp">No WHERE, o filtro descarta as linhas com NULL e o LEFT vira INNER, perdendo quem não tem empréstimo. No <b>ON</b>, ele só decide quais empréstimos formam par, e todos os alunos continuam.</p>
+    </div>
+  </section>
+
+  <section class="slide liso" id="enigmas" data-nome="Desafios">
+    <header class="cab"><span class="cod">// 10 · desafios</span><h2 class="tit enx">Escreva a consulta</h2></header>
+    <div class="grade2">
+      <div class="card canto pop" style="--d:100"><h3>1. Título de cada livro com o nome da sua editora.</h3><span class="ver">👆 clique para ver</span><pre>SELECT L.TITULO, ED.NOME
+  FROM LIVRO L
+  JOIN EDITORA ED ON ED.ID_EDITORA = L.ID_EDITORA;</pre></div>
+      <div class="card canto pop" style="--d:200"><h3>2. Editoras que não têm nenhum livro cadastrado.</h3><span class="ver">👆 clique para ver</span><pre>SELECT ED.NOME
+  FROM EDITORA ED
+  LEFT JOIN LIVRO L ON L.ID_EDITORA = ED.ID_EDITORA
+ WHERE L.ID_LIVRO IS NULL;</pre></div>
+      <div class="card canto pop" style="--d:300"><h3>3. Empréstimos em aberto com o nome do aluno e o título.</h3><span class="ver">👆 clique para ver</span><pre>SELECT A.NOME, L.TITULO, E.DT_PREVISTA
+  FROM EMPRESTIMO E
+  JOIN ALUNO A ON A.MATRICULA = E.MATRICULA
+  JOIN LIVRO L ON L.ID_LIVRO = E.ID_LIVRO
+ WHERE E.DT_DEVOLUCAO IS NULL;</pre></div>
+      <div class="card canto pop" style="--d:400"><h3>4. Quantos livros cada autor escreveu, incluindo quem tem zero.</h3><span class="ver">👆 clique para ver</span><pre>SELECT AU.NOME, COUNT(LA.ID_LIVRO)
+  FROM AUTOR AU
+  LEFT JOIN LIVRO_AUTOR LA ON LA.ID_AUTOR = AU.ID_AUTOR
+ GROUP BY AU.NOME;</pre></div>
+    </div>
+  </section>
+
+  <section class="slide" id="final" data-nome="Placar e desafio">
+    <div class="grande zoom"><span id="placar-final">0</span><small style="font-size:120px;color:var(--tinta)">/<span id="total-final">5</span></small></div>
+    <p class="msg en" style="--d:300" id="msg-final">Seu placar no quiz de hoje.</p>
+    <div class="desafio card canto enr" style="--d:400"><div class="icw" data-ic="foguete"></div><h3>Desafio</h3>
+      <ol><li>Relatório de empréstimos com nome do aluno, título e editora.</li><li>Alunos e livros “solitários” com LEFT JOIN + IS NULL.</li><li><b>Missão solo:</b> ranking de leitores incluindo quem tem zero.</li></ol>
+    </div>
+  </section>
+
+  <section class="slide" id="fim" data-nome="Fim" data-sem-hud>
+    <h1 class="mega"><span class="en">Peças encaixadas!</span><br><span class="en destaque" style="--d:200" data-digita="próxima: subconsultas e views" data-atraso="600"></span></h1>
+  </section>
+
+</div>
+<script src="../deck/deck.js?v=2"></script>
+<script>
+{
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const para = el => { el.addEventListener("click", e => e.stopPropagation()); el.addEventListener("keydown", e => e.stopPropagation()); };
+  // ---- Quiz ----
+  const quizzes = $$(".quiz");
+  let pontos = 0;
+  $("#total").textContent = quizzes.length; $("#total-final").textContent = quizzes.length;
+  function confete(btn) {
+    const r = btn.getBoundingClientRect(), s = btn.closest(".slide"), sr = s.getBoundingClientRect(), k = sr.width / 1600;
+    const cores = ["#D7141D", "#0A8A94", "#FFB020", "#0F8A4F", "#111"];
+    for (let i = 0; i < 40; i++) {
+      const c = document.createElement("i"); c.className = "confete";
+      c.style.left = ((r.left - sr.left) / k + r.width / k / 2) + "px"; c.style.top = ((r.top - sr.top) / k) + "px";
+      c.style.background = cores[i % cores.length]; c.style.borderRadius = i % 2 ? "50%" : "2px";
+      c.style.setProperty("--x", (Math.random() * 700 - 350) + "px"); c.style.setProperty("--y", (Math.random() * -400 + 150) + "px");
+      s.appendChild(c); setTimeout(() => c.remove(), 1500);
+    }
+  }
+  quizzes.forEach(q => q.querySelectorAll(".ops button").forEach(b => b.addEventListener("click", e => {
+    e.stopPropagation();
+    if (q.classList.contains("resp")) return;
+    q.classList.add("resp");
+    const ok = b.hasAttribute("data-ok");
+    b.classList.add(ok ? "certo" : "errado");
+    if (!ok) q.querySelector("[data-ok]").classList.add("certo");
+    else { pontos++; confete(b); }
+    $("#placar").textContent = pontos;
+  })));
+  Deck.on("final", { entra() {
+    const el = $("#placar-final"); let n = 0;
+    const t = setInterval(() => { el.textContent = n; if (n++ >= pontos) clearInterval(t); }, 180);
+    $("#msg-final").textContent = pontos === quizzes.length ? "Gabaritou! 🔥 INNER JOIN com 5 acertos." : pontos >= 3 ? "Mandou bem! Revise os pontos que errou." : "Bora revisar: volte nos slides e tente de novo.";
+  }});
+
+
+  const AL = [[1, "Ana"], [2, "Beto"], [3, "Carla"], [4, "Duda"]];
+  const EM = [[101, "Dom Casmurro", 1, "2026-10-20"], [102, "O Cortiço", 1, "2026-11-05"], [103, "Torto Arado", 3, "2026-11-12"], [104, "Vidas Secas", null, "2026-11-20"]];
+  const td = v => v === null ? `<td class="null">NULL</td>` : `<td>${esc(v)}</td>`;
+
+  // ---- CROSS ----
+  $("#crGrade").innerHTML = AL.map(a => EM.map(e => `<i class="pop${a[0] === e[2] ? " ok" : ""}" style="--d:${(a[0] * 4 + EM.indexOf(e)) * 40}">${a[1]} × ${e[0]}<small>${e[1]}</small></i>`).join("")).join("");
+  addEventListener("deck:passo", e => {
+    const { slide, passo } = e.detail;
+    if (slide.id === "cross") slide.classList.toggle("mostra", passo >= 1);
+    if (slide.id === "inner") ["h2", "h3", "h4"].forEach((h, k) => $("#" + h).classList.toggle("on", passo === k + 1));
+  });
+
+  // ---- Laboratório ----
+  $("#lA").innerHTML = `<caption>ALUNO A</caption><tr><th>MATRICULA</th><th>NOME</th></tr>` + AL.map(a => `<tr>${td(a[0])}${td(a[1])}</tr>`).join("");
+  $("#lE").innerHTML = `<caption>EMPRESTIMO E</caption><tr><th>ID</th><th>LIVRO</th><th>MATRICULA</th></tr>` + EM.map(e => `<tr>${td(e[0])}${td(e[1])}${td(e[2])}</tr>`).join("");
+  const VENN = { INNER: [0, 1, 0], LEFT: [1, 1, 0], RIGHT: [0, 1, 1], FULL: [1, 1, 1], CROSS: [1, 1, 1] };
+  const EXP = {
+    INNER: "Só os 3 pares. Beto, Duda e o empréstimo de balcão (104) ficam de fora.",
+    LEFT: "Todos os alunos. Beto e Duda entram com NULL nas colunas do empréstimo.",
+    RIGHT: "Todos os empréstimos. O 104, sem aluno, entra com NULL no nome.",
+    FULL: "Todo mundo dos dois lados: 3 pares + 2 alunos sem par + 1 empréstimo sem par.",
+    CROSS: "Sem ON: cada aluno com cada empréstimo. 16 linhas, quase todas sem sentido."
+  };
+  function venn(j) {
+    const [l, m, r] = VENN[j], c = v => v ? "rgba(10,138,148,.55)" : "rgba(255,255,255,.9)";
+    $("#venn").innerHTML = `<defs><clipPath id="cv"><circle cx="44" cy="40" r="32"/></clipPath></defs>
+      <circle cx="44" cy="40" r="32" fill="${c(l)}" stroke="#111" stroke-width="2"/><circle cx="80" cy="40" r="32" fill="${c(r)}" stroke="#111" stroke-width="2"/>
+      <circle cx="80" cy="40" r="32" clip-path="url(#cv)" fill="${c(m)}" stroke="#111" stroke-width="2"/>`;
+  }
+  function lab(j) {
+    $$("#lab [data-j]").forEach(b => b.classList.toggle("on", b.dataset.j === j));
+    venn(j);
+    const sql = j === "CROSS" ? "SELECT A.NOME, E.ID, E.LIVRO FROM ALUNO A CROSS JOIN EMPRESTIMO E;" : `SELECT A.NOME, E.ID, E.LIVRO FROM ALUNO A ${j === "INNER" ? "INNER" : j + " OUTER"} JOIN EMPRESTIMO E ON E.MATRICULA = A.MATRICULA;`;
+    $("#lSql").textContent = sql; $("#lExp").textContent = EXP[j];
+    let rows = [];
+    if (j === "CROSS") AL.forEach(a => EM.forEach(e => rows.push([a[1], e[0], e[1], a[0] === e[2]])));
+    else {
+      AL.forEach(a => { const ps = EM.filter(e => e[2] === a[0]); ps.forEach(e => rows.push([a[1], e[0], e[1], true])); if (!ps.length && (j === "LEFT" || j === "FULL")) rows.push([a[1], null, null, false]); });
+      if (j === "RIGHT" || j === "FULL") EM.filter(e => !AL.some(a => a[0] === e[2])).forEach(e => rows.push([null, e[0], e[1], false]));
+      if (j === "RIGHT") rows = EM.map(e => rows.find(r => r[1] === e[0]));
+    }
+    $("#lRes").innerHTML = `<caption>RESULTADO · ${rows.length} linhas</caption><tr><th>NOME</th><th>ID</th><th>LIVRO</th></tr>` +
+      rows.map((r, i) => `<tr class="${j === "CROSS" ? (r[3] ? "par" : "") : r[3] ? "par" : "solo"}" style="animation-delay:${i * 45}ms">${td(r[0])}${td(r[1])}${td(r[2])}</tr>`).join("");
+    // linhas das tabelas
+    const lin = (t, i) => $(t).rows[i + 1];
+    AL.forEach((a, i) => { const tem = EM.some(e => e[2] === a[0]); lin("#lA", i).className = j === "CROSS" ? "" : tem ? "par" : (j === "LEFT" || j === "FULL") ? "solo" : "fora"; });
+    EM.forEach((e, i) => { const tem = AL.some(a => a[0] === e[2]); lin("#lE", i).className = j === "CROSS" ? "" : tem ? "par" : (j === "RIGHT" || j === "FULL") ? "solo" : "fora"; });
+    // fios
+    const svg = $("#fios"), sr = svg.getBoundingClientRect(), k = sr.width / 900 || 1;
+    const pt = (el, lado) => { const r = el.getBoundingClientRect(); return [((lado ? r.right : r.left) - sr.left) / k, (r.top + r.height / 2 - sr.top) / k]; };
+    let out = "", n = 0;
+    AL.forEach((a, i) => EM.forEach((e, m) => {
+      const ok = a[0] === e[2]; if (!ok && j !== "CROSS") return;
+      const [x1, y1] = pt(lin("#lA", i), 1), [x2, y2] = pt(lin("#lE", m), 0);
+      out += `<line class="${ok ? "" : "x"}" x1="${x1 + 4}" y1="${y1}" x2="${x2 - 4}" y2="${y2}" style="animation-delay:${n++ * 40}ms"/>`;
+    }));
+    svg.innerHTML = out;
+  }
+  let jAtual = "INNER";
+  $$("#lab [data-j]").forEach(b => { para(b); b.addEventListener("click", () => { jAtual = b.dataset.j; lab(jAtual); }); });
+  Deck.on("lab", { entra() { setTimeout(() => lab(jAtual), 700); } });
+  lab("INNER");
+
+  // ---- ON × WHERE ----
+  function ow(m) {
+    $$("#onwhere [data-w]").forEach(b => b.classList.toggle("on", b.dataset.w === m));
+    const k = s => `<span class="k">${s}</span>`, d = `<span class="s">'2026-11-01'</span>`;
+    $("#owCode").innerHTML = `${k("SELECT")} A.NOME, E.ID, E.DT_EMPRESTIMO
+  ${k("FROM")} ALUNO A
+  ${k("LEFT JOIN")} EMPRESTIMO E
+    ${k("ON")} E.MATRICULA = A.MATRICULA` + (m === "ON" ? `
+   ${k("AND")} <mark>E.DT_EMPRESTIMO &gt;= ${d}</mark>;` : `;
+ ${k("WHERE")} <mark>E.DT_EMPRESTIMO &gt;= ${d}</mark>;`);
+    let rows;
+    if (m === "ON") rows = AL.map(a => { const e = EM.filter(e => e[2] === a[0] && e[3] >= "2026-11-01"); return e.length ? e.map(x => [a[1], x[0], x[3]]) : [[a[1], null, null]]; }).flat();
+    else rows = AL.flatMap(a => EM.filter(e => e[2] === a[0]).map(e => [a[1], e[0], e[3]])).filter(r => r[2] >= "2026-11-01");
+    $("#owTb").innerHTML = `<caption>${rows.length} linhas</caption><tr><th>NOME</th><th>ID</th><th>DT_EMPRESTIMO</th></tr>` + rows.map(r => `<tr class="${r[1] === null ? "solo" : "par"}">${td(r[0])}${td(r[1])}${td(r[2])}</tr>`).join("");
+    $("#owT").textContent = m === "ON" ? "Continua LEFT" : "Virou INNER!";
+    $("#owP").innerHTML = m === "ON" ? "O filtro só escolhe quais empréstimos formam par. Todos os alunos ficam, mesmo sem empréstimo em novembro." : "Para Beto e Duda, DT_EMPRESTIMO é NULL, e <code>NULL &gt;= data</code> é desconhecido. O WHERE descarta essas linhas, e o LEFT perde o sentido.";
+  }
+  $$("#onwhere [data-w]").forEach(b => { para(b); b.addEventListener("click", () => ow(b.dataset.w)); });
+  ow("ON");
+
+  // ---- Contagem ----
+  function ct(m) {
+    $$("#contagem [data-c]").forEach(b => b.classList.toggle("on", b.dataset.c === m));
+    const f = m === "E" ? "COUNT(E.ID_EMPRESTIMO)" : "COUNT(*)";
+    $("#ctCode").innerHTML = `<span class="k">SELECT</span> A.NOME, <mark>${f}</mark> <span class="k">AS</span> QTD
+  <span class="k">FROM</span> ALUNO A
+  <span class="k">LEFT JOIN</span> EMPRESTIMO E
+    <span class="k">ON</span> E.MATRICULA = A.MATRICULA
+ <span class="k">GROUP BY</span> A.NOME
+ <span class="k">ORDER BY</span> <span class="n">2</span> <span class="k">DESC</span>;`;
+    const v = AL.map(a => { const n = EM.filter(e => e[2] === a[0]).length; return [a[1], m === "E" ? n : Math.max(1, n), n]; }).sort((x, y) => y[1] - x[1]);
+    $("#ctBar").innerHTML = v.map(r => `<div class="b"><span>${r[0]}</span><span class="f${r[2] === 0 ? " z" : ""}" style="width:0"></span><b>${r[1]}</b></div>`).join("");
+    requestAnimationFrame(() => requestAnimationFrame(() => $$("#ctBar .f").forEach((s, i) => s.style.width = (v[i][1] / 2 * 100) + "%")));
+    $("#ctP").innerHTML = m === "E" ? "COUNT(E.ID_EMPRESTIMO) ignora o NULL que o LEFT colocou: Beto e Duda ficam com <b>0</b>. ✔" : "COUNT(*) conta a linha que o LEFT criou com NULL: Beto e Duda aparecem com <b>1 empréstimo</b> que não existe. ✘";
+  }
+  $$("#contagem [data-c]").forEach(b => { para(b); b.addEventListener("click", () => ct(b.dataset.c)); });
+  ct("E");
+
+  // ---- Enigmas ----
+  $$("#enigmas .card").forEach(c => { c.setAttribute("data-sem-clique", ""); c.addEventListener("click", e => { e.stopPropagation(); c.classList.toggle("aberto"); }); });
+}
+</script>
+</body>
+</html>
