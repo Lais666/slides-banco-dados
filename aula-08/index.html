@@ -1,0 +1,600 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 08 — Subconsultas, views e transações</title>
+<link rel="stylesheet" href="../deck/deck.css?v=2">
+<style>
+  :root { --acento:#D7141D; --acento2:#0A8A94; --frio:#0A8A94; }
+  .slide > .card, .slide > .cx { position:absolute; }
+  .img-full { left:0; top:0; width:1600px; height:900px; object-fit:cover; }
+  .veu { left:0; top:0; width:1600px; height:900px; background:linear-gradient(90deg, rgba(240,240,236,.98) 0%, rgba(240,240,236,.94) 48%, rgba(240,240,236,.55) 66%, rgba(240,240,236,0) 85%); }
+  .code { font-size:21px; }
+  .code mark { background:#FFE7A8; color:#111; padding:0 4px; border-radius:3px; }
+  .code mark * { color:#111 !important; }
+  .fb { font:600 18px/1.2 var(--mono); padding:12px 16px; border:2px solid var(--tinta); background:#fff; cursor:pointer; transition:background .25s, color .25s, transform .2s; }
+  .fb:hover { transform:translateY(-2px); }
+  .fb.on { background:var(--tinta); color:#fff; }
+  .fb:disabled { opacity:.35; cursor:default; transform:none; }
+  .tb { border-collapse:collapse; background:#fff; font:500 17px/1.2 var(--mono); }
+  .tb caption { caption-side:top; text-align:left; font:700 17px/1 var(--mono); padding:0 0 8px; color:var(--acento2); }
+  .tb th, .tb td { border:2px solid var(--linha); padding:8px 12px; text-align:left; white-space:nowrap; transition:background .35s, opacity .35s, color .35s; }
+  .tb th { background:var(--tinta); color:#fff; }
+  .tb td.null { color:#9A5A00; font-style:italic; }
+  .tb tr.par td { background:#E8F6F7; }
+  .tb tr.solo td { background:#FFF1D6; }
+  .tb tr.fora { opacity:.25; }
+  .tb tr.foco td { background:#FFE7A8; }
+  .tb .pk { color:var(--acento); font-weight:700; }
+  .tb th.oculta, .tb td.oculta { opacity:.18; }
+  .term { background:var(--tinta); color:#FF6B6B; font:500 18px/1.5 var(--mono); padding:16px 22px; border-radius:6px; }
+  .term.ok { color:#7CE3A1; }
+
+  #capa .olho { left:96px; top:228px; font:700 22px/1 var(--mono); letter-spacing:.3em; color:var(--acento); }
+  #capa h1 { left:88px; top:280px; width:1300px; font-size:112px; }
+  #capa h1 span { display:block; }
+  #capa .sub { left:96px; top:560px; width:640px; font:500 30px/1.35 var(--txt); color:var(--tinta2); }
+  #capa .term-c { left:96px; top:785px; font:500 22px/1 var(--mono); color:var(--tinta2); }
+
+  .liso h1.mega { left:96px; top:200px; width:820px; font-size:100px; }
+  .liso h1.mega span { display:block; }
+  .liso p.lead { left:96px; top:500px; width:700px; font:500 29px/1.45 var(--txt); color:var(--tinta2); }
+
+  /* pergunta */
+  #pergunta .code { left:96px; top:262px; width:900px; font-size:23px; }
+  #pergunta .code .sub { display:inline-block; border-radius:4px; transition:background .4s, color .4s; }
+  #pergunta.p1 .code .sub { background:#FFE7A8; }
+  #pergunta .val { display:none; background:var(--acento2); color:#fff; padding:0 8px; border-radius:4px; animation:pop .45s var(--ease); }
+  #pergunta.p2 .code .sub { display:none; }
+  #pergunta.p2 .val { display:inline-block; }
+  @keyframes pop { from { transform:scale(.4); opacity:0; } }
+  #pergunta .tb { left:1060px; top:262px; }
+  #pergunta .card { left:96px; top:560px; width:900px; padding:24px; gap:8px; }
+  #pergunta .card h3 { font-size:28px; } #pergunta .card p { font-size:21px; }
+
+  #onde .grade2 { left:96px; top:272px; width:1408px; right:auto; gap:18px; }
+  #onde .card { padding:20px 24px; gap:8px; }
+  #onde .card h3 { font-size:26px; }
+  #onde .card code { font:600 17px/1.45 var(--mono); color:var(--acento2); white-space:pre-wrap; display:block; }
+  #onde .card p { font-size:19px; }
+
+  /* IN / EXISTS */
+  #inex .ctl, #view .ctl, #isola .ctl, #check .ctl { left:96px; top:258px; display:flex; gap:10px; }
+  #inex .ctl .fb { font-size:19px; }
+  #inex .code { left:96px; top:330px; width:820px; font-size:20px; }
+  #inex .tA { left:980px; top:262px; } #inex .tE { left:1260px; top:262px; }
+  #inex .res { left:96px; top:610px; width:820px; font:400 48px/1 var(--tit); display:flex; gap:16px; flex-wrap:wrap; align-items:center; min-height:70px; }
+  #inex .res i { font-style:normal; background:var(--acento2); color:#fff; padding:10px 18px; animation:pop .4s var(--ease) both; }
+  #inex .res em { font:500 26px/1.3 var(--txt); color:var(--acento); font-style:normal; }
+  #inex .card { left:980px; top:560px; width:524px; padding:22px; gap:8px; }
+  #inex .card h3 { font-size:26px; } #inex .card p { font-size:19px; }
+
+  /* correlacionada */
+  #correl .ctl { left:96px; top:258px; display:flex; gap:10px; }
+  #correl .code { left:96px; top:330px; width:860px; font-size:20px; }
+  #correl .tA { left:1020px; top:262px; }
+  #correl .tA td, #correl .tA th { font-size:20px; padding:10px 18px; }
+  #correl .tE { left:1020px; top:560px; }
+  #correl .tE td, #correl .tE th { font-size:15px; padding:5px 10px; }
+  #correl .card { left:96px; top:620px; width:860px; padding:20px 24px; gap:8px; }
+  #correl .card p { font-size:20px; }
+
+  #cte .code { top:310px; width:690px; font-size:18px; }
+  #cte .c1 { left:96px; } #cte .c2 { left:814px; }
+  #cte .rot { top:278px; font:700 16px/1 var(--mono); color:var(--acento2); }
+  #cte .r1 { left:96px; } #cte .r2 { left:814px; }
+  #cte .card { left:96px; top:680px; width:1408px; padding:20px 24px; gap:6px; }
+  #cte .card p { font-size:20px; }
+
+  /* view */
+  #view .ctl .fb { font-size:19px; }
+  #view .code { left:96px; top:330px; width:760px; font-size:19px; }
+  #view .tb { left:920px; top:262px; }
+  #view .tb td, #view .tb th { font-size:16px; padding:7px 11px; }
+  #view .moldura { left:900px; top:240px; border:5px solid var(--acento); border-radius:6px; pointer-events:none; opacity:0; transition:opacity .4s; }
+  #view.janela .moldura { opacity:1; }
+  #view .card { left:96px; top:630px; width:760px; padding:20px 24px; gap:6px; }
+  #view .card p { font-size:20px; }
+
+  #check .code { left:96px; top:330px; width:820px; font-size:19px; }
+  #check .term { left:96px; top:690px; width:820px; }
+  #check .grade2 { left:980px; top:262px; right:auto; width:524px; grid-template-columns:1fr; gap:14px; }
+  #check .card { padding:18px 22px; gap:6px; }
+  #check .card h3 { font-size:24px; } #check .card p { font-size:18px; }
+
+  /* TCL simulador */
+  #tcl .ctl { left:96px; top:258px; width:820px; display:flex; gap:10px; flex-wrap:wrap; }
+  #tcl .ctl .fb { font-size:17px; padding:11px 14px; }
+  #tcl .contas { left:96px; top:390px; display:flex; gap:24px; }
+  #tcl .conta { width:270px; background:#fff; border:3px solid var(--tinta); padding:18px 22px; }
+  #tcl .conta small { display:block; font:700 15px/1 var(--mono); color:var(--cinza); }
+  #tcl .conta b { display:block; font:400 64px/1.1 var(--tit); transition:color .3s; }
+  #tcl .conta b.mud { color:var(--acento); }
+  #tcl .conta span { font:600 14px/1.3 var(--mono); color:var(--cinza); }
+  #tcl .estado { left:96px; top:590px; width:820px; font:600 20px/1.4 var(--mono); padding:14px 18px; background:#fff; border-left:6px solid var(--acento2); }
+  #tcl .log { left:980px; top:262px; width:524px; height:500px; background:var(--tinta); color:#E8E8E2; font:500 16px/1.55 var(--mono); padding:16px 20px; border-radius:6px; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; }
+  #tcl .log div { animation:entra .3s var(--ease) both; }
+  #tcl .log .c { color:#7CE3A1; } #tcl .log .r { color:#FF8A8A; } #tcl .log .s { color:#FFD56B; } #tcl .log .x { color:#9A9A92; }
+  @keyframes entra { from { opacity:0; transform:translateX(30px); } }
+
+  /* isolamento */
+  #isola .ctl .fb { font-size:19px; }
+  #isola .linhas { left:96px; top:330px; width:1408px; display:grid; grid-template-columns:200px repeat(4, 1fr); gap:12px; align-items:stretch; }
+  #isola .linhas .h { font:700 16px/1.2 var(--mono); color:var(--cinza); align-self:center; }
+  #isola .linhas .who { font:400 30px/1 var(--tit); align-self:center; }
+  #isola .linhas .ev { background:#fff; border:2px solid var(--linha); padding:12px 14px; font:600 16px/1.35 var(--mono); opacity:.15; transition:opacity .4s, border-color .4s; min-height:84px; }
+  #isola .linhas .ev.on { opacity:1; border-color:var(--tinta); }
+  #isola .linhas .ev b { display:block; font:400 30px/1.1 var(--tit); color:var(--acento2); margin-top:4px; }
+  #isola .card { left:96px; top:640px; width:1408px; padding:20px 24px; gap:6px; }
+  #isola .card p { font-size:21px; }
+
+  #enigmas .grade2 { left:96px; top:270px; width:1408px; right:auto; gap:18px; }
+  #enigmas .card { padding:18px 22px; gap:8px; cursor:pointer; min-height:230px; }
+  #enigmas .card h3 { font:600 22px/1.35 var(--txt); text-transform:none; }
+  #enigmas .card pre { margin:0; font:600 16px/1.45 var(--mono); color:var(--acento2); white-space:pre-wrap; opacity:0; max-height:0; transition:opacity .4s, max-height .4s; }
+  #enigmas .card.aberto pre { opacity:1; max-height:200px; }
+  #enigmas .card .ver { font:700 15px/1 var(--mono); color:var(--cinza); }
+  #enigmas .card.aberto .ver { display:none; }
+
+  /* QUIZ */
+  .quiz .qbox { left:96px; top:290px; width:1408px; display:flex; flex-direction:column; gap:24px; }
+  .quiz .qbox > * { position:static; }
+  .quiz .perg { margin:0; font:600 40px/1.25 var(--txt); }
+  .quiz .ops { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  .quiz .ops button { font:500 27px/1.3 var(--txt); text-align:left; padding:20px 30px 20px 84px; background:#fff; border:3px solid var(--linha); border-radius:8px; cursor:pointer; position:relative; transition:transform .25s var(--ease), border-color .25s, background .25s; }
+  .quiz .ops button code { font-size:23px; }
+  .quiz .ops button::before { content:attr(data-l); position:absolute; left:24px; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:50%; background:var(--tinta); color:#fff; font:700 22px/40px var(--mono); text-align:center; }
+  .quiz .ops button:hover { transform:translateY(-4px); border-color:var(--tinta); }
+  .quiz .ops button.certo { background:#E2F5EC; border-color:#0F8A4F; animation:pulo .5s var(--ease); }
+  .quiz .ops button.certo::before { background:#0F8A4F; content:"✓"; }
+  .quiz .ops button.errado { background:#FCE3E4; border-color:var(--acento); animation:treme .4s; }
+  .quiz .ops button.errado::before { background:var(--acento); content:"✗"; }
+  .quiz.resp .ops button:not(.certo):not(.errado) { opacity:.45; }
+  .quiz .exp { margin:0; font:500 24px/1.4 var(--txt); padding:22px 30px; background:#fff; border-left:8px solid #0F8A4F; opacity:0; transform:translateY(20px); transition:.5s var(--ease); }
+  .quiz.resp .exp { opacity:1; transform:none; }
+  .quiz .selo { left:1380px; top:150px; font:400 34px/1 var(--tit); padding:10px 20px; border:3px solid var(--acento); color:var(--acento); transform:rotate(6deg); }
+  @keyframes pulo { 40% { transform:scale(1.05); } }
+  @keyframes treme { 20%,60% { transform:translateX(-10px); } 40%,80% { transform:translateX(10px); } }
+  #placar-box { position:fixed; right:22px; top:18px; z-index:50; font:700 18px/1 var(--mono); background:var(--tinta); color:#fff; padding:10px 16px; border-radius:30px; }
+  #placar-box b { color:#FFB020; }
+  .confete { position:absolute; width:14px; height:14px; z-index:30; pointer-events:none; animation:cai 1.4s ease-out forwards; }
+  @keyframes cai { to { transform:translate(var(--x), var(--y)) rotate(720deg); opacity:0; } }
+
+  #final .grande { left:96px; top:260px; font:400 260px/1 var(--tit); color:var(--acento); }
+  #final .msg { left:96px; top:560px; width:800px; font:500 34px/1.4 var(--txt); }
+  #final .desafio { left:960px; top:260px; width:520px; box-sizing:border-box; padding:34px; }
+  #final .desafio h3 { font:400 44px/1 var(--tit); margin:12px 0; }
+  #final .desafio li { font-size:22px; line-height:1.45; }
+  #fim h1 { left:96px; top:220px; }
+</style>
+</head>
+<body data-titulo="Banco de Dados · Aula 08" data-tema="papel">
+<div id="placar-box">QUIZ <b id="placar">0</b>/<span id="total">0</span></div>
+<div id="stage">
+
+  <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
+    <img class="img-full zoom" src="img/capa.jpg" alt="">
+    <div class="veu"></div>
+    <div class="olho en" style="--d:100">// AULA 08 · SUBCONSULTAS · VIEWS · TRANSAÇÕES</div>
+    <h1 class="mega"><span class="en" style="--d:200" data-scr>CONSULTA</span><span class="en destaque" style="--d:380">DENTRO DE CONSULTA</span></h1>
+    <p class="sub en" style="--d:600">Perguntas em camadas, consultas salvas com nome e alterações que acontecem por inteiro ou não acontecem.</p>
+    <div class="term-c en term-cursor" style="--d:800">SQL&gt; SELECT … WHERE X &gt; (SELECT AVG(X) …);</div>
+  </section>
+
+  <section class="slide" id="pergunta" data-nome="De dentro para fora">
+    <header class="cab"><span class="cod">// 01 · subconsulta</span><h2 class="tit enx">Quem pagou mais que a média?</h2></header>
+<pre class="code en" style="--d:200"><span class="k">SELECT</span> TITULO, PRECO
+  <span class="k">FROM</span> LIVRO
+ <span class="k">WHERE</span> PRECO &gt; <span class="sub">(<span class="k">SELECT AVG</span>(PRECO) <span class="k">FROM</span> LIVRO)</span><span class="val">50.00</span>;</pre>
+    <table class="tb en" style="--d:300"><caption>LIVRO</caption><tr><th>TITULO</th><th>PRECO</th></tr><tr><td>Dom Casmurro</td><td>30.00</td></tr><tr class="pr"><td>Torto Arado</td><td>72.00</td></tr><tr><td>Vidas Secas</td><td>28.00</td></tr><tr class="pr"><td>O Cortiço</td><td>70.00</td></tr></table>
+    <i data-s="2" hidden></i><div class="card canto" data-s="1"><h3 id="pgT">1 · a de dentro roda primeiro</h3><p id="pgP">A subconsulta entre parênteses calcula a média: (30 + 72 + 28 + 70) / 4 = <b>50.00</b>.</p></div>
+  </section>
+
+  <section class="slide" id="onde" data-nome="Onde ela cabe">
+    <header class="cab"><span class="cod">// 02 · onde usar</span><h2 class="tit enx">Quatro lugares para ela</h2></header>
+    <div class="grade2">
+      <div class="card canto pop" style="--d:100"><h3>No WHERE</h3><code>WHERE PRECO &gt; (SELECT AVG(PRECO) FROM LIVRO)
+WHERE MATRICULA IN (SELECT MATRICULA FROM EMPRESTIMO)</code><p>Filtra comparando com um valor ou com uma lista.</p></div>
+      <div class="card canto pop" style="--d:200"><h3>No SELECT</h3><code>SELECT NOME,
+  (SELECT COUNT(*) FROM EMPRESTIMO E
+    WHERE E.MATRICULA = A.MATRICULA) AS QTD
+  FROM ALUNO A</code><p>Precisa ser <b>escalar</b>: uma linha e uma coluna.</p></div>
+      <div class="card canto pop" style="--d:300"><h3>No FROM</h3><code>SELECT * FROM (SELECT … ) T
+ WHERE T.QTD &gt; 1</code><p><b>Tabela derivada</b>: o resultado vira uma tabela temporária com alias.</p></div>
+      <div class="card canto pop" style="--d:400"><h3>No HAVING</h3><code>HAVING COUNT(*) &gt; (SELECT AVG(…) …)</code><p>Compara o resultado de um grupo com outro cálculo.</p></div>
+    </div>
+  </section>
+
+  <section class="slide quiz" id="q1" data-nome="Quiz 1">
+    <header class="cab"><span class="cod">// quiz 01</span><h2 class="tit enx">Um valor ou vários?</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">O que acontece com <code>WHERE MATRICULA = (SELECT MATRICULA FROM EMPRESTIMO)</code> se a subconsulta devolver 4 linhas?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">Compara com a primeira linha</button>
+      <button data-l="B" data-ok>Erro: multiple rows in singleton select</button>
+      <button data-l="C">Funciona como IN</button>
+      <button data-l="D">Devolve 0 linhas</button>
+    </div>
+    <p class="exp">O <code>=</code> espera <b>um único valor</b>. Com várias linhas, o Firebird dá o erro <i>multiple rows in singleton select</i>. Para comparar com uma lista, use <code>IN</code>, <code>ANY</code> ou <code>EXISTS</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="inex" data-nome="IN e EXISTS">
+    <header class="cab"><span class="cod">// 03 · listas</span><h2 class="tit enx">IN, EXISTS e a armadilha do NULL</h2></header>
+    <div class="ctl en" style="--d:150"><button class="fb" data-m="IN">IN</button><button class="fb" data-m="EXISTS">EXISTS</button><button class="fb" data-m="NOTIN">NOT IN</button><button class="fb" data-m="NOTEX">NOT EXISTS</button></div>
+    <pre class="code en" style="--d:200" id="ixCode"></pre>
+    <table class="tb tA en" style="--d:250" id="ixA"></table>
+    <table class="tb tE en" style="--d:300"><caption>EMPRESTIMO</caption><tr><th>ID</th><th>MATRICULA</th></tr><tr><td>101</td><td>1</td></tr><tr><td>102</td><td>1</td></tr><tr><td>103</td><td>3</td></tr><tr><td>104</td><td class="null">NULL</td></tr></table>
+    <div class="res" id="ixRes"></div>
+    <div class="card canto en" style="--d:350"><h3 id="ixT"></h3><p id="ixP"></p></div>
+  </section>
+
+  <section class="slide" id="correl" data-nome="Correlacionada">
+    <header class="cab"><span class="cod">// 04 · correlacionada</span><h2 class="tit enx">Uma subconsulta para cada linha</h2></header>
+    <div class="ctl en" style="--d:150"><button class="fb" id="coPasso">▶ próximo aluno</button><button class="fb" id="coZera">↺ recomeçar</button></div>
+    <pre class="code en" style="--d:200" id="coCode"></pre>
+    <table class="tb tA en" style="--d:250" id="coA"></table>
+    <table class="tb tE en" style="--d:300" id="coE"></table>
+    <div class="card canto en" style="--d:350"><p id="coP"></p></div>
+  </section>
+
+  <section class="slide quiz" id="q2" data-nome="Quiz 2">
+    <header class="cab"><span class="cod">// quiz 02</span><h2 class="tit enx">O NULL escondido</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">A coluna EMPRESTIMO.MATRICULA tem um NULL. Quantos alunos <code>WHERE MATRICULA NOT IN (SELECT MATRICULA FROM EMPRESTIMO)</code> devolve?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">2: Beto e Duda</button>
+      <button data-l="B">4: todos</button>
+      <button data-l="C" data-ok>0: nenhum</button>
+      <button data-l="D">Dá erro</button>
+    </div>
+    <p class="exp"><code>2 NOT IN (1, 3, NULL)</code> vira <code>2&lt;&gt;1 AND 2&lt;&gt;3 AND 2&lt;&gt;NULL</code>, e o último teste é <b>desconhecido</b>. Ninguém passa. Use <code>NOT EXISTS</code> ou filtre <code>WHERE MATRICULA IS NOT NULL</code> na subconsulta.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="cte" data-nome="Derivada e CTE">
+    <header class="cab"><span class="cod">// 05 · organizando</span><h2 class="tit enx">Tabela derivada × CTE</h2></header>
+    <div class="rot r1 en" style="--d:150">TABELA DERIVADA (no FROM)</div>
+    <div class="rot r2 en" style="--d:250">CTE (WITH … AS)</div>
+<pre class="code c1 en" style="--d:200"><span class="k">SELECT</span> T.NOME, T.QTD
+  <span class="k">FROM</span> (<span class="k">SELECT</span> A.NOME, <span class="k">COUNT</span>(E.ID) <span class="k">AS</span> QTD
+          <span class="k">FROM</span> ALUNO A
+          <span class="k">LEFT JOIN</span> EMPRESTIMO E
+            <span class="k">ON</span> E.MATRICULA = A.MATRICULA
+         <span class="k">GROUP BY</span> A.NOME) T
+ <span class="k">WHERE</span> T.QTD &gt; <span class="n">0</span>;</pre>
+<pre class="code c2 en" style="--d:300"><span class="k">WITH</span> LEITORES <span class="k">AS</span> (
+  <span class="k">SELECT</span> A.NOME, <span class="k">COUNT</span>(E.ID) <span class="k">AS</span> QTD
+    <span class="k">FROM</span> ALUNO A
+    <span class="k">LEFT JOIN</span> EMPRESTIMO E
+      <span class="k">ON</span> E.MATRICULA = A.MATRICULA
+   <span class="k">GROUP BY</span> A.NOME
+)
+<span class="k">SELECT</span> NOME, QTD <span class="k">FROM</span> LEITORES <span class="k">WHERE</span> QTD &gt; <span class="n">0</span>;</pre>
+    <div class="card canto" data-s="1"><p>As duas dão o mesmo resultado. A <b>CTE</b> dá nome ao passo intermediário, lê de cima para baixo e pode ser usada mais de uma vez. Com <code>WITH RECURSIVE</code>, ela percorre hierarquias, como categorias dentro de categorias.</p></div>
+  </section>
+
+  <section class="slide liso" id="janela" data-nome="VIEW">
+    <img class="img-full zoom" src="img/janela.jpg" alt="">
+    <div class="veu"></div>
+    <h1 class="mega"><span class="en">VIEW</span><span class="en destaque" style="--d:200">é uma janela.</span></h1>
+    <p class="lead en" style="--d:400">É uma consulta salva com nome, que se usa como se fosse tabela. Ela não guarda dados: mostra só a parte da tabela que interessa.</p>
+  </section>
+
+  <section class="slide" id="view" data-nome="CREATE VIEW">
+    <header class="cab"><span class="cod">// 06 · view</span><h2 class="tit enx">Salvando a consulta com nome</h2></header>
+    <div class="ctl en" style="--d:150"><button class="fb on" data-v="BASE">tabela EMPRESTIMO</button><button class="fb" data-v="VIEW">VW_ABERTOS</button></div>
+<pre class="code en" style="--d:200"><span class="k">CREATE OR ALTER VIEW</span> VW_ABERTOS <span class="k">AS</span>
+  <span class="k">SELECT</span> ID, MATRICULA, DT_PREVISTA
+    <span class="k">FROM</span> EMPRESTIMO
+   <span class="k">WHERE</span> DT_DEVOLUCAO <span class="k">IS NULL</span>;
+
+<span class="c">-- depois, usa como tabela:</span>
+<span class="k">SELECT</span> * <span class="k">FROM</span> VW_ABERTOS;</pre>
+    <div class="moldura" id="vMold"></div>
+    <table class="tb en" style="--d:250" id="vTb"></table>
+    <div class="card canto en" style="--d:300"><p id="vP"></p></div>
+  </section>
+
+  <section class="slide" id="check" data-nome="WITH CHECK OPTION">
+    <header class="cab"><span class="cod">// 07 · atualizável</span><h2 class="tit enx">Dá para inserir numa view?</h2></header>
+    <div class="ctl en" style="--d:150"><button class="fb" data-c="OK">INSERT ano 2024</button><button class="fb" data-c="NAO">INSERT ano 1990</button></div>
+<pre class="code en" style="--d:200"><span class="k">CREATE VIEW</span> VW_LIVROS_NOVOS <span class="k">AS</span>
+  <span class="k">SELECT</span> ID, TITULO, ANO <span class="k">FROM</span> LIVRO
+   <span class="k">WHERE</span> ANO &gt;= <span class="n">2020</span>
+  <mark><span class="k">WITH CHECK OPTION</span></mark>;
+
+<span class="k">INSERT INTO</span> VW_LIVROS_NOVOS (ID, TITULO, ANO)
+<span class="k">VALUES</span> (<span class="n">50</span>, <span class="s">'Novo livro'</span>, <span class="n" id="ckAno">2024</span>);</pre>
+    <div class="term" id="ckTerm">clique em um dos INSERT acima</div>
+    <div class="grade2">
+      <div class="card canto" data-s="1"><h3>View atualizável</h3><p>Ela aceita INSERT, UPDATE e DELETE quando lê de <b>uma única tabela</b>, sem DISTINCT, GROUP BY, agregação nem JOIN.</p></div>
+      <div class="card canto" data-s="2"><h3>Com CHECK OPTION</h3><p>Recusa gravar uma linha que a própria view não conseguiria mostrar.</p></div>
+      <div class="card canto" data-s="3"><h3>Para que serve</h3><p>Esconder colunas sensíveis, simplificar JOINs longos e dar acesso só à view com GRANT (aula 10).</p></div>
+    </div>
+  </section>
+
+  <section class="slide quiz" id="q3" data-nome="Quiz 3">
+    <header class="cab"><span class="cod">// quiz 03</span><h2 class="tit enx">O que a view guarda?</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">Você criou VW_ABERTOS ontem. Hoje um livro foi devolvido. O que <code>SELECT * FROM VW_ABERTOS</code> mostra?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">A lista de ontem, até recriar a view</button>
+      <button data-l="B" data-ok>A lista atualizada, sem esse empréstimo</button>
+      <button data-l="C">Um erro, porque a tabela mudou</button>
+      <button data-l="D">Uma lista vazia</button>
+    </div>
+    <p class="exp">A view guarda a <b>consulta</b>, não os dados. Ela roda de novo a cada uso sobre as tabelas reais, então sempre mostra o estado atual.</p>
+    </div>
+  </section>
+
+  <section class="slide liso" id="cofre" data-nome="Transação">
+    <img class="img-full zoom" src="img/cofre.jpg" alt="">
+    <div class="veu"></div>
+    <h1 class="mega"><span class="en">Transação:</span><span class="en destaque" style="--d:200">tudo ou nada.</span></h1>
+    <p class="lead en" style="--d:400">Tirar R$ 100 de uma conta e pôr na outra são dois UPDATEs. Os dois acontecem juntos com <b>COMMIT</b>, ou nenhum acontece com <b>ROLLBACK</b>.</p>
+  </section>
+
+  <section class="slide" id="tcl" data-nome="Simulador TCL">
+    <header class="cab"><span class="cod">// 08 · TCL ao vivo</span><h2 class="tit enx">Simulador de transação</h2></header>
+    <div class="ctl en" style="--d:150">
+      <button class="fb" data-t="tira">UPDATE Ana −100</button><button class="fb" data-t="poe">UPDATE Beto +100</button><button class="fb" data-t="sp">SAVEPOINT S1</button>
+      <button class="fb" data-t="rbs">ROLLBACK TO S1</button><button class="fb" data-t="rb">ROLLBACK</button><button class="fb" data-t="cm">COMMIT</button>
+    </div>
+    <div class="contas en" style="--d:200">
+      <div class="conta"><small>CONTA · ANA</small><b id="tA">500</b><span id="tAc">gravado: 500</span></div>
+      <div class="conta"><small>CONTA · BETO</small><b id="tB">200</b><span id="tBc">gravado: 200</span></div>
+    </div>
+    <div class="estado en" style="--d:250" id="tEst"></div>
+    <div class="log en" style="--d:300" id="tLog"></div>
+  </section>
+
+  <section class="slide quiz" id="q4" data-nome="Quiz 4">
+    <header class="cab"><span class="cod">// quiz 04</span><h2 class="tit enx">Voltando ao ponto salvo</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">Sequência: <code>UPDATE A</code> → <code>SAVEPOINT S1</code> → <code>UPDATE B</code> → <code>ROLLBACK TO SAVEPOINT S1</code> → <code>COMMIT</code>. O que fica gravado?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">Nada</button>
+      <button data-l="B" data-ok>Só o UPDATE A</button>
+      <button data-l="C">Só o UPDATE B</button>
+      <button data-l="D">Os dois UPDATEs</button>
+    </div>
+    <p class="exp">O <code>ROLLBACK TO SAVEPOINT</code> desfaz só o que veio <b>depois</b> do S1 e mantém a transação aberta. O COMMIT então grava o UPDATE A.</p>
+    </div>
+  </section>
+
+  <section class="slide liso" id="fotografia" data-nome="MVCC">
+    <img class="img-full zoom" src="img/fotografia.jpg" alt="">
+    <div class="veu"></div>
+    <h1 class="mega" style="font-size:88px"><span class="en">Cada transação</span><span class="en destaque" style="--d:200">vê a sua foto.</span></h1>
+    <p class="lead en" style="--d:400">O Firebird usa <b>MVCC</b>: guarda versões dos registros. Quem lê não trava quem escreve, e cada transação enxerga a versão que o seu nível de isolamento permite.</p>
+  </section>
+
+  <section class="slide" id="isola" data-nome="Isolamento">
+    <header class="cab"><span class="cod">// 09 · isolamento</span><h2 class="tit enx">Duas sessões, o mesmo saldo</h2></header>
+    <div class="ctl en" style="--d:150"><button class="fb on" data-i="SNAP">SNAPSHOT (padrão)</button><button class="fb" data-i="RC">READ COMMITTED</button></div>
+    <div class="linhas en" style="--d:200">
+      <div class="h">tempo →</div><div class="h">t1</div><div class="h">t2</div><div class="h">t3</div><div class="h">t4</div>
+      <div class="who">Sessão A</div><div class="ev" data-e="1">START TRANSACTION</div><div class="ev" data-e="2">UPDATE CONTA SET SALDO = 400<b>400 (não confirmado)</b></div><div class="ev" data-e="0" style="visibility:hidden"></div><div class="ev" data-e="4">COMMIT<b>400 gravado</b></div>
+      <div class="who">Sessão B</div><div class="ev" data-e="1">START TRANSACTION</div><div class="ev" data-e="0" style="visibility:hidden"></div><div class="ev" data-e="3">SELECT SALDO<b id="iB3">500</b></div><div class="ev" data-e="5">SELECT SALDO<b id="iB5">500</b></div>
+    </div>
+    <i data-s="4" hidden></i><div class="card canto en" style="--d:300"><p id="iP"></p></div>
+  </section>
+
+  <section class="slide quiz" id="q5" data-nome="Quiz 5">
+    <header class="cab"><span class="cod">// quiz 05</span><h2 class="tit enx">Última rodada</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">A sessão B abriu uma transação <b>SNAPSHOT</b>. Depois disso, a sessão A alterou um saldo e deu COMMIT. Ainda na mesma transação, o que B vê ao consultar de novo?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">O valor novo, porque A confirmou</button>
+      <button data-l="B" data-ok>O valor antigo, o da foto de quando B começou</button>
+      <button data-l="C">Um erro de deadlock</button>
+      <button data-l="D">NULL</button>
+    </div>
+    <p class="exp">No SNAPSHOT, B enxerga o banco <b>como estava quando a sua transação começou</b>. Para ver o valor novo, B precisa dar COMMIT e abrir outra transação, ou usar READ COMMITTED.</p>
+    </div>
+  </section>
+
+  <section class="slide liso" id="enigmas" data-nome="Desafios">
+    <header class="cab"><span class="cod">// 10 · desafios</span><h2 class="tit enx">Escreva a consulta</h2></header>
+    <div class="grade2">
+      <div class="card canto pop" style="--d:100"><h3>1. Livros mais caros que a média da própria editora.</h3><span class="ver">👆 clique para ver</span><pre>SELECT L.TITULO, L.PRECO
+  FROM LIVRO L
+ WHERE L.PRECO &gt; (SELECT AVG(X.PRECO) FROM LIVRO X
+                  WHERE X.EDITORA_ID = L.EDITORA_ID);</pre></div>
+      <div class="card canto pop" style="--d:200"><h3>2. Livros que nunca foram emprestados (sem JOIN).</h3><span class="ver">👆 clique para ver</span><pre>SELECT L.TITULO FROM LIVRO L
+ WHERE NOT EXISTS (SELECT 1 FROM EMPRESTIMO E
+                    WHERE E.LIVRO_ID = L.ID);</pre></div>
+      <div class="card canto pop" style="--d:300"><h3>3. Uma view com o ranking de leitores.</h3><span class="ver">👆 clique para ver</span><pre>CREATE OR ALTER VIEW VW_RANKING AS
+SELECT A.NOME, COUNT(E.ID) AS QTD
+  FROM ALUNO A LEFT JOIN EMPRESTIMO E
+    ON E.MATRICULA = A.MATRICULA
+ GROUP BY A.NOME;</pre></div>
+      <div class="card canto pop" style="--d:400"><h3>4. Transferência segura de 100 entre duas contas.</h3><span class="ver">👆 clique para ver</span><pre>UPDATE CONTA SET SALDO = SALDO - 100 WHERE ID = 1;
+UPDATE CONTA SET SALDO = SALDO + 100 WHERE ID = 2;
+COMMIT;  -- ou ROLLBACK se algo falhar</pre></div>
+    </div>
+  </section>
+
+  <section class="slide" id="final" data-nome="Placar e desafio">
+    <div class="grande zoom"><span id="placar-final">0</span><small style="font-size:120px;color:var(--tinta)">/<span id="total-final">5</span></small></div>
+    <p class="msg en" style="--d:300" id="msg-final">Seu placar no quiz de hoje.</p>
+    <div class="desafio card canto enr" style="--d:400"><div class="icw" data-ic="foguete"></div><h3>Desafio</h3>
+      <ol><li>Alunos acima da média de empréstimos, com subconsulta.</li><li>Criar VW_EMPRESTIMOS_ABERTOS e VW_RANKING_LEITORES.</li><li><b>Missão solo:</b> abrir duas janelas do isql e reproduzir o SNAPSHOT × READ COMMITTED.</li></ol>
+    </div>
+  </section>
+
+  <section class="slide" id="fim" data-nome="Fim" data-sem-hud>
+    <h1 class="mega"><span class="en">Tudo confirmado!</span><br><span class="en destaque" style="--d:200" data-digita="próxima: PSQL e triggers" data-atraso="600"></span></h1>
+  </section>
+
+</div>
+<script src="../deck/deck.js?v=2"></script>
+<script>
+{
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const para = el => { el.addEventListener("click", e => e.stopPropagation()); el.addEventListener("keydown", e => e.stopPropagation()); };
+  const k = s => `<span class="k">${s}</span>`;
+  const td = v => v === null ? `<td class="null">NULL</td>` : `<td>${esc(v)}</td>`;
+  // ---- Quiz ----
+  const quizzes = $$(".quiz");
+  let pontos = 0;
+  $("#total").textContent = quizzes.length; $("#total-final").textContent = quizzes.length;
+  function confete(btn) {
+    const r = btn.getBoundingClientRect(), s = btn.closest(".slide"), sr = s.getBoundingClientRect(), kk = sr.width / 1600;
+    const cores = ["#D7141D", "#0A8A94", "#FFB020", "#0F8A4F", "#111"];
+    for (let i = 0; i < 40; i++) {
+      const c = document.createElement("i"); c.className = "confete";
+      c.style.left = ((r.left - sr.left) / kk + r.width / kk / 2) + "px"; c.style.top = ((r.top - sr.top) / kk) + "px";
+      c.style.background = cores[i % cores.length]; c.style.borderRadius = i % 2 ? "50%" : "2px";
+      c.style.setProperty("--x", (Math.random() * 700 - 350) + "px"); c.style.setProperty("--y", (Math.random() * -400 + 150) + "px");
+      s.appendChild(c); setTimeout(() => c.remove(), 1500);
+    }
+  }
+  quizzes.forEach(q => q.querySelectorAll(".ops button").forEach(b => b.addEventListener("click", e => {
+    e.stopPropagation();
+    if (q.classList.contains("resp")) return;
+    q.classList.add("resp");
+    const ok = b.hasAttribute("data-ok");
+    b.classList.add(ok ? "certo" : "errado");
+    if (!ok) q.querySelector("[data-ok]").classList.add("certo");
+    else { pontos++; confete(b); }
+    $("#placar").textContent = pontos;
+  })));
+  Deck.on("final", { entra() {
+    const el = $("#placar-final"); let n = 0;
+    const t = setInterval(() => { el.textContent = n; if (n++ >= pontos) clearInterval(t); }, 180);
+    $("#msg-final").textContent = pontos === quizzes.length ? "Gabaritou! 🔥 COMMIT nos 5 acertos." : pontos >= 3 ? "Mandou bem! Revise os pontos que errou." : "Bora revisar: ROLLBACK e tente de novo.";
+  }});
+
+  const AL = [[1, "Ana"], [2, "Beto"], [3, "Carla"], [4, "Duda"]];
+  const EMm = [1, 1, 3, null];
+
+  // ---- pergunta (passos) ----
+  addEventListener("deck:passo", e => {
+    const { slide, passo } = e.detail;
+    if (slide.id === "pergunta") {
+      slide.classList.toggle("p1", passo >= 1); slide.classList.toggle("p2", passo >= 2);
+      $$("#pergunta tr.pr").forEach(r => r.classList.toggle("par", passo >= 2));
+      if (passo >= 2) { $("#pgT").textContent = "2 · o valor entra no lugar"; $("#pgP").innerHTML = "A consulta de fora vira <code>WHERE PRECO &gt; 50.00</code> e devolve <b>Torto Arado</b> e <b>O Cortiço</b>."; }
+      else { $("#pgT").textContent = "1 · a de dentro roda primeiro"; $("#pgP").innerHTML = "A subconsulta entre parênteses calcula a média: (30 + 72 + 28 + 70) / 4 = <b>50.00</b>."; }
+    }
+  });
+
+  // ---- IN / EXISTS ----
+  const IX = {
+    IN: { op: "IN", ok: a => EMm.includes(a[0]), t: "Está na lista?", p: "A subconsulta devolve (1, 1, 3, NULL). Ana e Carla estão nela." },
+    EXISTS: { op: "EXISTS", ok: a => EMm.includes(a[0]), t: "Existe ao menos uma linha?", p: "Para cada aluno, testa se existe empréstimo dele. Para no primeiro que encontra." },
+    NOTIN: { op: "NOT IN", ok: () => false, t: "0 linhas! 😱", p: "<code>2 &lt;&gt; NULL</code> é desconhecido, então <b>ninguém</b> passa no NOT IN. Um único NULL na lista estraga tudo." },
+    NOTEX: { op: "NOT EXISTS", ok: a => !EMm.includes(a[0]), t: "O jeito seguro", p: "NOT EXISTS só pergunta se há linha e não compara com NULL. Beto e Duda aparecem, como esperado." }
+  };
+  function ix(m) {
+    $$("#inex [data-m]").forEach(b => b.classList.toggle("on", b.dataset.m === m));
+    const c = IX[m], ex = m === "EXISTS" || m === "NOTEX";
+    $("#ixCode").innerHTML = `${k("SELECT")} A.NOME ${k("FROM")} ALUNO A\n ${k("WHERE")} ` + (ex
+      ? `<mark>${k(c.op)}</mark> (\n   ${k("SELECT")} <span class="n">1</span> ${k("FROM")} EMPRESTIMO E\n    ${k("WHERE")} E.MATRICULA = A.MATRICULA);`
+      : `A.MATRICULA <mark>${k(c.op)}</mark> (\n   ${k("SELECT")} E.MATRICULA\n     ${k("FROM")} EMPRESTIMO E);`);
+    $("#ixA").innerHTML = `<caption>ALUNO</caption><tr><th>MATRICULA</th><th>NOME</th></tr>` + AL.map(a => `<tr class="${c.ok(a) ? "par" : "fora"}">${td(a[0])}${td(a[1])}</tr>`).join("");
+    const rs = AL.filter(c.ok);
+    $("#ixRes").innerHTML = rs.length ? rs.map((a, i) => `<i style="animation-delay:${i * 90}ms">${a[1]}</i>`).join("") : `<em>nenhuma linha</em>`;
+    $("#ixT").textContent = c.t; $("#ixP").innerHTML = c.p;
+  }
+  $$("#inex [data-m]").forEach(b => { para(b); b.addEventListener("click", () => ix(b.dataset.m)); });
+  ix("IN");
+
+  // ---- correlacionada ----
+  const EMf = [[101, 1], [102, 1], [103, 3], [104, null]];
+  let co = -1;
+  function corr() {
+    const a = AL[co], m = a ? a[0] : "A.MATRICULA";
+    $("#coCode").innerHTML = `${k("SELECT")} A.NOME,\n  (${k("SELECT COUNT")}(*) ${k("FROM")} EMPRESTIMO E\n    ${k("WHERE")} E.MATRICULA = <mark>${m}</mark>) ${k("AS")} QTD\n  ${k("FROM")} ALUNO A;`;
+    $("#coA").innerHTML = `<caption>RESULTADO</caption><tr><th>NOME</th><th>QTD</th></tr>` + AL.map((x, i) => `<tr class="${i === co ? "foco" : i < co ? "par" : "fora"}">${td(x[1])}<td>${i <= co ? EMf.filter(e => e[1] === x[0]).length : "?"}</td></tr>`).join("");
+    $("#coE").innerHTML = `<caption>EMPRESTIMO</caption><tr><th>ID</th><th>MATRICULA</th></tr>` + EMf.map(e => `<tr class="${a && e[1] === a[0] ? "foco" : ""}">${td(e[0])}${td(e[1])}</tr>`).join("");
+    $("#coP").innerHTML = co < 0 ? "A subconsulta usa <code>A.MATRICULA</code>, uma coluna da consulta de fora. Ela é <b>correlacionada</b>: roda de novo para cada aluno. Clique em ▶."
+      : co < AL.length - 1 ? `Linha de <b>${a[1]}</b>: a subconsulta roda com MATRICULA = ${a[0]} e conta <b>${EMf.filter(e => e[1] === a[0]).length}</b>.`
+      : "Pronto: 4 alunos, 4 execuções da subconsulta. Em tabelas grandes isso pesa, e muitas vezes um LEFT JOIN + GROUP BY é mais rápido.";
+    $("#coPasso").disabled = co >= AL.length - 1;
+  }
+  para($("#coPasso")); para($("#coZera"));
+  $("#coPasso").addEventListener("click", () => { co++; corr(); });
+  $("#coZera").addEventListener("click", () => { co = -1; corr(); });
+  corr();
+
+  // ---- view ----
+  const EV = [[101, 1, "Dom Casmurro", "2026-10-27", "2026-10-25"], [102, 1, "O Cortiço", "2026-11-12", null], [103, 3, "Torto Arado", "2026-11-19", null], [104, null, "Vidas Secas", "2026-11-27", "2026-11-22"]];
+  function vw(m) {
+    $$("#view [data-v]").forEach(b => b.classList.toggle("on", b.dataset.v === m));
+    const v = m === "VIEW", cols = ["ID", "MATRICULA", "LIVRO", "DT_PREVISTA", "DT_DEVOLUCAO"], vis = [1, 1, 0, 1, 0];
+    $("#vTb").innerHTML = `<caption>${v ? "SELECT * FROM VW_ABERTOS" : "EMPRESTIMO (tabela real)"}</caption><tr>` + cols.map((c, i) => `<th class="${v && !vis[i] ? "oculta" : ""}">${c}</th>`).join("") + "</tr>" +
+      EV.map(r => `<tr class="${v ? (r[4] === null ? "par" : "fora") : ""}">` + r.map((x, i) => td(x).replace("<td", `<td${v && !vis[i] ? ' class="oculta' + (x === null ? " null" : "") + '"' : ""}`)).join("") + "</tr>").join("");
+    $("#view").classList.toggle("janela", v);
+    const t = $("#vTb"), mo = $("#vMold");
+    mo.style.width = (t.offsetWidth + 40) + "px"; mo.style.height = (t.offsetHeight + 44) + "px";
+    $("#vP").innerHTML = v ? "A view mostra só <b>3 colunas</b> e só os empréstimos <b>em aberto</b>. Os dados continuam na tabela EMPRESTIMO." : "A tabela real tem todas as colunas e todos os empréstimos, inclusive os já devolvidos.";
+  }
+  $$("#view [data-v]").forEach(b => { para(b); b.addEventListener("click", () => vw(b.dataset.v)); });
+  Deck.on("view", { entra() { setTimeout(() => vw($("#view").classList.contains("janela") ? "VIEW" : "BASE"), 500); } });
+  vw("BASE");
+
+  // ---- check option ----
+  $$("#check [data-c]").forEach(b => { para(b); b.addEventListener("click", () => {
+    $$("#check [data-c]").forEach(x => x.classList.toggle("on", x === b));
+    const ok = b.dataset.c === "OK", t = $("#ckTerm");
+    $("#ckAno").textContent = ok ? "2024" : "1990";
+    t.className = "term" + (ok ? " ok" : "");
+    t.innerHTML = ok ? "1 row inserted · ANO 2024 satisfaz ANO &gt;= 2020 ✔" : "Operation violates CHECK constraint on view or table VW_LIVROS_NOVOS ✘";
+  }); });
+
+  // ---- TCL ----
+  let gr = { A: 500, B: 200 }, at, sp, aberta, log;
+  function tZera() { at = { ...gr }; sp = null; aberta = false; }
+  tZera(); log = [];
+  function tShow() {
+    $("#tA").textContent = at.A; $("#tB").textContent = at.B;
+    $("#tA").classList.toggle("mud", at.A !== gr.A); $("#tB").classList.toggle("mud", at.B !== gr.B);
+    $("#tAc").textContent = "gravado: " + gr.A; $("#tBc").textContent = "gravado: " + gr.B;
+    const soma = at.A + at.B;
+    $("#tEst").innerHTML = (aberta ? "🟡 transação aberta" : "⚪ sem transação") + (sp ? ` · SAVEPOINT S1 (Ana ${sp.A}, Beto ${sp.B})` : "") + ` · soma = ${soma}` + (soma !== 700 ? " ⚠ dinheiro sumiu!" : "");
+    $("#tLog").innerHTML = log.slice(-18).map(l => `<div class="${l[0]}">${l[1]}</div>`).join("");
+    $("#tcl [data-t=rbs]").disabled = !sp;
+  }
+  const TC = {
+    tira: () => { aberta = true; at.A -= 100; return ["", "SQL> UPDATE CONTA SET SALDO = SALDO - 100 WHERE NOME = 'Ana';"]; },
+    poe: () => { aberta = true; at.B += 100; return ["", "SQL> UPDATE CONTA SET SALDO = SALDO + 100 WHERE NOME = 'Beto';"]; },
+    sp: () => { aberta = true; sp = { ...at }; return ["s", "SQL> SAVEPOINT S1;"]; },
+    rbs: () => { at = { ...sp }; return ["s", "SQL> ROLLBACK TO SAVEPOINT S1;  -- volta ao ponto salvo"]; },
+    rb: () => { tZera(); return ["r", "SQL> ROLLBACK;  -- tudo desfeito"]; },
+    cm: () => { gr = { ...at }; tZera(); return ["c", "SQL> COMMIT;  -- gravado de vez"]; }
+  };
+  $$("#tcl [data-t]").forEach(b => { para(b); b.addEventListener("click", () => { log.push(TC[b.dataset.t]()); tShow(); }); });
+  log.push(["x", "-- clique nos comandos ao lado"]); tShow();
+
+  // ---- isolamento ----
+  let iso = "SNAP", iPasso = 0;
+  function isoShow() {
+    $$("#isola [data-i]").forEach(b => b.classList.toggle("on", b.dataset.i === iso));
+    $$("#isola .ev").forEach(e => e.classList.toggle("on", +e.dataset.e > 0 && +e.dataset.e <= iPasso + 1));
+    $("#iB5").textContent = iso === "SNAP" ? "500" : "400";
+    const P = iso === "SNAP"
+      ? ["Duas transações começam ao mesmo tempo. Avance com → ou clique.", "A altera o saldo para 400, mas ainda não confirmou.", "B lê <b>500</b>: ninguém vê alteração não confirmada (não há leitura suja).", "A dá COMMIT.", "Em SNAPSHOT, B continua vendo <b>500</b>: a foto é de quando ela começou. Leitura repetível."]
+      : ["Duas transações começam ao mesmo tempo. Avance com → ou clique.", "A altera o saldo para 400, mas ainda não confirmou.", "B lê <b>500</b>: ninguém vê alteração não confirmada.", "A dá COMMIT.", "Em READ COMMITTED, B passa a ver <b>400</b>: cada SELECT enxerga o último valor confirmado."];
+    $("#iP").innerHTML = P[iPasso];
+  }
+  addEventListener("deck:passo", e => { if (e.detail.slide.id === "isola") { iPasso = e.detail.passo; isoShow(); } });
+  $$("#isola [data-i]").forEach(b => { para(b); b.addEventListener("click", () => { iso = b.dataset.i; isoShow(); }); });
+  isoShow();
+
+  // ---- Enigmas ----
+  $$("#enigmas .card").forEach(c => { c.setAttribute("data-sem-clique", ""); c.addEventListener("click", e => { e.stopPropagation(); c.classList.toggle("aberto"); }); });
+}
+</script>
+</body>
+</html>
