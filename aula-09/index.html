@@ -1,0 +1,615 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 09 — PSQL: procedures, functions e triggers</title>
+<link rel="stylesheet" href="../deck/deck.css?v=2">
+<style>
+  :root { --acento:#D7141D; --acento2:#0A8A94; --frio:#0A8A94; }
+  .slide > .card, .slide > .cx { position:absolute; }
+  .img-full { left:0; top:0; width:1600px; height:900px; object-fit:cover; }
+  .veu { left:0; top:0; width:1600px; height:900px; background:linear-gradient(90deg, rgba(240,240,236,.98) 0%, rgba(240,240,236,.94) 48%, rgba(240,240,236,.55) 66%, rgba(240,240,236,0) 85%); }
+  .code { font-size:21px; }
+  .code mark { background:#FFE7A8; color:#111; padding:0 4px; border-radius:3px; }
+  .code mark * { color:#111 !important; }
+  .fb { font:600 18px/1.2 var(--mono); padding:12px 16px; border:2px solid var(--tinta); background:#fff; cursor:pointer; transition:background .25s, color .25s, transform .2s; }
+  .fb:hover { transform:translateY(-2px); }
+  .fb.on { background:var(--tinta); color:#fff; }
+  .fb:disabled { opacity:.35; cursor:default; transform:none; }
+  .tb { border-collapse:collapse; background:#fff; font:500 17px/1.2 var(--mono); }
+  .tb caption { caption-side:top; text-align:left; font:700 17px/1 var(--mono); padding:0 0 8px; color:var(--acento2); }
+  .tb th, .tb td { border:2px solid var(--linha); padding:8px 12px; text-align:left; white-space:nowrap; transition:background .35s, opacity .35s, color .35s; }
+  .tb th { background:var(--tinta); color:#fff; }
+  .tb td.null { color:#9A5A00; font-style:italic; }
+  .tb tr.par td { background:#E8F6F7; }
+  .tb tr.solo td { background:#FFF1D6; }
+  .tb tr.fora { opacity:.25; }
+  .tb tr.foco td { background:#FFE7A8; }
+  .tb .pk { color:var(--acento); font-weight:700; }
+  .tb th.oculta, .tb td.oculta { opacity:.18; }
+  .term { background:var(--tinta); color:#FF6B6B; font:500 18px/1.5 var(--mono); padding:16px 22px; border-radius:6px; }
+  .term.ok { color:#7CE3A1; }
+
+  #capa .olho { left:96px; top:228px; font:700 22px/1 var(--mono); letter-spacing:.3em; color:var(--acento); }
+  #capa h1 { left:88px; top:280px; width:1300px; font-size:112px; }
+  #capa h1 span { display:block; }
+  #capa .sub { left:96px; top:560px; width:640px; font:500 30px/1.35 var(--txt); color:var(--tinta2); }
+  #capa .term-c { left:96px; top:785px; font:500 22px/1 var(--mono); color:var(--tinta2); }
+
+  .liso h1.mega { left:96px; top:200px; width:820px; font-size:100px; }
+  .liso h1.mega span { display:block; }
+  .liso p.lead { left:96px; top:500px; width:700px; font:500 29px/1.45 var(--txt); color:var(--tinta2); }
+
+  #porque .grade3 { left:96px; top:280px; width:1408px; gap:18px; }
+  #porque .card { padding:24px 26px; gap:10px; }
+  #porque .card h3 { font-size:28px; } #porque .card p { font-size:20px; }
+  #porque .nota { left:96px; top:640px; width:1408px; font:500 24px/1.4 var(--txt); color:var(--tinta2); }
+
+  #setterm .code { top:262px; width:660px; font-size:19px; }
+  #setterm .c1 { left:96px; } #setterm .c2 { left:844px; opacity:.12; transition:opacity .5s; }
+  #setterm.p2 .c2 { opacity:1; }
+  #setterm .code .corte { transition:background .4s; border-radius:3px; }
+  #setterm.p1 .code .corte { background:#FF8A8A; color:#111; }
+  #setterm .term { left:96px; top:600px; width:660px; opacity:0; transition:opacity .4s; }
+  #setterm.p1 .term { opacity:1; }
+  #setterm .card { left:844px; top:620px; width:660px; padding:20px 24px; gap:6px; }
+  #setterm .card p { font-size:19px; }
+
+  #proc .code { left:96px; top:262px; width:900px; font-size:18px; }
+  #proc .grade2 { left:1040px; top:272px; right:auto; width:464px; grid-template-columns:1fr; gap:14px; }
+  #proc .card { padding:18px 22px; gap:6px; }
+  #proc .card h3 { font-size:24px; } #proc .card p { font-size:18px; }
+
+  #selec .ctl, #psql .ctl, #trig .ctl, #evento .ctl { left:96px; top:258px; display:flex; gap:10px; flex-wrap:wrap; }
+  #selec .code { left:96px; top:330px; width:780px; font-size:19px; }
+  #selec .code .ln { display:block; border-radius:3px; transition:background .3s; }
+  #selec .code .ln.on, #psql .code .ln.on { background:#FFE7A8; }
+  #psql .code .ln { display:block; border-radius:3px; transition:background .3s, opacity .3s; }
+  #psql .code .ln.off { opacity:.35; }
+  #selec .tb { left:940px; top:262px; }
+  #selec .res { left:940px; top:520px; }
+  #selec .card { left:96px; top:690px; width:780px; padding:18px 22px; }
+  #selec .card p { font-size:19px; }
+
+  #psql .regua { left:96px; top:262px; width:780px; display:flex; align-items:center; gap:18px; font:600 20px/1 var(--mono); }
+  #psql .regua input { flex:1; accent-color:var(--acento); }
+  #psql .code { left:96px; top:320px; width:780px; font-size:19px; }
+  #psql .saida { left:960px; top:262px; width:544px; background:#fff; border:3px solid var(--tinta); padding:26px; }
+  #psql .saida small { font:700 16px/1 var(--mono); color:var(--cinza); }
+  #psql .saida b { display:block; font:400 110px/1.05 var(--tit); color:var(--acento); }
+  #psql .saida span { font:500 20px/1.4 var(--txt); color:var(--tinta2); }
+  #psql .card { left:960px; top:560px; width:544px; padding:20px 24px; }
+  #psql .card p { font-size:19px; }
+
+  #func .code { left:96px; top:262px; width:860px; font-size:19px; }
+  #func .tb { left:1000px; top:262px; }
+  #func .card { left:1000px; top:560px; width:504px; padding:20px 24px; gap:6px; }
+  #func .card p { font-size:19px; }
+
+  #trig .ctl .fb { font-size:17px; }
+  #trig .tL caption { white-space:nowrap; }
+  #trig .tL td, #trig .tL th { min-width:150px; }
+  #trig .tL { left:96px; top:330px; }
+  #trig .tL td, #trig .tL th { font-size:16px; padding:6px 10px; }
+  #trig .fluxo { left:96px; top:520px; width:820px; display:flex; flex-direction:column; gap:10px; }
+  #trig .fluxo div { font:600 17px/1.35 var(--mono); padding:10px 14px; background:#fff; border-left:6px solid var(--acento2); animation:entra .35s var(--ease) both; }
+  #trig .fluxo div.erro { border-color:var(--acento); color:var(--acento); }
+  #trig .fluxo div b { color:var(--acento2); }
+  #trig .on2 { left:960px; top:262px; width:544px; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  #trig .on2 .cx2 { background:#fff; border:2px solid var(--linha); padding:14px; font:600 16px/1.45 var(--mono); min-height:120px; }
+  #trig .on2 .cx2 small { display:block; font:700 14px/1 var(--mono); color:var(--cinza); margin-bottom:6px; }
+  #trig .log { left:960px; top:440px; width:544px; height:380px; box-sizing:border-box; background:var(--tinta); color:#E8E8E2; font:500 15px/1.5 var(--mono); padding:14px 18px; border-radius:6px; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; }
+  #trig .log small { color:#9A9A92; }
+  #trig .log div { animation:entra .3s var(--ease) both; }
+  @keyframes entra { from { opacity:0; transform:translateX(30px); } }
+
+  #ordem .pipe { left:96px; top:290px; width:1408px; display:flex; gap:0; align-items:stretch; }
+  #ordem .pipe > div { flex:1; padding:20px 18px; background:#fff; border:3px solid var(--tinta); margin-right:-3px; font:600 17px/1.4 var(--mono); }
+  #ordem .pipe > div h3 { font:400 30px/1 var(--tit); margin:0 0 8px; color:var(--acento2); }
+  #ordem .pipe > div.grav { background:var(--tinta); color:#fff; }
+  #ordem .pipe > div.grav h3 { color:#FFD56B; }
+  #ordem .code { left:96px; top:530px; width:860px; font-size:18px; }
+  #ordem .card { left:1000px; top:540px; width:504px; padding:20px 24px; gap:6px; }
+  #ordem .card p { font-size:19px; }
+
+  #excecao .code { left:96px; top:262px; width:900px; font-size:18px; }
+  #excecao .term { left:96px; top:690px; width:900px; }
+  #excecao .grade2 { left:1040px; top:272px; right:auto; width:464px; grid-template-columns:1fr; gap:14px; }
+  #excecao .card { padding:18px 22px; gap:6px; }
+  #excecao .card h3 { font-size:24px; } #excecao .card p { font-size:18px; }
+
+  #evento .code { left:96px; top:330px; width:720px; font-size:18px; }
+  #evento .cena { left:880px; top:262px; width:624px; height:420px; }
+  #evento .srv { position:absolute; left:0; top:150px; width:180px; padding:20px; background:var(--tinta); color:#fff; font:400 28px/1.1 var(--tit); text-align:center; }
+  #evento .srv small { display:block; font:600 13px/1.3 var(--mono); color:#FFD56B; margin-top:6px; }
+  #evento .cli { position:absolute; left:430px; width:194px; padding:16px; background:#fff; border:3px solid var(--linha); font:600 16px/1.3 var(--mono); transition:border-color .3s, background .3s; }
+  #evento .cli.toca { border-color:#0F8A4F; background:#E2F5EC; animation:pulo .5s var(--ease); }
+  #evento .cli b { display:block; font:400 26px/1 var(--tit); }
+  #evento .onda { position:absolute; left:180px; height:4px; width:250px; background:#0F8A4F; transform-origin:left; transform:scaleX(0); transition:transform .5s var(--ease); }
+  #evento .cena.envia .onda { transform:scaleX(1); }
+  #evento .fila { position:absolute; left:0; top:300px; width:180px; font:600 14px/1.4 var(--mono); color:var(--cinza); text-align:center; }
+  #evento .card { left:96px; top:690px; width:1408px; padding:18px 24px; }
+  #evento .card p { font-size:20px; }
+  #enigmas .grade2 { left:96px; top:270px; width:1408px; right:auto; gap:18px; }
+  #enigmas .card { padding:18px 22px; gap:8px; cursor:pointer; min-height:230px; }
+  #enigmas .card h3 { font:600 22px/1.35 var(--txt); text-transform:none; }
+  #enigmas .card pre { margin:0; font:600 14px/1.4 var(--mono); color:var(--acento2); white-space:pre-wrap; opacity:0; max-height:0; transition:opacity .4s, max-height .4s; }
+  #enigmas .card.aberto pre { opacity:1; max-height:240px; }
+  #enigmas .card .ver { font:700 15px/1 var(--mono); color:var(--cinza); }
+  #enigmas .card.aberto .ver { display:none; }
+
+  /* QUIZ */
+  .quiz .qbox { left:96px; top:290px; width:1408px; display:flex; flex-direction:column; gap:24px; }
+  .quiz .qbox > * { position:static; }
+  .quiz .perg { margin:0; font:600 40px/1.25 var(--txt); }
+  .quiz .ops { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  .quiz .ops button { font:500 27px/1.3 var(--txt); text-align:left; padding:20px 30px 20px 84px; background:#fff; border:3px solid var(--linha); border-radius:8px; cursor:pointer; position:relative; transition:transform .25s var(--ease), border-color .25s, background .25s; }
+  .quiz .ops button code { font-size:23px; }
+  .quiz .ops button::before { content:attr(data-l); position:absolute; left:24px; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:50%; background:var(--tinta); color:#fff; font:700 22px/40px var(--mono); text-align:center; }
+  .quiz .ops button:hover { transform:translateY(-4px); border-color:var(--tinta); }
+  .quiz .ops button.certo { background:#E2F5EC; border-color:#0F8A4F; animation:pulo .5s var(--ease); }
+  .quiz .ops button.certo::before { background:#0F8A4F; content:"✓"; }
+  .quiz .ops button.errado { background:#FCE3E4; border-color:var(--acento); animation:treme .4s; }
+  .quiz .ops button.errado::before { background:var(--acento); content:"✗"; }
+  .quiz.resp .ops button:not(.certo):not(.errado) { opacity:.45; }
+  .quiz .exp { margin:0; font:500 24px/1.4 var(--txt); padding:22px 30px; background:#fff; border-left:8px solid #0F8A4F; opacity:0; transform:translateY(20px); transition:.5s var(--ease); }
+  .quiz.resp .exp { opacity:1; transform:none; }
+  .quiz .selo { left:1380px; top:150px; font:400 34px/1 var(--tit); padding:10px 20px; border:3px solid var(--acento); color:var(--acento); transform:rotate(6deg); }
+  @keyframes pulo { 40% { transform:scale(1.05); } }
+  @keyframes treme { 20%,60% { transform:translateX(-10px); } 40%,80% { transform:translateX(10px); } }
+  #placar-box { position:fixed; right:22px; top:18px; z-index:50; font:700 18px/1 var(--mono); background:var(--tinta); color:#fff; padding:10px 16px; border-radius:30px; }
+  #placar-box b { color:#FFB020; }
+  .confete { position:absolute; width:14px; height:14px; z-index:30; pointer-events:none; animation:cai 1.4s ease-out forwards; }
+  @keyframes cai { to { transform:translate(var(--x), var(--y)) rotate(720deg); opacity:0; } }
+
+  #final .grande { left:96px; top:260px; font:400 260px/1 var(--tit); color:var(--acento); }
+  #final .msg { left:96px; top:560px; width:800px; font:500 34px/1.4 var(--txt); }
+  #final .desafio { left:960px; top:260px; width:520px; box-sizing:border-box; padding:34px; }
+  #final .desafio h3 { font:400 44px/1 var(--tit); margin:12px 0; }
+  #final .desafio li { font-size:22px; line-height:1.45; }
+  #fim h1 { left:96px; top:220px; }
+</style>
+</head>
+<body data-titulo="Banco de Dados · Aula 09" data-tema="papel">
+<div id="placar-box">QUIZ <b id="placar">0</b>/<span id="total">0</span></div>
+<div id="stage">
+
+  <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
+    <img class="img-full zoom" src="img/capa.jpg" alt="">
+    <div class="veu"></div>
+    <div class="olho en" style="--d:100">// AULA 09 · PSQL · PROCEDURES · TRIGGERS</div>
+    <h1 class="mega"><span class="en" style="--d:200" data-scr>O BANCO QUE</span><span class="en destaque" style="--d:380">TRABALHA SOZINHO</span></h1>
+    <p class="sub en" style="--d:600">Rotinas guardadas no servidor, funções próprias e gatilhos que disparam a cada INSERT, UPDATE ou DELETE.</p>
+    <div class="term-c en term-cursor" style="--d:800">SQL&gt; EXECUTE PROCEDURE SP_EMPRESTAR(1, 10);</div>
+  </section>
+
+  <section class="slide" id="porque" data-nome="Por que no banco">
+    <header class="cab"><span class="cod">// 01 · motivação</span><h2 class="tit enx">Por que programar no banco?</h2></header>
+    <div class="grade3">
+      <div class="card canto pop" style="--d:100"><h3>Regra num lugar só</h3><p>“Só empresta com estoque” vale para o app, para o site e para quem usa o isql. Ninguém consegue pular a regra.</p></div>
+      <div class="card canto pop" style="--d:200"><h3>Menos idas e voltas</h3><p>Um único <code>EXECUTE PROCEDURE</code> faz vários SELECTs e UPDATEs dentro do servidor, sem trafegar dado pela rede.</p></div>
+      <div class="card canto pop" style="--d:300"><h3>Automático</h3><p>Triggers registram auditoria e atualizam o estoque sozinhos. Não dá para esquecer.</p></div>
+    </div>
+    <p class="nota" data-s="1">A linguagem procedural do Firebird se chama <b>PSQL</b>: é SQL com variáveis, IF, WHILE, laços e tratamento de erro.</p>
+  </section>
+
+  <section class="slide" id="setterm" data-nome="SET TERM">
+    <header class="cab"><span class="cod">// 02 · isql</span><h2 class="tit enx">O ponto e vírgula traidor</h2></header>
+<pre class="code c1 en" style="--d:200"><span class="k">CREATE PROCEDURE</span> SP_OLA
+<span class="k">AS</span>
+<span class="k">BEGIN</span>
+  <span class="k">INSERT INTO</span> LOG <span class="k">VALUES</span> (<span class="s">'oi'</span>)<span class="corte">;</span>  <span class="c">-- o isql para aqui!</span>
+<span class="k">END</span>;</pre>
+<pre class="code c2"><mark><span class="k">SET TERM</span> ^ ;</mark>
+<span class="k">CREATE PROCEDURE</span> SP_OLA
+<span class="k">AS</span>
+<span class="k">BEGIN</span>
+  <span class="k">INSERT INTO</span> LOG <span class="k">VALUES</span> (<span class="s">'oi'</span>);
+<span class="k">END</span><mark>^</mark>
+<mark><span class="k">SET TERM</span> ; ^</mark></pre>
+    <div class="term">Unexpected end of command · o isql mandou só até o primeiro “;”</div>
+    <i data-s="1" hidden></i>
+    <div class="card canto" data-s="2"><p>O <code>SET TERM ^ ;</code> troca o terminador do <b>isql</b> por <code>^</code>. Assim os <code>;</code> de dentro do bloco passam inteiros para o servidor. Ferramentas gráficas, como IBExpert e FlameRobin, costumam cuidar disso sozinhas.</p></div>
+  </section>
+
+  <section class="slide quiz" id="q1" data-nome="Quiz 1">
+    <header class="cab"><span class="cod">// quiz 01</span><h2 class="tit enx">Quem precisa do SET TERM?</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">Por que usamos <code>SET TERM ^ ;</code> antes de criar uma procedure no isql?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">Porque o PSQL exige ^ no lugar de ;</button>
+      <button data-l="B" data-ok>Para o isql não cortar o comando no primeiro ;</button>
+      <button data-l="C">Para ativar o modo procedural do servidor</button>
+      <button data-l="D">Para abrir uma transação</button>
+    </div>
+    <p class="exp">O SET TERM é um comando <b>do isql</b>, não do servidor. Dentro do bloco continuamos usando <code>;</code>, e o <code>^</code> só marca o fim do comando inteiro.</p>
+    </div>
+  </section>
+
+  <section class="slide liso" id="receita" data-nome="Procedure">
+    <img class="img-full zoom" src="img/receita.jpg" alt="">
+    <div class="veu"></div>
+    <h1 class="mega"><span class="en">Procedure</span><span class="en destaque" style="--d:200">é uma receita.</span></h1>
+    <p class="lead en" style="--d:400">São passos guardados no banco, com nome, ingredientes (parâmetros de entrada) e pratos prontos (parâmetros de saída). Basta chamar pelo nome.</p>
+  </section>
+
+  <section class="slide" id="proc" data-nome="Procedure executável">
+    <header class="cab"><span class="cod">// 03 · executável</span><h2 class="tit enx">Uma procedure que faz o empréstimo</h2></header>
+<pre class="code en" style="--d:200"><span class="k">CREATE OR ALTER PROCEDURE</span> SP_EMPRESTAR (
+  P_MAT <span class="k">INTEGER</span>, P_LIVRO <span class="k">INTEGER</span>)
+<span class="k">RETURNS</span> (NOVO_ID <span class="k">INTEGER</span>)
+<span class="k">AS</span>
+  <span class="k">DECLARE VARIABLE</span> V_EST <span class="k">INTEGER</span>;
+<span class="k">BEGIN</span>
+  <span class="k">SELECT</span> ESTOQUE <span class="k">FROM</span> LIVRO <span class="k">WHERE</span> ID = :P_LIVRO <span class="k">INTO</span> :V_EST;
+  <span class="k">IF</span> (V_EST &lt; <span class="n">1</span>) <span class="k">THEN EXCEPTION</span> E_SEM_ESTOQUE;
+  <span class="k">INSERT INTO</span> EMPRESTIMO (MATRICULA, LIVRO_ID, DT_EMPRESTIMO)
+  <span class="k">VALUES</span> (:P_MAT, :P_LIVRO, <span class="k">CURRENT_DATE</span>)
+  <span class="k">RETURNING</span> ID <span class="k">INTO</span> :NOVO_ID;
+<span class="k">END</span>^
+
+<span class="c">-- chamando:</span>
+<span class="k">EXECUTE PROCEDURE</span> SP_EMPRESTAR(<span class="n">1</span>, <span class="n">10</span>);</pre>
+    <div class="grade2">
+      <div class="card canto" data-s="1"><h3>Parâmetros</h3><p>A entrada vai entre parênteses e a saída em <code>RETURNS</code>. Dentro de SQL, as variáveis levam <b>dois-pontos</b>: <code>:P_LIVRO</code>.</p></div>
+      <div class="card canto" data-s="2"><h3>SELECT … INTO</h3><p>Joga o resultado de um SELECT de uma linha dentro de uma variável.</p></div>
+      <div class="card canto" data-s="3"><h3>Executável</h3><p>Faz um trabalho e devolve no máximo uma linha. Chama-se com <code>EXECUTE PROCEDURE</code>.</p></div>
+    </div>
+  </section>
+
+  <section class="slide" id="selec" data-nome="Procedure selecionável">
+    <header class="cab"><span class="cod">// 04 · selecionável</span><h2 class="tit enx">SUSPEND: uma linha de cada vez</h2></header>
+    <div class="ctl en" style="--d:150"><button class="fb" id="seP">▶ próximo passo</button><button class="fb" id="seZ">↺ recomeçar</button></div>
+<pre class="code en" style="--d:200" id="seCode"><span class="ln" data-l="0"><span class="k">CREATE PROCEDURE</span> SP_LEITORES</span><span class="ln" data-l="0"><span class="k">RETURNS</span> (NOME <span class="k">VARCHAR</span>(60), QTD <span class="k">INTEGER</span>)</span><span class="ln" data-l="0"><span class="k">AS BEGIN</span></span><span class="ln" data-l="1">  <span class="k">FOR SELECT</span> A.NOME, <span class="k">COUNT</span>(E.ID) <span class="k">FROM</span> ALUNO A</span><span class="ln" data-l="1">      <span class="k">LEFT JOIN</span> EMPRESTIMO E <span class="k">ON</span> E.MATRICULA = A.MATRICULA</span><span class="ln" data-l="1">     <span class="k">GROUP BY</span> A.NOME</span><span class="ln" data-l="2">      <span class="k">INTO</span> :NOME, :QTD</span><span class="ln" data-l="3">  <span class="k">DO SUSPEND</span>;   <span class="c">-- entrega a linha e espera</span></span><span class="ln" data-l="4"><span class="k">END</span>^</span>
+<span class="c">-- usa como tabela:</span>
+<span class="k">SELECT</span> * <span class="k">FROM</span> SP_LEITORES <span class="k">WHERE</span> QTD &gt; <span class="n">0</span>;</pre>
+    <table class="tb en" style="--d:250" id="seVar"></table>
+    <table class="tb res en" style="--d:300" id="seRes"></table>
+    <div class="card canto en" style="--d:350"><p id="seMsg"></p></div>
+  </section>
+
+  <section class="slide quiz" id="q2" data-nome="Quiz 2">
+    <header class="cab"><span class="cod">// quiz 02</span><h2 class="tit enx">Esqueceu o SUSPEND</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">Uma procedure com <code>FOR SELECT … INTO … DO</code>, mas <b>sem SUSPEND</b>. O que <code>SELECT * FROM</code> essa procedure devolve?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">Todas as linhas normalmente</button>
+      <button data-l="B">Só a última linha</button>
+      <button data-l="C" data-ok>Nenhuma linha</button>
+      <button data-l="D">Erro de sintaxe na criação</button>
+    </div>
+    <p class="exp">É o <b>SUSPEND</b> que entrega cada linha para quem chamou. Sem ele, o laço roda inteiro, as variáveis mudam, mas nada sai para o SELECT.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="psql" data-nome="IF e WHILE">
+    <header class="cab"><span class="cod">// 05 · lógica</span><h2 class="tit enx">Calculando a multa</h2></header>
+    <div class="regua en" style="--d:150"><span>dias de atraso</span><input type="range" min="0" max="30" value="5" id="psD"><b id="psDv">5</b></div>
+<pre class="code en" style="--d:200" id="psCode"><span class="ln" data-l="a"><span class="k">DECLARE VARIABLE</span> V_MULTA <span class="k">NUMERIC</span>(9,2) = <span class="n">0</span>;</span><span class="ln" data-l="a"><span class="k">DECLARE VARIABLE</span> I <span class="k">INTEGER</span> = <span class="n">1</span>;</span><span class="ln" data-l="if"><span class="k">IF</span> (DIAS = <span class="n">0</span>) <span class="k">THEN</span></span><span class="ln" data-l="t">  V_MULTA = <span class="n">0</span>;   <span class="c">-- em dia</span></span><span class="ln" data-l="el"><span class="k">ELSE</span></span><span class="ln" data-l="w">  <span class="k">WHILE</span> (I &lt;= DIAS) <span class="k">DO</span></span><span class="ln" data-l="w">  <span class="k">BEGIN</span></span><span class="ln" data-l="w">    V_MULTA = V_MULTA + <span class="k">IIF</span>(I &lt;= <span class="n">7</span>, <span class="n">1.00</span>, <span class="n">2.00</span>);</span><span class="ln" data-l="w">    I = I + <span class="n">1</span>;</span><span class="ln" data-l="w">  <span class="k">END</span></span><span class="ln" data-l="tet"><span class="k">IF</span> (V_MULTA &gt; <span class="n">30</span>) <span class="k">THEN</span> V_MULTA = <span class="n">30</span>;  <span class="c">-- teto</span></span></pre>
+    <div class="saida en" style="--d:250"><small>V_MULTA</small><b id="psV">R$ 5,00</b><span id="psX"></span></div>
+    <div class="card canto en" style="--d:300"><p>Atribuição é com <code>=</code>, sem SET. As variáveis são declaradas antes do BEGIN, e cada comando termina em <code>;</code>. Blocos de várias linhas ficam entre <code>BEGIN … END</code>.</p></div>
+  </section>
+
+  <section class="slide" id="func" data-nome="Function">
+    <header class="cab"><span class="cod">// 06 · function</span><h2 class="tit enx">Sua própria função</h2></header>
+<pre class="code en" style="--d:200"><span class="k">CREATE OR ALTER FUNCTION</span> FN_MULTA (DIAS <span class="k">INTEGER</span>)
+<span class="k">RETURNS NUMERIC</span>(9,2)
+<span class="k">DETERMINISTIC</span>
+<span class="k">AS</span>
+<span class="k">BEGIN</span>
+  <span class="k">IF</span> (DIAS &lt;= <span class="n">0</span>) <span class="k">THEN RETURN</span> <span class="n">0</span>;
+  <span class="k">RETURN MINVALUE</span>(DIAS * <span class="n">1.50</span>, <span class="n">30</span>);
+<span class="k">END</span>^
+
+<span class="c">-- usa no meio do SELECT, como UPPER ou ROUND:</span>
+<span class="k">SELECT</span> ID, <span class="k">DATEDIFF</span>(<span class="k">DAY</span>, DT_PREVISTA, <span class="k">CURRENT_DATE</span>) <span class="k">AS</span> DIAS,
+       <mark>FN_MULTA(<span class="k">DATEDIFF</span>(<span class="k">DAY</span>, DT_PREVISTA, <span class="k">CURRENT_DATE</span>))</mark> <span class="k">AS</span> MULTA
+  <span class="k">FROM</span> EMPRESTIMO <span class="k">WHERE</span> DT_DEVOLUCAO <span class="k">IS NULL</span>;</pre>
+    <table class="tb en" style="--d:300"><caption>RESULTADO</caption><tr><th>ID</th><th>DIAS</th><th>MULTA</th></tr><tr><td>102</td><td>3</td><td>4.50</td></tr><tr><td>103</td><td>0</td><td>0.00</td></tr><tr><td>107</td><td>25</td><td>30.00</td></tr></table>
+    <div class="card canto" data-s="1"><p><b>Function</b> (Firebird 3+) devolve <b>um valor</b> com <code>RETURN</code> e cabe em qualquer expressão. Já a <b>procedure</b> é chamada com EXECUTE ou fica no FROM, como se fosse tabela.</p></div>
+  </section>
+
+  <section class="slide quiz" id="q3" data-nome="Quiz 3">
+    <header class="cab"><span class="cod">// quiz 03</span><h2 class="tit enx">Function ou procedure?</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">Você quer escrever <code>SELECT TITULO, PRECO_COM_DESCONTO(PRECO) FROM LIVRO</code>. O que criar?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A" data-ok>Uma FUNCTION que devolve um valor</button>
+      <button data-l="B">Uma procedure executável</button>
+      <button data-l="C">Um trigger BEFORE SELECT</button>
+      <button data-l="D">Uma view</button>
+    </div>
+    <p class="exp">Só uma <b>FUNCTION</b> entra no meio de uma expressão, linha a linha. Procedure não fica na lista do SELECT, e não existe trigger de SELECT.</p>
+    </div>
+  </section>
+
+  <section class="slide liso" id="alarme" data-nome="Trigger">
+    <img class="img-full zoom" src="img/alarme.jpg" alt="">
+    <div class="veu"></div>
+    <h1 class="mega"><span class="en">Trigger</span><span class="en destaque" style="--d:200">é um alarme.</span></h1>
+    <p class="lead en" style="--d:400">Ninguém chama um trigger. Ele dispara sozinho quando alguém faz INSERT, UPDATE ou DELETE na tabela, antes (BEFORE) ou depois (AFTER) da gravação.</p>
+  </section>
+
+  <section class="slide" id="trig" data-nome="Laboratório de trigger">
+    <header class="cab"><span class="cod">// 07 · laboratório</span><h2 class="tit enx">Veja os triggers disparando</h2></header>
+    <div class="ctl en" style="--d:150"><button class="fb" data-t="ins">INSERT empréstimo</button><button class="fb" data-t="dev">UPDATE devolver</button><button class="fb" data-t="del">DELETE empréstimo</button><button class="fb" data-t="z">↺</button></div>
+    <table class="tb tL en" style="--d:200" id="trL"></table>
+    <div class="fluxo" id="trF"></div>
+    <div class="on2 en" style="--d:250"><div class="cx2"><small>OLD</small><span id="trO">—</span></div><div class="cx2"><small>NEW</small><span id="trN">—</span></div></div>
+    <div class="log en" style="--d:300" id="trLog"><small>-- LOG_EMPRESTIMO (auditoria)</small></div>
+  </section>
+
+  <section class="slide" id="ordem" data-nome="BEFORE e AFTER">
+    <header class="cab"><span class="cod">// 08 · ordem</span><h2 class="tit enx">BEFORE, gravação, AFTER</h2></header>
+    <div class="pipe">
+      <div class="pop" style="--d:100"><h3>1 · comando</h3>INSERT / UPDATE / DELETE chega</div>
+      <div data-s="1"><h3>2 · BEFORE</h3>valida, completa e corrige o NEW. Pode barrar com EXCEPTION</div>
+      <div class="grav" data-s="2"><h3>3 · gravação</h3>a linha é escrita na tabela</div>
+      <div data-s="3"><h3>4 · AFTER</h3>auditoria e efeitos em outras tabelas. NEW só leitura</div>
+    </div>
+<pre class="code en" style="--d:200"><span class="k">CREATE TRIGGER</span> TR_EMP_BI <span class="k">FOR</span> EMPRESTIMO
+<span class="k">ACTIVE BEFORE INSERT POSITION</span> <span class="n">0</span>
+<span class="k">AS</span>
+<span class="k">BEGIN</span>
+  <span class="k">IF</span> (NEW.DT_PREVISTA <span class="k">IS NULL</span>) <span class="k">THEN</span>
+    <mark>NEW.DT_PREVISTA = NEW.DT_EMPRESTIMO + <span class="n">7</span>;</mark>
+<span class="k">END</span>^</pre>
+    <div class="card canto" data-s="4"><p><b>POSITION</b> define a ordem entre vários triggers do mesmo evento (menor roda primeiro). Um trigger <code>BEFORE INSERT OR UPDATE</code> usa <code>INSERTING</code> / <code>UPDATING</code> para saber qual ação o disparou.</p></div>
+  </section>
+
+  <section class="slide quiz" id="q4" data-nome="Quiz 4">
+    <header class="cab"><span class="cod">// quiz 04</span><h2 class="tit enx">Corrigindo antes de gravar</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">Num trigger <b>BEFORE INSERT</b> em ALUNO, como garantir que o nome seja gravado em maiúsculas?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A"><code>UPDATE ALUNO SET NOME = UPPER(NOME);</code></button>
+      <button data-l="B" data-ok><code>NEW.NOME = UPPER(NEW.NOME);</code></button>
+      <button data-l="C"><code>OLD.NOME = UPPER(OLD.NOME);</code></button>
+      <button data-l="D">Só dá para fazer num AFTER</button>
+    </div>
+    <p class="exp">No BEFORE, <b>NEW</b> é a linha que vai ser gravada, e mudar o NEW muda o que entra na tabela. OLD não existe no INSERT, e um UPDATE dentro do trigger mexeria na tabela inteira.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="excecao" data-nome="EXCEPTION">
+    <header class="cab"><span class="cod">// 09 · erros</span><h2 class="tit enx">Barrando com EXCEPTION</h2></header>
+<pre class="code en" style="--d:200"><span class="k">CREATE EXCEPTION</span> E_SEM_ESTOQUE <span class="s">'Livro sem estoque'</span>;
+
+<span class="k">CREATE TRIGGER</span> TR_EMP_ESTOQUE <span class="k">FOR</span> EMPRESTIMO
+<span class="k">ACTIVE BEFORE INSERT</span>
+<span class="k">AS</span>
+  <span class="k">DECLARE VARIABLE</span> V <span class="k">INTEGER</span>;
+<span class="k">BEGIN</span>
+  <span class="k">SELECT</span> ESTOQUE <span class="k">FROM</span> LIVRO <span class="k">WHERE</span> ID = NEW.LIVRO_ID <span class="k">INTO</span> :V;
+  <span class="k">IF</span> (V &lt; <span class="n">1</span>) <span class="k">THEN</span>
+    <mark><span class="k">EXCEPTION</span> E_SEM_ESTOQUE;</mark>
+  <span class="k">UPDATE</span> LIVRO <span class="k">SET</span> ESTOQUE = ESTOQUE - <span class="n">1</span> <span class="k">WHERE</span> ID = NEW.LIVRO_ID;
+<span class="k">END</span>^</pre>
+    <div class="term" data-s="1">exception 1 · E_SEM_ESTOQUE · Livro sem estoque</div>
+    <div class="grade2">
+      <div class="card canto" data-s="2"><h3>Desfaz o comando</h3><p>A exceção cancela o INSERT e tudo o que o trigger já tinha feito. A mensagem chega ao aplicativo.</p></div>
+      <div class="card canto" data-s="3"><h3>WHEN … DO</h3><p>Dá para capturar um erro dentro do bloco: <code>WHEN EXCEPTION E_SEM_ESTOQUE DO …</code> ou <code>WHEN ANY DO …</code></p></div>
+    </div>
+  </section>
+
+  <section class="slide liso" id="sino" data-nome="Eventos">
+    <img class="img-full zoom" src="img/sino.jpg" alt="">
+    <div class="veu"></div>
+    <h1 class="mega"><span class="en">Eventos:</span><span class="en destaque" style="--d:200">o banco avisa.</span></h1>
+    <p class="lead en" style="--d:400">Com <b>POST_EVENT</b>, o banco toca um sino. Os programas que se registraram para ouvir aquele nome recebem o aviso, sem ficar consultando o banco o tempo todo.</p>
+  </section>
+
+  <section class="slide" id="evento" data-nome="POST_EVENT">
+    <header class="cab"><span class="cod">// 10 · eventos</span><h2 class="tit enx">O aviso só sai no COMMIT</h2></header>
+    <div class="ctl en" style="--d:150"><button class="fb" data-e="ins">INSERT (posta evento)</button><button class="fb" data-e="cm">COMMIT</button><button class="fb" data-e="rb">ROLLBACK</button></div>
+<pre class="code en" style="--d:200"><span class="k">CREATE TRIGGER</span> TR_EMP_AVISO <span class="k">FOR</span> EMPRESTIMO
+<span class="k">ACTIVE AFTER INSERT</span>
+<span class="k">AS</span>
+<span class="k">BEGIN</span>
+  <mark><span class="k">POST_EVENT</span> <span class="s">'NOVO_EMPRESTIMO'</span>;</mark>
+<span class="k">END</span>^</pre>
+    <div class="cena en" style="--d:250" id="evC">
+      <div class="srv">Firebird<small id="evS">sem eventos pendentes</small></div>
+      <div class="onda" style="top:60px;transform-origin:left;rotate:-14deg"></div><div class="onda" style="top:180px"></div><div class="onda" style="top:300px;rotate:14deg"></div>
+      <div class="cli" style="top:20px"><b>Balcão</b><span>ouvindo…</span></div>
+      <div class="cli" style="top:150px"><b>Painel</b><span>ouvindo…</span></div>
+      <div class="cli" style="top:280px"><b>App</b><span>ouvindo…</span></div>
+    </div>
+    <div class="card canto en" style="--d:300"><p id="evP">Os três clientes se registraram para o evento NOVO_EMPRESTIMO. Faça um INSERT.</p></div>
+  </section>
+
+  <section class="slide quiz" id="q5" data-nome="Quiz 5">
+    <header class="cab"><span class="cod">// quiz 05</span><h2 class="tit enx">Última rodada</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">Um trigger faz <code>POST_EVENT 'NOVO_EMPRESTIMO'</code>, mas a transação termina em <b>ROLLBACK</b>. O que os clientes recebem?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">O aviso, na hora do POST_EVENT</button>
+      <button data-l="B">O aviso, marcado como cancelado</button>
+      <button data-l="C" data-ok>Nada: o evento só é entregue no COMMIT</button>
+      <button data-l="D">Um erro</button>
+    </div>
+    <p class="exp">Os eventos ficam na fila da transação e só são entregues <b>depois do COMMIT</b>. Com ROLLBACK, eles somem junto com as alterações.</p>
+    </div>
+  </section>
+
+  <section class="slide liso" id="enigmas" data-nome="Desafios">
+    <header class="cab"><span class="cod">// 11 · desafios</span><h2 class="tit enx">Escreva a rotina</h2></header>
+    <div class="grade2">
+      <div class="card canto pop" style="--d:100"><h3>1. Trigger que devolve o estoque quando o livro é devolvido.</h3><span class="ver">👆 clique para ver</span><pre>CREATE TRIGGER TR_DEVOLVE FOR EMPRESTIMO
+ACTIVE AFTER UPDATE AS BEGIN
+  IF (OLD.DT_DEVOLUCAO IS NULL AND NEW.DT_DEVOLUCAO IS NOT NULL) THEN
+    UPDATE LIVRO SET ESTOQUE = ESTOQUE + 1 WHERE ID = NEW.LIVRO_ID;
+END^</pre></div>
+      <div class="card canto pop" style="--d:200"><h3>2. Procedure selecionável com os empréstimos atrasados.</h3><span class="ver">👆 clique para ver</span><pre>CREATE PROCEDURE SP_ATRASADOS RETURNS (ID INTEGER, DIAS INTEGER)
+AS BEGIN
+  FOR SELECT ID, DATEDIFF(DAY, DT_PREVISTA, CURRENT_DATE) FROM EMPRESTIMO
+   WHERE DT_DEVOLUCAO IS NULL AND DT_PREVISTA &lt; CURRENT_DATE
+    INTO :ID, :DIAS DO SUSPEND;
+END^</pre></div>
+      <div class="card canto pop" style="--d:300"><h3>3. Function que diz se um aluno pode emprestar (menos de 3 em aberto).</h3><span class="ver">👆 clique para ver</span><pre>CREATE FUNCTION FN_PODE (P_MAT INTEGER) RETURNS BOOLEAN AS
+BEGIN
+  RETURN (SELECT COUNT(*) FROM EMPRESTIMO
+           WHERE MATRICULA = :P_MAT AND DT_DEVOLUCAO IS NULL) &lt; 3;
+END^</pre></div>
+      <div class="card canto pop" style="--d:400"><h3>4. Auditoria: gravar no LOG cada DELETE de empréstimo.</h3><span class="ver">👆 clique para ver</span><pre>CREATE TRIGGER TR_EMP_AD FOR EMPRESTIMO
+ACTIVE AFTER DELETE AS BEGIN
+  INSERT INTO LOG_EMPRESTIMO (ID_EMP, ACAO, USUARIO, QUANDO)
+  VALUES (OLD.ID, 'DELETE', CURRENT_USER, CURRENT_TIMESTAMP);
+END^</pre></div>
+    </div>
+  </section>
+
+  <section class="slide" id="final" data-nome="Placar e desafio">
+    <div class="grande zoom"><span id="placar-final">0</span><small style="font-size:120px;color:var(--tinta)">/<span id="total-final">5</span></small></div>
+    <p class="msg en" style="--d:300" id="msg-final">Seu placar no quiz de hoje.</p>
+    <div class="desafio card canto enr" style="--d:400"><div class="icw" data-ic="foguete"></div><h3>Desafio</h3>
+      <ol><li>SP_EMPRESTAR com a validação de estoque.</li><li>Triggers de estoque e de auditoria.</li><li><b>Missão solo:</b> FN_MULTA e um evento NOVO_EMPRESTIMO.</li></ol>
+    </div>
+  </section>
+
+  <section class="slide" id="fim" data-nome="Fim" data-sem-hud>
+    <h1 class="mega"><span class="en">No automático!</span><br><span class="en destaque" style="--d:200" data-digita="próxima: GRANT e migração" data-atraso="600"></span></h1>
+  </section>
+
+</div>
+
+</div>
+<script src="../deck/deck.js?v=2"></script>
+<script>
+{
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const para = el => { el.addEventListener("click", e => e.stopPropagation()); el.addEventListener("keydown", e => e.stopPropagation()); };
+  const k = s => `<span class="k">${s}</span>`;
+  const td = v => v === null ? `<td class="null">NULL</td>` : `<td>${esc(v)}</td>`;
+  // ---- Quiz ----
+  const quizzes = $$(".quiz");
+  let pontos = 0;
+  $("#total").textContent = quizzes.length; $("#total-final").textContent = quizzes.length;
+  function confete(btn) {
+    const r = btn.getBoundingClientRect(), s = btn.closest(".slide"), sr = s.getBoundingClientRect(), kk = sr.width / 1600;
+    const cores = ["#D7141D", "#0A8A94", "#FFB020", "#0F8A4F", "#111"];
+    for (let i = 0; i < 40; i++) {
+      const c = document.createElement("i"); c.className = "confete";
+      c.style.left = ((r.left - sr.left) / kk + r.width / kk / 2) + "px"; c.style.top = ((r.top - sr.top) / kk) + "px";
+      c.style.background = cores[i % cores.length]; c.style.borderRadius = i % 2 ? "50%" : "2px";
+      c.style.setProperty("--x", (Math.random() * 700 - 350) + "px"); c.style.setProperty("--y", (Math.random() * -400 + 150) + "px");
+      s.appendChild(c); setTimeout(() => c.remove(), 1500);
+    }
+  }
+  quizzes.forEach(q => q.querySelectorAll(".ops button").forEach(b => b.addEventListener("click", e => {
+    e.stopPropagation();
+    if (q.classList.contains("resp")) return;
+    q.classList.add("resp");
+    const ok = b.hasAttribute("data-ok");
+    b.classList.add(ok ? "certo" : "errado");
+    if (!ok) q.querySelector("[data-ok]").classList.add("certo");
+    else { pontos++; confete(b); }
+    $("#placar").textContent = pontos;
+  })));
+  Deck.on("final", { entra() {
+    const el = $("#placar-final"); let n = 0;
+    const t = setInterval(() => { el.textContent = n; if (n++ >= pontos) clearInterval(t); }, 180);
+    $("#msg-final").textContent = pontos === quizzes.length ? "Gabaritou! 🔥 procedures e triggers sem erro." : pontos >= 3 ? "Mandou bem! Revise os pontos que errou." : "Bora revisar: volte nos slides e tente de novo.";
+  }});
+
+
+  // ---- SET TERM (passos) ----
+  addEventListener("deck:passo", e => {
+    const { slide, passo } = e.detail;
+    if (slide.id === "setterm") { slide.classList.toggle("p1", passo === 1); slide.classList.toggle("p2", passo >= 2); }
+  });
+
+  // ---- selecionável ----
+  const LD = [["Ana", 2], ["Beto", 0], ["Carla", 1], ["Duda", 0]];
+  const SEQ = [["1", -1, "O SELECT * FROM SP_LEITORES começa: o FOR SELECT abre o cursor."]];
+  LD.forEach((r, i) => { SEQ.push(["2", i, `O FOR SELECT busca a linha ${i + 1} e o INTO coloca nas variáveis :NOME e :QTD.`]); SEQ.push(["3", i, `SUSPEND: a linha <b>${r[0]}</b> sai para quem chamou, e a procedure espera o próximo pedido.`]); });
+  SEQ.push(["4", 3, "Acabaram as linhas: o laço termina, chega ao END, e o SELECT recebe o fim dos dados."]);
+  let se = -1;
+  function seShow() {
+    const s = SEQ[se] || ["", -1, "Clique em ▶ para executar passo a passo."];
+    $$("#seCode .ln").forEach(l => l.classList.toggle("on", l.dataset.l === s[0]));
+    const v = s[1] >= 0 ? LD[s[1]] : [null, null];
+    $("#seVar").innerHTML = `<caption>VARIÁVEIS</caption><tr><th>:NOME</th><th>:QTD</th></tr><tr>${td(v[0])}${td(v[1])}</tr>`;
+    const saiu = SEQ.slice(0, se + 1).filter(x => x[0] === "3").map(x => LD[x[1]]);
+    $("#seRes").innerHTML = `<caption>SAÍDA · ${saiu.length} linhas</caption><tr><th>NOME</th><th>QTD</th></tr>` + saiu.map(r => `<tr class="par">${td(r[0])}${td(r[1])}</tr>`).join("");
+    $("#seMsg").innerHTML = s[2]; $("#seP").disabled = se >= SEQ.length - 1;
+  }
+  para($("#seP")); para($("#seZ"));
+  $("#seP").addEventListener("click", () => { se++; seShow(); });
+  $("#seZ").addEventListener("click", () => { se = -1; seShow(); });
+  seShow();
+
+  // ---- multa ----
+  const psD = $("#psD"); psD.addEventListener("keydown", e => e.stopPropagation()); para(psD);
+  function ps() {
+    const d = +psD.value; let m = 0; for (let i = 1; i <= d; i++) m += i <= 7 ? 1 : 2; const teto = m > 30; if (teto) m = 30;
+    $("#psDv").textContent = d;
+    $$("#psCode .ln").forEach(l => { const t = l.dataset.l; l.classList.toggle("off", (d === 0 && (t === "el" || t === "w")) || (d > 0 && t === "t")); l.classList.toggle("on", t === "tet" && teto); });
+    $("#psV").textContent = "R$ " + m.toFixed(2).replace(".", ",");
+    $("#psX").innerHTML = d === 0 ? "Entrou no IF: em dia, sem multa." : `O WHILE rodou <b>${d}×</b>: ${Math.min(d, 7)} dia(s) a R$ 1 e ${Math.max(0, d - 7)} a R$ 2.` + (teto ? " Bateu no <b>teto de R$ 30</b>." : "");
+  }
+  psD.addEventListener("input", ps); ps();
+
+  // ---- trigger lab ----
+  let est, emp, nid;
+  function trZera() { est = 1; emp = []; nid = 105; $("#trF").innerHTML = ""; $("#trO").textContent = "—"; $("#trN").textContent = "—"; $("#trLog").innerHTML = "<small>-- LOG_EMPRESTIMO (auditoria)</small>"; trTab(); }
+  function trTab() { $("#trL").innerHTML = `<caption>LIVRO 10 · Torto Arado</caption><tr><th>ESTOQUE</th><th>EM ABERTO</th></tr><tr class="${est ? "par" : "solo"}"><td>${est}</td><td>${emp.filter(x => !x.dev).map(x => x.id).join(", ") || "—"}</td></tr>`; }
+  const fl = (h, err) => `<div class="${err ? "erro" : ""}">${h}</div>`;
+  const reg = o => o ? `ID=${o.id}<br>LIVRO_ID=10<br>DT_DEVOLUCAO=${o.dev ? "2026-12-07" : "NULL"}` : "<i>não existe</i>";
+  const lg = t => { const d = document.createElement("div"); d.textContent = t; $("#trLog").appendChild(d); };
+  const TR = {
+    ins() {
+      const n = { id: nid, dev: false };
+      $("#trO").innerHTML = reg(null); $("#trN").innerHTML = reg(n);
+      if (est < 1) return fl("<b>BEFORE INSERT</b> TR_EMP_ESTOQUE: estoque = 0") + fl("EXCEPTION E_SEM_ESTOQUE → o INSERT é desfeito, nada é gravado", 1);
+      est--; emp.push(n); nid++; lg(`INSERT emp ${n.id} · SYSDBA · 2026-12-07`);
+      return fl("<b>BEFORE INSERT</b> TR_EMP_ESTOQUE: estoque ok → ESTOQUE − 1") + fl("gravação da linha " + n.id) + fl("<b>AFTER INSERT</b> TR_EMP_AI: linha no LOG");
+    },
+    dev() {
+      const o = emp.find(x => !x.dev);
+      if (!o) { $("#trO").textContent = "—"; $("#trN").textContent = "—"; return fl("UPDATE … WHERE DT_DEVOLUCAO IS NULL → 0 linhas; nenhum trigger dispara"); }
+      $("#trO").innerHTML = reg(o); o.dev = true; $("#trN").innerHTML = reg(o); est++; lg(`UPDATE emp ${o.id} devolvido`);
+      return fl("gravação: DT_DEVOLUCAO preenchida") + fl("<b>AFTER UPDATE</b> TR_DEVOLVE: OLD.DT_DEVOLUCAO era NULL e NEW não → ESTOQUE + 1");
+    },
+    del() {
+      const o = emp.pop();
+      if (!o) { $("#trO").textContent = "—"; $("#trN").textContent = "—"; return fl("DELETE → 0 linhas; nenhum trigger dispara"); }
+      $("#trO").innerHTML = reg(o); $("#trN").innerHTML = reg(null); if (!o.dev) est++; lg(`DELETE emp ${o.id} · OLD.ID=${o.id}`);
+      return fl("<b>BEFORE DELETE</b>: só existe OLD") + fl("linha apagada" + (o.dev ? "" : " · estoque volta")) + fl("<b>AFTER DELETE</b> TR_EMP_AD: OLD.ID vai para o LOG");
+    }
+  };
+  $$("#trig [data-t]").forEach(b => { para(b); b.addEventListener("click", () => { if (b.dataset.t === "z") return trZera(); $("#trF").innerHTML = TR[b.dataset.t](); trTab(); }); });
+  trZera();
+
+  // ---- eventos ----
+  let evPend = 0;
+  function evS() { $("#evS").textContent = evPend ? `${evPend} evento(s) na fila da transação` : "sem eventos pendentes"; }
+  const cl = $$("#evento .cli");
+  $$("#evento [data-e]").forEach(b => { para(b); b.addEventListener("click", () => {
+    const c = $("#evC"), t = b.dataset.e;
+    c.classList.remove("envia"); cl.forEach(x => { x.classList.remove("toca"); x.querySelector("span").textContent = "ouvindo…"; });
+    if (t === "ins") { evPend++; $("#evP").innerHTML = "O trigger rodou POST_EVENT, mas os clientes <b>ainda não sabem de nada</b>: o aviso espera o fim da transação."; }
+    if (t === "cm") {
+      if (!evPend) { $("#evP").textContent = "COMMIT sem eventos pendentes: ninguém é avisado."; }
+      else { const n = evPend; requestAnimationFrame(() => c.classList.add("envia")); setTimeout(() => cl.forEach(x => { x.classList.add("toca"); x.querySelector("span").textContent = `🔔 NOVO_EMPRESTIMO ×${n}`; }), 450); $("#evP").innerHTML = `COMMIT! Agora sim, os clientes recebem o aviso (com a contagem: ${n}). Cada um decide o que fazer, por exemplo atualizar a tela.`; }
+      evPend = 0;
+    }
+    if (t === "rb") { $("#evP").innerHTML = evPend ? "ROLLBACK: o INSERT foi desfeito e o evento <b>sumiu da fila</b>. Ninguém foi avisado." : "ROLLBACK sem nada pendente."; evPend = 0; }
+    evS();
+  }); });
+  evS();
+
+  // ---- Enigmas ----
+  $$("#enigmas .card").forEach(c => { c.setAttribute("data-sem-clique", ""); c.addEventListener("click", e => { e.stopPropagation(); c.classList.toggle("aberto"); }); });
+}
+</script>
+</body>
+</html>
