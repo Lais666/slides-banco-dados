@@ -11,5 +11,6 @@ Slides interativos das aulas da UC Banco de Dados.
 - [Aula 07 — JOINs](aula-07/)
 - [Aula 08 — Subconsultas, views e transações](aula-08/)
 - [Aula 09 — PSQL: procedures, functions e triggers](aula-09/)
+- [Aula 10 — Segurança, migração e projeto final](aula-10/)
 
 Navegação: → avança · O visão geral · F tela cheia · L laser.

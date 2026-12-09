@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Aula 10 — Segurança, migração e projeto final</title>
+<link rel="stylesheet" href="../deck/deck.css?v=2">
+<style>
+  :root { --acento:#D7141D; --acento2:#0A8A94; --frio:#0A8A94; }
+  .slide > .card, .slide > .cx { position:absolute; }
+  .img-full { left:0; top:0; width:1600px; height:900px; object-fit:cover; }
+  .veu { left:0; top:0; width:1600px; height:900px; background:linear-gradient(90deg, rgba(240,240,236,.98) 0%, rgba(240,240,236,.94) 48%, rgba(240,240,236,.55) 66%, rgba(240,240,236,0) 85%); }
+  .code { font-size:21px; }
+  .code mark { background:#FFE7A8; color:#111; padding:0 4px; border-radius:3px; }
+  .code mark * { color:#111 !important; }
+  .fb { font:600 18px/1.2 var(--mono); padding:12px 16px; border:2px solid var(--tinta); background:#fff; cursor:pointer; transition:background .25s, color .25s, transform .2s; }
+  .fb:hover { transform:translateY(-2px); }
+  .fb.on { background:var(--tinta); color:#fff; }
+  .fb:disabled { opacity:.35; cursor:default; transform:none; }
+  .tb { border-collapse:collapse; background:#fff; font:500 17px/1.2 var(--mono); }
+  .tb caption { caption-side:top; text-align:left; font:700 17px/1 var(--mono); padding:0 0 8px; color:var(--acento2); }
+  .tb th, .tb td { border:2px solid var(--linha); padding:8px 12px; text-align:left; white-space:nowrap; transition:background .35s, opacity .35s, color .35s; }
+  .tb th { background:var(--tinta); color:#fff; }
+  .tb td.null { color:#9A5A00; font-style:italic; }
+  .tb tr.par td { background:#E8F6F7; }
+  .tb tr.solo td { background:#FFF1D6; }
+  .tb tr.fora { opacity:.25; }
+  .tb tr.foco td { background:#FFE7A8; }
+  .tb .pk { color:var(--acento); font-weight:700; }
+  .tb th.oculta, .tb td.oculta { opacity:.18; }
+  .term { background:var(--tinta); color:#FF6B6B; font:500 18px/1.5 var(--mono); padding:16px 22px; border-radius:6px; }
+  .term.ok { color:#7CE3A1; }
+
+  #capa .olho { left:96px; top:228px; font:700 22px/1 var(--mono); letter-spacing:.3em; color:var(--acento); }
+  #capa h1 { left:88px; top:280px; width:1300px; font-size:112px; }
+  #capa h1 span { display:block; }
+  #capa .sub { left:96px; top:560px; width:640px; font:500 30px/1.35 var(--txt); color:var(--tinta2); }
+  #capa .term-c { left:96px; top:785px; font:500 22px/1 var(--mono); color:var(--tinta2); }
+
+  .liso h1.mega { left:96px; top:200px; width:820px; font-size:100px; }
+  .liso h1.mega span { display:block; }
+  .liso p.lead { left:96px; top:500px; width:700px; font:500 29px/1.45 var(--txt); color:var(--tinta2); }
+
+  #tres .grade3 { left:96px; top:290px; width:1408px; gap:18px; }
+  #tres .card { padding:26px; gap:10px; }
+  #tres .card h3 { font-size:30px; } #tres .card p { font-size:20px; }
+  #tres .card .num { font:400 80px/1 var(--tit); color:var(--acento); }
+
+  #usuarios .code { left:96px; top:262px; width:860px; font-size:19px; }
+  #usuarios .grade2 { left:1000px; top:272px; right:auto; width:504px; grid-template-columns:1fr; gap:14px; }
+  #usuarios .card { padding:18px 22px; gap:6px; }
+  #usuarios .card h3 { font-size:24px; } #usuarios .card p { font-size:18px; }
+
+  #grant .mz { left:96px; top:262px; border-collapse:collapse; font:600 17px/1.2 var(--mono); background:#fff; }
+  #grant .mz th, #grant .mz td { border:2px solid var(--linha); padding:12px 14px; text-align:center; }
+  #grant .mz th { background:var(--tinta); color:#fff; }
+  #grant .mz td.u { text-align:left; font-weight:700; }
+  #grant .mz td.c { cursor:pointer; min-width:92px; font-size:22px; transition:background .25s; }
+  #grant .mz td.c:hover { background:#F4F4EE; }
+  #grant .mz td.c.sim { background:#E2F5EC; color:#0F8A4F; }
+  #grant .mz td.c.nao { color:#C8C8C0; }
+  #grant .dica { left:96px; top:520px; width:820px; font:500 19px/1.4 var(--txt); color:var(--tinta2); }
+  #grant .sqlg { left:96px; top:570px; width:820px; height:250px; box-sizing:border-box; background:var(--tinta); color:#E8E8E2; font:500 16px/1.55 var(--mono); padding:14px 18px; border-radius:6px; overflow:hidden; display:flex; flex-direction:column; justify-content:flex-end; }
+  #grant .sqlg .g { color:#7CE3A1; } #grant .sqlg .r { color:#FF8A8A; }
+  #grant .sqlg div { animation:entra .3s var(--ease) both; }
+  #grant .teste { left:980px; top:262px; width:524px; display:flex; flex-direction:column; gap:12px; }
+  #grant .teste .ctl2 { display:flex; gap:8px; flex-wrap:wrap; }
+  #grant .teste .fb { font-size:15px; padding:9px 12px; }
+  #grant .teste .out { min-height:120px; font:500 17px/1.5 var(--mono); padding:16px 20px; border-radius:6px; background:var(--tinta); color:#7CE3A1; }
+  #grant .teste .out.no { color:#FF8A8A; }
+  #grant .card { left:980px; top:600px; width:524px; padding:18px 22px; }
+  #grant .card p { font-size:18px; }
+  @keyframes entra { from { opacity:0; transform:translateX(30px); } }
+
+  #roles .diag { left:96px; top:280px; width:1408px; display:grid; grid-template-columns:1fr 120px 1fr 120px 1fr; align-items:center; }
+  #roles .col { display:flex; flex-direction:column; gap:12px; }
+  #roles .col div { background:#fff; border:3px solid var(--tinta); padding:14px 18px; font:600 18px/1.2 var(--mono); }
+  #roles .col div.role { background:var(--acento2); color:#fff; border-color:var(--acento2); font:400 34px/1.1 var(--tit); text-align:center; padding:26px; }
+  #roles .seta { text-align:center; font:400 54px/1 var(--tit); color:var(--acento); }
+  #roles .code { left:96px; top:560px; width:900px; font-size:18px; }
+  #roles .card { left:1040px; top:570px; width:464px; padding:18px 22px; }
+  #roles .card p { font-size:18px; }
+
+  #detalhes .grade2 { left:96px; top:272px; width:1408px; right:auto; gap:18px; }
+  #detalhes .card { padding:20px 24px; gap:8px; }
+  #detalhes .card h3 { font-size:26px; }
+  #detalhes .card code { font:600 17px/1.45 var(--mono); color:var(--acento2); white-space:pre-wrap; display:block; }
+  #detalhes .card p { font-size:19px; }
+
+  #gbak .fluxo { left:96px; top:290px; width:1408px; display:flex; align-items:center; gap:0; }
+  #gbak .arq { background:#fff; border:3px solid var(--tinta); padding:22px; width:300px; text-align:center; }
+  #gbak .arq b { display:block; font:400 40px/1 var(--tit); }
+  #gbak .arq small { font:600 15px/1.35 var(--mono); color:var(--cinza); }
+  #gbak .arq.fbk { background:#FFF1D6; }
+  #gbak .lig { flex:1; text-align:center; font:600 16px/1.3 var(--mono); color:var(--acento2); border-bottom:4px solid var(--acento2); padding:0 10px 8px; margin:0 8px; }
+  #gbak .code { left:96px; top:510px; width:900px; font-size:15.5px; }
+  #gbak .card { left:1040px; top:520px; width:464px; padding:20px 24px; gap:6px; }
+  #gbak .card p { font-size:19px; }
+
+  #csv .ctl { left:96px; top:258px; display:flex; gap:10px; }
+  #csv .ctl .fb { font-size:19px; }
+  #csv .cru { left:96px; top:330px; width:620px; font-size:18px; }
+  #csv .out { left:760px; top:262px; width:744px; display:flex; flex-direction:column; gap:10px; }
+  #csv .out div { font:600 15px/1.4 var(--mono); padding:10px 14px; background:#fff; border-left:6px solid #0F8A4F; animation:entra .35s var(--ease) both; }
+  #csv .out div.erro { border-color:var(--acento); color:var(--acento); }
+  #csv .card { left:96px; top:600px; width:620px; padding:20px 24px; gap:6px; }
+  #csv .card p { font-size:19px; }
+
+  #roteiro .linha { left:96px; top:280px; width:1408px; display:grid; grid-template-columns:repeat(4, 1fr); gap:16px; }
+  #roteiro .etapa { position:relative; background:#fff; border:3px solid var(--tinta); padding:18px 20px; min-height:150px; }
+  #roteiro .etapa b { display:block; font:400 40px/1 var(--tit); color:var(--acento); }
+  #roteiro .etapa h3 { margin:6px 0; font:600 22px/1.2 var(--txt); }
+  #roteiro .etapa small { font:600 14px/1.3 var(--mono); color:var(--acento2); }
+
+  #checklist .lista { left:96px; top:270px; width:860px; display:flex; flex-direction:column; gap:10px; }
+  #checklist .lista label { display:flex; gap:14px; align-items:center; font:500 21px/1.3 var(--txt); background:#fff; border:2px solid var(--linha); padding:11px 16px; cursor:pointer; transition:background .25s, border-color .25s; }
+  #checklist .lista label.ok { background:#E2F5EC; border-color:#0F8A4F; }
+  #checklist .lista input { width:24px; height:24px; accent-color:#0F8A4F; }
+  #checklist .lista small { margin-left:auto; font:700 15px/1 var(--mono); color:var(--cinza); }
+  #checklist .nota { left:1020px; top:270px; width:484px; background:#fff; border:3px solid var(--tinta); padding:28px; }
+  #checklist .nota small { font:700 16px/1 var(--mono); color:var(--cinza); }
+  #checklist .nota b { display:block; font:400 120px/1 var(--tit); color:var(--acento); }
+  #checklist .barra { height:18px; background:#E6E6E0; margin-top:14px; }
+  #checklist .barra i { display:block; height:100%; width:0; background:#0F8A4F; transition:width .5s var(--ease); }
+  #checklist .nota p { font:500 20px/1.4 var(--txt); margin:16px 0 0; }
+  #enigmas .grade2 { left:96px; top:270px; width:1408px; right:auto; gap:18px; }
+  #enigmas .card { padding:18px 22px; gap:8px; cursor:pointer; min-height:230px; }
+  #enigmas .card h3 { font:600 22px/1.35 var(--txt); text-transform:none; }
+  #enigmas .card pre { margin:0; font:600 16px/1.45 var(--mono); color:var(--acento2); white-space:pre-wrap; opacity:0; max-height:0; transition:opacity .4s, max-height .4s; }
+  #enigmas .card.aberto pre { opacity:1; max-height:200px; }
+  #enigmas .card .ver { font:700 15px/1 var(--mono); color:var(--cinza); }
+  #enigmas .card.aberto .ver { display:none; }
+
+  /* QUIZ */
+  .quiz .qbox { left:96px; top:290px; width:1408px; display:flex; flex-direction:column; gap:24px; }
+  .quiz .qbox > * { position:static; }
+  .quiz .perg { margin:0; font:600 40px/1.25 var(--txt); }
+  .quiz .ops { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  .quiz .ops button { font:500 27px/1.3 var(--txt); text-align:left; padding:20px 30px 20px 84px; background:#fff; border:3px solid var(--linha); border-radius:8px; cursor:pointer; position:relative; transition:transform .25s var(--ease), border-color .25s, background .25s; }
+  .quiz .ops button code { font-size:23px; }
+  .quiz .ops button::before { content:attr(data-l); position:absolute; left:24px; top:50%; transform:translateY(-50%); width:40px; height:40px; border-radius:50%; background:var(--tinta); color:#fff; font:700 22px/40px var(--mono); text-align:center; }
+  .quiz .ops button:hover { transform:translateY(-4px); border-color:var(--tinta); }
+  .quiz .ops button.certo { background:#E2F5EC; border-color:#0F8A4F; animation:pulo .5s var(--ease); }
+  .quiz .ops button.certo::before { background:#0F8A4F; content:"✓"; }
+  .quiz .ops button.errado { background:#FCE3E4; border-color:var(--acento); animation:treme .4s; }
+  .quiz .ops button.errado::before { background:var(--acento); content:"✗"; }
+  .quiz.resp .ops button:not(.certo):not(.errado) { opacity:.45; }
+  .quiz .exp { margin:0; font:500 24px/1.4 var(--txt); padding:22px 30px; background:#fff; border-left:8px solid #0F8A4F; opacity:0; transform:translateY(20px); transition:.5s var(--ease); }
+  .quiz.resp .exp { opacity:1; transform:none; }
+  .quiz .selo { left:1380px; top:150px; font:400 34px/1 var(--tit); padding:10px 20px; border:3px solid var(--acento); color:var(--acento); transform:rotate(6deg); }
+  @keyframes pulo { 40% { transform:scale(1.05); } }
+  @keyframes treme { 20%,60% { transform:translateX(-10px); } 40%,80% { transform:translateX(10px); } }
+  #placar-box { position:fixed; right:22px; top:18px; z-index:50; font:700 18px/1 var(--mono); background:var(--tinta); color:#fff; padding:10px 16px; border-radius:30px; }
+  #placar-box b { color:#FFB020; }
+  .confete { position:absolute; width:14px; height:14px; z-index:30; pointer-events:none; animation:cai 1.4s ease-out forwards; }
+  @keyframes cai { to { transform:translate(var(--x), var(--y)) rotate(720deg); opacity:0; } }
+
+  #final .grande { left:96px; top:260px; font:400 260px/1 var(--tit); color:var(--acento); }
+  #final .msg { left:96px; top:560px; width:800px; font:500 34px/1.4 var(--txt); }
+  #final .desafio { left:960px; top:260px; width:520px; box-sizing:border-box; padding:34px; }
+  #final .desafio h3 { font:400 44px/1 var(--tit); margin:12px 0; }
+  #final .desafio li { font-size:22px; line-height:1.45; }
+  #fim h1 { left:96px; top:220px; }
+</style>
+</head>
+<body data-titulo="Banco de Dados · Aula 10" data-tema="papel">
+<div id="placar-box">QUIZ <b id="placar">0</b>/<span id="total">0</span></div>
+<div id="stage">
+
+  <section class="slide liso" id="capa" data-nome="Capa" data-sem-hud>
+    <img class="img-full zoom" src="img/capa.jpg" alt="">
+    <div class="veu"></div>
+    <div class="olho en" style="--d:100">// AULA 10 · SEGURANÇA · MIGRAÇÃO · PROJETO</div>
+    <h1 class="mega"><span class="en" style="--d:200" data-scr>PROTEGER,</span><span class="en destaque" style="--d:380">MUDAR E ENTREGAR</span></h1>
+    <p class="sub en" style="--d:600">Quem pode ver o quê, como levar o banco para outro servidor e como juntar tudo num projeto final.</p>
+    <div class="term-c en term-cursor" style="--d:800">SQL&gt; GRANT SELECT ON LIVRO TO ROLE LEITOR;</div>
+  </section>
+
+  <section class="slide" id="tres" data-nome="Três partes">
+    <header class="cab"><span class="cod">// 01 · hoje</span><h2 class="tit enx">Três partes, um banco pronto</h2></header>
+    <div class="grade3">
+      <div class="card canto pop" style="--d:100"><span class="num">1</span><h3>Segurança (DCL)</h3><p>Usuários, GRANT, REVOKE e roles: cada pessoa acessa só o que precisa.</p></div>
+      <div class="card canto pop" style="--d:220"><span class="num">2</span><h3>Migração</h3><p>Backup e restore com gbak, importação de CSV e troca de servidor ou de versão.</p></div>
+      <div class="card canto pop" style="--d:340"><span class="num">3</span><h3>Projeto final</h3><p>Do DER ao backup: tudo o que vimos nas aulas 1 a 9, num sistema só.</p></div>
+    </div>
+  </section>
+
+  <section class="slide" id="usuarios" data-nome="Usuários">
+    <header class="cab"><span class="cod">// 02 · usuários</span><h2 class="tit enx">Entrar não é poder tudo</h2></header>
+<pre class="code en" style="--d:200"><span class="c">-- conectado como SYSDBA (o administrador)</span>
+<span class="k">CREATE USER</span> ANA_BIB   <span class="k">PASSWORD</span> <span class="s">'Troque@123'</span>;
+<span class="k">CREATE USER</span> APP_ALUNO <span class="k">PASSWORD</span> <span class="s">'Outra@456'</span>;
+<span class="k">CREATE USER</span> RELATORIO <span class="k">PASSWORD</span> <span class="s">'Mais@789'</span>;
+
+<span class="k">ALTER USER</span> ANA_BIB <span class="k">PASSWORD</span> <span class="s">'Nova@321'</span>;
+<span class="k">DROP USER</span> RELATORIO;
+
+<span class="c">-- quem está conectado agora?</span>
+<span class="k">SELECT CURRENT_USER</span>, <span class="k">CURRENT_ROLE FROM</span> RDB$DATABASE;</pre>
+    <div class="grade2">
+      <div class="card canto" data-s="1"><h3>Login</h3><p>O usuário consegue <b>conectar</b> no servidor. Isso não dá acesso a nenhuma tabela.</p></div>
+      <div class="card canto" data-s="2"><h3>Privilégio</h3><p>Ver ou mudar dados exige <b>GRANT</b>. Sem ele, até um SELECT é recusado.</p></div>
+      <div class="card canto" data-s="3"><h3>Dono e SYSDBA</h3><p>Quem criou o objeto e o SYSDBA podem tudo. Troque a senha padrão <code>masterkey</code>.</p></div>
+    </div>
+  </section>
+
+  <section class="slide" id="grant" data-nome="Matriz de permissões">
+    <header class="cab"><span class="cod">// 03 · laboratório</span><h2 class="tit enx">Matriz de permissões</h2></header>
+    <table class="mz en" style="--d:200" id="gMz"></table>
+    <p class="dica en" style="--d:250">Clique numa célula para dar ou tirar a permissão na tabela LIVRO.</p>
+    <div class="sqlg en" style="--d:300" id="gSql"></div>
+    <div class="teste en" style="--d:300">
+      <div class="ctl2" id="gU"></div>
+      <div class="ctl2" id="gA"></div>
+      <div class="out" id="gOut">Escolha um usuário e uma ação para testar.</div>
+    </div>
+    <div class="card canto en" style="--d:350"><p><b>Menor privilégio:</b> o aplicativo dos alunos só lê; o relatório só lê; só a bibliotecária altera.</p></div>
+  </section>
+
+  <section class="slide quiz" id="q1" data-nome="Quiz 1">
+    <header class="cab"><span class="cod">// quiz 01</span><h2 class="tit enx">Acesso negado?</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">O SYSDBA criou o usuário RELATORIO e não deu nenhum GRANT. RELATORIO conecta e roda <code>SELECT * FROM LIVRO</code>. O que acontece?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">Vê todos os livros</button>
+      <button data-l="B">Vê só os livros que ele cadastrou</button>
+      <button data-l="C" data-ok>Erro: no permission for SELECT access to TABLE LIVRO</button>
+      <button data-l="D">Não consegue nem conectar</button>
+    </div>
+    <p class="exp">O usuário <b>conecta</b>, porque tem login, mas não tem privilégio na tabela. É preciso um <code>GRANT SELECT ON LIVRO TO RELATORIO</code>.</p>
+    </div>
+  </section>
+
+  <section class="slide liso" id="chaves" data-nome="Roles">
+    <img class="img-full zoom" src="img/chaves.jpg" alt="">
+    <div class="veu"></div>
+    <h1 class="mega"><span class="en">Role</span><span class="en destaque" style="--d:200">é um chaveiro.</span></h1>
+    <p class="lead en" style="--d:400">Em vez de entregar dez chaves para cada funcionário, você monta um chaveiro (a role) e entrega o chaveiro. Trocou a fechadura? É só trocar a chave no chaveiro.</p>
+  </section>
+
+  <section class="slide" id="roles" data-nome="CREATE ROLE">
+    <header class="cab"><span class="cod">// 04 · roles</span><h2 class="tit enx">Privilégios por função</h2></header>
+    <div class="diag">
+      <div class="col pop" style="--d:100"><div>ANA_BIB</div><div>CARLOS_BIB</div><div>JOANA_BIB</div></div>
+      <div class="seta" data-s="2">→</div>
+      <div class="col" data-s="2"><div class="role">BIBLIOTECARIO</div></div>
+      <div class="seta" data-s="1">→</div>
+      <div class="col" data-s="1"><div>SELECT, INSERT, UPDATE · LIVRO</div><div>ALL · EMPRESTIMO</div><div>EXECUTE · SP_EMPRESTAR</div></div>
+    </div>
+<pre class="code en" style="--d:200"><span class="k">CREATE ROLE</span> BIBLIOTECARIO;
+<span class="k">GRANT SELECT</span>, <span class="k">INSERT</span>, <span class="k">UPDATE ON</span> LIVRO <span class="k">TO</span> BIBLIOTECARIO;
+<span class="k">GRANT ALL ON</span> EMPRESTIMO <span class="k">TO</span> BIBLIOTECARIO;
+<span class="k">GRANT EXECUTE ON PROCEDURE</span> SP_EMPRESTAR <span class="k">TO</span> BIBLIOTECARIO;
+<mark><span class="k">GRANT</span> BIBLIOTECARIO <span class="k">TO</span> ANA_BIB, CARLOS_BIB, JOANA_BIB;</mark></pre>
+    <div class="card canto" data-s="3"><p>A role vale quando a conexão a informa, por exemplo <code>isql -user ANA_BIB -role BIBLIOTECARIO</code>. No Firebird 4+, <code>GRANT DEFAULT BIBLIOTECARIO TO ANA_BIB</code> ativa a role sozinha.</p></div>
+  </section>
+
+  <section class="slide" id="detalhes" data-nome="Detalhes do GRANT">
+    <header class="cab"><span class="cod">// 05 · detalhes</span><h2 class="tit enx">GRANT fino</h2></header>
+    <div class="grade2">
+      <div class="card canto pop" style="--d:100"><h3>Só algumas colunas</h3><code>GRANT UPDATE (ESTOQUE, PRECO)
+  ON LIVRO TO ANA_BIB;</code><p>Pode mudar o estoque e o preço, mas não o título.</p></div>
+      <div class="card canto pop" style="--d:200"><h3>Procedures e functions</h3><code>GRANT EXECUTE ON PROCEDURE SP_EMPRESTAR
+  TO APP_ALUNO;</code><p>O app empresta pela procedure, sem ter INSERT direto na tabela.</p></div>
+      <div class="card canto pop" style="--d:300"><h3>Repassar</h3><code>GRANT SELECT ON LIVRO TO ANA_BIB
+  WITH GRANT OPTION;</code><p>ANA_BIB pode dar o mesmo SELECT a outras pessoas. Use com cuidado.</p></div>
+      <div class="card canto pop" style="--d:400"><h3>Tirar e para todos</h3><code>REVOKE INSERT ON LIVRO FROM ANA_BIB;
+GRANT SELECT ON EDITORA TO PUBLIC;</code><p><b>REVOKE</b> retira o privilégio. <b>PUBLIC</b> vale para todos os usuários.</p></div>
+    </div>
+  </section>
+
+  <section class="slide quiz" id="q2" data-nome="Quiz 2">
+    <header class="cab"><span class="cod">// quiz 02</span><h2 class="tit enx">Mexendo no chaveiro</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">Três bibliotecários usam a role BIBLIOTECARIO. Você roda <code>REVOKE DELETE ON EMPRESTIMO FROM BIBLIOTECARIO</code>. Quem perde o DELETE?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A" data-ok>Os três, ao usar a role</button>
+      <button data-l="B">Só o último a receber a role</button>
+      <button data-l="C">Ninguém: é preciso revogar de cada usuário</button>
+      <button data-l="D">A role é apagada</button>
+    </div>
+    <p class="exp">Os privilégios estão <b>na role</b>. Mudou a role, mudou para todos os membros. Essa é a vantagem de administrar por função.</p>
+    </div>
+  </section>
+
+  <section class="slide liso" id="mudanca" data-nome="Migração">
+    <img class="img-full zoom" src="img/mudanca.jpg" alt="">
+    <div class="veu"></div>
+    <h1 class="mega"><span class="en">Migrar</span><span class="en destaque" style="--d:200">é fazer mudança.</span></h1>
+    <p class="lead en" style="--d:400">Trocar de servidor, subir de versão ou trazer dados de outro sistema: primeiro se encaixota (backup), depois se transporta e se desencaixota (restore ou importação).</p>
+  </section>
+
+  <section class="slide" id="gbak" data-nome="gbak">
+    <header class="cab"><span class="cod">// 06 · gbak</span><h2 class="tit enx">Backup e restore</h2></header>
+    <div class="fluxo">
+      <div class="arq pop" style="--d:100"><b>BIBLIO.FDB</b><small>banco em uso<br>servidor antigo · FB 3</small></div>
+      <div class="lig" data-s="1">gbak -b<br>backup lógico</div>
+      <div class="arq fbk" data-s="1"><b>BIBLIO.FBK</b><small>arquivo de backup<br>portátil e compacto</small></div>
+      <div class="lig" data-s="2">gbak -c<br>restore</div>
+      <div class="arq" data-s="2"><b>NOVO.FDB</b><small>servidor novo · FB 5<br>índices recriados</small></div>
+    </div>
+<pre class="code en" style="--d:200"><span class="c"># backup (pode rodar com usuários conectados)</span>
+gbak -b -user SYSDBA -pas ****** localhost:C:\dados\BIBLIO.FDB C:\bkp\BIBLIO.FBK
+
+<span class="c"># restore para um banco novo (-c cria; não sobrescreve)</span>
+gbak -c -user SYSDBA -pas ****** C:\bkp\BIBLIO.FBK localhost:C:\dados\NOVO.FDB
+
+<span class="c"># conferir o banco depois</span>
+gfix -v -full -user SYSDBA -pas ****** localhost:C:\dados\NOVO.FDB</pre>
+    <div class="card canto" data-s="3"><p>O restore <b>reconstrói</b> o banco: recria os índices, limpa versões antigas de registros e grava no formato (ODS) da versão nova. É o caminho seguro para migrar de versão.</p></div>
+  </section>
+
+  <section class="slide quiz" id="q3" data-nome="Quiz 3">
+    <header class="cab"><span class="cod">// quiz 03</span><h2 class="tit enx">Copiar e colar?</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">Com o servidor ligado e a turma usando o sistema, alguém copia o arquivo BIBLIO.FDB pelo Explorer como “backup”. Qual o problema?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">Nenhum: o .fdb é o banco inteiro</button>
+      <button data-l="B" data-ok>A cópia pode sair corrompida, porque o arquivo muda durante a cópia</button>
+      <button data-l="C">O Windows impede a cópia</button>
+      <button data-l="D">A cópia perde só os índices</button>
+    </div>
+    <p class="exp">Com o banco em uso, as páginas mudam no meio da cópia, e o resultado pode ser um arquivo inconsistente. Use <b>gbak</b>, ou nbackup, que fazem uma cópia coerente.</p>
+    </div>
+  </section>
+
+  <section class="slide" id="csv" data-nome="Importar CSV">
+    <header class="cab"><span class="cod">// 07 · importação</span><h2 class="tit enx">Trazendo uma planilha</h2></header>
+    <div class="ctl en" style="--d:150"><button class="fb on" data-v="cru">INSERT sem tratar</button><button class="fb" data-v="ok">INSERT tratado</button></div>
+<pre class="code cru en" style="--d:200"><span class="c">livros.csv (exportado do Excel)</span>
+TITULO;ANO;PRECO;CADASTRO
+Dom Casmurro;1899;30,00;25/12/2026
+Memórias Póstumas;1881;42,50;03/01/2027
+Iracema;1865;19,90;15/02/2027</pre>
+    <div class="out" id="csvOut"></div>
+    <div class="card canto en" style="--d:300"><p id="csvP"></p></div>
+  </section>
+
+  <section class="slide quiz" id="q4" data-nome="Quiz 4">
+    <header class="cab"><span class="cod">// quiz 04</span><h2 class="tit enx">A data brasileira</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">Qual literal de data o Firebird aceita sem ambiguidade para 25 de dezembro de 2026?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A"><code>'25/12/2026'</code></button>
+      <button data-l="B" data-ok><code>DATE '2026-12-25'</code></button>
+      <button data-l="C"><code>'2026/25/12'</code></button>
+      <button data-l="D"><code>25-12-2026</code> sem aspas</button>
+    </div>
+    <p class="exp">Com barras, o Firebird lê <b>mês/dia/ano</b>: <code>'25/12/2026'</code> vira o mês 25 e dá erro de conversão. O formato ISO <code>'AAAA-MM-DD'</code> não tem ambiguidade. Também vale <code>'25.12.2026'</code>, com pontos, que é lido como dia.mês.ano.</p>
+    </div>
+  </section>
+
+  <section class="slide liso" id="projeto" data-nome="Projeto final">
+    <img class="img-full zoom" src="img/projeto.jpg" alt="">
+    <div class="veu"></div>
+    <h1 class="mega"><span class="en">Projeto final:</span><span class="en destaque" style="--d:200">juntando as peças.</span></h1>
+    <p class="lead en" style="--d:400">Cada grupo escolhe um negócio real (petshop, academia, oficina, clínica…) e entrega um banco completo no Firebird, do papel ao backup.</p>
+  </section>
+
+  <section class="slide" id="roteiro" data-nome="Etapas do projeto">
+    <header class="cab"><span class="cod">// 08 · roteiro</span><h2 class="tit enx">Oito etapas, nove aulas</h2></header>
+    <div class="linha">
+      <div class="etapa pop" style="--d:100"><b>1</b><h3>Levantar requisitos</h3><small>aula 1 · o que guardar</small></div>
+      <div class="etapa" data-s="1"><b>2</b><h3>DER conceitual</h3><small>aula 2 · entidades e cardinalidade</small></div>
+      <div class="etapa" data-s="2"><b>3</b><h3>Modelo lógico 3FN</h3><small>aula 3 · PK, FK, normalização</small></div>
+      <div class="etapa" data-s="3"><b>4</b><h3>Script DDL</h3><small>aula 4 · CREATE TABLE e constraints</small></div>
+      <div class="etapa" data-s="4"><b>5</b><h3>Carga de dados</h3><small>aulas 5 e 10 · INSERT e CSV</small></div>
+      <div class="etapa" data-s="5"><b>6</b><h3>10 consultas</h3><small>aulas 6, 7 e 8 · funções, JOIN, subconsulta</small></div>
+      <div class="etapa" data-s="6"><b>7</b><h3>Views, procedures e triggers</h3><small>aulas 8 e 9 · lógica no banco</small></div>
+      <div class="etapa" data-s="7"><b>8</b><h3>Usuários e backup</h3><small>aula 10 · GRANT, role, gbak</small></div>
+    </div>
+  </section>
+
+  <section class="slide" id="checklist" data-nome="Checklist de entrega">
+    <header class="cab"><span class="cod">// 09 · entrega</span><h2 class="tit enx">Checklist do projeto</h2></header>
+    <div class="lista en" style="--d:200" id="ckL"></div>
+    <div class="nota en" style="--d:300"><small>PONTUAÇÃO DO GRUPO</small><b id="ckN">0</b><div class="barra"><i id="ckB"></i></div><p id="ckP">Marque o que o grupo já tem pronto.</p></div>
+  </section>
+
+  <section class="slide quiz" id="q5" data-nome="Quiz 5">
+    <header class="cab"><span class="cod">// quiz 05</span><h2 class="tit enx">Última rodada do curso</h2></header>
+    <div class="selo carimbo" style="--d:300">QUIZ</div>
+    <div class="qbox">
+    <p class="perg en" style="--d:150">Você vai migrar o banco da biblioteca do Firebird 3 para o 5, num servidor novo. Qual é o <b>primeiro</b> passo?</p>
+    <div class="ops en" style="--d:300">
+      <button data-l="A">Instalar o Firebird 5 em cima do 3</button>
+      <button data-l="B">Abrir o .fdb antigo direto no Firebird 5</button>
+      <button data-l="C" data-ok>Fazer um backup com gbak no servidor antigo</button>
+      <button data-l="D">Exportar cada tabela para CSV</button>
+    </div>
+    <p class="exp">O caminho seguro é <b>gbak -b</b> no servidor antigo e <b>gbak -c</b> no novo. Um FB 5 não abre direto o arquivo de um ODS antigo, e o backup ainda é a sua rede de segurança.</p>
+    </div>
+  </section>
+
+  <section class="slide liso" id="enigmas" data-nome="Desafios">
+    <header class="cab"><span class="cod">// 10 · desafios</span><h2 class="tit enx">Escreva o comando</h2></header>
+    <div class="grade2">
+      <div class="card canto pop" style="--d:100"><h3>1. Role LEITOR que só consulta LIVRO e EDITORA, dada ao APP_ALUNO.</h3><span class="ver">👆 clique para ver</span><pre>CREATE ROLE LEITOR;
+GRANT SELECT ON LIVRO   TO LEITOR;
+GRANT SELECT ON EDITORA TO LEITOR;
+GRANT LEITOR TO APP_ALUNO;</pre></div>
+      <div class="card canto pop" style="--d:200"><h3>2. RELATORIO enxerga só a view de ranking, nunca as tabelas.</h3><span class="ver">👆 clique para ver</span><pre>GRANT SELECT ON VW_RANKING TO RELATORIO;
+-- sem GRANT em ALUNO/EMPRESTIMO:
+-- a view acessa as tabelas por ele</pre></div>
+      <div class="card canto pop" style="--d:300"><h3>3. Backup do banco BIBLIO para D:\bkp com data no nome.</h3><span class="ver">👆 clique para ver</span><pre>gbak -b -user SYSDBA -pas ******
+  localhost:C:\dados\BIBLIO.FDB
+  D:\bkp\BIBLIO_2026-12-09.FBK</pre></div>
+      <div class="card canto pop" style="--d:400"><h3>4. Tirar de ANA_BIB o poder de apagar empréstimos.</h3><span class="ver">👆 clique para ver</span><pre>REVOKE DELETE ON EMPRESTIMO FROM ANA_BIB;
+-- se veio pela role:
+REVOKE DELETE ON EMPRESTIMO FROM BIBLIOTECARIO;</pre></div>
+    </div>
+  </section>
+
+  <section class="slide" id="final" data-nome="Placar e desafio">
+    <div class="grande zoom"><span id="placar-final">0</span><small style="font-size:120px;color:var(--tinta)">/<span id="total-final">5</span></small></div>
+    <p class="msg en" style="--d:300" id="msg-final">Seu placar no quiz de hoje.</p>
+    <div class="desafio card canto enr" style="--d:400"><div class="icw" data-ic="foguete"></div><h3>Desafio</h3>
+      <ol><li>Usuários e role BIBLIOTECARIO testados com e sem a role.</li><li>Ciclo completo: gbak -b, gbak -c e gfix -v.</li><li><b>Projeto:</b> as 8 etapas entregues e apresentadas.</li></ol>
+    </div>
+  </section>
+
+  <section class="slide" id="fim" data-nome="Fim" data-sem-hud>
+    <h1 class="mega"><span class="en">Curso concluído!</span><br><span class="en destaque" style="--d:200" data-digita="COMMIT; 🎓" data-atraso="600"></span></h1>
+  </section>
+
+</div>
+
+</div>
+<script src="../deck/deck.js?v=2"></script>
+<script>
+{
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const para = el => { el.addEventListener("click", e => e.stopPropagation()); el.addEventListener("keydown", e => e.stopPropagation()); };
+  const k = s => `<span class="k">${s}</span>`;
+  const td = v => v === null ? `<td class="null">NULL</td>` : `<td>${esc(v)}</td>`;
+  // ---- Quiz ----
+  const quizzes = $$(".quiz");
+  let pontos = 0;
+  $("#total").textContent = quizzes.length; $("#total-final").textContent = quizzes.length;
+  function confete(btn) {
+    const r = btn.getBoundingClientRect(), s = btn.closest(".slide"), sr = s.getBoundingClientRect(), kk = sr.width / 1600;
+    const cores = ["#D7141D", "#0A8A94", "#FFB020", "#0F8A4F", "#111"];
+    for (let i = 0; i < 40; i++) {
+      const c = document.createElement("i"); c.className = "confete";
+      c.style.left = ((r.left - sr.left) / kk + r.width / kk / 2) + "px"; c.style.top = ((r.top - sr.top) / kk) + "px";
+      c.style.background = cores[i % cores.length]; c.style.borderRadius = i % 2 ? "50%" : "2px";
+      c.style.setProperty("--x", (Math.random() * 700 - 350) + "px"); c.style.setProperty("--y", (Math.random() * -400 + 150) + "px");
+      s.appendChild(c); setTimeout(() => c.remove(), 1500);
+    }
+  }
+  quizzes.forEach(q => q.querySelectorAll(".ops button").forEach(b => b.addEventListener("click", e => {
+    e.stopPropagation();
+    if (q.classList.contains("resp")) return;
+    q.classList.add("resp");
+    const ok = b.hasAttribute("data-ok");
+    b.classList.add(ok ? "certo" : "errado");
+    if (!ok) q.querySelector("[data-ok]").classList.add("certo");
+    else { pontos++; confete(b); }
+    $("#placar").textContent = pontos;
+  })));
+  Deck.on("final", { entra() {
+    const el = $("#placar-final"); let n = 0;
+    const t = setInterval(() => { el.textContent = n; if (n++ >= pontos) clearInterval(t); }, 180);
+    $("#msg-final").textContent = pontos === quizzes.length ? "Gabaritou! 🔥 curso fechado com chave de ouro." : pontos >= 3 ? "Mandou bem! Revise os pontos que errou." : "Bora revisar: volte nos slides e tente de novo.";
+  }});
+
+
+  // ---- matriz de permissões ----
+  const US = ["ANA_BIB", "APP_ALUNO", "RELATORIO"], AC = ["SELECT", "INSERT", "UPDATE", "DELETE"];
+  const P = { ANA_BIB: { SELECT: 1, INSERT: 1, UPDATE: 1, DELETE: 0 }, APP_ALUNO: { SELECT: 1 }, RELATORIO: {} };
+  let uSel = "RELATORIO", aSel = "SELECT";
+  const gl = (c, t) => { const d = document.createElement("div"); d.className = c; d.textContent = t; $("#gSql").appendChild(d); while ($("#gSql").children.length > 12) $("#gSql").firstChild.remove(); };
+  function mz() {
+    $("#gMz").innerHTML = `<tr><th>LIVRO</th>${AC.map(a => `<th>${a}</th>`).join("")}</tr>` + US.map(u => `<tr><td class="u">${u}</td>${AC.map(a => `<td class="c ${P[u][a] ? "sim" : "nao"}" data-u="${u}" data-a="${a}">${P[u][a] ? "✔" : "·"}</td>`).join("")}</tr>`).join("");
+    $$("#gMz td.c").forEach(td => td.addEventListener("click", e => {
+      e.stopPropagation(); const { u, a } = td.dataset; P[u][a] = !P[u][a];
+      gl(P[u][a] ? "g" : "r", P[u][a] ? `SQL> GRANT ${a} ON LIVRO TO ${u};` : `SQL> REVOKE ${a} ON LIVRO FROM ${u};`);
+      mz(); teste();
+    }));
+  }
+  function teste() {
+    $("#gU").innerHTML = US.map(u => `<button class="fb${u === uSel ? " on" : ""}" data-u="${u}">${u}</button>`).join("");
+    $("#gA").innerHTML = AC.map(a => `<button class="fb${a === aSel ? " on" : ""}" data-a="${a}">${a}</button>`).join("");
+    $$("#gU .fb").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); uSel = b.dataset.u; teste(); }));
+    $$("#gA .fb").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); aSel = b.dataset.a; teste(); }));
+    const ok = !!P[uSel][aSel], o = $("#gOut"), cmd = { SELECT: "SELECT * FROM LIVRO;", INSERT: "INSERT INTO LIVRO …;", UPDATE: "UPDATE LIVRO SET PRECO = 50 …;", DELETE: "DELETE FROM LIVRO WHERE ID = 9;" }[aSel];
+    o.className = "out" + (ok ? "" : " no");
+    o.innerHTML = `${uSel}&gt; ${cmd}<br>` + (ok ? "✔ executado" : `✘ no permission for ${aSel} access to TABLE LIVRO<br>Effective user is ${uSel}`);
+  }
+  gl("", "-- comandos gerados aparecem aqui"); mz(); teste();
+
+  // ---- CSV ----
+  const LV = [["Dom Casmurro", 1899, "30,00", "25/12/2026"], ["Memórias Póstumas", 1881, "42,50", "03/01/2027"], ["Iracema", 1865, "19,90", "15/02/2027"]];
+  const iso = d => { const [a, b, c] = d.split("/"); return `${c}-${b}-${a}`; };
+  function csv(m) {
+    $$("#csv [data-v]").forEach(b => b.classList.toggle("on", b.dataset.v === m));
+    const out = LV.map((l, i) => {
+      if (m === "ok") return `<div style="animation-delay:${i * 90}ms">INSERT INTO LIVRO (TITULO, ANO, PRECO, CADASTRO) VALUES ('${l[0]}', ${l[1]}, ${l[2].replace(",", ".")}, DATE '${iso(l[3])}'); ✔</div>`;
+      const mes = +l[3].split("/")[0];
+      const erro = mes > 12 ? `✘ conversion error from string "${l[3]}"` : `⚠ gravou ${l[3].split("/")[1]} de ${["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][mes - 1]} (dia e mês trocados)`;
+      return `<div class="erro" style="animation-delay:${i * 90}ms">VALUES ('${l[0]}', ${l[1]}, ${l[2]}, '${l[3]}')<br>problema 1: ✘ ${l[2]} sem aspas vira dois valores<br>problema 2: ${erro}</div>`;
+    });
+    $("#csvOut").innerHTML = out.join("");
+    $("#csvP").innerHTML = m === "ok" ? "Tratado: <b>ponto</b> no decimal, data em <b>ISO</b> (AAAA-MM-DD) e conexão com <b>charset UTF8</b> para os acentos de “Memórias”." : "Do jeito que veio do Excel brasileiro: a vírgula decimal quebra os valores, e as datas com barra são lidas como mês/dia. Um erro aparece; o outro passa calado.";
+  }
+  $$("#csv [data-v]").forEach(b => { para(b); b.addEventListener("click", () => csv(b.dataset.v)); });
+  csv("cru");
+
+  // ---- checklist ----
+  const CK = [["DER e modelo lógico em 3FN", 15], ["Script DDL com PK, FK e CHECK", 15], ["Carga com pelo menos 20 linhas por tabela", 10], ["10 consultas (JOIN, GROUP BY, subconsulta)", 15], ["2 views", 10], ["2 procedures e 1 function", 10], ["2 triggers (auditoria e regra)", 10], ["Usuários, role e GRANTs", 10], ["Backup .fbk restaurado e testado", 5]];
+  $("#ckL").innerHTML = CK.map((c, i) => `<label data-i="${i}"><input type="checkbox">${c[0]}<small>${c[1]} pts</small></label>`).join("");
+  function ckUp() {
+    let n = 0; $$("#ckL label").forEach((l, i) => { const on = l.querySelector("input").checked; l.classList.toggle("ok", on); if (on) n += CK[i][1]; });
+    $("#ckN").textContent = n; $("#ckB").style.width = n + "%";
+    $("#ckP").textContent = n === 100 ? "Pronto para apresentar! 🎉" : n >= 70 ? "Quase lá: falta pouco." : n > 0 ? "Bom começo. Sigam as etapas." : "Marque o que o grupo já tem pronto.";
+  }
+  $$("#ckL label").forEach(l => { l.addEventListener("click", e => e.stopPropagation()); l.querySelector("input").addEventListener("change", ckUp); });
+
+  // ---- Enigmas ----
+  $$("#enigmas .card").forEach(c => { c.setAttribute("data-sem-clique", ""); c.addEventListener("click", e => { e.stopPropagation(); c.classList.toggle("aberto"); }); });
+}
+</script>
+</body>
+</html>
