@@ -254,7 +254,7 @@
 <span class="k">GRANT ALL ON</span> EMPRESTIMO <span class="k">TO</span> BIBLIOTECARIO;
 <span class="k">GRANT EXECUTE ON PROCEDURE</span> SP_EMPRESTAR <span class="k">TO</span> BIBLIOTECARIO;
 <mark><span class="k">GRANT</span> BIBLIOTECARIO <span class="k">TO</span> ANA_BIB, CARLOS_BIB, JOANA_BIB;</mark></pre>
-    <div class="card canto" data-s="3"><p>A role vale quando a conexão a informa, por exemplo <code>isql -user ANA_BIB -role BIBLIOTECARIO</code>. No Firebird 4+, <code>GRANT DEFAULT BIBLIOTECARIO TO ANA_BIB</code> ativa a role sozinha.</p></div>
+    <div class="card canto" data-s="3"><p>A role vale quando a conexão a informa, por exemplo <code>isql -user ANA_BIB -role BIBLIOTECARIO</code>. No Firebird 4+, <code>GRANT DEFAULT BIBLIOTECARIO TO USER ANA_BIB</code> ativa a role sozinha.</p></div>
   </section>
 
   <section class="slide" id="detalhes" data-nome="Detalhes do GRANT">
