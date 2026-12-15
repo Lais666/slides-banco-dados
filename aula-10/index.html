@@ -162,6 +162,46 @@
   #final .desafio h3 { font:400 44px/1 var(--tit); margin:12px 0; }
   #final .desafio li { font-size:22px; line-height:1.45; }
   #fim h1 { left:96px; top:220px; }
+
+  /* ===== NOVOS (revisão) ===== */
+  .sbtn { font:600 20px/1.15 var(--txt); padding:13px 18px; border:3px solid var(--tinta); background:#fff; cursor:pointer; border-radius:6px; text-align:left; transition:transform .2s var(--ease), background .2s; }
+  .sbtn:hover { transform:translateY(-3px); } .sbtn.on, .sbtn.prim { background:var(--tinta); color:#fff; }
+  /* injection */
+  #injec .form3 { left:96px; top:290px; width:520px; padding:26px; background:#fff; border:3px solid var(--tinta); border-radius:10px; display:flex; flex-direction:column; gap:12px; }
+  #injec .form3 label { font:700 17px/1 var(--mono); color:var(--cinza); }
+  #injec .form3 input { font:600 22px var(--mono); padding:10px 14px; border:2px solid var(--linha); border-radius:6px; }
+  #injec .pres { left:96px; top:660px; width:520px; display:flex; flex-wrap:wrap; gap:8px; }
+  #injec .pres .sbtn { font:600 16px/1 var(--mono); padding:9px 12px; }
+  #injec .modo3 { left:660px; top:290px; display:flex; gap:10px; }
+  #injec .sqlv { left:660px; top:365px; width:844px; min-height:120px; font:600 21px/1.5 var(--mono); background:var(--tinta); color:#E8E8E3; border-radius:6px; padding:18px 22px; word-break:break-all; }
+  #injec .sqlv u { color:#FF6B6B; text-decoration:none; background:#3A1E1E; } #injec .sqlv i { color:#7EE2A8; font-style:normal; }
+  #injec .resl { left:660px; top:540px; width:844px; font:500 23px/1.45 var(--txt); padding:20px 24px; background:#fff; border-left:8px solid var(--cinza); }
+  #injec .resl.ok { border-color:#0F8A4F; } #injec .resl.er { border-color:var(--acento); }
+  /* backup */
+  #bkpsim .pol { left:96px; top:290px; display:flex; gap:10px; }
+  #bkpsim .semana { left:96px; top:380px; width:1408px; display:grid; grid-template-columns:repeat(7,1fr); gap:10px; }
+  #bkpsim .dia { background:#fff; border:3px solid var(--linha); border-radius:8px; padding:16px 12px; text-align:center; font:700 20px/1.2 var(--mono); min-height:150px; transition:.4s; }
+  #bkpsim .dia small { display:block; font:500 15px/1.3 var(--txt); margin-top:8px; color:var(--cinza); }
+  #bkpsim .dia .b { font-size:34px; display:block; min-height:42px; }
+  #bkpsim .dia.perdido { background:#FCE3E4; border-color:var(--acento); color:var(--acento); }
+  #bkpsim .dia.salvo { background:#E2F5EC; border-color:#0F8A4F; }
+  #bkpsim .dia.fogo { background:#111; color:#FFB020; border-color:#111; }
+  #bkpsim .boom { left:96px; top:580px; }
+  #bkpsim .resb { left:420px; top:570px; width:1084px; font:500 23px/1.45 var(--txt); padding:18px 24px; background:#fff; border-left:8px solid var(--acento); min-height:90px; }
+  #bkpsim .reg3 { left:96px; top:730px; width:1408px; font:500 21px/1.4 var(--txt); color:var(--tinta2); }
+  /* jogos */
+  .jogo .jbox { left:96px; top:290px; width:1408px; }
+  .jogo .jtopo { display:flex; justify-content:space-between; font:700 20px/1 var(--mono); color:var(--cinza); }
+  .jogo .jperg { margin:18px 0 26px; font:600 34px/1.3 var(--txt); min-height:96px; }
+  .jogo .jops { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  .jogo .jops button { font:600 22px/1.2 var(--mono); padding:20px; background:#fff; border:3px solid var(--linha); border-radius:8px; cursor:pointer; transition:.25s var(--ease); }
+  .jogo .jops button:hover { border-color:var(--tinta); transform:translateY(-3px); }
+  .jogo .jops button.certo { background:#E2F5EC; border-color:#0F8A4F; }
+  .jogo .jops button.errado { background:#FCE3E4; border-color:var(--acento); animation:treme .4s; }
+  .jogo .jexp { margin:22px 0 0; font:500 23px/1.4 var(--txt); padding:18px 24px; background:#fff; border-left:8px solid #0F8A4F; min-height:70px; opacity:0; transition:.4s; }
+  .jogo .jexp.on { opacity:1; }
+  .jogo .jprox { position:absolute; right:96px; top:776px; }
+  .jogo .pontos { color:var(--acento); }
 </style>
 </head>
 <body data-titulo="Banco de Dados · Aula 10" data-tema="papel">
@@ -271,6 +311,15 @@ GRANT SELECT ON EDITORA TO PUBLIC;</code><p><b>REVOKE</b> retira o privilégio. 
     </div>
   </section>
 
+  <section class="slide" id="injec" data-nome="SQL injection">
+    <header class="cab"><span class="cod">// 05b · segurança no app</span><h2 class="tit enx">A senha que não era senha</h2></header>
+    <div class="form3 en" style="--d:150" data-sem-clique><label>LOGIN</label><input id="ijL" value="ana" spellcheck="false"><label>SENHA</label><input id="ijS" value="errada" spellcheck="false"><button class="sbtn prim" id="ijGo">Entrar</button></div>
+    <div class="pres en" style="--d:200" data-sem-clique><button class="sbtn" data-ij="ana|Ana@2026">senha certa</button><button class="sbtn" data-ij="admin' --|x">admin' --</button><button class="sbtn" data-ij="x|' OR '1'='1">' OR '1'='1</button><button class="sbtn" data-ij="d'avila|123">d'avila</button></div>
+    <div class="modo3 en" style="--d:200" data-sem-clique><button class="sbtn on" data-im="c">❌ SQL concatenado</button><button class="sbtn" data-im="p">✅ Parâmetros (?)</button></div>
+    <div class="sqlv en" style="--d:250" id="ijSql"></div>
+    <p class="resl en" style="--d:300" id="ijRes">Clique em “Entrar” ou use um dos atalhos.</p>
+  </section>
+
   <section class="slide quiz" id="q2" data-nome="Quiz 2">
     <header class="cab"><span class="cod">// quiz 02</span><h2 class="tit enx">Mexendo no chaveiro</h2></header>
     <div class="selo carimbo" style="--d:300">QUIZ</div>
@@ -311,6 +360,15 @@ gbak -c -user SYSDBA -pas ****** C:\bkp\BIBLIO.FBK localhost:C:\dados\NOVO.FDB
 <span class="c"># conferir o banco depois</span>
 gfix -v -full -user SYSDBA -pas ****** localhost:C:\dados\NOVO.FDB</pre>
     <div class="card canto" data-s="3"><p>O restore <b>reconstrói</b> o banco: recria os índices, limpa versões antigas de registros e grava no formato (ODS) da versão nova. É o caminho seguro para migrar de versão.</p></div>
+  </section>
+
+  <section class="slide" id="bkpsim" data-nome="Simulador de backup">
+    <header class="cab"><span class="cod">// 06b · simulador</span><h2 class="tit enx">O disco queimou. E agora?</h2></header>
+    <div class="pol en" style="--d:150" data-sem-clique><button class="sbtn" data-pb="0">Sem backup</button><button class="sbtn on" data-pb="1">gbak semanal (domingo)</button><button class="sbtn" data-pb="2">gbak toda noite</button><button class="sbtn" data-pb="3">copiar o .FDB aberto 😬</button></div>
+    <div class="semana en" style="--d:200" id="bkW"></div>
+    <button class="sbtn prim boom en" style="--d:250" id="bkBoom">💥 Sexta, 15h: disco queimou!</button>
+    <p class="resb en" style="--d:300" id="bkRes">Escolha a política de backup e provoque o desastre.</p>
+    <p class="reg3 en" style="--d:350">Regra 3-2-1: <b>3</b> cópias, em <b>2</b> mídias diferentes, <b>1</b> fora do prédio. E backup que nunca foi restaurado em teste… não é backup.</p>
   </section>
 
   <section class="slide quiz" id="q3" data-nome="Quiz 3">
@@ -380,6 +438,20 @@ Iracema;1865;19,90;15/02/2027</pre>
     <header class="cab"><span class="cod">// 09 · entrega</span><h2 class="tit enx">Checklist do projeto</h2></header>
     <div class="lista en" style="--d:200" id="ckL"></div>
     <div class="nota en" style="--d:300"><small>PONTUAÇÃO DO GRUPO</small><b id="ckN">0</b><div class="barra"><i id="ckB"></i></div><p id="ckP">Marque o que o grupo já tem pronto.</p></div>
+  </section>
+
+  <section class="slide jogo" id="jseg" data-nome="Jogo: segurança e backup">
+    <header class="cab"><span class="cod">// 09b · revisão</span><h2 class="tit enx">Qual comando resolve?</h2></header>
+    <div class="jbox en" style="--d:150" data-sem-clique><div class="jtopo"><span class="jprog"></span><span>acertos: <b class="pontos">0</b></span></div><p class="jperg"></p><div class="jops"></div><p class="jexp"></p></div>
+    <button class="sbtn prim jprox">Próximo →</button>
+    <script type="application/json" class="jdados">[
+      {"q":"O app dos alunos precisa <b>só consultar</b> os livros.","ops":["GRANT ALL ON LIVRO TO APP_ALUNO","GRANT SELECT ON LIVRO TO APP_ALUNO","GRANT SELECT ON LIVRO TO PUBLIC WITH GRANT OPTION","Usar o SYSDBA no app"],"ok":1,"exp":"Menor privilégio: só <b>SELECT</b>. Nunca coloque o SYSDBA dentro de um aplicativo."},
+      {"q":"Chegaram 3 bibliotecárias novas com as mesmas permissões.","ops":["3 GRANTs em cada tabela","GRANT BIBLIOTECARIO TO …","GRANT ALL TO PUBLIC","Dar a senha do SYSDBA"],"ok":1,"exp":"A <b>role</b> já tem as permissões: basta conceder a role às pessoas."},
+      {"q":"O estagiário saiu da empresa e não pode mais alterar empréstimos.","ops":["DROP TABLE EMPRESTIMO","REVOKE UPDATE ON EMPRESTIMO FROM ESTAGIARIO","GRANT SELECT TO ESTAGIARIO","ALTER TABLE EMPRESTIMO"],"ok":1,"exp":"<b>REVOKE</b> retira o privilégio. Melhor ainda: <code>DROP USER</code> se a conta não for mais usada."},
+      {"q":"Fazer backup do banco em uso, sem tirar todo mundo do sistema.","ops":["Copiar o .FDB no Explorer","gbak -b","gbak -c","DROP DATABASE"],"ok":1,"exp":"<b>gbak -b</b> faz um backup consistente com usuários conectados. Copiar o .FDB aberto pode gerar um arquivo corrompido."},
+      {"q":"Migrar o banco do Firebird 3 para o Firebird 5.","ops":["Copiar o .FDB para o servidor novo","gbak -b no antigo + gbak -c no novo","ALTER DATABASE VERSION 5","Exportar para Excel"],"ok":1,"exp":"Backup no antigo e <b>restore</b> no novo: o banco é reconstruído no formato (ODS) da versão nova."},
+      {"q":"Tela de login do sistema web da biblioteca.","ops":["Montar o SQL juntando o texto digitado","Usar consulta parametrizada (?)","Guardar a senha em texto puro","Logar todos como SYSDBA"],"ok":1,"exp":"<b>Parâmetros</b> impedem SQL injection. E senha se guarda com hash, nunca em texto puro."}
+    ]</script>
   </section>
 
   <section class="slide quiz" id="q5" data-nome="Quiz 5">
@@ -521,6 +593,89 @@ REVOKE DELETE ON EMPRESTIMO FROM BIBLIOTECARIO;</pre></div>
     $("#ckP").textContent = n === 100 ? "Pronto para apresentar! 🎉" : n >= 70 ? "Quase lá: falta pouco." : n > 0 ? "Bom começo. Sigam as etapas." : "Marque o que o grupo já tem pronto.";
   }
   $$("#ckL label").forEach(l => { l.addEventListener("click", e => e.stopPropagation()); l.querySelector("input").addEventListener("change", ckUp); });
+
+
+  // ===== NOVOS =====
+  const esc10 = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  // ---- SQL injection ----
+  const USU = [["admin", "S3nh@Forte"], ["ana", "Ana@2026"], ["beto", "Beto#99"]];
+  let ijModo = "c";
+  function ijRun() {
+    const L = $("#ijL").value, S = $("#ijS").value, res = $("#ijRes");
+    if (ijModo === "p") {
+      $("#ijSql").innerHTML = `SELECT * FROM USUARIO<br>WHERE LOGIN = <i>?</i> AND SENHA = <i>?</i><br><span style="color:#8A8A85">-- parâmetros: [${esc10(L)}] [${esc10(S)}]</span>`;
+      const u = USU.find(x => x[0] === L && x[1] === S);
+      res.className = "resl " + (u ? "ok" : "er");
+      res.innerHTML = u ? `✅ Bem-vindo(a), <b>${u[0]}</b>.` : `🔒 Login ou senha inválidos. O texto digitado é tratado <b>só como valor</b>, nunca como código SQL: <code>' OR '1'='1</code> vira uma senha estranha, e não um comando.`;
+      return;
+    }
+    const mark = v => v.includes("'") ? `<u>${esc10(v)}</u>` : esc10(v);
+    $("#ijSql").innerHTML = `SELECT * FROM USUARIO<br>WHERE LOGIN = '${mark(L)}' AND SENHA = '${mark(S)}'`;
+    res.className = "resl er";
+    if (/'\s*--/.test(L)) { const lg = L.split("'")[0]; const u = USU.find(x => x[0] === lg);
+      res.innerHTML = u ? `💀 Entrou como <b>${u[0]}</b> sem senha! O <code>--</code> transformou o resto (a checagem da senha) em comentário.` : "Login não encontrado."; return; }
+    if (/'\s*OR\s*'1'\s*=\s*'1/i.test(S) || /'\s*OR\s*'1'\s*=\s*'1/i.test(L)) { res.innerHTML = `💀 Entrou como <b>${USU[0][0]}</b>! <code>OR '1'='1'</code> é sempre verdadeiro, então a consulta devolveu <b>todos</b> os usuários e o sistema pegou o primeiro.`; return; }
+    if (((L + S).match(/'/g) || []).length % 2) { res.innerHTML = `💥 Statement failed, SQLSTATE = 42000<br>Dynamic SQL Error · Token unknown. O apóstrofo do nome quebrou o SQL: até um cliente honesto (d'Ávila) derruba o sistema.`; return; }
+    const u = USU.find(x => x[0] === L && x[1] === S);
+    res.className = "resl " + (u ? "ok" : "er");
+    res.innerHTML = u ? `✅ Bem-vindo(a), <b>${u[0]}</b>. Funciona… até alguém digitar um apóstrofo.` : "🔒 Login ou senha inválidos.";
+  }
+  $("#ijGo").addEventListener("click", ijRun);
+  ["#ijL", "#ijS"].forEach(q => { $(q).addEventListener("click", e => e.stopPropagation()); $(q).addEventListener("keydown", e => e.stopPropagation()); });
+  $$("#injec [data-ij]").forEach(b => b.addEventListener("click", () => { const [l, s2] = b.dataset.ij.split("|"); $("#ijL").value = l; $("#ijS").value = s2; ijRun(); }));
+  $$("#injec [data-im]").forEach(b => b.addEventListener("click", () => { ijModo = b.dataset.im; $$("#injec [data-im]").forEach(x => x.classList.toggle("on", x === b)); ijRun(); }));
+  ijRun();
+
+  // ---- backup ----
+  const DIAS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+  let bkP = 1;
+  const temBkp = d => bkP === 1 ? d === 0 : bkP === 2 || bkP === 3 ? d <= 4 : false;
+  function bkDraw(boom) {
+    $$("#bkpsim [data-pb]").forEach(b => b.classList.toggle("on", +b.dataset.pb === bkP));
+    $("#bkW").innerHTML = DIAS.map((d, i) => {
+      let cls = "dia", ic = temBkp(i) ? (bkP === 3 ? "📄" : "💾") : "", sub = temBkp(i) ? (bkP === 3 ? "cópia do .FDB" : "gbak 23h") : "trabalho normal";
+      if (boom) { const ult = [...Array(5).keys()].filter(temBkp).pop();
+        if (i === 5) { cls += " fogo"; ic = "🔥"; sub = "15h: disco queimou"; }
+        else if (i < 5) cls += (ult !== undefined && i <= ult && bkP !== 3) ? " salvo" : " perdido";
+        if (i === 6) sub = "—"; }
+      return `<div class="${cls}">${d}<span class="b">${ic}</span><small>${sub}</small></div>`;
+    }).join("");
+  }
+  $$("#bkpsim [data-pb]").forEach(b => b.addEventListener("click", () => { bkP = +b.dataset.pb; bkDraw(false); $("#bkRes").innerHTML = "Política escolhida. Agora provoque o desastre →"; }));
+  $("#bkBoom").addEventListener("click", () => {
+    bkDraw(true);
+    $("#bkRes").innerHTML = [
+      "💀 <b>Tudo perdido.</b> Alunos, livros, empréstimos: o sistema da biblioteca recomeça do zero.",
+      "😰 Volta o backup de domingo: <b>perdeu segunda a sexta</b> (5 dias de empréstimos e devoluções).",
+      "😌 Volta o gbak de quinta, 23h: perdeu <b>só a manhã de sexta</b>. Ainda dá para melhorar com backup incremental (nbackup).",
+      "🎲 As cópias do .FDB foram feitas com o servidor gravando: na hora de abrir, <b>arquivo corrompido</b>. Parecia backup, mas não era."
+    ][bkP];
+  });
+  bkDraw(false);
+
+  // ---- Jogos ----
+  $$(".jogo").forEach(j => {
+    const dados = JSON.parse(j.querySelector(".jdados").textContent);
+    let k = 0, pts = 0, resp = false;
+    const mostra = () => {
+      const it = dados[k]; resp = false;
+      j.querySelector(".jprog").textContent = `${k + 1} de ${dados.length}`;
+      j.querySelector(".jperg").innerHTML = it.q;
+      const ex = j.querySelector(".jexp"); ex.classList.remove("on"); ex.innerHTML = "";
+      const ops = j.querySelector(".jops"); ops.innerHTML = "";
+      it.ops.forEach((o, n) => { const b = document.createElement("button"); b.textContent = o;
+        b.addEventListener("click", () => {
+          if (resp) return; resp = true;
+          const ok = n === it.ok; if (ok) { pts++; confete(b); }
+          b.classList.add(ok ? "certo" : "errado"); ops.children[it.ok].classList.add("certo");
+          j.querySelector(".pontos").textContent = pts;
+          ex.innerHTML = (ok ? "✅ " : "❌ ") + it.exp; ex.classList.add("on");
+        }); ops.appendChild(b); });
+      j.querySelector(".jprox").textContent = k === dados.length - 1 ? "↺ Jogar de novo" : "Próximo →";
+    };
+    j.querySelector(".jprox").addEventListener("click", () => { if (k === dados.length - 1) { k = 0; pts = 0; j.querySelector(".pontos").textContent = 0; } else k++; mostra(); });
+    mostra();
+  });
 
   // ---- Enigmas ----
   $$("#enigmas .card").forEach(c => { c.setAttribute("data-sem-clique", ""); c.addEventListener("click", e => { e.stopPropagation(); c.classList.toggle("aberto"); }); });
