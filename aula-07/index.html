@@ -160,6 +160,43 @@
   #final .desafio h3 { font:400 44px/1 var(--tit); margin:12px 0; }
   #final .desafio li { font-size:22px; line-height:1.45; }
   #fim h1 { left:96px; top:220px; }
+
+  /* ===== NOVOS (revisão) ===== */
+  .sbtn { font:600 21px/1.15 var(--txt); padding:14px 20px; border:3px solid var(--tinta); background:#fff; cursor:pointer; border-radius:6px; text-align:left; transition:transform .2s var(--ease), background .2s; }
+  .sbtn:hover { transform:translateY(-3px); } .sbtn.on, .sbtn.prim { background:var(--tinta); color:#fff; }
+  .tb tr.vez td { background:#FFF1D6; color:#9A5A00; font-weight:700; }
+  .tb tr.casa td { background:#E2F5EC; color:#0F8A4F; font-weight:700; }
+  .tb tr.nao td { background:#FCE3E4; color:var(--acento); }
+  .tb tr.nasce td { animation:nasceL .45s var(--ease) both; }
+  @keyframes nasceL { from { opacity:0; transform:translateX(-14px); } }
+  /* passo a passo */
+  #passo .ctr3 { left:96px; top:285px; display:flex; gap:12px; flex-wrap:wrap; }
+  #passo .ctr3 .sbtn { font:600 19px/1 var(--mono); padding:12px 16px; }
+  #passo .ta { left:96px; top:360px; } #passo .te { left:400px; top:360px; } #passo .tr { left:1000px; top:360px; }
+  #passo .tb td, #passo .tb th { font-size:17px; padding:7px 11px; }
+  #passo .narr { left:96px; top:690px; width:1408px; font:500 24px/1.4 var(--txt); padding:18px 24px; background:#fff; border-left:8px solid var(--acento2); min-height:90px; }
+  /* cadeia */
+  #cadsim .ons { left:96px; top:290px; width:600px; display:flex; flex-direction:column; gap:12px; }
+  #cadsim .ons label { display:flex; gap:14px; align-items:center; font:600 20px/1.3 var(--mono); background:#fff; border:3px solid var(--linha); border-radius:6px; padding:14px 16px; cursor:pointer; }
+  #cadsim .ons label.off { border-color:var(--acento); color:var(--acento); text-decoration:line-through; }
+  #cadsim .ons input { width:26px; height:26px; accent-color:#0F8A4F; flex:none; }
+  #cadsim .cont3 { left:96px; top:560px; width:600px; padding:22px; background:var(--tinta); color:#fff; border-radius:8px; font:500 22px/1.4 var(--txt); }
+  #cadsim .cont3 b.n { display:block; font:400 84px/1 var(--tit); color:#FFB020; }
+  #cadsim .tbw { left:740px; top:290px; width:764px; height:540px; overflow:hidden; }
+  #cadsim .tbw .tb td, #cadsim .tbw .tb th { font-size:16px; padding:6px 10px; }
+  /* jogos */
+  .jogo .jbox { left:96px; top:290px; width:1408px; }
+  .jogo .jtopo { display:flex; justify-content:space-between; font:700 20px/1 var(--mono); color:var(--cinza); }
+  .jogo .jperg { margin:18px 0 26px; font:600 34px/1.3 var(--txt); min-height:96px; }
+  .jogo .jops { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .jogo .jops button { font:600 24px/1.2 var(--mono); padding:20px; background:#fff; border:3px solid var(--linha); border-radius:8px; cursor:pointer; transition:.25s var(--ease); }
+  .jogo .jops button:hover { border-color:var(--tinta); transform:translateY(-3px); }
+  .jogo .jops button.certo { background:#E2F5EC; border-color:#0F8A4F; }
+  .jogo .jops button.errado { background:#FCE3E4; border-color:var(--acento); animation:treme .4s; }
+  .jogo .jexp { margin:22px 0 0; font:500 23px/1.4 var(--txt); padding:18px 24px; background:#fff; border-left:8px solid #0F8A4F; min-height:70px; opacity:0; transition:.4s; }
+  .jogo .jexp.on { opacity:1; }
+  .jogo .jprox { position:absolute; right:96px; top:776px; }
+  .jogo .pontos { color:var(--acento); }
 </style>
 </head>
 <body data-titulo="Banco de Dados · Aula 07" data-tema="papel">
@@ -235,6 +272,15 @@
       <div class="card canto" data-s="2"><h3>2 · Tabela que entra</h3><p>A segunda tabela da junção vem depois do JOIN.</p></div>
       <div class="card canto" data-s="3"><h3>3 · ON = a ponte</h3><p>A condição que liga as duas. Quase sempre: <b>FK = PK</b>.</p></div>
     </div>
+  </section>
+
+  <section class="slide" id="passo" data-nome="JOIN passo a passo">
+    <header class="cab"><span class="cod">// 03b · câmera lenta</span><h2 class="tit enx">O JOIN em câmera lenta</h2></header>
+    <div class="ctr3 en" style="--d:150" data-sem-clique><button class="sbtn on" data-pt="INNER">INNER JOIN</button><button class="sbtn" data-pt="LEFT">LEFT JOIN</button><button class="sbtn prim" id="ppPasso">▶ próximo passo</button><button class="sbtn" id="ppTudo">⏩ tudo</button><button class="sbtn" id="ppZera">↺</button></div>
+    <table class="tb ta en" style="--d:200" id="ppA"></table>
+    <table class="tb te en" style="--d:250" id="ppE"></table>
+    <table class="tb tr en" style="--d:300" id="ppR"></table>
+    <p class="narr en" style="--d:350" id="ppN">Para cada aluno, o banco procura empréstimos com a mesma MATRICULA. Clique em “próximo passo”.</p>
   </section>
 
   <section class="slide" id="lab" data-nome="Laboratório de JOIN">
@@ -333,6 +379,17 @@
     <div class="card canto" data-s="4"><h3>Um JOIN por ligação</h3><p>N tabelas precisam de <b>N − 1</b> condições de junção. Faltou uma? Volta o produto cartesiano.</p></div>
   </section>
 
+  <section class="slide" id="cadsim" data-nome="Esqueci o ON">
+    <header class="cab"><span class="cod">// 07b · simulador</span><h2 class="tit enx">E se faltar uma condição?</h2></header>
+    <div class="ons en" style="--d:150" data-sem-clique>
+      <label><input type="checkbox" data-on="0" checked> ON E.MATRICULA = A.MATRICULA</label>
+      <label><input type="checkbox" data-on="1" checked> ON L.ID_LIVRO = E.ID_LIVRO</label>
+      <label><input type="checkbox" data-on="2" checked> ON ED.ID_EDITORA = L.ID_EDITORA</label>
+    </div>
+    <div class="cont3 en" style="--d:250" id="cdCont"></div>
+    <div class="tbw en" style="--d:300"><table class="tb" id="cdTb"></table></div>
+  </section>
+
   <section class="slide" id="contagem" data-nome="Contando com JOIN">
     <header class="cab"><span class="cod">// 08 · contando</span><h2 class="tit enx">Ranking de leitores</h2></header>
     <div class="ctl en" style="--d:150"><button class="fb on" data-c="E">COUNT(E.ID_EMPRESTIMO)</button><button class="fb" data-c="X">COUNT(*)</button></div>
@@ -380,6 +437,20 @@ NATURAL JOIN EMPRESTIMO</code><p>Liga por <b>todas</b> as colunas de mesmo nome.
   JOIN EMPRESTIMO E ON …</code><p>MATRICULA existe nas duas tabelas. De qual delas? Use <b>A.MATRICULA</b>.</p></div>
     </div>
     <div class="term" data-s="1">Dynamic SQL Error · SQL error code = -204 · Ambiguous field name between table ALUNO and table EMPRESTIMO · MATRICULA</div>
+  </section>
+
+  <section class="slide jogo" id="jjoin" data-nome="Jogo: qual JOIN?">
+    <header class="cab"><span class="cod">// 09b · jogo</span><h2 class="tit enx">Qual JOIN você usaria?</h2></header>
+    <div class="jbox en" style="--d:150" data-sem-clique><div class="jtopo"><span class="jprog"></span><span>acertos: <b class="pontos">0</b></span></div><p class="jperg"></p><div class="jops"></div><p class="jexp"></p></div>
+    <button class="sbtn prim jprox">Próximo →</button>
+    <script type="application/json" class="jdados">[
+      {"q":"Listar empréstimos com o nome do aluno. Só os que têm aluno.","ops":["INNER","LEFT","FULL","CROSS","SELF"],"ok":0,"exp":"Só os pares que casam → <b>INNER JOIN</b>."},
+      {"q":"Listar <b>todos</b> os alunos, inclusive os que nunca pegaram livro.","ops":["INNER","LEFT","FULL","CROSS","SELF"],"ok":1,"exp":"<code>ALUNO LEFT JOIN EMPRESTIMO</code>: todos da esquerda; sem par, vem NULL."},
+      {"q":"Achar os livros que <b>nunca</b> foram emprestados.","ops":["INNER","LEFT + WHERE … IS NULL","CROSS","SELF","UNION"],"ok":1,"exp":"<code>LIVRO L LEFT JOIN EMPRESTIMO E … WHERE E.ID_EMPRESTIMO IS NULL</code>: o famoso “anti-join”."},
+      {"q":"Montar a grade com todas as combinações de tamanho × cor de camiseta.","ops":["INNER","LEFT","FULL","CROSS","SELF"],"ok":3,"exp":"Todas as combinações → <b>CROSS JOIN</b>. Aqui o produto cartesiano é o que queremos!"},
+      {"q":"Funcionário e o nome do seu chefe (que também é funcionário).","ops":["INNER","LEFT","FULL","CROSS","SELF"],"ok":4,"exp":"A tabela com ela mesma → <b>self join</b> (com LEFT, para o chefe geral aparecer com NULL)."},
+      {"q":"Conferência: alunos sem empréstimo <b>e</b> empréstimos sem aluno, tudo junto.","ops":["INNER","LEFT","FULL","CROSS","SELF"],"ok":2,"exp":"Sobras dos dois lados → <b>FULL OUTER JOIN</b>."}
+    ]</script>
   </section>
 
   <section class="slide quiz" id="q5" data-nome="Quiz 5">
@@ -570,6 +641,85 @@ NATURAL JOIN EMPRESTIMO</code><p>Liga por <b>todas</b> as colunas de mesmo nome.
   }
   $$("#contagem [data-c]").forEach(b => { para(b); b.addEventListener("click", () => ct(b.dataset.c)); });
   ct("E");
+
+
+  // ===== NOVOS =====
+  // ---- JOIN passo a passo ----
+  let ppTipo = "INNER", ppI = -1, ppJ = -1, ppRes = [], ppAchou = false, ppFim = false;
+  const ppDraw = (hlA, hlE) => {
+    $("#ppA").innerHTML = `<caption>ALUNO A</caption><tr><th>MATRICULA</th><th>NOME</th></tr>` + AL.map((a, i) => `<tr class="${i === hlA ? "vez" : ""}">${td(a[0])}${td(a[1])}</tr>`).join("");
+    $("#ppE").innerHTML = `<caption>EMPRESTIMO E</caption><tr><th>ID</th><th>LIVRO</th><th>MATRICULA</th></tr>` + EM.map((e, j) => `<tr class="${hlE && hlE[0] === j ? hlE[1] : ""}">${td(e[0])}${td(e[1])}${td(e[2])}</tr>`).join("");
+    $("#ppR").innerHTML = `<caption>RESULTADO (${ppRes.length})</caption><tr><th>NOME</th><th>LIVRO</th></tr>` + ppRes.map((r, k) => `<tr class="${k === ppRes.length - 1 && r.novo ? "nasce casa" : ""}">${td(r[0])}${td(r[1])}</tr>`).join("");
+  };
+  const ppZera = () => { ppI = -1; ppJ = -1; ppRes = []; ppFim = false; ppDraw(); $("#ppN").innerHTML = `Para cada aluno, o banco procura empréstimos com a mesma MATRICULA. Clique em “próximo passo”.`; };
+  function ppPasso() {
+    if (ppFim) return false;
+    ppRes.forEach(r => r.novo = false);
+    if (ppI < 0) { ppI = 0; ppJ = -1; ppAchou = false; }
+    ppJ++;
+    if (ppJ >= EM.length) {
+      const a = AL[ppI];
+      if (!ppAchou && ppTipo === "LEFT") { const r = [a[1], null]; r.novo = true; ppRes.push(r); ppDraw(ppI);
+        $("#ppN").innerHTML = `${a[1]} não tem par. No <b>LEFT</b>, entra mesmo assim, com <b>NULL</b> no lado do empréstimo.`; }
+      else { ppDraw(ppI); $("#ppN").innerHTML = ppAchou ? `Fim dos empréstimos para ${a[1]}. Próximo aluno →` : `${a[1]} não tem par. No <b>INNER</b>, simplesmente some do resultado.`; }
+      ppI++; ppJ = -1; ppAchou = false;
+      if (ppI >= AL.length) { ppFim = true; $("#ppN").innerHTML += ` <b>Fim: ${ppRes.length} linhas.</b> ${ppTipo === "INNER" ? "O empréstimo 104 (sem aluno) também ficou de fora." : "Todos os 4 alunos aparecem."}`; }
+      return true;
+    }
+    const a = AL[ppI], e = EM[ppJ], ok = e[2] === a[0];
+    if (ok) { ppAchou = true; const r = [a[1], e[1]]; r.novo = true; ppRes.push(r); }
+    ppDraw(ppI, [ppJ, ok ? "casa" : "nao"]);
+    $("#ppN").innerHTML = `${a[1]} (${a[0]}) × empréstimo ${e[0]} (MATRICULA ${e[2] === null ? "NULL" : e[2]}): ` + (ok ? `<b style="color:#0F8A4F">casou!</b> vira uma linha do resultado.` : e[2] === null ? `NULL não é igual a nada. ✗` : `${a[0]} ≠ ${e[2]}. ✗`);
+    return true;
+  }
+  $("#ppPasso").addEventListener("click", ppPasso);
+  $("#ppTudo").addEventListener("click", () => { let n = 0; while (ppPasso() && n++ < 60); });
+  $("#ppZera").addEventListener("click", ppZera);
+  $$("#passo [data-pt]").forEach(b => b.addEventListener("click", () => { ppTipo = b.dataset.pt; $$("#passo [data-pt]").forEach(x => x.classList.toggle("on", x === b)); ppZera(); }));
+  ppZera();
+
+  // ---- Cadeia: esqueci o ON ----
+  const CA = AL, CE = [[101, 1, 1], [102, 1, 2], [103, 3, 3], [104, null, 4]];
+  const CL = [[1, "Dom Casmurro", 1], [2, "O Cortiço", 1], [3, "Torto Arado", 2], [4, "Vidas Secas", 3], [5, "Iracema", 1]];
+  const CD = [[1, "Ática"], [2, "Todavia"], [3, "Record"]];
+  function cad() {
+    const on = $$("#cadsim [data-on]").map(c => c.checked);
+    $$("#cadsim label").forEach((l, k) => l.classList.toggle("off", !on[k]));
+    const res = [];
+    CA.forEach(a => CE.forEach(e => { if (on[0] && e[1] !== a[0]) return;
+      CL.forEach(l => { if (on[1] && l[0] !== e[2]) return;
+        CD.forEach(d => { if (on[2] && d[0] !== l[2]) return; res.push([a[1], e[0], l[1], d[1]]); }); }); }));
+    const falta = on.filter(x => !x).length;
+    $("#cdCont").innerHTML = `<b class="n">${res.length} linhas</b>` + (falta ? `⚠️ Faltou ${falta} condição(ões): cada linha casou com <b>todas</b> as linhas da outra tabela. Produto cartesiano escondido!` : `✅ 4 tabelas, 3 condições (N − 1). Só os 3 empréstimos reais.`);
+    $("#cdTb").innerHTML = `<tr><th>ALUNO</th><th>EMP</th><th>LIVRO</th><th>EDITORA</th></tr>` + res.slice(0, 18).map(r => `<tr>${r.map(td).join("")}</tr>`).join("") + (res.length > 18 ? `<tr><td colspan="4" class="null">… mais ${res.length - 18} linhas</td></tr>` : "");
+  }
+  $$("#cadsim [data-on]").forEach(c => c.addEventListener("change", cad));
+  $$("#cadsim label").forEach(l => l.addEventListener("click", e => e.stopPropagation()));
+  cad();
+
+  // ---- Jogos ----
+  $$(".jogo").forEach(j => {
+    const dados = JSON.parse(j.querySelector(".jdados").textContent);
+    let k = 0, pts = 0, resp = false;
+    const mostra = () => {
+      const it = dados[k]; resp = false;
+      j.querySelector(".jprog").textContent = `${k + 1} de ${dados.length}`;
+      j.querySelector(".jperg").innerHTML = it.q;
+      const ex = j.querySelector(".jexp"); ex.classList.remove("on"); ex.innerHTML = "";
+      const ops = j.querySelector(".jops"); ops.innerHTML = "";
+      it.ops.forEach((o, n) => { const b = document.createElement("button"); b.textContent = o;
+        b.addEventListener("click", () => {
+          if (resp) return; resp = true;
+          const ok = n === it.ok; if (ok) { pts++; confete(b); }
+          b.classList.add(ok ? "certo" : "errado"); ops.children[it.ok].classList.add("certo");
+          j.querySelector(".pontos").textContent = pts;
+          ex.innerHTML = (ok ? "✅ " : "❌ ") + it.exp; ex.classList.add("on");
+        }); ops.appendChild(b); });
+      j.querySelector(".jprox").textContent = k === dados.length - 1 ? "↺ Jogar de novo" : "Próximo →";
+    };
+    j.querySelector(".jprox").addEventListener("click", () => { if (k === dados.length - 1) { k = 0; pts = 0; j.querySelector(".pontos").textContent = 0; } else k++; mostra(); });
+    mostra();
+  });
 
   // ---- Enigmas ----
   $$("#enigmas .card").forEach(c => { c.setAttribute("data-sem-clique", ""); c.addEventListener("click", e => { e.stopPropagation(); c.classList.toggle("aberto"); }); });
