@@ -168,6 +168,43 @@
   #final .desafio h3 { font:400 44px/1 var(--tit); margin:12px 0; }
   #final .desafio li { font-size:22px; line-height:1.45; }
   #fim h1 { left:96px; top:220px; }
+
+  /* ===== NOVOS (revisão) ===== */
+  .sbtn { font:600 20px/1.15 var(--txt); padding:13px 18px; border:3px solid var(--tinta); background:#fff; cursor:pointer; border-radius:6px; text-align:left; transition:transform .2s var(--ease), background .2s, opacity .2s; }
+  .sbtn:hover { transform:translateY(-3px); } .sbtn.on, .sbtn.prim { background:var(--tinta); color:#fff; }
+  .sbtn:disabled { opacity:.3; cursor:default; transform:none; }
+  .logt { background:var(--tinta); color:#E8E8E3; font:500 18px/1.5 var(--mono); border-radius:6px; padding:16px 22px; overflow:hidden; }
+  .logt p { margin:0; } .logt .err { color:#FF6B6B; } .logt .ok { color:#7EE2A8; } .logt .y { color:#FFB020; } .logt .dim { color:#8A8A85; }
+  /* escalar */
+  #escalar .ctr4 { left:96px; top:290px; display:flex; gap:12px; align-items:center; font:600 22px/1 var(--txt); }
+  #escalar .codeq { left:96px; top:370px; width:860px; font:600 24px/1.6 var(--mono); background:#fff; border:3px solid var(--linha); border-radius:6px; padding:18px 24px; }
+  #escalar .codeq b { color:var(--acento); }
+  #escalar .tbl2 { left:1000px; top:290px; }
+  #escalar .tbl2 .tb td, #escalar .tbl2 .tb th { font-size:17px; padding:7px 12px; }
+  #escalar .logt { left:96px; top:530px; width:860px; height:170px; }
+  #escalar .nota5 { left:96px; top:730px; width:1408px; font:500 23px/1.4 var(--txt); }
+  /* conflito */
+  #conflito .ses { top:290px; width:560px; display:flex; flex-direction:column; gap:10px; }
+  #conflito .sA { left:96px; } #conflito .sB { left:944px; }
+  #conflito .ses h3 { font:400 40px/1 var(--tit); margin:0 0 4px; }
+  #conflito .ses .sbtn { font:600 18px/1.2 var(--mono); }
+  #conflito .linhaC { left:690px; top:300px; width:220px; padding:18px; background:#fff; border:3px solid var(--tinta); border-radius:8px; text-align:center; font:600 18px/1.3 var(--mono); }
+  #conflito .linhaC b { display:block; font:700 46px/1.1 var(--mono); color:var(--acento2); }
+  #conflito .linhaC .lock { font-size:34px; min-height:40px; display:block; }
+  #conflito .logt { left:96px; top:620px; width:1408px; height:200px; }
+  /* jogos */
+  .jogo .jbox { left:96px; top:290px; width:1408px; }
+  .jogo .jtopo { display:flex; justify-content:space-between; font:700 20px/1 var(--mono); color:var(--cinza); }
+  .jogo .jperg { margin:18px 0 26px; font:600 34px/1.3 var(--txt); min-height:96px; }
+  .jogo .jops { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  .jogo .jops button { font:600 23px/1.2 var(--mono); padding:20px; background:#fff; border:3px solid var(--linha); border-radius:8px; cursor:pointer; transition:.25s var(--ease); }
+  .jogo .jops button:hover { border-color:var(--tinta); transform:translateY(-3px); }
+  .jogo .jops button.certo { background:#E2F5EC; border-color:#0F8A4F; }
+  .jogo .jops button.errado { background:#FCE3E4; border-color:var(--acento); animation:treme .4s; }
+  .jogo .jexp { margin:22px 0 0; font:500 23px/1.4 var(--txt); padding:18px 24px; background:#fff; border-left:8px solid #0F8A4F; min-height:70px; opacity:0; transition:.4s; }
+  .jogo .jexp.on { opacity:1; }
+  .jogo .jprox { position:absolute; right:96px; top:776px; }
+  .jogo .pontos { color:var(--acento); }
 </style>
 </head>
 <body data-titulo="Banco de Dados · Aula 08" data-tema="papel">
@@ -205,6 +242,16 @@ WHERE MATRICULA IN (SELECT MATRICULA FROM EMPRESTIMO)</code><p>Filtra comparando
  WHERE T.QTD &gt; 1</code><p><b>Tabela derivada</b>: o resultado vira uma tabela temporária com alias.</p></div>
       <div class="card canto pop" style="--d:400"><h3>No HAVING</h3><code>HAVING COUNT(*) &gt; (SELECT AVG(…) …)</code><p>Compara o resultado de um grupo com outro cálculo.</p></div>
     </div>
+  </section>
+
+  <section class="slide" id="escalar" data-nome="Uma linha ou várias?">
+    <header class="cab"><span class="cod">// 02b · experimento</span><h2 class="tit enx">O “=” quer uma linha só</h2></header>
+    <div class="ctr4 en" style="--d:150" data-sem-clique>editora: <button class="sbtn" data-ed="Todavia">Todavia</button><button class="sbtn" data-ed="Ática">Ática</button><button class="sbtn" data-ed="Globo">Globo</button></div>
+    <div class="codeq en" style="--d:200" id="esCode"></div>
+    <div class="tbl2 en" style="--d:250"><table class="tb"><caption>LIVRO</caption><tr><th>TITULO</th><th>PRECO</th><th>EDITORA</th></tr>
+      <tr><td>Torto Arado</td><td>72.00</td><td>Todavia</td></tr><tr><td>Dom Casmurro</td><td>30.00</td><td>Ática</td></tr><tr><td>O Cortiço</td><td>70.00</td><td>Ática</td></tr><tr><td>Vidas Secas</td><td>28.00</td><td>Record</td></tr><tr><td>Iracema</td><td>30.00</td><td>Record</td></tr></table></div>
+    <div class="logt en" style="--d:300" id="esLog"><p class="dim">Escolha uma editora: quantas linhas a subconsulta devolve?</p></div>
+    <p class="nota5 en" style="--d:350" id="esNota">Com <b>=</b>, <b>&gt;</b>, <b>&lt;</b> a subconsulta precisa ser <b>escalar</b>: no máximo 1 linha e 1 coluna.</p>
   </section>
 
   <section class="slide quiz" id="q1" data-nome="Quiz 1">
@@ -276,6 +323,20 @@ WHERE MATRICULA IN (SELECT MATRICULA FROM EMPRESTIMO)</code><p>Filtra comparando
 )
 <span class="k">SELECT</span> NOME, QTD <span class="k">FROM</span> LEITORES <span class="k">WHERE</span> QTD &gt; <span class="n">0</span>;</pre>
     <div class="card canto" data-s="1"><p>As duas dão o mesmo resultado. A <b>CTE</b> dá nome ao passo intermediário, lê de cima para baixo e pode ser usada mais de uma vez. Com <code>WITH RECURSIVE</code>, ela percorre hierarquias, como categorias dentro de categorias.</p></div>
+  </section>
+
+  <section class="slide jogo" id="jferr" data-nome="Jogo: qual ferramenta?">
+    <header class="cab"><span class="cod">// 05b · jogo</span><h2 class="tit enx">Qual ferramenta usar?</h2></header>
+    <div class="jbox en" style="--d:150" data-sem-clique><div class="jtopo"><span class="jprog"></span><span>acertos: <b class="pontos">0</b></span></div><p class="jperg"></p><div class="jops"></div><p class="jexp"></p></div>
+    <button class="sbtn prim jprox">Próximo →</button>
+    <script type="application/json" class="jdados">[
+      {"q":"Livros mais caros que a média de preço.","ops":["Subconsulta escalar no WHERE","CROSS JOIN","VIEW obrigatória","GROUP BY"],"ok":0,"exp":"<code>WHERE PRECO &gt; (SELECT AVG(PRECO) FROM LIVRO)</code>: 1 valor, subconsulta escalar."},
+      {"q":"A secretaria roda todo dia a mesma consulta de “empréstimos atrasados”, com 3 JOINs.","ops":["Copiar e colar o SQL","CREATE VIEW","SAVEPOINT","NOT IN"],"ok":1,"exp":"<b>VIEW</b>: salva a consulta com nome. <code>SELECT * FROM VW_ATRASADOS</code> e pronto."},
+      {"q":"Alunos que <b>não</b> têm empréstimo, sabendo que MATRICULA pode ser NULL.","ops":["NOT IN","NOT EXISTS","= ANY","IN"],"ok":1,"exp":"<b>NOT EXISTS</b>: um NULL na lista faz o NOT IN devolver 0 linhas."},
+      {"q":"Calcular o total por aluno e depois filtrar quem passou da média geral desses totais, de forma legível.","ops":["CTE (WITH …)","UNION","Trigger","DISTINCT"],"ok":0,"exp":"<b>CTE</b>: <code>WITH TOTAIS AS (…) SELECT … FROM TOTAIS WHERE …</code>. Lê de cima para baixo como uma receita."},
+      {"q":"Transferência: tira de uma conta e põe na outra, tudo ou nada.","ops":["VIEW","Transação com COMMIT/ROLLBACK","Subconsulta","CTE"],"ok":1,"exp":"<b>Transação</b>: se algo falhar, ROLLBACK desfaz as duas partes."},
+      {"q":"Num processo longo, desfazer só a última etapa sem perder as anteriores.","ops":["ROLLBACK","SAVEPOINT + ROLLBACK TO","COMMIT RETAINING","DROP VIEW"],"ok":1,"exp":"<b>SAVEPOINT</b> marca um ponto; <code>ROLLBACK TO SAVEPOINT</code> volta só até ali."}
+    ]</script>
   </section>
 
   <section class="slide liso" id="janela" data-nome="VIEW">
@@ -385,6 +446,18 @@ WHERE MATRICULA IN (SELECT MATRICULA FROM EMPRESTIMO)</code><p>Filtra comparando
       <div class="who">Sessão B</div><div class="ev" data-e="1">START TRANSACTION</div><div class="ev" data-e="0" style="visibility:hidden"></div><div class="ev" data-e="3">SELECT SALDO<b id="iB3">500</b></div><div class="ev" data-e="5">SELECT SALDO<b id="iB5">500</b></div>
     </div>
     <i data-s="4" hidden></i><div class="card canto en" style="--d:300"><p id="iP"></p></div>
+  </section>
+
+  <section class="slide" id="conflito" data-nome="Conflito de atualização">
+    <header class="cab"><span class="cod">// 09b · simulador</span><h2 class="tit enx">Dois caixas, a mesma conta</h2></header>
+    <div class="ses sA en" style="--d:150" data-sem-clique><h3>Sessão A</h3>
+      <button class="sbtn" data-cf="Aupd">UPDATE CONTA SET SALDO = SALDO − 100 WHERE ID = 1;</button>
+      <button class="sbtn" data-cf="Acm">COMMIT;</button><button class="sbtn" data-cf="Arb">ROLLBACK;</button></div>
+    <div class="linhaC en" style="--d:200"><span>CONTA 1</span><b id="cfSaldo">500</b><span class="lock" id="cfLock"></span><span id="cfDono">livre</span></div>
+    <div class="ses sB en" style="--d:250" data-sem-clique><h3>Sessão B</h3>
+      <button class="sbtn" data-cf="Bupd">UPDATE CONTA SET SALDO = SALDO − 50 WHERE ID = 1;</button>
+      <button class="sbtn" data-cf="Bcm">COMMIT;</button><button class="sbtn" data-cf="rst">↺ Recomeçar</button></div>
+    <div class="logt en" style="--d:300" id="cfLog"><p class="dim">Duas transações SNAPSHOT (padrão do isql), com WAIT. Comece pela sessão A.</p></div>
   </section>
 
   <section class="slide quiz" id="q5" data-nome="Quiz 5">
@@ -591,6 +664,80 @@ COMMIT;  -- ou ROLLBACK se algo falhar</pre></div>
   addEventListener("deck:passo", e => { if (e.detail.slide.id === "isola") { iPasso = e.detail.passo; isoShow(); } });
   $$("#isola [data-i]").forEach(b => { para(b); b.addEventListener("click", () => { iso = b.dataset.i; isoShow(); }); });
   isoShow();
+
+
+  // ===== NOVOS =====
+  const lg = (el, h, c) => { const p = document.createElement("p"); if (c) p.className = c; p.innerHTML = h; el.appendChild(p); while (el.scrollHeight > el.clientHeight && el.children.length > 1) el.firstElementChild.remove(); };
+  // ---- escalar ----
+  const LV = [["Torto Arado", 72, "Todavia"], ["Dom Casmurro", 30, "Ática"], ["O Cortiço", 70, "Ática"], ["Vidas Secas", 28, "Record"], ["Iracema", 30, "Record"]];
+  function esc8(ed) {
+    $$("#escalar [data-ed]").forEach(b => b.classList.toggle("on", b.dataset.ed === ed));
+    $("#esCode").innerHTML = `SELECT TITULO FROM LIVRO<br>WHERE PRECO <b>=</b> (SELECT PRECO FROM LIVRO<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHERE EDITORA = '${ed}');`;
+    const sub = LV.filter(l => l[2] === ed).map(l => l[1]), L = $("#esLog"); L.innerHTML = "";
+    lg(L, `subconsulta devolveu ${sub.length} linha(s): (${sub.map(x => x.toFixed(2)).join(", ") || "nada"})`, "dim");
+    if (sub.length === 1) { const r = LV.filter(l => l[1] === sub[0]).map(l => l[0]); lg(L, `✓ ${r.join(", ")}`, "ok"); lg(L, "1 linha → funciona como um valor comum.", "y"); }
+    else if (!sub.length) { lg(L, "(nenhuma linha)", "ok"); lg(L, "0 linhas → a subconsulta vale NULL, e PRECO = NULL nunca é verdadeiro.", "y"); }
+    else { lg(L, "Statement failed, SQLSTATE = 21000", "err"); lg(L, "multiple rows in singleton select", "err"); lg(L, "2 linhas → o “=” não sabe com qual comparar. Troque por IN.", "y"); }
+  }
+  $$("#escalar [data-ed]").forEach(b => b.addEventListener("click", () => esc8(b.dataset.ed)));
+  esc8("Todavia");
+
+  // ---- conflito ----
+  let cf;
+  const cfLog = $("#cfLog");
+  const cfDraw = () => {
+    $("#cfSaldo").textContent = cf.saldo; $("#cfLock").textContent = cf.dono ? "🔒" : "";
+    $("#cfDono").textContent = cf.dono ? `alterada por ${cf.dono} (pendente: ${cf.pend})` : "livre";
+    const q = k => $(`#conflito [data-cf="${k}"]`);
+    q("Aupd").disabled = cf.A !== "ini"; q("Acm").disabled = q("Arb").disabled = cf.A !== "upd";
+    q("Bupd").disabled = !(cf.B === "ini"); q("Bcm").disabled = cf.B !== "upd";
+  };
+  const cfReset = () => { cf = { saldo: 500, dono: null, pend: null, A: "ini", B: "ini" }; cfLog.innerHTML = `<p class="dim">Duas transações SNAPSHOT (padrão do isql), com WAIT. Comece pela sessão A.</p>`; cfDraw(); };
+  const CF = {
+    Aupd() { cf.A = "upd"; cf.dono = "A"; cf.pend = 400; lg(cfLog, "A: UPDATE … SALDO − 100 → nova versão 400 (ainda não confirmada)"); cfDraw(); },
+    Bupd() {
+      lg(cfLog, "B: UPDATE … SALDO − 50");
+      if (cf.dono === "A") { cf.B = "esperando"; lg(cfLog, "⏳ B fica <b>esperando</b>: a linha tem uma versão pendente da sessão A.", "y"); }
+      else if (cf.A === "commit") { cf.B = "erro"; lg(cfLog, "Statement failed, SQLSTATE = 40001<br>deadlock<br>-update conflicts with concurrent update", "err"); lg(cfLog, "B começou antes do COMMIT de A: no SNAPSHOT ela não pode alterar uma versão que não enxerga. Faça ROLLBACK e tente de novo.", "y"); }
+      else { cf.B = "upd"; cf.dono = "B"; cf.pend = cf.saldo - 50; lg(cfLog, `✓ nova versão ${cf.pend} (pendente)`, "ok"); }
+      cfDraw();
+    },
+    Acm() { cf.A = "commit"; cf.saldo = 400; cf.dono = null; lg(cfLog, "A: COMMIT ✓ saldo gravado: 400", "ok");
+      if (cf.B === "esperando") { cf.B = "erro"; lg(cfLog, "B acorda… Statement failed, SQLSTATE = 40001<br>deadlock<br>-update conflicts with concurrent update", "err");
+        lg(cfLog, "👉 O Firebird não deixou B “passar por cima” da mudança de A. Ninguém perdeu os 100: é o isolamento funcionando.", "y"); }
+      cfDraw(); },
+    Arb() { cf.A = "rollback"; cf.dono = null; lg(cfLog, "A: ROLLBACK ↺ a versão 400 é descartada.", "y");
+      if (cf.B === "esperando") { cf.B = "upd"; cf.dono = "B"; cf.pend = 450; lg(cfLog, "B acorda e segue: 500 − 50 = 450 (pendente)", "ok"); }
+      cfDraw(); },
+    Bcm() { cf.B = "commit"; cf.saldo = cf.pend; cf.dono = null; lg(cfLog, `B: COMMIT ✓ saldo gravado: ${cf.saldo}`, "ok"); cfDraw(); },
+    rst: cfReset
+  };
+  $$("#conflito [data-cf]").forEach(b => b.addEventListener("click", () => CF[b.dataset.cf]()));
+  cfReset();
+
+  // ---- Jogos ----
+  $$(".jogo").forEach(j => {
+    const dados = JSON.parse(j.querySelector(".jdados").textContent);
+    let k = 0, pts = 0, resp = false;
+    const mostra = () => {
+      const it = dados[k]; resp = false;
+      j.querySelector(".jprog").textContent = `${k + 1} de ${dados.length}`;
+      j.querySelector(".jperg").innerHTML = it.q;
+      const ex = j.querySelector(".jexp"); ex.classList.remove("on"); ex.innerHTML = "";
+      const ops = j.querySelector(".jops"); ops.innerHTML = "";
+      it.ops.forEach((o, n) => { const b = document.createElement("button"); b.textContent = o;
+        b.addEventListener("click", () => {
+          if (resp) return; resp = true;
+          const ok = n === it.ok; if (ok) { pts++; confete(b); }
+          b.classList.add(ok ? "certo" : "errado"); ops.children[it.ok].classList.add("certo");
+          j.querySelector(".pontos").textContent = pts;
+          ex.innerHTML = (ok ? "✅ " : "❌ ") + it.exp; ex.classList.add("on");
+        }); ops.appendChild(b); });
+      j.querySelector(".jprox").textContent = k === dados.length - 1 ? "↺ Jogar de novo" : "Próximo →";
+    };
+    j.querySelector(".jprox").addEventListener("click", () => { if (k === dados.length - 1) { k = 0; pts = 0; j.querySelector(".pontos").textContent = 0; } else k++; mostra(); });
+    mostra();
+  });
 
   // ---- Enigmas ----
   $$("#enigmas .card").forEach(c => { c.setAttribute("data-sem-clique", ""); c.addEventListener("click", e => { e.stopPropagation(); c.classList.toggle("aberto"); }); });
