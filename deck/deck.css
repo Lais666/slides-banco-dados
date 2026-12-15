@@ -190,3 +190,7 @@ button { font: inherit; color: inherit; }
 @keyframes slideVai { from { opacity: 0; translate: 60px 0; } }
 @keyframes slideVem { from { opacity: 0; translate: -60px 0; } }
 .corte { display: none !important; }
+
+/* cursor do código digitado */
+.caret-dig { display:inline-block; width:.55em; height:1.05em; margin-left:1px; background:var(--acento, #D7141D); vertical-align:-.18em; animation:caretPisca .75s steps(1) infinite; }
+@keyframes caretPisca { 50% { opacity:0; } }

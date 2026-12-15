@@ -200,3 +200,42 @@
   };
   document.readyState === "complete" ? setTimeout(inicia) : addEventListener("load", inicia);
 })();
+
+/* ---- Código digitado letra a letra (pre.code) ---- */
+(() => {
+  const orig = new WeakMap(), job = new WeakMap();
+  function escreve(pre) {
+    const nodes = [];
+    const w = document.createTreeWalker(pre, NodeFilter.SHOW_TEXT);
+    for (let n; (n = w.nextNode());) nodes.push(n);
+    if (!orig.has(pre)) orig.set(pre, nodes.map(n => n.nodeValue));
+    const textos = orig.get(pre);
+    if (textos.length !== nodes.length) return; // conteúdo foi trocado por script
+    const id = (job.get(pre) || 0) + 1; job.set(pre, id);
+    pre.querySelectorAll(".caret-dig").forEach(c => c.remove());
+    const total = textos.reduce((a, t) => a + t.length, 0);
+    if (!total) return;
+    nodes.forEach(n => n.nodeValue = "");
+    const caret = document.createElement("span"); caret.className = "caret-dig";
+    const dur = Math.min(total * 24, 3200), atraso = 350;
+    let t0 = null;
+    function quadro(t) {
+      if (job.get(pre) !== id) return;
+      if (t0 === null) t0 = t;
+      const el = t - t0 - atraso;
+      let mostra = el <= 0 ? 0 : Math.min(total, Math.floor(el / dur * total));
+      let resto = mostra, ultimo = nodes[0];
+      nodes.forEach((n, k) => {
+        const tam = textos[k].length, v = Math.max(0, Math.min(tam, resto));
+        n.nodeValue = textos[k].slice(0, v);
+        if (resto > 0 && v > 0) ultimo = n;
+        resto -= tam;
+      });
+      ultimo.parentNode.insertBefore(caret, ultimo.nextSibling);
+      if (mostra < total) requestAnimationFrame(quadro);
+      else setTimeout(() => { if (job.get(pre) === id) caret.remove(); }, 900);
+    }
+    requestAnimationFrame(quadro);
+  }
+  addEventListener("deck:entra", e => e.detail.slide.querySelectorAll("pre.code").forEach(escreve));
+})();

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
 <title>Aula 05 — DML e operadores</title>
-<link rel="stylesheet" href="../deck/deck.css?v=2">
+<link rel="stylesheet" href="../deck/deck.css?v=3">
 <style>
   :root { --acento:#D7141D; --acento2:#0A8A94; --frio:#0A8A94; }
   .slide > .card, .slide > .cx { position:absolute; }
@@ -142,6 +142,53 @@
   #final .desafio h3 { font:400 44px/1 var(--tit); margin:12px 0; }
   #final .desafio li { font-size:22px; line-height:1.45; }
   #fim h1 { left:96px; top:220px; }
+
+  /* ===== NOVOS (revisão) ===== */
+  .sbtn { font:600 21px/1.15 var(--txt); padding:14px 20px; border:3px solid var(--tinta); background:#fff; cursor:pointer; border-radius:6px; text-align:left; transition:transform .2s var(--ease), background .2s; }
+  .sbtn:hover { transform:translateY(-3px); } .sbtn.on, .sbtn.prim { background:var(--tinta); color:#fff; }
+  .tb tr.fora td { opacity:.25; text-decoration:line-through; }
+  .tb tr.sim td { background:#E2F5EC; color:#0F8A4F; font-weight:700; }
+  /* ordem de execução */
+  #execo .etapas { left:96px; top:290px; width:330px; display:flex; flex-direction:column; gap:10px; }
+  #execo .etapas .sbtn { font:600 20px/1.1 var(--mono); }
+  #execo .etapas .sbtn small { display:block; font:500 15px/1.3 var(--txt); opacity:.75; margin-top:4px; }
+  #execo .sqlx { left:470px; top:290px; width:1034px; font:600 22px/1.5 var(--mono); background:#fff; border:3px solid var(--linha); border-radius:6px; padding:12px 20px; }
+  #execo .sqlx span { padding:2px 6px; border-radius:4px; transition:background .3s, color .3s; }
+  #execo .sqlx span.on { background:var(--acento); color:#fff; }
+  #execo .tbw { left:470px; top:420px; height:400px; overflow:hidden; }
+  #execo .tbw .tb td, #execo .tbw .tb th { font-size:16px; padding:5px 10px; }
+  #execo .exp5 { left:1080px; top:420px; width:424px; font:500 22px/1.45 var(--txt); padding:20px 22px; background:#fff; border-left:8px solid var(--acento); }
+  /* precedência */
+  #prec .alt { left:96px; top:290px; display:flex; gap:12px; }
+  #prec .alt .sbtn { font:600 21px/1.2 var(--mono); }
+  #prec .tbw { left:96px; top:380px; }
+  #prec .tbw .tb td, #prec .tbw .tb th { font-size:18px; padding:7px 12px; }
+  #prec .exp5 { left:1000px; top:380px; width:504px; font:500 22px/1.45 var(--txt); padding:22px; background:#fff; border-left:8px solid var(--acento2); }
+  #prec .exp5 b.n { font:400 64px/1 var(--tit); color:var(--acento); display:block; }
+  /* LIKE lab */
+  #likelab .form2 { left:96px; top:290px; display:flex; gap:12px; align-items:center; font:700 24px/1 var(--mono); }
+  #likelab .form2 select, #likelab .form2 input { font:600 24px var(--mono); padding:10px 14px; border:3px solid var(--tinta); border-radius:6px; background:#fff; }
+  #likelab .form2 input { width:380px; }
+  #likelab .presets { left:96px; top:370px; display:flex; gap:10px; flex-wrap:wrap; width:1408px; }
+  #likelab .presets .sbtn { font:600 18px/1 var(--mono); padding:10px 14px; }
+  #likelab .lista2 { left:96px; top:440px; width:1408px; display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  #likelab .lista2 div { font:500 19px/1.2 var(--mono); padding:12px 14px; background:#fff; border:2px solid var(--linha); border-radius:6px; transition:.3s; }
+  #likelab .lista2 div.sim { background:#E2F5EC; border-color:#0F8A4F; color:#0F8A4F; font-weight:700; }
+  #likelab .lista2 div.nao { opacity:.35; }
+  #likelab .cont2 { left:96px; top:760px; width:1408px; font:500 23px/1.4 var(--txt); }
+  /* jogos */
+  .jogo .jbox { left:96px; top:290px; width:1408px; }
+  .jogo .jtopo { display:flex; justify-content:space-between; font:700 20px/1 var(--mono); color:var(--cinza); }
+  .jogo .jperg { margin:18px 0 26px; font:600 34px/1.3 var(--txt); min-height:96px; }
+  .jogo .jops { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  .jogo .jops button { font:600 24px/1.2 var(--mono); padding:20px; background:#fff; border:3px solid var(--linha); border-radius:8px; cursor:pointer; transition:.25s var(--ease); }
+  .jogo .jops button:hover { border-color:var(--tinta); transform:translateY(-3px); }
+  .jogo .jops button.certo { background:#E2F5EC; border-color:#0F8A4F; }
+  .jogo .jops button.errado { background:#FCE3E4; border-color:var(--acento); animation:treme .4s; }
+  .jogo .jexp { margin:22px 0 0; font:500 23px/1.4 var(--txt); padding:18px 24px; background:#fff; border-left:8px solid #0F8A4F; min-height:70px; opacity:0; transition:.4s; }
+  .jogo .jexp.on { opacity:1; }
+  .jogo .jprox { position:absolute; right:96px; top:776px; }
+  .jogo .pontos { color:var(--acento); }
 </style>
 </head>
 <body data-titulo="Banco de Dados · Aula 05" data-tema="papel">
@@ -244,6 +291,20 @@
     </div>
   </section>
 
+  <section class="slide" id="execo" data-nome="Ordem de execução">
+    <header class="cab"><span class="cod">// 04b · por dentro</span><h2 class="tit enx">Como o SELECT é executado</h2></header>
+    <div class="etapas en" style="--d:150" data-sem-clique>
+      <button class="sbtn" data-e="0">1 · FROM<small>pega a tabela inteira</small></button>
+      <button class="sbtn" data-e="1">2 · WHERE<small>filtra as linhas</small></button>
+      <button class="sbtn" data-e="2">3 · SELECT<small>escolhe as colunas</small></button>
+      <button class="sbtn" data-e="3">4 · ORDER BY<small>ordena</small></button>
+      <button class="sbtn" data-e="4">5 · FIRST<small>corta o resultado</small></button>
+    </div>
+    <div class="sqlx en" style="--d:200" id="exSql"><span data-p="2">SELECT FIRST 3</span> <span data-p="2b">TITULO, PRECO</span> <span data-p="0">FROM LIVRO</span><br><span data-p="1">WHERE ANO &gt; 1900</span> <span data-p="3">ORDER BY PRECO DESC</span>;</div>
+    <div class="tbw en" style="--d:250"><table class="tb" id="exTb"></table></div>
+    <p class="exp5 en" style="--d:300" id="exExp">A gente <b>escreve</b> começando pelo SELECT, mas o banco <b>executa</b> em outra ordem. Clique nas etapas →</p>
+  </section>
+
   <section class="slide quiz" id="q2" data-nome="Quiz 2">
     <header class="cab"><span class="cod">// quiz 02</span><h2 class="tit enx">Paginação</h2></header>
     <div class="selo carimbo" style="--d:300">QUIZ</div>
@@ -284,6 +345,16 @@
       <div class="card canto pop" style="--d:460"><h3>Auxiliares</h3><code>BETWEEN  IN</code><code>LIKE  IS NULL</code><p>Atalhos para filtros comuns.</p></div>
     </div>
     <p class="nota" data-s="1">⚠ <code>A OR B AND C</code> é lido como <code>A OR (B AND C)</code>. Na dúvida, parênteses sempre.</p>
+  </section>
+
+  <section class="slide" id="prec" data-nome="AND antes do OR">
+    <header class="cab"><span class="cod">// 06b · experimento</span><h2 class="tit enx">O parêntese muda tudo</h2></header>
+    <div class="alt en" style="--d:150" data-sem-clique>
+      <button class="sbtn on" data-pr="0">EDITORA = 'Ática' OR EDITORA = 'Rocco' AND PRECO &lt; 40</button>
+      <button class="sbtn" data-pr="1">(EDITORA = 'Ática' OR EDITORA = 'Rocco') AND PRECO &lt; 40</button>
+    </div>
+    <div class="tbw en" style="--d:200"><table class="tb" id="prTb"></table></div>
+    <div class="exp5 en" style="--d:300" id="prExp"></div>
   </section>
 
   <section class="slide" id="divisao" data-nome="Divisão inteira">
@@ -337,6 +408,17 @@
     </div>
   </section>
 
+  <section class="slide" id="likelab" data-nome="Laboratório LIKE">
+    <header class="cab"><span class="cod">// 08b · laboratório</span><h2 class="tit enx">Teste seu padrão</h2></header>
+    <div class="form2 en" style="--d:150" data-sem-clique>WHERE TITULO <select id="lkOp"><option>LIKE</option><option>CONTAINING</option><option>STARTING WITH</option></select> '<input id="lkV" value="O %" spellcheck="false">'</div>
+    <div class="presets en" style="--d:200" data-sem-clique>
+      <button class="sbtn" data-lk="LIKE|O %">LIKE 'O %'</button><button class="sbtn" data-lk="LIKE|%a">LIKE '%a'</button><button class="sbtn" data-lk="LIKE|%da%">LIKE '%da%'</button>
+      <button class="sbtn" data-lk="LIKE|_o%">LIKE '_o%'</button><button class="sbtn" data-lk="LIKE|%DA%">LIKE '%DA%'</button><button class="sbtn" data-lk="CONTAINING|DA">CONTAINING 'DA'</button><button class="sbtn" data-lk="STARTING WITH|Harry">STARTING WITH 'Harry'</button>
+    </div>
+    <div class="lista2 en" style="--d:250" id="lkLista"></div>
+    <p class="cont2 en" style="--d:300" id="lkMsg"></p>
+  </section>
+
   <section class="slide" id="null" data-nome="NULL">
     <h1 class="mega"><span class="en">NULL não é zero.</span><span class="en destaque" style="--d:200">É “não sei”.</span></h1>
     <p class="texto en" style="--d:400">Qualquer comparação com NULL dá <b>desconhecido</b>, inclusive <code>NULL = NULL</code>. É a lógica de <b>três valores</b>: verdadeiro, falso e desconhecido. Teste ao lado →</p>
@@ -345,6 +427,21 @@
       <div class="lin">B = <button id="tvB" class="vN">NULL</button></div>
       <div class="res" id="tvRes"></div>
     </div>
+  </section>
+
+  <section class="slide jogo" id="jres" data-nome="Jogo: qual o resultado?">
+    <header class="cab"><span class="cod">// 08c · jogo</span><h2 class="tit enx">Adivinhe o resultado</h2></header>
+    <div class="jbox en" style="--d:150" data-sem-clique><div class="jtopo"><span class="jprog"></span><span>acertos: <b class="pontos">0</b></span></div><p class="jperg"></p><div class="jops"></div><p class="jexp"></p></div>
+    <button class="sbtn prim jprox">Próximo →</button>
+    <script type="application/json" class="jdados">[
+      {"q":"<code>SELECT 7 / 2 FROM RDB$DATABASE;</code>","ops":["3.5","3","4","Erro"],"ok":1,"exp":"Inteiro ÷ inteiro = <b>3</b>: a parte decimal é descartada."},
+      {"q":"<code>SELECT 10 / 4.0 FROM RDB$DATABASE;</code>","ops":["2","2.5","2.50","Erro"],"ok":1,"exp":"Um lado decimal → resultado decimal: <b>2.5</b>."},
+      {"q":"<code>SELECT 'Ana' || NULL FROM RDB$DATABASE;</code>","ops":["'Ana'","'Ana NULL'","NULL","Erro"],"ok":2,"exp":"Qualquer operação com NULL dá <b>NULL</b>. Use <code>COALESCE(X, '')</code> para evitar."},
+      {"q":"Livros com ano 1990, 1995 e 2000. <code>WHERE ANO BETWEEN 1990 AND 2000</code> retorna…","ops":["1 livro","2 livros","3 livros","0 livros"],"ok":2,"exp":"BETWEEN é <b>inclusivo</b>: os extremos entram → 3 livros."},
+      {"q":"PRECO: 30, 45 e NULL. <code>WHERE PRECO &lt;&gt; 30</code> retorna…","ops":["2 linhas (45 e NULL)","1 linha (45)","3 linhas","0 linhas"],"ok":1,"exp":"NULL &lt;&gt; 30 é <b>desconhecido</b>, não verdadeiro: o NULL não passa. Só o 45."},
+      {"q":"<code>WHERE TITULO LIKE 'dom%'</code> encontra “Dom Casmurro”?","ops":["Sim","Não","Só com índice","Dá erro"],"ok":1,"exp":"LIKE diferencia maiúsculas: 'dom' ≠ 'Dom'. Use <code>CONTAINING</code> ou <code>UPPER(TITULO) LIKE 'DOM%'</code>."},
+      {"q":"Tabela com 500 alunos. <code>UPDATE ALUNO SET TURMA = '3DS';</code> altera…","ops":["0 linhas","1 linha","500 linhas","Dá erro sem WHERE"],"ok":2,"exp":"Sem WHERE, o UPDATE vale para <b>todas</b> as 500 linhas. O Firebird não avisa."}
+    ]</script>
   </section>
 
   <section class="slide quiz" id="q4" data-nome="Quiz 4">
@@ -413,7 +510,7 @@
   </section>
 
 </div>
-<script src="../deck/deck.js?v=2"></script>
+<script src="../deck/deck.js?v=3"></script>
 <script>
 {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -538,6 +635,89 @@
   }
   $$("#lab select, #lab input").forEach(el => { el.addEventListener("input", lab); el.addEventListener("change", lab); el.addEventListener("keydown", e => e.stopPropagation()); el.addEventListener("click", e => e.stopPropagation()); });
   lab();
+
+
+  // ===== NOVOS =====
+  const tbl = (cols, rows, cls) => `<tr>${cols.map(c => `<th>${c}</th>`).join("")}</tr>` + rows.map((r, i) => `<tr class="${cls ? cls(r, i) : ""}">${r.map(v => v === null ? `<td class="null">NULL</td>` : `<td>${esc(typeof v === "number" && !Number.isInteger(v) ? v.toFixed(2) : v)}</td>`).join("")}</tr>`).join("");
+  // ---- Ordem de execução ----
+  const EXP5 = [
+    "<b>1 · FROM</b>: o banco começa pela tabela: as 12 linhas de LIVRO, todas as colunas.",
+    "<b>2 · WHERE</b>: risca quem não passa (ANO &gt; 1900). Sobram 9.",
+    "<b>3 · SELECT</b>: só agora escolhe as colunas. Por isso um apelido (AS) do SELECT <b>não</b> pode ser usado no WHERE.",
+    "<b>4 · ORDER BY</b>: ordena por preço, do maior para o menor. Os NULL vão para o fim no DESC.",
+    "<b>5 · FIRST 3</b>: por último, corta. Os 3 livros mais caros do século XX em diante. 🎯"
+  ];
+  function exMostra(e) {
+    $$("#execo [data-e]").forEach(b => b.classList.toggle("on", +b.dataset.e <= e));
+    $$("#exSql span").forEach(sp => sp.classList.toggle("on", sp.dataset.p === String(e) || (e === 2 && sp.dataset.p === "2b") || (e === 4 && sp.dataset.p === "2")));
+    const C = ["ID", "TITULO", "ANO", "PRECO", "EDITORA", "QTD"];
+    let rows = LIV.map(r => [...r]);
+    if (e === 0) { $("#exTb").innerHTML = tbl(C, rows); }
+    else if (e === 1) $("#exTb").innerHTML = tbl(C, rows, r => r[2] > 1900 ? "" : "fora");
+    else {
+      rows = rows.filter(r => r[2] > 1900).map(r => [r[1], r[3]]);
+      if (e >= 3) rows.sort((a, b) => (b[1] === null ? -1 : b[1]) - (a[1] === null ? -1 : a[1]));
+      $("#exTb").innerHTML = tbl(["TITULO", "PRECO"], rows, (r, i) => e === 4 ? (i < 3 ? "sim" : "fora") : "");
+    }
+    $("#exExp").innerHTML = EXP5[e];
+  }
+  $$("#execo [data-e]").forEach(b => b.addEventListener("click", () => exMostra(+b.dataset.e)));
+  exMostra(0);
+
+  // ---- Precedência ----
+  function prMostra(m) {
+    $$("#prec [data-pr]").forEach(b => b.classList.toggle("on", +b.dataset.pr === m));
+    const pass = r => { const A = r[4] === "Ática", B = r[4] === "Rocco", C = r[3] !== null && r[3] < 40; return m === 0 ? (A || (B && C)) : ((A || B) && C); };
+    const rows = LIV.filter(r => r[4] === "Ática" || r[4] === "Rocco").map(r => [r[1], r[3], r[4]]);
+    $("#prTb").innerHTML = tbl(["TITULO", "PRECO", "EDITORA"], rows, r => pass([0, r[0], 0, r[1], r[2]]) ? "sim" : "fora");
+    const n = rows.filter(r => pass([0, r[0], 0, r[1], r[2]])).length;
+    $("#prExp").innerHTML = `<b class="n">${n} linhas</b>` + (m === 0
+      ? "O AND vem <b>antes</b>: o banco lê <code>Ática OR (Rocco AND preço &lt; 40)</code>. Resultado: <b>todo</b> livro da Ática entra, até o de preço NULL!"
+      : "Com parênteses: primeiro “Ática ou Rocco”, <b>depois</b> o filtro de preço vale para as duas. Era isso que a gente queria.");
+  }
+  $$("#prec [data-pr]").forEach(b => b.addEventListener("click", () => prMostra(+b.dataset.pr)));
+  prMostra(0);
+
+  // ---- LIKE lab ----
+  const lkTitulos = LIV.map(r => r[1]);
+  function lkTeste() {
+    const op = $("#lkOp").value, v = $("#lkV").value;
+    const re = op === "LIKE" ? new RegExp("^" + v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/%/g, ".*").replace(/_/g, ".") + "$") : null;
+    const ok = t => op === "LIKE" ? re.test(t) : op === "CONTAINING" ? t.toLowerCase().includes(v.toLowerCase()) : t.startsWith(v);
+    $("#lkLista").innerHTML = lkTitulos.map(t => `<div class="${ok(t) ? "sim" : "nao"}">${esc(t)}</div>`).join("");
+    const n = lkTitulos.filter(ok).length;
+    const dica = op === "LIKE" ? "<b>%</b> = qualquer sequência (até vazia) · <b>_</b> = exatamente 1 caractere · diferencia MAIÚSCULAS."
+      : op === "CONTAINING" ? "CONTAINING (Firebird): “contém”, <b>sem</b> diferenciar maiúsculas." : "STARTING WITH (Firebird): começa com, diferencia maiúsculas e pode usar índice.";
+    $("#lkMsg").innerHTML = `<b>${n}</b> de 12 títulos passaram. ${dica}`;
+  }
+  $("#lkOp").addEventListener("change", lkTeste); $("#lkV").addEventListener("input", lkTeste);
+  ["#lkOp", "#lkV"].forEach(q => $(q).addEventListener("click", e => e.stopPropagation()));
+  $$("#likelab [data-lk]").forEach(b => b.addEventListener("click", () => { const [o, v] = b.dataset.lk.split("|"); $("#lkOp").value = o; $("#lkV").value = v; lkTeste(); }));
+  lkTeste();
+
+  // ---- Jogos ----
+  $$(".jogo").forEach(j => {
+    const dados = JSON.parse(j.querySelector(".jdados").textContent);
+    let k = 0, pts = 0, resp = false;
+    const mostra = () => {
+      const it = dados[k]; resp = false;
+      j.querySelector(".jprog").textContent = `${k + 1} de ${dados.length}`;
+      j.querySelector(".jperg").innerHTML = it.q;
+      const ex = j.querySelector(".jexp"); ex.classList.remove("on"); ex.innerHTML = "";
+      const ops = j.querySelector(".jops"); ops.innerHTML = "";
+      it.ops.forEach((o, n) => { const b = document.createElement("button"); b.textContent = o;
+        b.addEventListener("click", () => {
+          if (resp) return; resp = true;
+          const ok = n === it.ok; if (ok) { pts++; confete(b); }
+          b.classList.add(ok ? "certo" : "errado"); ops.children[it.ok].classList.add("certo");
+          j.querySelector(".pontos").textContent = pts;
+          ex.innerHTML = (ok ? "✅ " : "❌ ") + it.exp; ex.classList.add("on");
+        }); ops.appendChild(b); });
+      j.querySelector(".jprox").textContent = k === dados.length - 1 ? "↺ Jogar de novo" : "Próximo →";
+    };
+    j.querySelector(".jprox").addEventListener("click", () => { if (k === dados.length - 1) { k = 0; pts = 0; j.querySelector(".pontos").textContent = 0; } else k++; mostra(); });
+    mostra();
+  });
 
   // ---- Tabela-verdade ----
   const cic = ["TRUE", "FALSE", "NULL"], val = { TRUE: true, FALSE: false, NULL: null };
