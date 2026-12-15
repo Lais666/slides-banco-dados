@@ -125,6 +125,96 @@
   .confete { position:absolute; width:14px; height:14px; z-index:30; pointer-events:none; animation:cai 1.4s ease-out forwards; }
   @keyframes cai { to { transform:translate(var(--x), var(--y)) rotate(720deg); opacity:0; } }
 
+  /* ===== NOVOS: simulações ===== */
+  .sbtn { font:600 22px/1 var(--txt); padding:16px 22px; border:3px solid var(--tinta); background:#fff; cursor:pointer; border-radius:6px; transition:transform .2s var(--ease), background .2s; }
+  .sbtn:hover { transform:translateY(-3px); }
+  .sbtn.on, .sbtn.prim { background:var(--tinta); color:#fff; }
+  .sbtn:disabled { opacity:.35; cursor:default; transform:none; }
+  .log { font:500 21px/1.55 var(--mono); background:#111; color:#E8E8E2; padding:22px 26px; border-radius:8px; overflow:hidden; }
+  .log .ok { color:#5BD68F; } .log .er { color:#FF6B6B; } .log .dim { color:#8A8A85; } .log .y { color:#FFB020; }
+  .log p { margin:0; animation:entraL .35s var(--ease) both; }
+  @keyframes entraL { from { opacity:0; transform:translateX(-12px); } }
+
+  /* planilha × SGBD */
+  #planilha .modos { left:96px; top:290px; display:flex; gap:14px; }
+  #planilha .usuarios { left:96px; top:380px; width:620px; display:flex; gap:24px; }
+  #planilha .u { flex:1; background:#fff; border:3px solid var(--linha); border-radius:8px; padding:22px; text-align:center; transition:border-color .3s; }
+  #planilha .u h3 { font:400 40px/1 var(--tit); margin:0 0 8px; }
+  #planilha .u .val { font:700 64px/1 var(--mono); }
+  #planilha .u small { font:500 18px/1.3 var(--txt); color:var(--tinta2); display:block; min-height:48px; }
+  #planilha .u.ativo { border-color:var(--acento2); }
+  #planilha .disco { left:96px; top:640px; width:620px; padding:22px; background:#fff; border:3px dashed var(--tinta); border-radius:8px; font:600 26px/1.3 var(--txt); display:flex; justify-content:space-between; align-items:center; }
+  #planilha .disco b { font:700 54px/1 var(--mono); }
+  #planilha .disco.ruim b { color:var(--acento); } #planilha .disco.bom b { color:#0F8A4F; }
+  #planilha .log { left:780px; top:290px; width:724px; height:440px; }
+  #planilha .rodar { left:780px; top:756px; }
+
+  /* camadas */
+  #camadas .cam { top:300px; height:300px; padding:26px; }
+  #camadas .cam h3 { font:400 40px/1 var(--tit); margin:10px 0; }
+  #camadas .cam p { font-size:21px; line-height:1.35; color:var(--tinta2); margin:0; }
+  #camadas .c1 { left:96px; width:260px; } #camadas .c2 { left:426px; width:250px; }
+  #camadas .c3 { left:746px; width:430px; border:3px solid var(--acento); } #camadas .c4 { left:1246px; width:258px; }
+  #camadas .c3 ul { margin:8px 0 0; padding-left:24px; font-size:21px; line-height:1.45; }
+  #camadas .c3 li { transition:color .3s, font-weight .3s; } #camadas .c3 li.on { color:var(--acento); font-weight:700; }
+  #camadas .sq { top:430px; font:700 46px/1 var(--mono); color:var(--acento); }
+  #camadas .sq1 { left:366px; } #camadas .sq2 { left:686px; } #camadas .sq3 { left:1186px; }
+  #camadas .pk { left:120px; top:630px; font:600 20px/1 var(--mono); background:var(--acento); color:#fff; padding:10px 16px; border-radius:30px; transition:left .8s var(--ease); }
+  #camadas .leg { left:96px; top:700px; width:1408px; font:500 28px/1.4 var(--txt); min-height:110px; }
+
+  /* ACID clicável */
+  #acid .card { cursor:pointer; transition:transform .25s var(--ease), border-color .25s; }
+  #acid .card:hover { transform:translateY(-5px); }
+  #acid .card.virado { background:var(--tinta); color:#fff; } #acid .card.virado p, #acid .card.virado h3 { color:#fff; }
+  #acid .dicaclick { left:1150px; top:200px; font:500 20px/1 var(--mono); color:var(--cinza); }
+
+  /* PIX simulador */
+  #pix h1 { top:140px; font-size:86px; }
+  #pix h1 span { display:block; }
+  #pix .contas { left:96px; top:400px; width:760px; display:flex; gap:24px; }
+  #pix .conta { flex:1; background:#fff; border:3px solid var(--linha); border-radius:8px; padding:24px; transition:background .4s; }
+  #pix .conta h3 { font:400 40px/1 var(--tit); margin:0 0 10px; }
+  #pix .conta .s { font:700 52px/1 var(--mono); transition:color .3s; }
+  #pix .conta.mudou .s { color:var(--acento2); }
+  #pix .estado { left:96px; top:600px; width:760px; font:600 26px/1.35 var(--txt); padding:20px 24px; background:#fff; border-left:8px solid var(--cinza); min-height:120px; }
+  #pix .estado.ok { border-color:#0F8A4F; } #pix .estado.er { border-color:var(--acento); }
+  #pix .ctr { left:920px; top:400px; width:584px; display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  #pix .ctr .luz { background:#FFF3D6; border-color:#C98500; grid-column:span 2; }
+  #pix .modo { left:920px; top:640px; width:584px; font:500 22px/1.4 var(--txt); display:flex; gap:14px; align-items:center; }
+  #pix .flash { left:0; top:0; width:1600px; height:900px; background:#111; opacity:0; pointer-events:none; transition:opacity .15s; z-index:20; }
+  #pix .flash.on { opacity:.85; }
+
+  /* float */
+  #float .lado { top:300px; width:680px; height:420px; padding:36px; }
+  #float .lado h3 { font:400 54px/1 var(--tit); margin:0 0 14px; }
+  #float .lado .res { font:700 46px/1.2 var(--mono); margin:24px 0; word-break:break-all; min-height:120px; }
+  #float .f1 { left:96px; } #float .f1 h3 { color:var(--acento); }
+  #float .f2 { left:824px; } #float .f2 h3 { color:#0F8A4F; }
+  #float .lado p { font-size:22px; color:var(--tinta2); line-height:1.4; }
+  #float .bts { left:96px; top:760px; display:flex; gap:14px; }
+
+  /* jogos de classificar */
+  .jogo .jbox { left:96px; top:290px; width:1408px; }
+  .jogo .jtopo { display:flex; justify-content:space-between; align-items:center; font:700 20px/1 var(--mono); color:var(--cinza); }
+  .jogo .jperg { margin:18px 0 26px; font:600 40px/1.25 var(--txt); min-height:100px; }
+  .jogo .jops { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .jogo .jops button { font:600 26px/1.2 var(--mono); padding:22px; background:#fff; border:3px solid var(--linha); border-radius:8px; cursor:pointer; transition:.25s var(--ease); }
+  .jogo .jops button:hover { border-color:var(--tinta); transform:translateY(-3px); }
+  .jogo .jops button.certo { background:#E2F5EC; border-color:#0F8A4F; }
+  .jogo .jops button.errado { background:#FCE3E4; border-color:var(--acento); animation:treme .4s; }
+  .jogo .jexp { margin:24px 0 0; font:500 24px/1.4 var(--txt); padding:20px 26px; background:#fff; border-left:8px solid #0F8A4F; min-height:72px; opacity:0; transition:.4s; }
+  .jogo .jexp.on { opacity:1; }
+  .jogo .jprox { position:absolute; right:96px; top:785px; }
+  .jogo .pontos { color:var(--acento); }
+
+  /* isql simulado */
+  #isql .term2 { left:96px; top:290px; width:880px; height:540px; overflow:auto; }
+  #isql .cmds { left:1020px; top:290px; width:484px; display:flex; flex-direction:column; gap:12px; }
+  #isql .cmds .sbtn { text-align:left; font:600 20px/1.2 var(--mono); padding:14px 18px; }
+  #isql .cmds .sbtn.erro { border-color:var(--acento); color:var(--acento); }
+  #isql .cmds .sbtn.erro:hover { background:#FCE3E4; }
+  #isql .dica3 { left:1020px; top:760px; width:484px; font:500 19px/1.35 var(--txt); color:var(--tinta2); }
+
   /* final */
   #final .grande { left:96px; top:260px; font:400 260px/1 var(--tit); color:var(--acento); }
   #final .msg { left:96px; top:560px; width:900px; font:500 34px/1.4 var(--txt); }
@@ -174,6 +264,18 @@
     </ul>
   </section>
 
+  <section class="slide" id="planilha" data-nome="Simulador: planilha × SGBD">
+    <header class="cab"><span class="cod">// 02b · simulação</span><h2 class="tit enx">Estoque: planilha × SGBD</h2></header>
+    <div class="modos en" style="--d:150"><button class="sbtn on" data-m="planilha">📄 Planilha compartilhada</button><button class="sbtn" data-m="sgbd">🛢️ SGBD (Firebird)</button></div>
+    <div class="usuarios en" style="--d:250">
+      <div class="u" id="uAna"><h3>Ana</h3><div class="val">—</div><small>vai vender 3</small></div>
+      <div class="u" id="uBeto"><h3>Beto</h3><div class="val">—</div><small>vai vender 2</small></div>
+    </div>
+    <div class="disco en" style="--d:350" id="disco"><span>💾 Estoque gravado</span><b>10</b></div>
+    <div class="log en" style="--d:300" id="plLog" data-sem-clique><p class="dim">-- Estoque inicial: 10 cadernos.</p><p class="dim">-- Ana vende 3 e Beto vende 2 AO MESMO TEMPO.</p><p class="dim">-- Resultado correto: 10 − 3 − 2 = 5.</p><p class="y">▶ Escolha o modo e clique em “Rodar cenário”.</p></div>
+    <button class="sbtn prim rodar en" style="--d:400" id="plRodar">▶ Rodar cenário</button>
+  </section>
+
   <section class="slide" id="definicao" data-nome="Definição">
     <header class="cab"><span class="cod">// 03 · conceito</span><h2 class="tit enx">Dado → Banco → SGBD</h2></header>
     <div class="passo card canto p1 en" style="--d:150"><div class="icw" data-ic="caneta"></div><h3>DADO</h3><p>Fato bruto: <code>"Ana"</code>, <code>17</code>, <code>2026-03-01</code>.</p></div>
@@ -182,6 +284,20 @@
     <div class="seta s2" data-s="2">→</div>
     <div class="passo card canto p3" data-s="2"><div class="icw" data-ic="banco"></div><h3>SGBD</h3><p><b>Software</b> que cria, consulta, protege e mantém o banco.</p></div>
     <p class="rodape" data-s="3">SGBD = <b>S</b>istema <b>G</b>erenciador de <b>B</b>anco de <b>D</b>ados. Ex.: <b>Firebird</b>, PostgreSQL, MySQL, Oracle, SQL Server.</p>
+  </section>
+
+  <section class="slide" id="camadas" data-nome="Como o SGBD trabalha">
+    <header class="cab"><span class="cod">// 03b · por dentro</span><h2 class="tit enx">O caminho de uma consulta</h2></header>
+    <div class="cam card canto c1 en" style="--d:150"><div class="icw" data-ic="olho"></div><h3>Aplicação</h3><p>Sistema da escola, site, app ou o <b>isql</b>.</p></div>
+    <div class="sq sq1" data-s="1">→</div>
+    <div class="cam card canto c2" data-s="1"><div class="icw" data-ic="caneta"></div><h3>SQL</h3><p><code>SELECT NOME FROM ALUNO WHERE ID = 2;</code></p></div>
+    <div class="sq sq2" data-s="2">→</div>
+    <div class="cam card canto c3" data-s="2"><h3>SGBD Firebird</h3><ul><li data-k="3">Segurança: você pode ler?</li><li data-k="4">Analisa e valida o SQL</li><li data-k="5">Otimizador: escolhe o caminho</li><li data-k="6">Transação: lê a versão certa</li></ul></div>
+    <div class="sq sq3" data-s="7">→</div>
+    <div class="cam card canto c4" data-s="7"><div class="icw" data-ic="pasta"></div><h3>escola.fdb</h3><p>O arquivo em disco. A aplicação <b>nunca</b> mexe nele direto.</p></div>
+    <i data-s="3" hidden></i><i data-s="4" hidden></i><i data-s="5" hidden></i><i data-s="6" hidden></i><i data-s="8" hidden></i>
+    <div class="pk" id="pk">📦 pedido</div>
+    <p class="leg" id="leg">A aplicação quer saber o nome do aluno 2. Avance para seguir o pedido →</p>
   </section>
 
   <section class="slide quiz" id="q1" data-nome="Quiz 1">
@@ -222,6 +338,19 @@
     </div>
   </section>
 
+  <section class="slide jogo" id="jnosql" data-nome="Jogo: qual banco?">
+    <header class="cab"><span class="cod">// 05b · jogo</span><h2 class="tit enx">Qual banco você usaria?</h2></header>
+    <div class="jbox en" style="--d:150" data-sem-clique><div class="jtopo"><span class="jprog"></span><span>acertos: <b class="pontos">0</b></span></div><p class="jperg"></p><div class="jops"></div><p class="jexp"></p></div>
+    <button class="sbtn prim jprox">Próximo cenário →</button>
+    <script type="application/json" class="jdados">[
+      {"q":"🎓 Notas, matrículas e mensalidades de uma faculdade — nada pode ficar inconsistente.","ops":["Relacional","Documento","Chave-valor","Colunar","Grafo"],"ok":0,"exp":"<b>Relacional</b>: regras fixas, relacionamentos (aluno ↔ curso) e transações ACID. É o caso do Firebird."},
+      {"q":"🛒 Guardar o carrinho e a sessão de login de milhões de visitantes, com resposta em milissegundos.","ops":["Relacional","Documento","Chave-valor","Colunar","Grafo"],"ok":2,"exp":"<b>Chave-valor</b> (Redis): busca pela chave <code>sessao:8F3A</code> direto na memória. Rapidíssimo."},
+      {"q":"👕 Catálogo de loja: camiseta tem tamanho e cor; notebook tem RAM, CPU e tela. Cada produto com campos diferentes.","ops":["Relacional","Documento","Chave-valor","Colunar","Grafo"],"ok":1,"exp":"<b>Documento</b> (MongoDB): cada produto é um JSON com os campos que fizerem sentido para ele."},
+      {"q":"🌡️ 50 mil sensores mandando temperatura a cada segundo, durante anos.","ops":["Relacional","Documento","Chave-valor","Colunar","Grafo"],"ok":3,"exp":"<b>Colunar</b> (Cassandra): escrita massiva e distribuída em vários servidores."},
+      {"q":"🕵️ Banco quer detectar fraude: contas que transferem em círculo entre si.","ops":["Relacional","Documento","Chave-valor","Colunar","Grafo"],"ok":4,"exp":"<b>Grafo</b> (Neo4j): seguir conexões A → B → C → A é exatamente o que ele faz melhor."}
+    ]</script>
+  </section>
+
   <section class="slide quiz" id="q2" data-nome="Quiz 2">
     <header class="cab"><span class="cod">// quiz 02</span><h2 class="tit enx">Qual tipo usar?</h2></header>
     <div class="selo carimbo" style="--d:300">QUIZ</div>
@@ -237,23 +366,32 @@
 
   <section class="slide" id="acid" data-nome="Características">
     <header class="cab"><span class="cod">// 06 · características</span><h2 class="tit enx">O superpoder: ACID</h2></header>
+    <div class="dicaclick en" style="--d:400">👆 clique na carta = exemplo</div>
     <div class="grade4">
-      <div class="card canto pop" style="--d:100"><b>A</b><h3>Atomicidade</h3><p>Tudo ou nada: a transação não fica pela metade.</p></div>
-      <div class="card canto" data-s="1"><b>C</b><h3>Consistência</h3><p>Só entram dados que respeitam as regras.</p></div>
-      <div class="card canto" data-s="2"><b>I</b><h3>Isolamento</h3><p>Usuários simultâneos não se atrapalham.</p></div>
-      <div class="card canto" data-s="3"><b>D</b><h3>Durabilidade</h3><p>Confirmou (COMMIT)? Fica gravado, mesmo se a luz cair.</p></div>
+      <div class="card canto pop" style="--d:100" data-ex="Ana paga R$ 100 via PIX: sai da conta dela <b>e</b> entra na do Beto. Se um passo falhar, os dois são desfeitos."><b>A</b><h3>Atomicidade</h3><p>Tudo ou nada: a transação não fica pela metade.</p></div>
+      <div class="card canto" data-s="1" data-ex="Regra: estoque ≥ 0. Vender 12 cadernos com 10 no estoque? O SGBD <b>recusa</b> a operação."><b>C</b><h3>Consistência</h3><p>Só entram dados que respeitam as regras.</p></div>
+      <div class="card canto" data-s="2" data-ex="Você consulta o saldo enquanto outro caixa faz um depósito: você não vê o depósito “pela metade”."><b>I</b><h3>Isolamento</h3><p>Usuários simultâneos não se atrapalham.</p></div>
+      <div class="card canto" data-s="3" data-ex="O app mostrou “compra aprovada” e o servidor reiniciou? A compra continua lá quando ele volta."><b>D</b><h3>Durabilidade</h3><p>Confirmou (COMMIT)? Fica gravado, mesmo se a luz cair.</p></div>
     </div>
     <p class="extra" data-s="4">E mais: <b>segurança</b> (usuários e permissões) · <b>integridade</b> (chaves e regras) · <b>independência dos dados</b> · <b>backup</b> e recuperação · <b>concorrência</b>.</p>
   </section>
 
   <section class="slide" id="pix" data-nome="E se…?">
     <h1 class="mega"><span class="en">E se a luz cair</span><span class="en destaque" style="--d:200">no meio do PIX?</span></h1>
-    <div class="cena">
-      <div class="cx canto" data-s="1">1. Tira R$100 da Ana</div>
-      <div class="falha" data-s="2">⚡ queda!</div>
-      <div class="cx canto" data-s="3">2. <s>Credita no Beto</s></div>
-      <div data-s="4">→ <b>ROLLBACK</b>: o SGBD desfaz o passo 1. Ninguém perde dinheiro.</div>
+    <div class="contas en" style="--d:300">
+      <div class="conta" id="cAna"><h3>Ana</h3><div class="s">R$ 500</div></div>
+      <div class="conta" id="cBeto"><h3>Beto</h3><div class="s">R$ 200</div></div>
     </div>
+    <p class="estado en" style="--d:400" id="pxEst">PIX de <b>R$ 100</b> da Ana para o Beto. Total no sistema: <b>R$ 700</b>. Execute os passos →</p>
+    <div class="ctr en" style="--d:350">
+      <button class="sbtn" id="pxDeb">1 · Debitar Ana</button>
+      <button class="sbtn" id="pxCred" disabled>2 · Creditar Beto</button>
+      <button class="sbtn prim" id="pxCommit" disabled>✔ COMMIT</button>
+      <button class="sbtn" id="pxReset">↺ Reiniciar</button>
+      <button class="sbtn luz" id="pxLuz">⚡ Cortar a luz agora!</button>
+    </div>
+    <label class="modo en" style="--d:450"><input type="checkbox" id="pxSem" style="width:26px;height:26px;flex:none"> <span>Simular <b>sem SGBD</b> (arquivo comum, sem transação)</span></label>
+    <div class="flash" id="pxFlash"></div>
   </section>
 
   <section class="slide quiz" id="q3" data-nome="Quiz 3">
@@ -295,6 +433,28 @@
       <div class="card canto pop" style="--d:460"><div class="icw" data-ic="relogio"></div><h3>Data / lógico</h3><code>DATE · TIME</code><code>TIMESTAMP</code><code>… WITH TIME ZONE</code><code>BOOLEAN</code></div>
     </div>
     <p class="nota" data-s="1">💡 Dinheiro? <b>NUMERIC(10,2)</b>, nunca FLOAT. CPF? <b>CHAR(11)</b> — não se faz conta com CPF e o zero à esquerda importa.</p>
+  </section>
+
+  <section class="slide" id="float" data-nome="FLOAT × NUMERIC">
+    <header class="cab"><span class="cod">// 08b · experimento</span><h2 class="tit enx">Por que dinheiro não é FLOAT?</h2></header>
+    <div class="lado cx canto f1 en" style="--d:150"><h3>FLOAT / DOUBLE</h3><p>Guarda um valor <b>aproximado</b> em binário.</p><div class="res" id="fF">?</div></div>
+    <div class="lado cx canto f2 enr" style="--d:250"><h3>NUMERIC(10,2)</h3><p>Guarda o valor <b>exato</b>, com 2 casas.</p><div class="res" id="fN">?</div></div>
+    <div class="bts en" style="--d:350"><button class="sbtn prim" data-f="1">Somar 0,10 + 0,20</button><button class="sbtn" data-f="2">Vender 1.000 balas de R$ 0,10</button><button class="sbtn" data-f="3">Somar 0,10 um milhão de vezes</button></div>
+  </section>
+
+  <section class="slide jogo" id="jtipos" data-nome="Jogo: escolha o tipo">
+    <header class="cab"><span class="cod">// 08c · jogo</span><h2 class="tit enx">Monte a tabela CLIENTE</h2></header>
+    <div class="jbox en" style="--d:150" data-sem-clique><div class="jtopo"><span class="jprog"></span><span>acertos: <b class="pontos">0</b></span></div><p class="jperg"></p><div class="jops"></div><p class="jexp"></p></div>
+    <button class="sbtn prim jprox">Próximo campo →</button>
+    <script type="application/json" class="jdados">[
+      {"q":"Campo <code>CPF</code> — ex.: 012.345.678-90 (guardamos só os 11 dígitos)","ops":["INTEGER","CHAR(11)","FLOAT","VARCHAR(500)","DATE","BOOLEAN"],"ok":1,"exp":"<b>CHAR(11)</b>: sempre 11 caracteres e o zero à esquerda importa. Em INTEGER, 012… viraria 12…"},
+      {"q":"Campo <code>NOME</code> — de “Li” até “Maria Eduarda dos Santos Albuquerque”","ops":["CHAR(11)","VARCHAR(80)","INTEGER","BLOB","DATE","NUMERIC(10,2)"],"ok":1,"exp":"<b>VARCHAR(80)</b>: tamanho variável com limite. Ocupa só o que o nome precisa."},
+      {"q":"Campo <code>LIMITE_CREDITO</code> — ex.: R$ 1.500,75","ops":["FLOAT","INTEGER","NUMERIC(10,2)","VARCHAR(10)","DOUBLE PRECISION","BIGINT"],"ok":2,"exp":"<b>NUMERIC(10,2)</b>: valor exato, até 99.999.999,99. FLOAT erra centavos (você viu no slide anterior)."},
+      {"q":"Campo <code>DATA_NASC</code> — ex.: 12/04/2008","ops":["VARCHAR(10)","DATE","TIMESTAMP","INTEGER","CHAR(8)","TIME"],"ok":1,"exp":"<b>DATE</b>: o SGBD valida (não existe 31/02) e permite contas como idade e “nascidos em abril”."},
+      {"q":"Campo <code>ATIVO</code> — o cliente está ativo ou não?","ops":["CHAR(3)","INTEGER","BOOLEAN","VARCHAR(5)","SMALLINT","DATE"],"ok":2,"exp":"<b>BOOLEAN</b> (Firebird 3+): só TRUE, FALSE ou NULL. Nada de “sim”, “S”, “Yes” misturados."},
+      {"q":"Campo <code>QTD_COMPRAS</code> — quantas compras ele já fez","ops":["NUMERIC(10,2)","FLOAT","INTEGER","VARCHAR(10)","CHAR(5)","DATE"],"ok":2,"exp":"<b>INTEGER</b>: número inteiro, até ~2,1 bilhões. Não existe meia compra."},
+      {"q":"Campo <code>OBSERVACOES</code> — texto livre, pode ter várias páginas","ops":["CHAR(255)","VARCHAR(20)","BLOB SUB_TYPE TEXT","INTEGER","BOOLEAN","DATE"],"ok":2,"exp":"<b>BLOB SUB_TYPE TEXT</b>: texto longo sem limite prático. Para textos curtos, VARCHAR basta."}
+    ]</script>
   </section>
 
   <section class="slide quiz" id="q4" data-nome="Quiz 4">
@@ -348,6 +508,21 @@
 <span class="k">SHOW TABLES</span>;</pre>
     <div class="dica card canto" data-s="1"><div class="icw" data-ic="lampada"></div><h3>.fdb</h3><p>No Firebird o banco inteiro é <b>um único arquivo</b>. Fácil de copiar e de fazer backup.</p></div>
     <div class="dica2 card canto" data-s="2"><div class="icw" data-ic="olho"></div><h3>Atenção</h3><p>Use a senha do <b>SYSDBA</b> definida na instalação — e uma conta própria nas aplicações.</p></div>
+  </section>
+
+  <section class="slide" id="isql" data-nome="Simulador isql">
+    <header class="cab"><span class="cod">// 11b · simulador</span><h2 class="tit enx">Brinque no isql</h2></header>
+    <div class="log term2 en" style="--d:150" id="isLog" data-sem-clique><p class="dim">Use CONNECT or CREATE DATABASE to specify a database</p><p class="ok">SQL&gt; CONNECT 'C:\aulas\escola.fdb' USER 'SYSDBA';</p><p>Database: 'C:\aulas\escola.fdb', User: SYSDBA</p><p class="y">SQL&gt; ▌</p></div>
+    <div class="cmds en" style="--d:250">
+      <button class="sbtn" data-i="ins1">INSERT Ana (ID 1)</button>
+      <button class="sbtn" data-i="create">CREATE TABLE ALUNO</button>
+      <button class="sbtn" data-i="ins2">INSERT Beto (ID 2)</button>
+      <button class="sbtn" data-i="sel">SELECT * FROM ALUNO</button>
+      <button class="sbtn erro" data-i="dup">INSERT Carla com ID 1 😈</button>
+      <button class="sbtn erro" data-i="nul">INSERT sem NOME 😈</button>
+      <button class="sbtn" data-i="reset">↺ Recomeçar</button>
+    </div>
+    <p class="dica3 en" style="--d:350">💡 Tente na ordem errada! Inserir <b>antes</b> de criar a tabela também ensina.</p>
   </section>
 
   <section class="slide quiz" id="q5" data-nome="Quiz 5">
@@ -411,6 +586,169 @@
     const m = pontos === quizzes.length ? "Gabaritou! 🔥 Você é o SGBD da turma." : pontos >= 3 ? "Mandou bem! Revise os pontos que errou." : "Bora revisar: volte nos slides e tente de novo.";
     document.getElementById("msg-final").textContent = m;
   }});
+
+  const $1 = s => document.querySelector(s);
+  const espera = ms => new Promise(r => setTimeout(r, ms));
+  const linha = (log, html, cls) => { const p = document.createElement("p"); if (cls) p.className = cls; p.innerHTML = html; log.appendChild(p); log.scrollTop = log.scrollHeight; };
+
+  // ---- Planilha × SGBD ----
+  let plModo = "planilha", plRodando = false;
+  document.querySelectorAll("#planilha [data-m]").forEach(b => b.addEventListener("click", () => {
+    if (plRodando) return; plModo = b.dataset.m;
+    document.querySelectorAll("#planilha [data-m]").forEach(x => x.classList.toggle("on", x === b));
+  }));
+  $1("#plRodar").addEventListener("click", async () => {
+    if (plRodando) return; plRodando = true;
+    const log = $1("#plLog"), d = $1("#disco"), A = $1("#uAna"), B = $1("#uBeto");
+    const set = (u, v, t) => { u.querySelector(".val").textContent = v; u.querySelector("small").innerHTML = t; };
+    log.innerHTML = ""; d.className = "disco"; d.querySelector("b").textContent = 10;
+    set(A, "—", "vai vender 3"); set(B, "—", "vai vender 2");
+    if (plModo === "planilha") {
+      linha(log, "📄 MODO PLANILHA (cada um abre uma cópia)", "y"); await espera(700);
+      A.classList.add("ativo"); set(A, 10, "abriu o arquivo"); linha(log, "Ana abre estoque.xlsx → vê 10"); await espera(900);
+      B.classList.add("ativo"); set(B, 10, "abriu o arquivo"); linha(log, "Beto abre estoque.xlsx → vê 10"); await espera(900);
+      set(A, 7, "10 − 3 = 7, salvou"); d.querySelector("b").textContent = 7; linha(log, "Ana vende 3 → salva <b>7</b>"); await espera(1000);
+      set(B, 8, "10 − 2 = 8, salvou por cima"); d.querySelector("b").textContent = 8; linha(log, "Beto vende 2 → salva <b>8</b> (por cima!)"); await espera(900);
+      d.classList.add("ruim"); linha(log, "❌ Estoque = 8, mas o certo é 5.", "er");
+      linha(log, "A venda da Ana <b>sumiu</b>: “o último a salvar vence”. Isso se chama <b>atualização perdida</b>.", "er");
+    } else {
+      linha(log, "🛢️ MODO SGBD (todos falam com o mesmo servidor)", "y"); await espera(700);
+      A.classList.add("ativo"); set(A, "🔒", "UPDATE … QTD = QTD − 3"); linha(log, "Ana: UPDATE PRODUTO SET QTD = QTD - 3 WHERE ID = 1;"); linha(log, "   → linha reservada para a transação da Ana", "dim"); await espera(1000);
+      B.classList.add("ativo"); set(B, "⏳", "esperando a Ana…"); linha(log, "Beto: UPDATE PRODUTO SET QTD = QTD - 2 WHERE ID = 1;"); linha(log, "   → aguarda: a linha está em uso", "dim"); await espera(1100);
+      set(A, 7, "COMMIT ✔"); d.querySelector("b").textContent = 7; linha(log, "Ana: COMMIT → gravado 7", "ok"); await espera(900);
+      set(B, 5, "7 − 2 = 5, COMMIT ✔"); d.querySelector("b").textContent = 5; linha(log, "Beto continua sobre o valor <b>atual</b> (7) → 5. COMMIT", "ok"); await espera(700);
+      d.classList.add("bom"); linha(log, "✅ Estoque = 5. Nenhuma venda perdida.", "ok");
+      linha(log, "O SGBD controla a <b>concorrência</b>: é o “I” do ACID (isolamento).", "ok");
+    }
+    A.classList.remove("ativo"); B.classList.remove("ativo"); plRodando = false;
+  });
+
+  // ---- Camadas: legenda por passo ----
+  const LEG = [
+    "A aplicação quer saber o nome do aluno 2. Avance para seguir o pedido →",
+    "A aplicação não abre o arquivo: ela <b>escreve um pedido em SQL</b> e manda pela rede (porta 3050).",
+    "O SGBD recebe o pedido. Ele é o <b>único</b> que conversa com os dados.",
+    "<b>Segurança</b>: o usuário tem permissão de SELECT na tabela ALUNO? Se não tiver, para aqui.",
+    "<b>Análise</b>: a tabela existe? a coluna NOME existe? a sintaxe está certa?",
+    "<b>Otimizador</b>: existe índice pelo ID? Então vai direto no registro, sem ler a tabela toda.",
+    "<b>Transação</b>: lê a versão confirmada do registro (MVCC). Ninguém vê dado “pela metade”.",
+    "Só então o SGBD lê o arquivo <b>escola.fdb</b>…",
+    "…e devolve a resposta: <code>NOME = 'Beto Lima'</code>. A aplicação nunca soube onde o dado estava no disco. 🎯"
+  ];
+  const PKX = [120, 440, 790, 790, 790, 790, 790, 1270, 120];
+  addEventListener("deck:passo", e => {
+    const { slide, passo } = e.detail;
+    if (slide.id !== "camadas") return;
+    $1("#leg").innerHTML = LEG[passo] || LEG[0];
+    const pk = $1("#pk"); pk.style.left = PKX[passo] + "px"; pk.textContent = passo === 8 ? "📦 resposta: Beto Lima" : "📦 pedido";
+    slide.querySelectorAll(".c3 li").forEach(li => li.classList.toggle("on", +li.dataset.k === passo));
+  });
+
+  // ---- ACID: virar cartas ----
+  document.querySelectorAll("#acid .card[data-ex]").forEach(c => {
+    const p = c.querySelector("p"), orig = p.innerHTML;
+    c.addEventListener("click", e => { e.stopPropagation(); c.classList.toggle("virado"); p.innerHTML = c.classList.contains("virado") ? c.dataset.ex : orig; });
+  });
+
+  // ---- PIX ----
+  const px = { ana: 500, beto: 200, deb: false, cred: false, fim: false };
+  const pxRender = () => {
+    $1("#cAna .s").textContent = "R$ " + px.ana; $1("#cBeto .s").textContent = "R$ " + px.beto;
+    $1("#pxDeb").disabled = px.deb || px.fim; $1("#pxCred").disabled = !px.deb || px.cred || px.fim;
+    $1("#pxCommit").disabled = !px.cred || px.fim; $1("#pxLuz").disabled = px.fim;
+  };
+  const pxEst = (html, cls) => { const el = $1("#pxEst"); el.className = "estado " + (cls || ""); el.innerHTML = html; };
+  const sem = () => $1("#pxSem").checked;
+  const pisca = el => { el.classList.add("mudou"); setTimeout(() => el.classList.remove("mudou"), 900); };
+  $1("#pxDeb").addEventListener("click", () => { px.deb = true; px.ana -= 100; pisca($1("#cAna")); pxRender();
+    pxEst(sem() ? "Arquivo: saldo da Ana regravado direto no disco. Total agora: <b>R$ 600</b>…" : "Transação aberta. Ana: −100 (ainda <b>não confirmado</b>). Total visível só para esta transação: R$ 600."); });
+  $1("#pxCred").addEventListener("click", () => { px.cred = true; px.beto += 100; pisca($1("#cBeto")); pxRender();
+    pxEst(sem() ? "Arquivo: Beto +100. Total: R$ 700. (Sem COMMIT no modo arquivo: já está gravado.)" : "Beto: +100. Total de novo R$ 700. Falta o <b>COMMIT</b> para tornar definitivo."); });
+  $1("#pxCommit").addEventListener("click", () => { px.fim = true; pxRender();
+    pxEst("✅ COMMIT! Agora é <b>durável</b>: pode cortar a luz que o PIX está feito. (o “D” do ACID)", "ok"); $1("#pxLuz").disabled = false; px.fim = "commit"; });
+  $1("#pxLuz").addEventListener("click", async () => {
+    const f = $1("#pxFlash"); f.classList.add("on"); await espera(500); f.classList.remove("on");
+    if (px.fim === "commit") { pxEst("⚡ Luz voltou. Ana R$ 400, Beto R$ 300: nada se perdeu. <b>Durabilidade</b>.", "ok"); return; }
+    if (!px.deb) { pxEst("⚡ Nada tinha começado. Nada mudou."); return; }
+    if (sem()) {
+      px.fim = true; pxRender();
+      pxEst(px.cred ? "⚡ Por sorte os dois passos já tinham ido para o disco. Mas foi sorte…" : "💸 ⚡ Ana perdeu R$ 100 e o Beto não recebeu! Total: <b>R$ 600</b>. O dinheiro <b>sumiu</b>.", px.cred ? "" : "er");
+    } else {
+      pxEst("⚡ Luz voltou. O Firebird encontra a transação <b>sem COMMIT</b> e faz <b>ROLLBACK</b>…", "er"); await espera(1200);
+      px.ana = 500; px.beto = 200; px.deb = px.cred = false; px.fim = true; pxRender(); pisca($1("#cAna")); pisca($1("#cBeto"));
+      pxEst("↺ Tudo voltou ao início: Ana R$ 500, Beto R$ 200. Ninguém perdeu dinheiro. <b>Atomicidade</b>: tudo ou nada.", "ok");
+    }
+  });
+  $1("#pxReset").addEventListener("click", () => { Object.assign(px, { ana: 500, beto: 200, deb: false, cred: false, fim: false }); pxRender();
+    pxEst("PIX de <b>R$ 100</b> da Ana para o Beto. Total no sistema: <b>R$ 700</b>. Execute os passos →"); });
+  $1("#pxSem").addEventListener("click", e => e.stopPropagation());
+  $1("#pxSem").closest("label").addEventListener("click", e => e.stopPropagation());
+  pxRender();
+
+  // ---- FLOAT × NUMERIC ----
+  document.querySelectorAll("#float [data-f]").forEach(b => b.addEventListener("click", () => {
+    document.querySelectorAll("#float [data-f]").forEach(x => x.classList.toggle("prim", x === b));
+    const n = { 1: 2, 2: 1000, 3: 1000000 }[b.dataset.f];
+    let f = 0, c = 0;
+    if (b.dataset.f === "1") { f = 0.1 + 0.2; c = 30; } else for (let k = 0; k < n; k++) { f += 0.1; c += 10; }
+    const esperado = (c / 100).toFixed(2);
+    $1("#fF").innerHTML = f === Number(esperado) ? f + " ✔" : f + "<br><small style='font-size:22px;color:var(--acento)'>≠ " + esperado + " 😬</small>";
+    $1("#fN").innerHTML = esperado + " ✔";
+  }));
+
+  // ---- Jogos de classificar ----
+  document.querySelectorAll(".jogo").forEach(j => {
+    const dados = JSON.parse(j.querySelector(".jdados").textContent);
+    let k = 0, pts = 0, resp = false;
+    const mostra = () => {
+      const it = dados[k]; resp = false;
+      j.querySelector(".jprog").textContent = `${k + 1} de ${dados.length}`;
+      j.querySelector(".jperg").innerHTML = it.q;
+      const ex = j.querySelector(".jexp"); ex.classList.remove("on"); ex.innerHTML = "";
+      const ops = j.querySelector(".jops"); ops.innerHTML = "";
+      it.ops.forEach((o, n) => { const b = document.createElement("button"); b.textContent = o;
+        b.addEventListener("click", () => {
+          if (resp) return; resp = true;
+          const ok = n === it.ok; if (ok) { pts++; confete(b); }
+          b.classList.add(ok ? "certo" : "errado"); ops.children[it.ok].classList.add("certo");
+          j.querySelector(".pontos").textContent = pts;
+          ex.innerHTML = (ok ? "✅ " : "❌ ") + it.exp; ex.classList.add("on");
+        }); ops.appendChild(b); });
+      j.querySelector(".jprox").textContent = k === dados.length - 1 ? "↺ Jogar de novo" : "Próximo →";
+    };
+    j.querySelector(".jprox").addEventListener("click", () => {
+      if (k === dados.length - 1) { k = 0; pts = 0; j.querySelector(".pontos").textContent = 0; } else k++;
+      mostra();
+    });
+    mostra();
+  });
+
+  // ---- isql simulado ----
+  let tb = null;
+  const IS = $1("#isLog");
+  const prompt = () => { IS.querySelectorAll(".cur").forEach(x => x.remove()); linha(IS, "SQL&gt; ▌", "y cur"); };
+  IS.querySelector(".y").classList.add("cur");
+  const erro = (...l) => { linha(IS, "Statement failed, SQLSTATE = " + l[0], "er"); l.slice(1).forEach(x => linha(IS, x, "er")); };
+  const CMD = {
+    create: () => { linha(IS, "SQL&gt; CREATE TABLE ALUNO (ID INTEGER NOT NULL PRIMARY KEY, NOME VARCHAR(80) NOT NULL, ATIVO BOOLEAN DEFAULT TRUE);", "ok");
+      if (tb) return erro("42S01", "unsuccessful metadata update", "-CREATE TABLE ALUNO failed", "-Table ALUNO already exists");
+      tb = []; linha(IS, "<span class='dim'>(tabela criada — no isql o padrão é autocommit de DDL)</span>"); },
+    ins1: () => ins(1, "Ana Souza"), ins2: () => ins(2, "Beto Lima"), dup: () => ins(1, "Carla Dias"), nul: () => ins(3, null),
+    sel: () => { linha(IS, "SQL&gt; SELECT * FROM ALUNO;", "ok");
+      if (!tb) return erro("42S02", "Dynamic SQL Error", "-SQL error code = -204", "-Table unknown", "-ALUNO");
+      linha(IS, "<pre style='margin:0;font:inherit'>          ID NOME                 ATIVO\n============ ==================== =======</pre>");
+      if (!tb.length) linha(IS, "<span class='dim'>(nenhuma linha)</span>");
+      tb.forEach(r => linha(IS, "<pre style='margin:0;font:inherit'>" + String(r[0]).padStart(12) + " " + r[1].padEnd(20) + " &lt;true&gt;</pre>")); },
+    reset: () => { tb = null; IS.innerHTML = ""; linha(IS, "SQL&gt; DROP TABLE ALUNO; -- recomeçando", "dim"); }
+  };
+  function ins(id, nome) {
+    linha(IS, `SQL&gt; INSERT INTO ALUNO (ID, NOME) VALUES (${id}, ${nome ? "'" + nome + "'" : "NULL"});`, "ok");
+    if (!tb) return erro("42S02", "Dynamic SQL Error", "-SQL error code = -204", "-Table unknown", "-ALUNO", "<span class='y'>👉 A tabela ainda não existe: crie antes!</span>");
+    if (!nome) return erro("23000", 'validation error for column "ALUNO"."NOME", value "*** null ***"', "<span class='y'>👉 NOME é NOT NULL: o SGBD protege a regra.</span>");
+    if (tb.some(r => r[0] === id)) return erro("23000", 'violation of PRIMARY or UNIQUE KEY constraint "INTEG_2" on table "ALUNO"', `-Problematic key value is ("ID" = ${id})`, "<span class='y'>👉 Chave primária não repete: cada aluno tem um ID único.</span>");
+    tb.push([id, nome]);
+  }
+  document.querySelectorAll("#isql [data-i]").forEach(b => b.addEventListener("click", () => { IS.querySelectorAll(".cur").forEach(x => x.remove()); CMD[b.dataset.i](); prompt(); }));
 
   // ---- Tabela interativa ----
   const tab = document.querySelector("#estrutura .tab"), def = document.querySelector("#estrutura .def");
