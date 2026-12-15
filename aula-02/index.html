@@ -105,6 +105,58 @@
   #ferram .card code { font:500 18px/1.4 var(--mono); color:var(--acento2); }
   #ferram .nota { left:96px; top:700px; width:1408px; font:500 26px/1.4 var(--txt); color:var(--tinta2); }
 
+
+  /* ===== NOVOS (revisão) ===== */
+  .sbtn { font:600 22px/1 var(--txt); padding:16px 22px; border:3px solid var(--tinta); background:#fff; cursor:pointer; border-radius:6px; transition:transform .2s var(--ease), background .2s; }
+  .sbtn:hover { transform:translateY(-3px); }
+  .sbtn.on, .sbtn.prim { background:var(--tinta); color:#fff; }
+  /* jogos */
+  .jogo .jbox { left:96px; top:290px; width:1408px; }
+  .jogo .jtopo { display:flex; justify-content:space-between; font:700 20px/1 var(--mono); color:var(--cinza); }
+  .jogo .jperg { margin:18px 0 26px; font:600 38px/1.25 var(--txt); min-height:96px; }
+  .jogo .jops { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+  .jogo .jops button { font:600 26px/1.2 var(--mono); padding:22px; background:#fff; border:3px solid var(--linha); border-radius:8px; cursor:pointer; transition:.25s var(--ease); }
+  .jogo .jops button:hover { border-color:var(--tinta); transform:translateY(-3px); }
+  .jogo .jops button.certo { background:#E2F5EC; border-color:#0F8A4F; }
+  .jogo .jops button.errado { background:#FCE3E4; border-color:var(--acento); animation:treme .4s; }
+  .jogo .jexp { margin:24px 0 0; font:500 24px/1.4 var(--txt); padding:20px 26px; background:#fff; border-left:8px solid #0F8A4F; min-height:72px; opacity:0; transition:.4s; }
+  .jogo .jexp.on { opacity:1; }
+  .jogo .jprox { position:absolute; right:96px; top:770px; }
+  .jogo .pontos { color:var(--acento); }
+  /* instâncias */
+  #inst .molde { left:96px; top:300px; width:420px; padding:30px; border:4px dashed var(--tinta); background:#fff; }
+  #inst .molde h3 { font:400 48px/1 var(--tit); margin:0 0 14px; }
+  #inst .molde li { font:500 22px/1.6 var(--mono); }
+  #inst .molde ul { margin:0; padding-left:24px; }
+  #inst .bt { left:96px; top:640px; display:flex; flex-direction:column; gap:12px; width:420px; }
+  #inst .pilha { left:580px; top:300px; width:924px; height:400px; display:flex; flex-wrap:wrap; gap:14px; align-content:flex-start; }
+  #inst .ficha { width:296px; padding:14px 16px; background:#fff; border:3px solid var(--acento2); border-radius:8px; font:500 16px/1.45 var(--mono); animation:nasce .45s var(--ease) both; }
+  #inst .ficha b { color:var(--acento2); }
+  @keyframes nasce { from { opacity:0; transform:scale(.6) translateY(30px); } }
+  #inst .cont { left:580px; top:730px; width:924px; font:500 26px/1.4 var(--txt); }
+  /* leitura em dois sentidos */
+  #leitura .perg2 { left:96px; width:660px; padding:20px 24px; background:#fff; border:3px solid var(--linha); border-radius:8px; }
+  #leitura .perg2 p { margin:0 0 12px; font:600 24px/1.3 var(--txt); }
+  #leitura .perg2 .op { display:flex; gap:10px; flex-wrap:wrap; }
+  #leitura .perg2 .op .sbtn { font-size:19px; padding:10px 14px; }
+  #leitura .pa { top:300px; } #leitura .pb { top:480px; }
+  #leitura .perg2 .op { align-items:center; } #leitura .perg2 .op span { font:500 18px/1 var(--txt); color:var(--cinza); margin-left:6px; }
+  #leitura .ent { left:820px; top:290px; display:flex; gap:12px; align-items:center; font:600 20px/1 var(--txt); }
+  #leitura .ent select { font:600 20px var(--mono); padding:8px; }
+  #leitura svg { left:810px; top:360px; width:694px; height:260px; }
+  #leitura .res { left:820px; top:640px; width:684px; font:500 24px/1.4 var(--txt); padding:20px 24px; background:var(--tinta); color:#fff; border-radius:8px; }
+  #leitura .res b { color:#FFB020; }
+  /* N:N com dados */
+  #nndados .tb { top:300px; border-collapse:collapse; font:500 21px/1 var(--mono); background:#fff; }
+  #nndados .tb caption { text-align:left; font:700 20px/1 var(--mono); color:var(--cinza); padding-bottom:10px; }
+  #nndados .tb th, #nndados .tb td { border:2px solid var(--linha); padding:12px 14px; text-align:left; transition:background .3s, color .3s; }
+  #nndados .tb th { background:var(--tinta); color:#fff; }
+  #nndados .tb tr[data-k] { cursor:pointer; }
+  #nndados .tb tr.on td { background:#FCE3E4; color:var(--acento); font-weight:700; }
+  #nndados .tb tr.on2 td { background:#D7F0F2; color:var(--acento2); font-weight:700; }
+  #nndados .t1 { left:96px; width:450px; } #nndados .t2 { left:600px; width:360px; } #nndados .t3 { left:1014px; width:490px; }
+  #nndados .leg2 { left:96px; top:690px; width:1408px; font:500 26px/1.4 var(--txt); min-height:110px; }
+
   /* QUIZ (igual à aula 01) */
   .quiz .qbox { left:96px; top:290px; width:1408px; display:flex; flex-direction:column; gap:24px; }
   .quiz .qbox > * { position:static; }
@@ -214,6 +266,14 @@
     </div>
   </section>
 
+  <section class="slide" id="inst" data-nome="Entidade × instância">
+    <header class="cab"><span class="cod">// 03b · na prática</span><h2 class="tit enx">Um molde, muitas instâncias</h2></header>
+    <div class="molde en" style="--d:150"><h3>ALUNO</h3><ul><li><u>matricula</u></li><li>nome</li><li>email</li><li>curso</li></ul></div>
+    <div class="bt en" style="--d:250"><button class="sbtn prim" id="instAdd">+ Matricular um aluno</button><button class="sbtn" id="instDup">😈 Matricular repetido</button><button class="sbtn" id="instZero">↺ Limpar</button></div>
+    <div class="pilha" id="pilha" data-sem-clique></div>
+    <p class="cont en" style="--d:300" id="instMsg">A <b>entidade</b> é o molde (retângulo do DER). Clique para criar <b>instâncias</b>: cada aluno real.</p>
+  </section>
+
   <section class="slide" id="atributos" data-nome="Atributos">
     <header class="cab"><span class="cod">// 04 · atributos</span><h2 class="tit enx">Atributos = elipses</h2></header>
     <svg viewBox="0 0 1408 560">
@@ -273,6 +333,32 @@
     <div class="exp card canto en" style="--d:300" id="cardexp"><h3>Clique em um tipo</h3><p>Veja como as instâncias se ligam de cada lado.</p></div>
   </section>
 
+  <section class="slide" id="leitura" data-nome="Simulador: leia nos dois sentidos">
+    <header class="cab"><span class="cod">// 06b · simulador</span><h2 class="tit enx">Leia nos dois sentidos</h2></header>
+    <div class="perg2 pa en" style="--d:150" data-sem-clique><p>➡️ Cada <span class="nA">ALUNO</span> se liga a quantos <span class="nB">EMPRÉSTIMO</span>?</p>
+      <div class="op"><span>no mínimo</span><button class="sbtn" data-q="bmin" data-v="0">0</button><button class="sbtn" data-q="bmin" data-v="1">1</button><span>no máximo</span><button class="sbtn" data-q="bmax" data-v="1">1</button><button class="sbtn" data-q="bmax" data-v="N">vários</button></div></div>
+    <div class="perg2 pb en" style="--d:250" data-sem-clique><p>⬅️ Cada <span class="nB">EMPRÉSTIMO</span> se liga a quantos <span class="nA">ALUNO</span>?</p>
+      <div class="op"><span>no mínimo</span><button class="sbtn" data-q="amin" data-v="0">0</button><button class="sbtn" data-q="amin" data-v="1">1</button><span>no máximo</span><button class="sbtn" data-q="amax" data-v="1">1</button><button class="sbtn" data-q="amax" data-v="N">vários</button></div></div>
+    <label class="ent en" style="--d:300">Exemplo: <select id="leEx"><option value="0">ALUNO × EMPRÉSTIMO</option><option value="1">PESSOA × CPF</option><option value="2">LIVRO × AUTOR</option><option value="3">FUNCIONÁRIO × DEPARTAMENTO</option></select></label>
+    <svg viewBox="0 0 694 260" id="leSvg"></svg>
+    <p class="res en" style="--d:350" id="leRes">Responda as duas perguntas →</p>
+  </section>
+
+  <section class="slide jogo" id="jcard" data-nome="Jogo: cardinalidade">
+    <header class="cab"><span class="cod">// 06c · jogo</span><h2 class="tit enx">Cardinalidade relâmpago</h2></header>
+    <div class="jbox en" style="--d:150" data-sem-clique><div class="jtopo"><span class="jprog"></span><span>acertos: <b class="pontos">0</b></span></div><p class="jperg"></p><div class="jops"></div><p class="jexp"></p></div>
+    <button class="sbtn prim jprox">Próximo →</button>
+    <script type="application/json" class="jdados">[
+      {"q":"🚗 CARRO × PLACA (no Brasil)","ops":["1 : 1","1 : N","N : N"],"ok":0,"exp":"Um carro tem <b>uma</b> placa e cada placa é de <b>um</b> carro → 1:1."},
+      {"q":"🏫 TURMA × ALUNO (cada aluno está em uma turma)","ops":["1 : 1","1 : N","N : N"],"ok":1,"exp":"A turma tem <b>vários</b> alunos; o aluno está em <b>uma</b> turma → 1:N."},
+      {"q":"🎬 FILME × ATOR","ops":["1 : 1","1 : N","N : N"],"ok":2,"exp":"Filme tem vários atores, ator faz vários filmes → <b>N:N</b> (vira tabela ELENCO)."},
+      {"q":"🛒 PEDIDO × CLIENTE","ops":["1 : 1","1 : N","N : N"],"ok":1,"exp":"Um cliente faz <b>vários</b> pedidos; cada pedido é de <b>um</b> cliente → 1:N."},
+      {"q":"🛍️ PEDIDO × PRODUTO","ops":["1 : 1","1 : N","N : N"],"ok":2,"exp":"Pedido tem vários produtos, produto aparece em vários pedidos → <b>N:N</b> (ITEM_PEDIDO)."},
+      {"q":"🩺 MÉDICO × CRM","ops":["1 : 1","1 : N","N : N"],"ok":0,"exp":"Cada médico tem <b>um</b> registro CRM por estado, e cada número é de <b>um</b> médico → 1:1 (no mesmo estado)."},
+      {"q":"🎵 PLAYLIST × MÚSICA","ops":["1 : 1","1 : N","N : N"],"ok":2,"exp":"Uma música entra em muitas playlists e uma playlist tem muitas músicas → <b>N:N</b>."}
+    ]</script>
+  </section>
+
   <section class="slide quiz" id="q3" data-nome="Quiz 3">
     <header class="cab"><span class="cod">// quiz 03</span><h2 class="tit enx">Qual a cardinalidade?</h2></header>
     <div class="selo carimbo" style="--d:300">QUIZ</div>
@@ -297,6 +383,17 @@
         <text class="er-card" x="360" y="112">1</text><text class="er-card" x="480" y="112">N</text><text class="er-card" x="928" y="112">N</text><text class="er-card" x="1048" y="112">1</text></g>
     </svg>
     <p class="nota" data-s="2">Essa é a <b>entidade associativa</b>: ela quebra o N:N em dois 1:N. Você vai usar isso no modelo lógico da próxima aula.</p>
+  </section>
+
+  <section class="slide" id="nndados" data-nome="N:N com dados">
+    <header class="cab"><span class="cod">// 06d · por dentro</span><h2 class="tit enx">A tabela do meio, com dados</h2></header>
+    <table class="tb t1 en" style="--d:150" data-sem-clique><caption>LIVRO</caption><tr><th>ID</th><th>TITULO</th></tr>
+      <tr data-k="L1"><td>L1</td><td>Dom Casmurro</td></tr><tr data-k="L2"><td>L2</td><td>Guia de SQL</td></tr><tr data-k="L3"><td>L3</td><td>Banco de Dados</td></tr></table>
+    <table class="tb t2 en" style="--d:250"><caption>LIVRO_AUTOR</caption><tr><th>LIVRO</th><th>AUTOR</th></tr>
+      <tr data-l="L1" data-a="A1"><td>L1</td><td>A1</td></tr><tr data-l="L2" data-a="A2"><td>L2</td><td>A2</td></tr><tr data-l="L2" data-a="A3"><td>L2</td><td>A3</td></tr><tr data-l="L3" data-a="A2"><td>L3</td><td>A2</td></tr><tr data-l="L3" data-a="A3"><td>L3</td><td>A3</td></tr></table>
+    <table class="tb t3 en" style="--d:350" data-sem-clique><caption>AUTOR</caption><tr><th>ID</th><th>NOME</th></tr>
+      <tr data-k="A1"><td>A1</td><td>Machado de Assis</td></tr><tr data-k="A2"><td>A2</td><td>Carla Dias</td></tr><tr data-k="A3"><td>A3</td><td>Rui Prado</td></tr></table>
+    <p class="leg2 en" style="--d:400" id="nnLeg">👆 Clique em um <b>livro</b> ou em um <b>autor</b> e veja a tabela do meio fazendo a ponte.</p>
   </section>
 
   <section class="slide" id="notacoes" data-nome="Notações">
@@ -337,6 +434,21 @@
       <button data-v="r">Verbos → RELACIONAMENTOS</button>
     </div>
     <p class="dica en" style="--d:500">👆 Pergunte para a turma antes de clicar: o que é entidade aqui?</p>
+  </section>
+
+  <section class="slide jogo" id="jera" data-nome="Jogo: E, A ou R?">
+    <header class="cab"><span class="cod">// 08b · jogo</span><h2 class="tit enx">Entidade, atributo ou relação?</h2></header>
+    <div class="jbox en" style="--d:150" data-sem-clique><div class="jtopo"><span class="jprog"></span><span>acertos: <b class="pontos">0</b></span></div><p class="jperg"></p><div class="jops"></div><p class="jexp"></p></div>
+    <button class="sbtn prim jprox">Próximo →</button>
+    <script type="application/json" class="jdados">[
+      {"q":"Sistema de academia: “<b>PROFESSOR</b>”","ops":["Entidade","Atributo","Relacionamento"],"ok":0,"exp":"Substantivo com vários dados próprios (nome, CREF, telefone) → <b>entidade</b>."},
+      {"q":"Sistema de academia: “<b>peso</b> do aluno”","ops":["Entidade","Atributo","Relacionamento"],"ok":1,"exp":"É uma característica do aluno → <b>atributo</b>."},
+      {"q":"Sistema de academia: o aluno “<b>matricula-se</b>” em um plano","ops":["Entidade","Atributo","Relacionamento"],"ok":2,"exp":"Verbo que liga ALUNO e PLANO → <b>relacionamento</b>."},
+      {"q":"Hospital: “<b>CONSULTA</b>” (data, hora, médico, paciente, diagnóstico)","ops":["Entidade","Atributo","Relacionamento"],"ok":0,"exp":"Parece verbo (consultar), mas tem muitos dados próprios → vira <b>entidade</b> (evento). Pegadinha clássica!"},
+      {"q":"Loja: “<b>cor</b> do produto” (só um nome: azul, preto…)","ops":["Entidade","Atributo","Relacionamento"],"ok":1,"exp":"Se só guarda um valor simples → <b>atributo</b>. Se tivesse código, fornecedor, estoque por cor… viraria entidade."},
+      {"q":"Escola: o professor “<b>leciona</b>” uma disciplina","ops":["Entidade","Atributo","Relacionamento"],"ok":2,"exp":"Liga PROFESSOR e DISCIPLINA → <b>relacionamento</b> (provavelmente N:N)."},
+      {"q":"Escola: “<b>data de nascimento</b>” do aluno","ops":["Entidade","Atributo","Relacionamento"],"ok":1,"exp":"<b>Atributo</b> simples. E dele sai a <b>idade</b>, um atributo derivado."}
+    ]</script>
   </section>
 
   <section class="slide" id="der" data-nome="DER da biblioteca">
@@ -451,6 +563,103 @@
     document.querySelectorAll("#card .btns button").forEach(x => x.classList.toggle("on", x === b));
     desenha(b.dataset.v);
   }));
+
+
+  // ===== NOVOS =====
+  const $1 = q => document.querySelector(q);
+  // instâncias
+  const NOMES = ["Ana Souza","Beto Lima","Carla Dias","Duda Reis","Enzo Prado","Fabi Melo","Gui Rocha","Hana Kato"];
+  const CURSOS = ["Informática","Logística","Administração"];
+  let insts = [];
+  const pilha = $1("#pilha"), iMsg = $1("#instMsg");
+  const ficha = (m, n, c, dup) => { const d = document.createElement("div"); d.className = "ficha"; if (dup) d.style.borderColor = "var(--acento)";
+    d.innerHTML = `<b>matricula</b> = ${m}<br>nome = '${n}'<br>email = '${n.split(" ")[0].toLowerCase()}@escola.br'<br>curso = '${c}'`; pilha.appendChild(d); return d; };
+  $1("#instAdd").addEventListener("click", () => {
+    if (insts.length >= 6) { iMsg.innerHTML = "6 instâncias já mostram a ideia: o molde é <b>um só</b>, as instâncias podem ser <b>milhares</b>."; return; }
+    const m = 2026001 + insts.length; insts.push(m); ficha(m, NOMES[insts.length - 1], CURSOS[insts.length % 3]);
+    iMsg.innerHTML = `<b>${insts.length}</b> instância(s) de ALUNO. Todas têm os <b>mesmos atributos</b>, com <b>valores diferentes</b>.`;
+  });
+  $1("#instDup").addEventListener("click", () => {
+    if (!insts.length) { iMsg.innerHTML = "Crie um aluno primeiro."; return; }
+    const d = ficha(insts[0], "Zé Copiado", "Logística", true); setTimeout(() => d.remove(), 1800);
+    iMsg.innerHTML = `❌ Matrícula <b>${insts[0]}</b> já existe! O <u>atributo chave</u> identifica cada instância: não pode repetir.`;
+  });
+  $1("#instZero").addEventListener("click", () => { insts = []; pilha.innerHTML = ""; iMsg.innerHTML = "A <b>entidade</b> é o molde (retângulo do DER). Clique para criar <b>instâncias</b>: cada aluno real."; });
+
+  // leitura nos dois sentidos
+  const EXS = [["ALUNO","EMPRÉSTIMO",{bmin:"0",bmax:"N",amin:"1",amax:"1"}],["PESSOA","CPF",{bmin:"1",bmax:"1",amin:"1",amax:"1"}],["LIVRO","AUTOR",{bmin:"1",bmax:"N",amin:"1",amax:"N"}],["FUNCIONÁRIO","DEPARTAMENTO",{bmin:"1",bmax:"1",amin:"0",amax:"N"}]];
+  let le = {}, A = "ALUNO", B = "EMPRÉSTIMO";
+  function pe(x, dir, min, max) { // dir=1: aponta para direita (entidade à direita)
+    const e = x, s = dir; let h = "";
+    if (max === "N") h += `<path class="er-lin" d="M${e} 100 L${e - 30 * s} 80 M${e} 100 L${e - 30 * s} 120"/>`;
+    else h += `<path class="er-lin" d="M${e - 18 * s} 80 V120"/>`;
+    if (min === "0") h += `<circle class="er-lin" cx="${e - 48 * s}" cy="100" r="11" fill="#fff"/>`;
+    else if (min === "1") h += `<path class="er-lin" d="M${e - 44 * s} 80 V120"/>`;
+    return h;
+  }
+  function leDesenha() {
+    const ok = ["bmin","bmax","amin","amax"].every(k => le[k]);
+    let h = `<rect class="er-ent" x="4" y="60" width="190" height="80"/><text class="er-ts" x="99" y="100" style="font-size:20px">${A}</text>
+      <rect class="er-ent" x="500" y="60" width="190" height="80"/><text class="er-ts" x="595" y="100" style="font-size:${B.length > 10 ? 15 : 20}px">${B}</text>
+      <path class="er-lin" d="M194 100 H500"/>`;
+    if (le.bmin || le.bmax) h += pe(500, 1, le.bmin, le.bmax || "");
+    if (le.amin || le.amax) h += pe(194, -1, le.amin, le.amax || "");
+    h += `<text class="er-cap" x="440" y="170">(${le.bmin || "?"},${le.bmax || "?"})</text><text class="er-cap" x="250" y="170">(${le.amin || "?"},${le.amax || "?"})</text>`;
+    h += `<text class="er-cap" x="347" y="230" style="fill:var(--cinza)">pé de galinha + (mín,máx) de Chen</text>`;
+    $1("#leSvg").innerHTML = h;
+    if (!ok) { $1("#leRes").innerHTML = "Responda as duas perguntas →"; return; }
+    const t = le.amax === "N" && le.bmax === "N" ? "N : N" : le.amax === "1" && le.bmax === "1" ? "1 : 1" : le.bmax === "N" ? "1 : N" : "N : 1";
+    const obr = x => x === "1" ? "obrigatória" : "opcional";
+    $1("#leRes").innerHTML = `Cardinalidade <b>${t}</b>. Participação de ${A}: <b>${obr(le.bmin)}</b> · de ${B}: <b>${obr(le.amin)}</b>.` + (t === "N : N" ? " → vai virar tabela associativa!" : "");
+  }
+  document.querySelectorAll("#leitura [data-q]").forEach(b => b.addEventListener("click", () => {
+    le[b.dataset.q] = b.dataset.v;
+    document.querySelectorAll(`#leitura [data-q=${b.dataset.q}]`).forEach(x => x.classList.toggle("on", x === b)); leDesenha();
+  }));
+  const leEx = $1("#leEx");
+  leEx.addEventListener("click", e => e.stopPropagation());
+  leEx.addEventListener("change", () => {
+    [A, B] = EXS[leEx.value]; le = {};
+    document.querySelectorAll("#leitura .nA").forEach(x => x.textContent = A); document.querySelectorAll("#leitura .nB").forEach(x => x.textContent = B);
+    document.querySelectorAll("#leitura [data-q]").forEach(x => x.classList.remove("on")); leDesenha();
+  });
+  leDesenha();
+
+  // N:N com dados
+  const NNL = { L1: "Dom Casmurro", L2: "Guia de SQL", L3: "Banco de Dados" }, NNA = { A1: "Machado de Assis", A2: "Carla Dias", A3: "Rui Prado" };
+  document.querySelectorAll("#nndados tr[data-k]").forEach(tr => tr.addEventListener("click", () => {
+    document.querySelectorAll("#nndados tr").forEach(x => x.classList.remove("on", "on2"));
+    const k = tr.dataset.k, livro = k[0] === "L"; tr.classList.add("on");
+    const meio = [...document.querySelectorAll(`#nndados tr[data-${livro ? "l" : "a"}="${k}"]`)];
+    meio.forEach(m => { m.classList.add("on2"); document.querySelector(`#nndados tr[data-k="${livro ? m.dataset.a : m.dataset.l}"]`).classList.add("on"); });
+    const outros = meio.map(m => livro ? NNA[m.dataset.a] : NNL[m.dataset.l]);
+    $1("#nnLeg").innerHTML = livro ? `<b>${NNL[k]}</b> tem ${outros.length} autor(es): ${outros.join(", ")}. A tabela do meio guarda <b>um par por linha</b>.`
+      : `<b>${NNA[k]}</b> escreveu ${outros.length} livro(s): ${outros.join(", ")}. Mesmos dados, lidos pelo outro lado.`;
+  }));
+
+  // jogos
+  document.querySelectorAll(".jogo").forEach(j => {
+    const dados = JSON.parse(j.querySelector(".jdados").textContent);
+    let k = 0, pts = 0, resp = false;
+    const mostra = () => {
+      const it = dados[k]; resp = false;
+      j.querySelector(".jprog").textContent = `${k + 1} de ${dados.length}`;
+      j.querySelector(".jperg").innerHTML = it.q;
+      const ex = j.querySelector(".jexp"); ex.classList.remove("on"); ex.innerHTML = "";
+      const ops = j.querySelector(".jops"); ops.innerHTML = "";
+      it.ops.forEach((o, n) => { const b = document.createElement("button"); b.textContent = o;
+        b.addEventListener("click", () => {
+          if (resp) return; resp = true;
+          const ok = n === it.ok; if (ok) { pts++; confete(b); }
+          b.classList.add(ok ? "certo" : "errado"); ops.children[it.ok].classList.add("certo");
+          j.querySelector(".pontos").textContent = pts;
+          ex.innerHTML = (ok ? "✅ " : "❌ ") + it.exp; ex.classList.add("on");
+        }); ops.appendChild(b); });
+      j.querySelector(".jprox").textContent = k === dados.length - 1 ? "↺ Jogar de novo" : "Próximo →";
+    };
+    j.querySelector(".jprox").addEventListener("click", () => { if (k === dados.length - 1) { k = 0; pts = 0; j.querySelector(".pontos").textContent = 0; } else k++; mostra(); });
+    mostra();
+  });
 
   // ---- Caçador de entidades ----
   const req = document.querySelector("#cacador .req");
