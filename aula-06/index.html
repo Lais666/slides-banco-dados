@@ -187,6 +187,36 @@
   #final .desafio h3 { font:400 44px/1 var(--tit); margin:12px 0; }
   #final .desafio li { font-size:22px; line-height:1.45; }
   #fim h1 { left:96px; top:220px; }
+
+  /* ===== NOVOS (revisão) ===== */
+  .sbtn { font:600 21px/1.15 var(--txt); padding:14px 20px; border:3px solid var(--tinta); background:#fff; cursor:pointer; border-radius:6px; text-align:left; transition:transform .2s var(--ease), background .2s; }
+  .sbtn:hover { transform:translateY(-3px); } .sbtn.on, .sbtn.prim { background:var(--tinta); color:#fff; }
+  /* CASE sim */
+  #casesim .ctr2 { left:96px; top:290px; width:600px; display:flex; flex-direction:column; gap:16px; }
+  #casesim .ctr2 .linha { display:flex; gap:10px; flex-wrap:wrap; align-items:center; font:600 20px/1 var(--txt); }
+  #casesim .ctr2 .sbtn { font:600 19px/1 var(--mono); padding:10px 14px; }
+  #casesim input[type=range] { width:100%; accent-color:var(--acento); }
+  #casesim .valor { font:700 64px/1 var(--mono); color:var(--acento); }
+  #casesim .codebox { left:740px; top:290px; width:764px; font:500 24px/1.6 var(--mono); background:var(--tinta); color:#E8E8E3; border-radius:6px; padding:22px 28px; }
+  #casesim .codebox div { padding:2px 10px; border-radius:4px; transition:background .3s, color .3s; }
+  #casesim .codebox div.on { background:#FFB020; color:#111; font-weight:700; }
+  #casesim .codebox div.skip { opacity:.4; }
+  #casesim .codebox .k { color:#FF8A8F; } #casesim .codebox .s { color:#7EE2A8; }
+  #casesim div.codebox div.on .k, #casesim div.codebox div.on .s { color:#111; }
+  #casesim .saida { left:740px; top:590px; width:764px; font:500 24px/1.4 var(--txt); padding:20px 24px; background:#fff; border-left:8px solid var(--acento); }
+  /* jogos */
+  .jogo .jbox { left:96px; top:290px; width:1408px; }
+  .jogo .jtopo { display:flex; justify-content:space-between; font:700 20px/1 var(--mono); color:var(--cinza); }
+  .jogo .jperg { margin:18px 0 26px; font:600 34px/1.3 var(--txt); min-height:96px; }
+  .jogo .jops { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  .jogo .jops button { font:600 23px/1.2 var(--mono); padding:20px; background:#fff; border:3px solid var(--linha); border-radius:8px; cursor:pointer; transition:.25s var(--ease); }
+  .jogo .jops button:hover { border-color:var(--tinta); transform:translateY(-3px); }
+  .jogo .jops button.certo { background:#E2F5EC; border-color:#0F8A4F; }
+  .jogo .jops button.errado { background:#FCE3E4; border-color:var(--acento); animation:treme .4s; }
+  .jogo .jexp { margin:22px 0 0; font:500 23px/1.4 var(--txt); padding:18px 24px; background:#fff; border-left:8px solid #0F8A4F; min-height:70px; opacity:0; transition:.4s; }
+  .jogo .jexp.on { opacity:1; }
+  .jogo .jprox { position:absolute; right:96px; top:776px; }
+  .jogo .pontos { color:var(--acento); }
 </style>
 </head>
 <body data-titulo="Banco de Dados · Aula 06" data-tema="papel">
@@ -276,6 +306,21 @@
     <p class="nota" data-s="1">No Firebird, <b>ROUND</b> e <b>TRUNC</b> mantêm as casas do valor original: <code>ROUND(123.654, 1)</code> devolve <b>123.700</b>. E <b>CAST para INTEGER arredonda</b>, não corta.</p>
   </section>
 
+  <section class="slide jogo" id="jfun" data-nome="Jogo: qual função?">
+    <header class="cab"><span class="cod">// 04b · jogo</span><h2 class="tit enx">Qual função resolve?</h2></header>
+    <div class="jbox en" style="--d:150" data-sem-clique><div class="jtopo"><span class="jprog"></span><span>acertos: <b class="pontos">0</b></span></div><p class="jperg"></p><div class="jops"></div><p class="jexp"></p></div>
+    <button class="sbtn prim jprox">Próximo →</button>
+    <script type="application/json" class="jdados">[
+ {"q":"Mostrar o nome do aluno todo em maiúsculas.","ops":["UPPER(NOME)","TRIM(NOME)","CHAR_LENGTH(NOME)","LOWER(NOME)"],"ok":0,"exp":"<b>UPPER</b> → 'ANA SOUZA'. LOWER faz o contrário."},
+ {"q":"Remover os espaços sobrando em '  Ana  '.","ops":["REPLACE(NOME, ' ')","TRIM(NOME)","SUBSTRING(NOME FROM 2)","LPAD(NOME, 3)"],"ok":1,"exp":"<b>TRIM</b> tira espaços do começo e do fim. Ótimo antes de comparar textos digitados."},
+ {"q":"Quantos dias o livro ficou emprestado?","ops":["DATEADD(DAY TO DT_DEVOLUCAO)","EXTRACT(DAY FROM DT_RETIRADA)","DATEDIFF(DAY FROM DT_RETIRADA TO DT_DEVOLUCAO)","DT_DEVOLUCAO / DT_RETIRADA"],"ok":2,"exp":"<b>DATEDIFF(DAY FROM início TO fim)</b>. No Firebird, <code>fim - início</code> entre DATEs também dá os dias."},
+ {"q":"Data prevista = retirada + 7 dias.","ops":["DATEADD(7 DAY TO DT_RETIRADA)","DATEDIFF(7 DAY TO DT_RETIRADA)","DT_RETIRADA || 7","EXTRACT(DAY FROM 7)"],"ok":0,"exp":"<b>DATEADD(7 DAY TO DT_RETIRADA)</b>. Também funciona <code>DT_RETIRADA + 7</code>."},
+ {"q":"Só o ano em que o aluno nasceu.","ops":["SUBSTRING(NASC FROM 1 FOR 4)","EXTRACT(YEAR FROM NASC)","DATEDIFF(YEAR FROM NASC)","CAST(NASC AS INTEGER)"],"ok":1,"exp":"<b>EXTRACT(YEAR FROM NASC)</b>. Também MONTH, DAY, WEEKDAY…"},
+ {"q":"Preço sem casas decimais, arredondado (29,90 → 30).","ops":["TRUNC(PRECO)","ROUND(PRECO, 0)","CEILING(PRECO, 2)","CAST(PRECO AS VARCHAR(5))"],"ok":1,"exp":"<b>ROUND(PRECO, 0)</b> → 30. TRUNC só corta → 29."},
+ {"q":"Telefone NULL deve aparecer como 'sem telefone'.","ops":["NULLIF(FONE, 'sem telefone')","IIF(FONE = NULL, 'sem telefone')","COALESCE(FONE, 'sem telefone')","TRIM(FONE)"],"ok":2,"exp":"<b>COALESCE</b> devolve o primeiro valor não nulo. <code>FONE = NULL</code> nunca é verdadeiro!"}
+]</script>
+  </section>
+
   <section class="slide quiz" id="q2" data-nome="Quiz 2">
     <header class="cab"><span class="cod">// quiz 02</span><h2 class="tit enx">Arredondando</h2></header>
     <div class="selo carimbo" style="--d:300">QUIZ</div>
@@ -312,6 +357,18 @@
       <div class="card canto" data-s="2"><h3>NULLIF(a, b)</h3><p>Devolve NULL se a = b. Evita divisão por zero: <code>X / NULLIF(Y, 0)</code>.</p></div>
       <div class="card canto" data-s="3"><h3>Pegadinha do CASE</h3><p>PRECO NULL cai no <b>ELSE</b>: livro sem preço vira “caro”. Trate antes com <code>WHEN PRECO IS NULL</code>.</p></div>
     </div>
+  </section>
+
+  <section class="slide" id="casesim" data-nome="Simulador CASE">
+    <header class="cab"><span class="cod">// 05b · simulador</span><h2 class="tit enx">Siga o CASE</h2></header>
+    <div class="ctr2 en" style="--d:150" data-sem-clique>
+      <div class="linha">PRECO = <span class="valor" id="csV">29.90</span></div>
+      <input type="range" id="csR" min="0" max="80" step="0.1" value="29.9">
+      <div class="linha"><button class="sbtn" data-cv="null">NULL</button><button class="sbtn" data-cv="19.9">19.90</button><button class="sbtn" data-cv="29.9">29.90</button><button class="sbtn" data-cv="30">30.00</button><button class="sbtn" data-cv="49.99">49.99</button><button class="sbtn" data-cv="59.9">59.90</button></div>
+      <div class="linha"><button class="sbtn on" data-ct="0">CASE original</button><button class="sbtn" data-ct="1">+ WHEN PRECO IS NULL</button></div>
+    </div>
+    <div class="codebox en" style="--d:250" id="csCode"></div>
+    <p class="saida en" style="--d:300" id="csOut"></p>
   </section>
 
   <section class="slide" id="agreg" data-nome="Agregação">
@@ -380,6 +437,20 @@
  <span class="k">GROUP BY</span> EDITORA;</pre>
     <div class="term en" style="--d:400">Invalid expression in the select list (not contained in either an aggregate function or the GROUP BY clause)</div>
     <div class="card canto" data-s="1"><h3>Por quê?</h3><p>A caixa “Ática” tem 3 títulos. Qual dos 3 o banco deveria mostrar numa linha só? Ele não adivinha.</p><p><b>Regra:</b> toda coluna do SELECT ou está no GROUP BY ou está dentro de uma função de agregação.</p></div>
+  </section>
+
+  <section class="slide jogo" id="jwh" data-nome="Jogo: WHERE ou HAVING?">
+    <header class="cab"><span class="cod">// 09b · jogo</span><h2 class="tit enx">WHERE ou HAVING?</h2></header>
+    <div class="jbox en" style="--d:150" data-sem-clique><div class="jtopo"><span class="jprog"></span><span>acertos: <b class="pontos">0</b></span></div><p class="jperg"></p><div class="jops"></div><p class="jexp"></p></div>
+    <button class="sbtn prim jprox">Próximo →</button>
+    <script type="application/json" class="jdados">[
+ {"q":"Só livros publicados depois de 1950.","ops":["WHERE","HAVING"],"ok":0,"exp":"Condição sobre cada <b>linha</b> (ANO) → <b>WHERE ANO &gt; 1950</b>."},
+ {"q":"Só editoras com média de preço acima de R$ 40.","ops":["WHERE","HAVING"],"ok":1,"exp":"Usa AVG, que só existe depois de agrupar → <b>HAVING AVG(PRECO) &gt; 40</b>."},
+ {"q":"Ignorar livros sem preço antes de calcular a média.","ops":["WHERE","HAVING"],"ok":0,"exp":"Descarta linhas antes de agrupar → <b>WHERE PRECO IS NOT NULL</b>."},
+ {"q":"Mostrar só alunos que fizeram 3 ou mais empréstimos.","ops":["WHERE","HAVING"],"ok":1,"exp":"Conta por aluno → <b>GROUP BY MATRICULA HAVING COUNT(*) &gt;= 3</b>."},
+ {"q":"Só a editora 'Rocco'.","ops":["WHERE","HAVING"],"ok":0,"exp":"Funcionaria nos dois, mas <b>WHERE</b> é melhor: descarta as outras linhas antes de agrupar (mais rápido)."},
+ {"q":"Editoras cujo estoque total (SUM(QTD)) passa de 5.","ops":["WHERE","HAVING"],"ok":1,"exp":"SUM é agregação → <b>HAVING SUM(QTD) &gt; 5</b>."}
+]</script>
   </section>
 
   <section class="slide quiz" id="q4" data-nome="Quiz 4">
@@ -667,6 +738,61 @@ ORDER BY 1;</pre></div>
   }
   $$("#union [data-u]").forEach(b => { para(b); b.addEventListener("click", () => uni(b.dataset.u)); });
   uni("UNION");
+
+
+  // ===== NOVOS =====
+  // ---- CASE ----
+  let csVal = 29.9, csT = 0;
+  function csDraw() {
+    const nul = csVal === null;
+    $("#csV").textContent = nul ? "NULL" : csVal.toFixed(2);
+    const L = csT ? [["isnull", "WHEN PRECO IS NULL THEN 'sem preço'"]] : [];
+    const linhas = [["h", "CASE"], ...L, ["b", "WHEN PRECO &lt; 30 THEN 'barato'"], ["m", "WHEN PRECO &lt; 50 THEN 'médio'"], ["e", "ELSE 'caro'"], ["f", "END AS FAIXA"]];
+    let alvo = nul ? (csT ? "isnull" : "e") : csVal < 30 ? "b" : csVal < 50 ? "m" : "e";
+    let passou = true;
+    $("#csCode").innerHTML = linhas.map(([k, t]) => {
+      const html = t.replace(/(CASE|WHEN|THEN|ELSE|END AS|IS NULL)/g, '<span class="k">$1</span>').replace(/('[^']*')/g, '<span class="s">$1</span>');
+      let c = ""; if (k === alvo) { c = "on"; passou = false; } else if (!passou && k !== "f") c = "skip";
+      return `<div class="${c}">${html}</div>`;
+    }).join("");
+    const res = { b: "barato", m: "médio", e: "caro", isnull: "sem preço" }[alvo];
+    let msg = `FAIXA = <b>'${res}'</b>. `;
+    if (nul && !csT) msg += "⚠️ NULL &lt; 30 é <b>desconhecido</b>, não verdadeiro, então nenhum WHEN pega e cai no ELSE. Livro sem preço virou “caro”!";
+    else if (nul) msg += "✅ Agora o NULL é tratado <b>primeiro</b>. A ordem dos WHEN importa: o primeiro verdadeiro vence.";
+    else if (csVal === 30) msg += "Fronteira: 30 &lt; 30 é falso, então 30,00 já é “médio”. Teste os limites!";
+    else msg += "O CASE testa de cima para baixo e para no <b>primeiro</b> WHEN verdadeiro.";
+    $("#csOut").innerHTML = msg;
+    if (!nul) $("#csR").value = csVal;
+  }
+  $("#csR").addEventListener("input", e => { csVal = +(+e.target.value).toFixed(2); csDraw(); });
+  $("#csR").addEventListener("click", e => e.stopPropagation());
+  $$("#casesim [data-cv]").forEach(b => b.addEventListener("click", () => { csVal = b.dataset.cv === "null" ? null : +b.dataset.cv; csDraw(); }));
+  $$("#casesim [data-ct]").forEach(b => b.addEventListener("click", () => { csT = +b.dataset.ct; $$("#casesim [data-ct]").forEach(x => x.classList.toggle("on", x === b)); csDraw(); }));
+  csDraw();
+
+  // ---- Jogos ----
+  $$(".jogo").forEach(j => {
+    const dados = JSON.parse(j.querySelector(".jdados").textContent);
+    let k = 0, pts = 0, resp = false;
+    const mostra = () => {
+      const it = dados[k]; resp = false;
+      j.querySelector(".jprog").textContent = `${k + 1} de ${dados.length}`;
+      j.querySelector(".jperg").innerHTML = it.q;
+      const ex = j.querySelector(".jexp"); ex.classList.remove("on"); ex.innerHTML = "";
+      const ops = j.querySelector(".jops"); ops.innerHTML = "";
+      it.ops.forEach((o, n) => { const b = document.createElement("button"); b.textContent = o;
+        b.addEventListener("click", () => {
+          if (resp) return; resp = true;
+          const ok = n === it.ok; if (ok) { pts++; confete(b); }
+          b.classList.add(ok ? "certo" : "errado"); ops.children[it.ok].classList.add("certo");
+          j.querySelector(".pontos").textContent = pts;
+          ex.innerHTML = (ok ? "✅ " : "❌ ") + it.exp; ex.classList.add("on");
+        }); ops.appendChild(b); });
+      j.querySelector(".jprox").textContent = k === dados.length - 1 ? "↺ Jogar de novo" : "Próximo →";
+    };
+    j.querySelector(".jprox").addEventListener("click", () => { if (k === dados.length - 1) { k = 0; pts = 0; j.querySelector(".pontos").textContent = 0; } else k++; mostra(); });
+    mostra();
+  });
 
   // ---- Enigmas ----
   $$("#enigmas .card").forEach(c => { c.setAttribute("data-sem-clique", ""); c.addEventListener("click", e => { e.stopPropagation(); c.classList.toggle("aberto"); }); });
