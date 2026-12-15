@@ -129,6 +129,42 @@
   #final .desafio h3 { font:400 44px/1 var(--tit); margin:12px 0; }
   #final .desafio li { font-size:22px; line-height:1.45; }
   #fim h1 { left:96px; top:220px; }
+
+  /* ===== NOVOS (revisão) ===== */
+  .sbtn { font:600 21px/1.15 var(--txt); padding:14px 20px; border:3px solid var(--tinta); background:#fff; cursor:pointer; border-radius:6px; text-align:left; transition:transform .2s var(--ease), background .2s; }
+  .sbtn:hover { transform:translateY(-3px); } .sbtn.on, .sbtn.prim { background:var(--tinta); color:#fff; }
+  .logt { background:var(--tinta); color:#E8E8E3; font:500 20px/1.5 var(--mono); border-radius:6px; padding:16px 24px; }
+  .logt .err { color:#FF6B6B; } .logt .ok { color:#7EE2A8; } .logt .y { color:#FFB020; }
+  .tb tr.some td { background:#FCE3E4; color:var(--acento); text-decoration:line-through; }
+  .tb tr.sai { opacity:0; transition:opacity .8s; }
+  .tb td.novo { background:#FFF1D6; color:#9A5A00; font-weight:700; }
+  .tb td.nulo { color:var(--cinza); font-style:italic; }
+  /* simulador de anomalias */
+  #anomsim .modos { left:96px; top:285px; display:flex; gap:12px; }
+  #anomsim .area2 { left:96px; top:350px; width:940px; height:340px; display:flex; flex-wrap:wrap; gap:16px; align-content:flex-start; }
+  #anomsim .area2 .tb td, #anomsim .area2 .tb th { font-size:17px; padding:8px 11px; }
+  #anomsim .acoes { left:1080px; top:350px; width:424px; display:flex; flex-direction:column; gap:12px; }
+  #anomsim .logt { left:96px; top:705px; width:1408px; min-height:110px; }
+  /* ON DELETE */
+  #ondel .t1 { left:96px; top:290px; } #ondel .t2 { left:560px; top:290px; }
+  #ondel .tb td, #ondel .tb th { font-size:19px; padding:10px 14px; }
+  #ondel .regras { left:1110px; top:290px; width:394px; display:flex; flex-direction:column; gap:12px; }
+  #ondel .regras .sbtn small { display:block; font:500 16px/1.3 var(--txt); opacity:.75; margin-top:4px; }
+  #ondel .go { left:1110px; top:640px; width:394px; }
+  #ondel .logt { left:96px; top:590px; width:980px; min-height:200px; }
+  /* jogos */
+  .jogo .jbox { left:96px; top:290px; width:1408px; }
+  .jogo .jtopo { display:flex; justify-content:space-between; font:700 20px/1 var(--mono); color:var(--cinza); }
+  .jogo .jperg { margin:18px 0 26px; font:600 34px/1.3 var(--txt); min-height:96px; }
+  .jogo .jops { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  .jogo .jops button { font:600 24px/1.2 var(--mono); padding:20px; background:#fff; border:3px solid var(--linha); border-radius:8px; cursor:pointer; transition:.25s var(--ease); }
+  .jogo .jops button:hover { border-color:var(--tinta); transform:translateY(-3px); }
+  .jogo .jops button.certo { background:#E2F5EC; border-color:#0F8A4F; }
+  .jogo .jops button.errado { background:#FCE3E4; border-color:var(--acento); animation:treme .4s; }
+  .jogo .jexp { margin:22px 0 0; font:500 23px/1.4 var(--txt); padding:18px 24px; background:#fff; border-left:8px solid #0F8A4F; min-height:70px; opacity:0; transition:.4s; }
+  .jogo .jexp.on { opacity:1; }
+  .jogo .jprox { position:absolute; right:96px; top:776px; }
+  .jogo .pontos { color:var(--acento); }
 </style>
 </head>
 <body data-titulo="Banco de Dados · Aula 03" data-tema="papel">
@@ -195,6 +231,20 @@
     </div>
   </section>
 
+  <section class="slide jogo" id="jfk" data-nome="Jogo: onde vai a FK?">
+    <header class="cab"><span class="cod">// 03b · jogo</span><h2 class="tit enx">Onde vai a chave estrangeira?</h2></header>
+    <div class="jbox en" style="--d:150" data-sem-clique><div class="jtopo"><span class="jprog"></span><span>acertos: <b class="pontos">0</b></span></div><p class="jperg"></p><div class="jops"></div><p class="jexp"></p></div>
+    <button class="sbtn prim jprox">Próximo →</button>
+    <script type="application/json" class="jdados">[
+ {"q":"CLIENTE (1) faz PEDIDO (N)","ops":["FK em CLIENTE","FK em PEDIDO","Tabela associativa","FK nas duas"],"ok":1,"exp":"1:N → FK no lado <b>N</b>: PEDIDO.ID_CLIENTE."},
+ {"q":"ALUNO (N) cursa DISCIPLINA (N)","ops":["FK em ALUNO","FK em DISCIPLINA","Tabela associativa","FK nas duas"],"ok":2,"exp":"N:N → nova tabela <b>MATRICULA_DISC</b>(id_aluno, id_disc), com PK composta pelas 2 FKs."},
+ {"q":"DEPARTAMENTO (1) tem FUNCIONARIO (N)","ops":["FK em DEPARTAMENTO","FK em FUNCIONARIO","Tabela associativa","FK nas duas"],"ok":1,"exp":"Cada funcionário guarda o <b>seu</b> departamento: FUNCIONARIO.ID_DEPTO."},
+ {"q":"PESSOA (1) tem PASSAPORTE (0..1) — passaporte sempre tem dono","ops":["FK em PESSOA","FK em PASSAPORTE (UNIQUE)","Tabela associativa","Não precisa de FK"],"ok":1,"exp":"1:1 → FK no lado de participação <b>obrigatória</b> (o passaporte sempre tem dono) e <b>UNIQUE</b> para não repetir."},
+ {"q":"PEDIDO (N) contém PRODUTO (N), com quantidade e preço","ops":["FK em PEDIDO","FK em PRODUTO","Tabela associativa com colunas extras","Coluna PRODUTOS em PEDIDO"],"ok":2,"exp":"N:N com dados do relacionamento → <b>ITEM_PEDIDO</b>(id_pedido, id_produto, qtd, preco)."},
+ {"q":"EDITORA (1) publica LIVRO (N)","ops":["FK em EDITORA","FK em LIVRO","Tabela associativa","Coluna LIVROS em EDITORA"],"ok":1,"exp":"LIVRO.ID_EDITORA. Uma coluna “LIVROS” em EDITORA quebraria a 1FN."}
+]</script>
+  </section>
+
   <section class="slide" id="chaves" data-nome="Chaves">
     <header class="cab"><span class="cod">// 04 · chaves</span><h2 class="tit enx">Tipos de chave</h2></header>
     <div class="grade4">
@@ -230,6 +280,19 @@
     <div class="term en" style="--d:500" id="pkterm">SQL&gt; <span style="opacity:.6">clique numa linha de EMPRESTIMO ou num botão…</span></div>
   </section>
 
+  <section class="slide" id="ondel" data-nome="ON DELETE">
+    <header class="cab"><span class="cod">// 05b · simulador</span><h2 class="tit enx">E se apagar a Ana?</h2></header>
+    <table class="tb t1 en" style="--d:150" id="odA"></table>
+    <table class="tb t2 en" style="--d:250" id="odE"></table>
+    <div class="regras en" style="--d:300" data-sem-clique>
+      <button class="sbtn on" data-r="NO ACTION">NO ACTION<small>padrão: bloqueia o DELETE</small></button>
+      <button class="sbtn" data-r="CASCADE">CASCADE<small>apaga os empréstimos junto</small></button>
+      <button class="sbtn" data-r="SET NULL">SET NULL<small>empréstimos ficam sem aluno</small></button>
+    </div>
+    <button class="sbtn prim go en" style="--d:350" id="odGo">▶ DELETE FROM ALUNO WHERE MATRICULA = 2026001;</button>
+    <div class="logt en" style="--d:400" id="odLog">ALTER TABLE EMPRESTIMO ADD CONSTRAINT FK_EMP_ALUNO<br>&nbsp;&nbsp;FOREIGN KEY (MATRICULA) REFERENCES ALUNO <span class="y">ON DELETE NO ACTION</span>;</div>
+  </section>
+
   <section class="slide quiz" id="q2" data-nome="Quiz 2">
     <header class="cab"><span class="cod">// quiz 02</span><h2 class="tit enx">Qual chave?</h2></header>
     <div class="selo carimbo" style="--d:300">QUIZ</div>
@@ -253,6 +316,19 @@
       <div class="card canto pop" style="--d:400"><div class="icw" data-ic="olho"></div><h3>Exclusão</h3><p>Apagou o único empréstimo do Beto? O <b>Beto sumiu</b> do sistema.</p></div>
     </div>
     <p class="nota" data-s="1">A cura para os três tem nome: <b>normalização</b>.</p>
+  </section>
+
+  <section class="slide" id="anomsim" data-nome="Simulador de anomalias">
+    <header class="cab"><span class="cod">// 06b · simulador</span><h2 class="tit enx">Provoque as anomalias</h2></header>
+    <div class="modos en" style="--d:150" data-sem-clique><button class="sbtn on" data-mo="p">📄 Tabela única</button><button class="sbtn" data-mo="n">🧩 Normalizado</button></div>
+    <div class="area2" id="anArea" data-sem-clique></div>
+    <div class="acoes en" style="--d:250" data-sem-clique>
+      <button class="sbtn" data-ac="upd">✏️ Ana mudou para a turma 2DS-C</button>
+      <button class="sbtn" data-ac="ins">➕ Cadastrar livro novo “Iracema”</button>
+      <button class="sbtn" data-ac="del">🗑️ Apagar o empréstimo 3</button>
+      <button class="sbtn" data-ac="rst">↺ Recomeçar</button>
+    </div>
+    <div class="logt en" style="--d:300" id="anLog">Escolha um modo e provoque um problema. Depois repita no modo <b>Normalizado</b>.</div>
   </section>
 
   <section class="slide liso" id="impacto" data-nome="Ideia central">
@@ -279,6 +355,20 @@
     </div>
     <p class="regra en" style="--d:250" id="regra">Clique em cada degrau e veja a planilha se transformar.</p>
     <div class="area" id="area"></div>
+  </section>
+
+  <section class="slide jogo" id="jdf" data-nome="Jogo: qual FN quebra?">
+    <header class="cab"><span class="cod">// 08b · jogo</span><h2 class="tit enx">Detetive das formas normais</h2></header>
+    <div class="jbox en" style="--d:150" data-sem-clique><div class="jtopo"><span class="jprog"></span><span>acertos: <b class="pontos">0</b></span></div><p class="jperg"></p><div class="jops"></div><p class="jexp"></p></div>
+    <button class="sbtn prim jprox">Próximo →</button>
+    <script type="application/json" class="jdados">[
+ {"q":"ALUNO(<u>matricula</u>, nome, <b>cursos</b>) com cursos = “Inglês, Robótica”","ops":["Quebra 1FN","Quebra 2FN","Quebra 3FN","Está em 3FN"],"ok":0,"exp":"Vários valores numa célula → não é atômico: <b>1FN</b>. Crie ALUNO_CURSO."},
+ {"q":"ITEM_PEDIDO(<u>id_pedido, id_produto</u>, qtd, <b>nome_produto</b>)","ops":["Quebra 1FN","Quebra 2FN","Quebra 3FN","Está em 3FN"],"ok":1,"exp":"nome_produto depende só de <b>id_produto</b>, parte da chave composta → dependência <b>parcial</b>: 2FN."},
+ {"q":"FUNCIONARIO(<u>id</u>, nome, id_depto, <b>nome_depto</b>)","ops":["Quebra 1FN","Quebra 2FN","Quebra 3FN","Está em 3FN"],"ok":2,"exp":"id → id_depto → nome_depto: dependência <b>transitiva</b>, 3FN. nome_depto vai para DEPARTAMENTO."},
+ {"q":"LIVRO(<u>isbn</u>, titulo, ano, id_editora)","ops":["Quebra 1FN","Quebra 2FN","Quebra 3FN","Está em 3FN"],"ok":3,"exp":"Tudo depende da chave inteira e só dela. A editora já está numa tabela à parte → <b>3FN</b> ✔."},
+ {"q":"MATRICULA_DISC(<u>id_aluno, id_disc</u>, nota, <b>nome_aluno</b>)","ops":["Quebra 1FN","Quebra 2FN","Quebra 3FN","Está em 3FN"],"ok":1,"exp":"nome_aluno depende só de id_aluno (parte da PK) → <b>2FN</b>."},
+ {"q":"CLIENTE(<u>id</u>, nome, cep, <b>cidade</b>, <b>uf</b>)","ops":["Quebra 1FN","Quebra 2FN","Quebra 3FN","Está em 3FN"],"ok":2,"exp":"cep → cidade, uf: <b>transitiva</b> (3FN). Na prática muita empresa aceita isso conscientemente: é a desnormalização do slide seguinte."}
+]</script>
   </section>
 
   <section class="slide quiz" id="q3" data-nome="Quiz 3">
@@ -444,6 +534,96 @@
     if (id === "bDelCarla") document.querySelector('#tAluno tr[data-m="2026003"]').classList.add("hl");
     term.innerHTML = msg[id];
   }));
+
+
+  // ===== NOVOS =====
+  const $1 = q => document.querySelector(q);
+  const tabela = (nome, cols, linhas, extra) => `<caption>${nome}</caption><tr>${cols.map(c => `<th class="${c[0] === "*" ? "pk" : c[0] === "^" ? "fk" : ""}">${c.replace(/^[*^]/, "")}</th>`).join("")}</tr>` +
+    linhas.map((l, i) => `<tr data-i="${i}" ${extra ? extra(l, i) : ""}>${l.map(v => v === null ? `<td class="nulo">null</td>` : `<td>${v}</td>`).join("")}</tr>`).join("");
+
+  // ---- Simulador de anomalias ----
+  let anModo = "p", an;
+  const anInit = () => an = {
+    p: [["1","Ana","2DS-A","Dom Casmurro"],["2","Ana","2DS-A","O Cortiço"],["3","Beto","2DS-B","Dom Casmurro"]],
+    al: [["26001","Ana","2DS-A"],["26002","Beto","2DS-B"]], li: [["L1","Dom Casmurro"],["L2","O Cortiço"]], em: [["1","26001","L1"],["2","26001","L2"],["3","26002","L1"]], novo: {} };
+  function anDraw() {
+    const A = $1("#anArea"), mark = (t, l, i) => an.novo[t + i] ? "" : "";
+    if (anModo === "p") A.innerHTML = `<table class="tb" id="anP">${tabela("EMPRESTIMO_PLANILHA", ["*EMP","ALUNO","TURMA","LIVRO"], an.p)}</table>`;
+    else A.innerHTML = `<table class="tb">${tabela("ALUNO", ["*MATRICULA","NOME","TURMA"], an.al)}</table><table class="tb">${tabela("LIVRO", ["*ID","TITULO"], an.li)}</table><table class="tb">${tabela("EMPRESTIMO", ["*ID","^MATRICULA","^LIVRO"], an.em)}</table>`;
+    Object.keys(an.novo).forEach(k => { const [sel, r, c] = an.novo[k]; const td = A.querySelector(`${sel} tr[data-i="${r}"] td:nth-child(${c})`); if (td) td.classList.add("novo"); });
+  }
+  const anLog = h => $1("#anLog").innerHTML = h;
+  const AC = {
+    upd() { if (anModo === "p") { an.p[0][2] = "2DS-C"; an.novo = { a: ["#anP", 0, 3] }; anDraw();
+        anLog(`UPDATE ... SET TURMA = '2DS-C' WHERE EMP = 1; <span class="y">-- esqueceu a linha 2!</span><br><span class="err">❌ Anomalia de ATUALIZAÇÃO: a Ana está em 2DS-A <b>e</b> em 2DS-C ao mesmo tempo. Qual é a verdade?</span>`); }
+      else { an.al[0][2] = "2DS-C"; an.novo = { a: ["#anArea .tb:first-child", 0, 3] }; anDraw();
+        anLog(`UPDATE ALUNO SET TURMA = '2DS-C' WHERE MATRICULA = 26001;<br><span class="ok">✅ 1 linha alterada, 1 lugar só. Todos os empréstimos da Ana já “enxergam” a turma nova.</span>`); } },
+    ins() { if (anModo === "p") { anLog(`INSERT INTO EMPRESTIMO_PLANILHA (EMP, LIVRO) VALUES (NULL, 'Iracema');<br><span class="err">❌ Anomalia de INSERÇÃO: a PK é o empréstimo. Sem empréstimo, o livro não tem onde morar (validation error … "EMP", value "*** null ***").</span>`); }
+      else { if (!an.li.some(l => l[1] === "Iracema")) an.li.push(["L3","Iracema"]); an.novo = { a: ["#anArea .tb:nth-child(2)", 2, 2] }; anDraw();
+        anLog(`INSERT INTO LIVRO VALUES ('L3', 'Iracema');<br><span class="ok">✅ O livro existe por conta própria, mesmo sem nenhum empréstimo.</span>`); } },
+    del() { if (anModo === "p") { an.p = an.p.filter(l => l[0] !== "3"); an.novo = {}; anDraw();
+        anLog(`DELETE FROM EMPRESTIMO_PLANILHA WHERE EMP = 3;<br><span class="err">❌ Anomalia de EXCLUSÃO: o Beto e a turma 2DS-B <b>sumiram</b> do sistema junto com o empréstimo.</span>`); }
+      else { an.em = an.em.filter(l => l[0] !== "3"); an.novo = {}; anDraw();
+        anLog(`DELETE FROM EMPRESTIMO WHERE ID = 3;<br><span class="ok">✅ Só o empréstimo saiu. O Beto continua em ALUNO.</span>`); } },
+    rst() { anInit(); anDraw(); anLog(`Recomeçado. Modo: <b>${anModo === "p" ? "tabela única" : "normalizado"}</b>.`); }
+  };
+  document.querySelectorAll("#anomsim [data-ac]").forEach(b => b.addEventListener("click", () => AC[b.dataset.ac]()));
+  document.querySelectorAll("#anomsim [data-mo]").forEach(b => b.addEventListener("click", () => {
+    anModo = b.dataset.mo; document.querySelectorAll("#anomsim [data-mo]").forEach(x => x.classList.toggle("on", x === b)); AC.rst();
+  }));
+  anInit(); anDraw();
+
+  // ---- ON DELETE ----
+  let odRegra = "NO ACTION", od;
+  const odInit = () => { od = { al: [["2026001","Ana Souza"],["2026002","Beto Lima"]], em: [["1","2026-03-03","2026001"],["2","2026-03-05","2026001"],["3","2026-03-05","2026002"]] }; odDraw(); };
+  function odDraw() { $1("#odA").innerHTML = tabela("ALUNO", ["*MATRICULA","NOME"], od.al); $1("#odE").innerHTML = tabela("EMPRESTIMO", ["*ID","DATA","^MATRICULA"], od.em); }
+  const odSql = () => `ALTER TABLE EMPRESTIMO ADD CONSTRAINT FK_EMP_ALUNO<br>&nbsp;&nbsp;FOREIGN KEY (MATRICULA) REFERENCES ALUNO <span class="y">ON DELETE ${odRegra}</span>;`;
+  document.querySelectorAll("#ondel [data-r]").forEach(b => b.addEventListener("click", () => {
+    odRegra = b.dataset.r; document.querySelectorAll("#ondel [data-r]").forEach(x => x.classList.toggle("on", x === b)); odInit(); $1("#odLog").innerHTML = odSql();
+  }));
+  $1("#odGo").addEventListener("click", () => {
+    odInit();
+    const ana = () => $1('#odA tr[data-i="0"]'), emps = () => [...document.querySelectorAll("#odE tr[data-i]")].filter(tr => tr.lastElementChild.textContent === "2026001");
+    let h = odSql() + "<br>SQL&gt; DELETE FROM ALUNO WHERE MATRICULA = 2026001;<br>";
+    if (odRegra === "NO ACTION") {
+      ana().classList.add("hl"); emps().forEach(t => t.classList.add("hl"));
+      h += `<span class="err">Statement failed, SQLSTATE = 23000<br>violation of FOREIGN KEY constraint "FK_EMP_ALUNO" on table "EMPRESTIMO"<br>-Foreign key references are present for the record</span><br><span class="y">👉 Mais seguro: obriga a resolver os empréstimos antes.</span>`;
+    } else if (odRegra === "CASCADE") {
+      ana().classList.add("some"); emps().forEach(t => t.classList.add("some"));
+      setTimeout(() => { od.al.shift(); od.em = od.em.filter(e => e[2] !== "2026001"); odDraw(); }, 1300);
+      h += `<span class="ok">✓ 1 aluno apagado… e 2 empréstimos apagados em cascata.</span><br><span class="y">⚠️ Poderoso e perigoso: o histórico da Ana sumiu.</span>`;
+    } else {
+      ana().classList.add("some");
+      setTimeout(() => { od.al.shift(); od.em.forEach(e => { if (e[2] === "2026001") e[2] = null; }); odDraw(); }, 1300);
+      h += `<span class="ok">✓ Aluno apagado. Os empréstimos 1 e 2 ficam com MATRICULA = NULL.</span><br><span class="y">⚠️ Só funciona se a coluna aceitar NULL.</span>`;
+    }
+    $1("#odLog").innerHTML = h;
+  });
+  odInit();
+
+  // ---- Jogos ----
+  document.querySelectorAll(".jogo").forEach(j => {
+    const dados = JSON.parse(j.querySelector(".jdados").textContent);
+    let k = 0, pts = 0, resp = false;
+    const mostra = () => {
+      const it = dados[k]; resp = false;
+      j.querySelector(".jprog").textContent = `${k + 1} de ${dados.length}`;
+      j.querySelector(".jperg").innerHTML = it.q;
+      const ex = j.querySelector(".jexp"); ex.classList.remove("on"); ex.innerHTML = "";
+      const ops = j.querySelector(".jops"); ops.innerHTML = "";
+      it.ops.forEach((o, n) => { const b = document.createElement("button"); b.textContent = o;
+        b.addEventListener("click", () => {
+          if (resp) return; resp = true;
+          const ok = n === it.ok; if (ok) { pts++; confete(b); }
+          b.classList.add(ok ? "certo" : "errado"); ops.children[it.ok].classList.add("certo");
+          j.querySelector(".pontos").textContent = pts;
+          ex.innerHTML = (ok ? "✅ " : "❌ ") + it.exp; ex.classList.add("on");
+        }); ops.appendChild(b); });
+      j.querySelector(".jprox").textContent = k === dados.length - 1 ? "↺ Jogar de novo" : "Próximo →";
+    };
+    j.querySelector(".jprox").addEventListener("click", () => { if (k === dados.length - 1) { k = 0; pts = 0; j.querySelector(".pontos").textContent = 0; } else k++; mostra(); });
+    mostra();
+  });
 
   // ---- Escada da normalização ----
   const T = (nome, cols, linhas) => ({ nome, cols, linhas });
