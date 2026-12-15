@@ -170,6 +170,35 @@
   #final .desafio h3 { font:400 44px/1 var(--tit); margin:12px 0; }
   #final .desafio li { font-size:22px; line-height:1.45; }
   #fim h1 { left:96px; top:220px; }
+
+  /* ===== NOVOS (revisão) ===== */
+  .sbtn { font:600 20px/1.15 var(--txt); padding:13px 18px; border:3px solid var(--tinta); background:#fff; cursor:pointer; border-radius:6px; text-align:left; transition:transform .2s var(--ease), background .2s; }
+  .sbtn:hover { transform:translateY(-3px); } .sbtn.on, .sbtn.prim { background:var(--tinta); color:#fff; }
+  /* caixa-preta */
+  #spsim .ent2 { left:96px; top:290px; width:470px; display:flex; flex-direction:column; gap:14px; }
+  #spsim .ent2 .grp { display:flex; gap:8px; flex-wrap:wrap; align-items:center; font:700 18px/1 var(--mono); color:var(--cinza); }
+  #spsim .ent2 .grp span { width:100%; }
+  #spsim .ent2 .sbtn { font:600 18px/1.2 var(--txt); padding:10px 14px; }
+  #spsim .ent2 .sbtn small { display:block; font:500 14px/1.2 var(--txt); opacity:.75; }
+  #spsim .call { left:96px; top:640px; width:470px; font:600 19px/1.4 var(--mono); background:#fff; border:3px solid var(--linha); border-radius:6px; padding:14px 18px; }
+  #spsim .caixa { left:620px; top:290px; width:884px; height:420px; background:var(--tinta); border-radius:8px; padding:22px 26px; }
+  #spsim .caixa h4 { margin:0 0 12px; font:700 18px/1 var(--mono); color:#8A8A85; }
+  #spsim .etp { font:500 19px/1.45 var(--mono); color:#8A8A85; padding:6px 12px; border-radius:4px; margin-bottom:6px; transition:.3s; }
+  #spsim .etp.on { background:#2A2A28; color:#fff; } #spsim .etp.ok { color:#7EE2A8; } #spsim .etp.er { color:#FF6B6B; background:#3A1E1E; }
+  #spsim .saida2 { left:620px; top:730px; width:884px; font:500 23px/1.4 var(--txt); padding:16px 22px; background:#fff; border-left:8px solid var(--acento2); min-height:60px; }
+  /* jogos */
+  .jogo .jbox { left:96px; top:290px; width:1408px; }
+  .jogo .jtopo { display:flex; justify-content:space-between; font:700 20px/1 var(--mono); color:var(--cinza); }
+  .jogo .jperg { margin:18px 0 26px; font:600 34px/1.3 var(--txt); min-height:96px; }
+  .jogo .jops { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  .jogo .jops button { font:600 23px/1.2 var(--mono); padding:20px; background:#fff; border:3px solid var(--linha); border-radius:8px; cursor:pointer; transition:.25s var(--ease); }
+  .jogo .jops button:hover { border-color:var(--tinta); transform:translateY(-3px); }
+  .jogo .jops button.certo { background:#E2F5EC; border-color:#0F8A4F; }
+  .jogo .jops button.errado { background:#FCE3E4; border-color:var(--acento); animation:treme .4s; }
+  .jogo .jexp { margin:22px 0 0; font:500 23px/1.4 var(--txt); padding:18px 24px; background:#fff; border-left:8px solid #0F8A4F; min-height:70px; opacity:0; transition:.4s; }
+  .jogo .jexp.on { opacity:1; }
+  .jogo .jprox { position:absolute; right:96px; top:776px; }
+  .jogo .pontos { color:var(--acento); }
 </style>
 </head>
 <body data-titulo="Banco de Dados · Aula 09" data-tema="papel">
@@ -260,6 +289,24 @@
     </div>
   </section>
 
+  <section class="slide" id="spsim" data-nome="Simulador de procedure">
+    <header class="cab"><span class="cod">// 03b · simulador</span><h2 class="tit enx">Dentro da caixa-preta</h2></header>
+    <div class="ent2 en" style="--d:150" data-sem-clique>
+      <div class="grp"><span>:MATRICULA</span><button class="sbtn on" data-al="1">Ana<small>em dia</small></button><button class="sbtn" data-al="2">Beto<small>3 atrasos</small></button><button class="sbtn" data-al="9">9<small>não existe</small></button></div>
+      <div class="grp"><span>:ID_LIVRO</span><button class="sbtn on" data-lv="10">10 · Torto Arado<small>estoque 2</small></button><button class="sbtn" data-lv="11">11 · Dom Casmurro<small>estoque 0</small></button></div>
+      <button class="sbtn prim" id="spGo">▶ EXECUTE PROCEDURE</button>
+    </div>
+    <div class="call en" style="--d:200" id="spCall"></div>
+    <div class="caixa en" style="--d:250" data-sem-clique><h4>SP_EMPRESTAR · por dentro</h4>
+      <div class="etp" data-k="0">1 · SELECT … FROM ALUNO WHERE MATRICULA = :MATRICULA</div>
+      <div class="etp" data-k="1">2 · SELECT COUNT(*) … atrasos do aluno</div>
+      <div class="etp" data-k="2">3 · SELECT ESTOQUE FROM LIVRO WHERE ID = :ID_LIVRO</div>
+      <div class="etp" data-k="3">4 · INSERT INTO EMPRESTIMO … RETURNING ID INTO :NOVO_ID</div>
+      <div class="etp" data-k="4">5 · devolve NOVO_ID para quem chamou</div>
+    </div>
+    <p class="saida2 en" style="--d:300" id="spOut">O aplicativo só chama a procedure com 2 parâmetros. <b>Todas as regras moram no banco.</b></p>
+  </section>
+
   <section class="slide" id="selec" data-nome="Procedure selecionável">
     <header class="cab"><span class="cod">// 04 · selecionável</span><h2 class="tit enx">SUSPEND: uma linha de cada vez</h2></header>
     <div class="ctl en" style="--d:150"><button class="fb" id="seP">▶ próximo passo</button><button class="fb" id="seZ">↺ recomeçar</button></div>
@@ -313,6 +360,20 @@
     <div class="card canto" data-s="1"><p><b>Function</b> (Firebird 3+) devolve <b>um valor</b> com <code>RETURN</code> e cabe em qualquer expressão. Já a <b>procedure</b> é chamada com EXECUTE ou fica no FROM, como se fosse tabela.</p></div>
   </section>
 
+  <section class="slide jogo" id="jrec" data-nome="Jogo: qual recurso?">
+    <header class="cab"><span class="cod">// 06b · jogo</span><h2 class="tit enx">Procedure, function ou trigger?</h2></header>
+    <div class="jbox en" style="--d:150" data-sem-clique><div class="jtopo"><span class="jprog"></span><span>acertos: <b class="pontos">0</b></span></div><p class="jperg"></p><div class="jops"></div><p class="jexp"></p></div>
+    <button class="sbtn prim jprox">Próximo →</button>
+    <script type="application/json" class="jdados">[
+ {"q":"Toda vez que um empréstimo for apagado, gravar quem apagou, automaticamente.","ops":["Procedure","Function","Trigger","View"],"ok":2,"exp":"Reage sozinho a um evento (DELETE) → <b>trigger</b> AFTER DELETE."},
+ {"q":"Calcular a multa de um empréstimo e usar o valor dentro de um SELECT.","ops":["Procedure executável","Function","Trigger","Exception"],"ok":1,"exp":"Devolve <b>um valor</b> e entra em expressões: <code>SELECT FN_MULTA(ID) FROM …</code> → <b>function</b>."},
+ {"q":"Processo “fechar o mês”: várias etapas, chamado pela secretaria quando quiser.","ops":["Procedure executável","Function","Trigger","View"],"ok":0,"exp":"Chamado sob demanda com EXECUTE PROCEDURE → <b>procedure executável</b>."},
+ {"q":"Relatório que devolve várias linhas calculadas e é usado como tabela no FROM.","ops":["Procedure selecionável (SUSPEND)","Function","Trigger","Exception"],"ok":0,"exp":"<code>SELECT * FROM SP_RELATORIO(…)</code>: <b>selecionável</b>, com FOR SELECT … DO SUSPEND."},
+ {"q":"Impedir que o preço de um livro seja negativo, venha o comando de onde vier.","ops":["Procedure","Function","Trigger BEFORE (ou CHECK)","View"],"ok":2,"exp":"Validação automática antes de gravar → <b>trigger BEFORE</b>. Regras simples também cabem num CHECK."},
+ {"q":"Avisar o aplicativo da biblioteca, em tempo real, que chegou um livro reservado.","ops":["POST_EVENT num trigger","Function","SET TERM","SAVEPOINT"],"ok":0,"exp":"<b>POST_EVENT</b> dispara no COMMIT e os clientes inscritos recebem o aviso."}
+]</script>
+  </section>
+
   <section class="slide quiz" id="q3" data-nome="Quiz 3">
     <header class="cab"><span class="cod">// quiz 03</span><h2 class="tit enx">Function ou procedure?</h2></header>
     <div class="selo carimbo" style="--d:300">QUIZ</div>
@@ -360,6 +421,20 @@
     <mark>NEW.DT_PREVISTA = NEW.DT_EMPRESTIMO + <span class="n">7</span>;</mark>
 <span class="k">END</span>^</pre>
     <div class="card canto" data-s="4"><p><b>POSITION</b> define a ordem entre vários triggers do mesmo evento (menor roda primeiro). Um trigger <code>BEFORE INSERT OR UPDATE</code> usa <code>INSERTING</code> / <code>UPDATING</code> para saber qual ação o disparou.</p></div>
+  </section>
+
+  <section class="slide jogo" id="jba" data-nome="Jogo: BEFORE ou AFTER?">
+    <header class="cab"><span class="cod">// 08b · jogo</span><h2 class="tit enx">BEFORE ou AFTER? OLD ou NEW?</h2></header>
+    <div class="jbox en" style="--d:150" data-sem-clique><div class="jtopo"><span class="jprog"></span><span>acertos: <b class="pontos">0</b></span></div><p class="jperg"></p><div class="jops"></div><p class="jexp"></p></div>
+    <button class="sbtn prim jprox">Próximo →</button>
+    <script type="application/json" class="jdados">[
+ {"q":"Preencher automaticamente NEW.DT_CADASTRO = CURRENT_DATE no INSERT.","ops":["BEFORE INSERT","AFTER INSERT","BEFORE DELETE","AFTER DELETE"],"ok":0,"exp":"Só dá para mudar NEW <b>antes</b> de gravar → <b>BEFORE INSERT</b>."},
+ {"q":"Gravar no log o ID que acabou de ser inserido, só se a gravação deu certo.","ops":["BEFORE INSERT","AFTER INSERT","BEFORE UPDATE","AFTER DELETE"],"ok":1,"exp":"<b>AFTER INSERT</b>: a linha já foi gravada e passou em todas as regras."},
+ {"q":"Num trigger de DELETE, qual registro existe?","ops":["Só NEW","Só OLD","OLD e NEW","Nenhum"],"ok":1,"exp":"A linha está saindo: só existe <b>OLD</b>."},
+ {"q":"Num trigger de INSERT, qual registro existe?","ops":["Só NEW","Só OLD","OLD e NEW","Nenhum"],"ok":0,"exp":"A linha está chegando: só existe <b>NEW</b>."},
+ {"q":"Registrar o preço antigo e o novo sempre que o preço mudar.","ops":["AFTER UPDATE com OLD.PRECO e NEW.PRECO","BEFORE INSERT com NEW","AFTER DELETE com OLD","BEFORE DELETE com NEW"],"ok":0,"exp":"No UPDATE existem os dois: <b>OLD</b> (antes) e <b>NEW</b> (depois)."},
+ {"q":"Barrar com EXCEPTION um empréstimo de livro sem estoque.","ops":["BEFORE INSERT","AFTER INSERT","AFTER DELETE","Tanto faz"],"ok":0,"exp":"<b>BEFORE</b> barra cedo, antes de gravar. No AFTER a exceção também desfaz tudo, mas o banco já trabalhou à toa."}
+]</script>
   </section>
 
   <section class="slide quiz" id="q4" data-nome="Quiz 4">
@@ -606,6 +681,59 @@ END^</pre></div>
     evS();
   }); });
   evS();
+
+
+  // ===== NOVOS =====
+  // ---- caixa-preta ----
+  let spA = "1", spL = "10", spRun = 0;
+  const spCall = () => $("#spCall").innerHTML = `EXECUTE PROCEDURE SP_EMPRESTAR(${spA}, ${spL})<br>RETURNING_VALUES :NOVO_ID;`;
+  const spEtp = () => $$("#spsim .etp");
+  const spLimpa = () => spEtp().forEach(e => { e.className = "etp"; e.dataset.x && (e.textContent = e.dataset.x); });
+  spEtp().forEach(e => e.dataset.x = e.textContent);
+  $$("#spsim [data-al]").forEach(b => b.addEventListener("click", () => { spA = b.dataset.al; $$("#spsim [data-al]").forEach(x => x.classList.toggle("on", x === b)); spCall(); spLimpa(); }));
+  $$("#spsim [data-lv]").forEach(b => b.addEventListener("click", () => { spL = b.dataset.lv; $$("#spsim [data-lv]").forEach(x => x.classList.toggle("on", x === b)); spCall(); spLimpa(); }));
+  const pausa = ms => new Promise(r => setTimeout(r, ms));
+  $("#spGo").addEventListener("click", async () => {
+    const id = ++spRun; spLimpa(); const E = spEtp(), out = $("#spOut");
+    const passo = async (k, ok, txt) => { if (id !== spRun) throw 0; E[k].classList.add("on"); await pausa(650); if (id !== spRun) throw 0; E[k].classList.remove("on"); E[k].classList.add(ok ? "ok" : "er"); E[k].textContent = E[k].dataset.x + "  " + txt; };
+    try {
+      out.innerHTML = "executando…";
+      if (spA === "9") { await passo(0, false, "→ não encontrado"); out.innerHTML = "❌ <code>EXCEPTION E_ALUNO_INVALIDO</code>: matrícula 9 não existe. A procedure para aqui e nada é gravado."; return; }
+      await passo(0, true, "✓");
+      if (spA === "2") { await passo(1, false, "→ 3 atrasos"); out.innerHTML = "❌ <code>EXCEPTION E_BLOQUEADO</code>: o Beto tem 3 empréstimos atrasados. Regra de negócio aplicada no banco, para qualquer aplicativo."; return; }
+      await passo(1, true, "→ 0 ✓");
+      if (spL === "11") { await passo(2, false, "→ 0"); out.innerHTML = "❌ <code>EXCEPTION E_SEM_ESTOQUE</code>: Dom Casmurro está sem estoque."; return; }
+      await passo(2, true, "→ 2 ✓");
+      await passo(3, true, "→ ID 105");
+      await passo(4, true, "→ 105");
+      out.innerHTML = "✅ Empréstimo <b>105</b> criado. O aplicativo recebeu só o número; as 3 verificações e o INSERT aconteceram dentro do Firebird.";
+    } catch (e) {}
+  });
+  spCall();
+
+  // ---- Jogos ----
+  $$(".jogo").forEach(j => {
+    const dados = JSON.parse(j.querySelector(".jdados").textContent);
+    let k = 0, pts = 0, resp = false;
+    const mostra = () => {
+      const it = dados[k]; resp = false;
+      j.querySelector(".jprog").textContent = `${k + 1} de ${dados.length}`;
+      j.querySelector(".jperg").innerHTML = it.q;
+      const ex = j.querySelector(".jexp"); ex.classList.remove("on"); ex.innerHTML = "";
+      const ops = j.querySelector(".jops"); ops.innerHTML = "";
+      it.ops.forEach((o, n) => { const b = document.createElement("button"); b.textContent = o;
+        b.addEventListener("click", () => {
+          if (resp) return; resp = true;
+          const ok = n === it.ok; if (ok) { pts++; confete(b); }
+          b.classList.add(ok ? "certo" : "errado"); ops.children[it.ok].classList.add("certo");
+          j.querySelector(".pontos").textContent = pts;
+          ex.innerHTML = (ok ? "✅ " : "❌ ") + it.exp; ex.classList.add("on");
+        }); ops.appendChild(b); });
+      j.querySelector(".jprox").textContent = k === dados.length - 1 ? "↺ Jogar de novo" : "Próximo →";
+    };
+    j.querySelector(".jprox").addEventListener("click", () => { if (k === dados.length - 1) { k = 0; pts = 0; j.querySelector(".pontos").textContent = 0; } else k++; mostra(); });
+    mostra();
+  });
 
   // ---- Enigmas ----
   $$("#enigmas .card").forEach(c => { c.setAttribute("data-sem-clique", ""); c.addEventListener("click", e => { e.stopPropagation(); c.classList.toggle("aberto"); }); });
