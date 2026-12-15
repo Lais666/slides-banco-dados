@@ -151,6 +151,41 @@
   #final .desafio h3 { font:400 44px/1 var(--tit); margin:12px 0; }
   #final .desafio li { font-size:22px; line-height:1.45; }
   #fim h1 { left:96px; top:220px; }
+
+  /* ===== NOVOS (revisão) ===== */
+  .sbtn { font:600 21px/1.15 var(--txt); padding:14px 20px; border:3px solid var(--tinta); background:#fff; cursor:pointer; border-radius:6px; text-align:left; transition:transform .2s var(--ease), background .2s, opacity .3s; }
+  .sbtn:hover { transform:translateY(-3px); } .sbtn.on, .sbtn.prim { background:var(--tinta); color:#fff; }
+  .sbtn.feito { background:#E2F5EC; border-color:#0F8A4F; color:#0F8A4F; cursor:default; }
+  .sbtn.ruim { animation:treme .4s; border-color:var(--acento); }
+  .logt { background:var(--tinta); color:#E8E8E3; font:500 19px/1.5 var(--mono); border-radius:6px; padding:16px 24px; overflow:hidden; }
+  .logt p { margin:0; } .logt .err { color:#FF6B6B; } .logt .ok { color:#7EE2A8; } .logt .y { color:#FFB020; } .logt .dim { color:#8A8A85; }
+  /* jogos */
+  .jogo .jbox { left:96px; top:290px; width:1408px; }
+  .jogo .jtopo { display:flex; justify-content:space-between; font:700 20px/1 var(--mono); color:var(--cinza); }
+  .jogo .jperg { margin:18px 0 26px; font:600 34px/1.3 var(--txt); min-height:96px; }
+  .jogo .jops { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  .jogo .jops button { font:600 24px/1.2 var(--mono); padding:20px; background:#fff; border:3px solid var(--linha); border-radius:8px; cursor:pointer; transition:.25s var(--ease); }
+  .jogo .jops button:hover { border-color:var(--tinta); transform:translateY(-3px); }
+  .jogo .jops button.certo { background:#E2F5EC; border-color:#0F8A4F; }
+  .jogo .jops button.errado { background:#FCE3E4; border-color:var(--acento); animation:treme .4s; }
+  .jogo .jexp { margin:22px 0 0; font:500 23px/1.4 var(--txt); padding:18px 24px; background:#fff; border-left:8px solid #0F8A4F; min-height:70px; opacity:0; transition:.4s; }
+  .jogo .jexp.on { opacity:1; }
+  .jogo .jprox { position:absolute; right:96px; top:776px; }
+  .jogo .pontos { color:var(--acento); }
+  /* ordem de criação */
+  #ordem .modo { left:96px; top:285px; display:flex; gap:12px; }
+  #ordem .pecas { left:96px; top:360px; width:560px; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+  #ordem .pecas .sbtn { font:600 22px/1.2 var(--mono); }
+  #ordem .pecas .sbtn small { display:block; font:500 15px/1.3 var(--txt); opacity:.7; margin-top:4px; }
+  #ordem .logt { left:700px; top:290px; width:804px; height:390px; }
+  #ordem .dica4 { left:96px; top:700px; width:1408px; font:500 24px/1.4 var(--txt); }
+  /* identity */
+  #identsim .ctr { left:96px; top:300px; width:460px; display:flex; flex-direction:column; gap:12px; }
+  #identsim .gen { left:96px; top:660px; width:460px; padding:18px 22px; background:#fff; border:3px dashed var(--tinta); border-radius:8px; font:600 22px/1.3 var(--txt); display:flex; justify-content:space-between; align-items:center; }
+  #identsim .gen b { font:700 46px/1 var(--mono); color:var(--acento); }
+  #identsim .tbx { left:620px; top:300px; width:420px; }
+  #identsim .tbx .tb td, #identsim .tbx .tb th { font-size:19px; padding:10px 14px; }
+  #identsim .logt { left:1080px; top:300px; width:424px; height:500px; font-size:17px; }
 </style>
 </head>
 <body data-titulo="Banco de Dados · Aula 04" data-tema="papel">
@@ -182,6 +217,22 @@
       <div class="card canto pop" style="--d:550"><b>TCL</b><h3>Transação</h3><p>Confirma ou desfaz.</p><code>COMMIT · ROLLBACK</code></div>
     </div>
     <p class="nota" data-s="1">SQL = <b>S</b>tructured <b>Q</b>uery <b>L</b>anguage. Hoje é dia de <b style="color:var(--acento)">DDL</b>: é ela que constrói as “paredes” do banco.</p>
+  </section>
+
+  <section class="slide jogo" id="jfam" data-nome="Jogo: qual família?">
+    <header class="cab"><span class="cod">// 01b · jogo</span><h2 class="tit enx">Qual família SQL?</h2></header>
+    <div class="jbox en" style="--d:150" data-sem-clique><div class="jtopo"><span class="jprog"></span><span>acertos: <b class="pontos">0</b></span></div><p class="jperg"></p><div class="jops"></div><p class="jexp"></p></div>
+    <button class="sbtn prim jprox">Próximo →</button>
+    <script type="application/json" class="jdados">[
+ {"q":"<code>CREATE TABLE LIVRO (...)</code>","ops":["DDL","DML","DCL","TCL"],"ok":0,"exp":"Cria estrutura → <b>DDL</b>."},
+ {"q":"<code>INSERT INTO LIVRO VALUES (1, 'Iracema')</code>","ops":["DDL","DML","DCL","TCL"],"ok":1,"exp":"Coloca dados → <b>DML</b>."},
+ {"q":"<code>GRANT SELECT ON LIVRO TO ANA</code>","ops":["DDL","DML","DCL","TCL"],"ok":2,"exp":"Dá permissão → <b>DCL</b>."},
+ {"q":"<code>ROLLBACK</code>","ops":["DDL","DML","DCL","TCL"],"ok":3,"exp":"Desfaz a transação → <b>TCL</b>."},
+ {"q":"<code>ALTER TABLE ALUNO ADD EMAIL VARCHAR(80)</code>","ops":["DDL","DML","DCL","TCL"],"ok":0,"exp":"Muda a estrutura → <b>DDL</b>. Note: ALTER mexe na tabela, UPDATE mexe nos dados."},
+ {"q":"<code>UPDATE ALUNO SET EMAIL = 'ana@escola.br' WHERE ID = 1</code>","ops":["DDL","DML","DCL","TCL"],"ok":1,"exp":"Muda dados → <b>DML</b>. Pegadinha clássica com ALTER!"},
+ {"q":"<code>DROP INDEX IX_LIVRO_TITULO</code>","ops":["DDL","DML","DCL","TCL"],"ok":0,"exp":"Remove estrutura → <b>DDL</b>. (DELETE seria DML: apaga linhas.)"},
+ {"q":"<code>SELECT * FROM LIVRO</code>","ops":["DDL","DML","DCL","TCL"],"ok":1,"exp":"Consulta dados → <b>DML</b> (alguns autores chamam de DQL)."}
+]</script>
   </section>
 
   <section class="slide" id="criabanco" data-nome="CREATE DATABASE">
@@ -284,6 +335,20 @@
     <div class="term en" style="--d:350" id="guardaterm">SQL&gt; <span class="dim">escolha um INSERT ao lado…</span></div>
   </section>
 
+  <section class="slide jogo" id="jcons" data-nome="Jogo: qual constraint?">
+    <header class="cab"><span class="cod">// 06b · jogo</span><h2 class="tit enx">Qual constraint resolve?</h2></header>
+    <div class="jbox en" style="--d:150" data-sem-clique><div class="jtopo"><span class="jprog"></span><span>acertos: <b class="pontos">0</b></span></div><p class="jperg"></p><div class="jops"></div><p class="jexp"></p></div>
+    <button class="sbtn prim jprox">Próximo →</button>
+    <script type="application/json" class="jdados">[
+ {"q":"“Não pode existir dois alunos com o mesmo e-mail.”","ops":["NOT NULL","UNIQUE","CHECK","DEFAULT"],"ok":1,"exp":"<b>UNIQUE (EMAIL)</b>: bloqueia repetição, mas não é a PK."},
+ {"q":"“A data de devolução prevista não pode ser antes da retirada.”","ops":["FOREIGN KEY","UNIQUE","CHECK","DEFAULT"],"ok":2,"exp":"<b>CHECK (DT_PREVISTA &gt;= DT_RETIRADA)</b>: regra de negócio comparando colunas."},
+ {"q":"“Se ninguém informar, a data de retirada é hoje.”","ops":["DEFAULT","CHECK","NOT NULL","PRIMARY KEY"],"ok":0,"exp":"<b>DEFAULT CURRENT_DATE</b>."},
+ {"q":"“Todo empréstimo precisa ser de um aluno que existe.”","ops":["UNIQUE","CHECK","FOREIGN KEY","DEFAULT"],"ok":2,"exp":"<b>FOREIGN KEY (MATRICULA) REFERENCES ALUNO</b>. E NOT NULL, se for obrigatório."},
+ {"q":"“O título do livro é obrigatório.”","ops":["NOT NULL","UNIQUE","DEFAULT","CHECK"],"ok":0,"exp":"<b>NOT NULL</b>: o campo não pode ficar vazio (nulo)."},
+ {"q":"“Quantidade em estoque nunca negativa.”","ops":["DEFAULT 0","CHECK (QTD &gt;= 0)","UNIQUE","NOT NULL"],"ok":1,"exp":"<b>CHECK (QTD &gt;= 0)</b>. DEFAULT 0 só define o valor inicial, não impede −5 depois."}
+]</script>
+  </section>
+
   <section class="slide quiz" id="q2" data-nome="Quiz 2">
     <header class="cab"><span class="cod">// quiz 02</span><h2 class="tit enx">Qual constraint?</h2></header>
     <div class="selo carimbo" style="--d:300">QUIZ</div>
@@ -326,6 +391,20 @@
   <span class="k">VALUES</span> (<span class="k">NEXT VALUE FOR</span> SEQ_AUTOR, <span class="s">'Machado de Assis'</span>);</pre>
     <div class="dica card canto" data-s="1"><h3>IDENTITY</h3><p>Não informe o ID no INSERT: o Firebird gera 1, 2, 3… sozinho.</p></div>
     <div class="dica2 card canto" data-s="2"><p>💡 Em sistemas antigos você vai ver <b>GENERATOR + TRIGGER</b>. É o “avô” do IDENTITY, e ainda funciona.</p></div>
+  </section>
+
+  <section class="slide" id="identsim" data-nome="Simulador IDENTITY">
+    <header class="cab"><span class="cod">// 08b · simulador</span><h2 class="tit enx">O contador do IDENTITY</h2></header>
+    <div class="ctr en" style="--d:150" data-sem-clique>
+      <button class="sbtn" data-id="ins">INSERT editora (sem ID)</button>
+      <button class="sbtn" data-id="del">DELETE a última editora</button>
+      <button class="sbtn" data-id="rb">INSERT … e depois ROLLBACK</button>
+      <button class="sbtn" data-id="man">INSERT com ID = 5 (manual)</button>
+      <button class="sbtn" data-id="rst">↺ Recomeçar</button>
+    </div>
+    <div class="gen en" style="--d:250"><span>🔢 Próximo valor do gerador</span><b id="idGen">1</b></div>
+    <div class="tbx en" style="--d:200"><table class="tb" id="idTb"></table></div>
+    <div class="logt en" style="--d:300" id="idLog"><p class="dim">ID_EDITORA INTEGER GENERATED BY DEFAULT AS IDENTITY</p></div>
   </section>
 
   <section class="slide quiz" id="q3" data-nome="Quiz 3">
@@ -382,6 +461,14 @@
     </div>
     <p class="exp">A FK só pode apontar para uma tabela que <b>já existe</b>. Crie primeiro as tabelas “pai” (EDITORA, ALUNO, AUTOR) e depois as “filhas”. Para apagar, a ordem é a inversa.</p>
     </div>
+  </section>
+
+  <section class="slide" id="ordem" data-nome="Ordem de criação">
+    <header class="cab"><span class="cod">// 09b · desafio</span><h2 class="tit enx">Crie na ordem certa</h2></header>
+    <div class="modo en" style="--d:150" data-sem-clique><button class="sbtn on" data-om="c">🏗️ Criar (CREATE)</button><button class="sbtn" data-om="d">💣 Apagar (DROP)</button></div>
+    <div class="pecas en" style="--d:200" id="pecas" data-sem-clique></div>
+    <div class="logt en" style="--d:250" id="orLog"></div>
+    <p class="dica4 en" style="--d:300" id="orDica">Clique nas tabelas na ordem em que você executaria o <b>CREATE</b>. Errou? O Firebird reclama.</p>
   </section>
 
   <section class="slide liso" id="indice" data-nome="Índices">
@@ -491,6 +578,91 @@
     const t = setInterval(() => { el.textContent = n; if (n++ >= pontos) clearInterval(t); }, 180);
     $("#msg-final").textContent = pontos === quizzes.length ? "Gabaritou! 🔥 COMMIT na sua nota." : pontos >= 3 ? "Mandou bem! Revise os pontos que errou." : "Bora revisar: volte nos slides e tente de novo.";
   }});
+
+
+  // ===== NOVOS =====
+  const $1 = q => document.querySelector(q);
+  const lg = (el, h, c) => { const p = document.createElement("p"); if (c) p.className = c; p.innerHTML = h; el.appendChild(p); while (el.scrollHeight > el.clientHeight && el.children.length > 1) el.firstElementChild.remove(); };
+
+  // ---- Jogos ----
+  document.querySelectorAll(".jogo").forEach(j => {
+    const dados = JSON.parse(j.querySelector(".jdados").textContent);
+    let k = 0, pts = 0, resp = false;
+    const mostra = () => {
+      const it = dados[k]; resp = false;
+      j.querySelector(".jprog").textContent = `${k + 1} de ${dados.length}`;
+      j.querySelector(".jperg").innerHTML = it.q;
+      const ex = j.querySelector(".jexp"); ex.classList.remove("on"); ex.innerHTML = "";
+      const ops = j.querySelector(".jops"); ops.innerHTML = "";
+      it.ops.forEach((o, n) => { const b = document.createElement("button"); b.innerHTML = o;
+        b.addEventListener("click", () => {
+          if (resp) return; resp = true;
+          const ok = n === it.ok; if (ok) { pts++; confete(b); }
+          b.classList.add(ok ? "certo" : "errado"); ops.children[it.ok].classList.add("certo");
+          j.querySelector(".pontos").textContent = pts;
+          ex.innerHTML = (ok ? "✅ " : "❌ ") + it.exp; ex.classList.add("on");
+        }); ops.appendChild(b); });
+      j.querySelector(".jprox").textContent = k === dados.length - 1 ? "↺ Jogar de novo" : "Próximo →";
+    };
+    j.querySelector(".jprox").addEventListener("click", () => { if (k === dados.length - 1) { k = 0; pts = 0; j.querySelector(".pontos").textContent = 0; } else k++; mostra(); });
+    mostra();
+  });
+
+  // ---- IDENTITY ----
+  let idS;
+  const idDraw = () => { $1("#idGen").textContent = idS.gen; $1("#idTb").innerHTML = `<caption>EDITORA</caption><tr><th class="pk">ID_EDITORA</th><th>NOME</th></tr>` + (idS.rows.length ? idS.rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("") : `<tr><td colspan="2" style="color:var(--cinza)">(vazia)</td></tr>`); };
+  const NOMES_ED = ["Ática", "Rocco", "Moderna", "Saraiva", "Globo", "Senac", "Novatec", "Érica"];
+  const idReset = () => { idS = { gen: 1, rows: [], n: 0 }; $1("#idLog").innerHTML = `<p class="dim">ID_EDITORA INTEGER GENERATED BY DEFAULT AS IDENTITY</p>`; idDraw(); };
+  const idIns = () => { const nome = NOMES_ED[idS.n++ % NOMES_ED.length], id = idS.gen++;
+    lg($1("#idLog"), `INSERT INTO EDITORA (NOME) VALUES ('${nome}');`);
+    if (idS.rows.some(r => r[0] === id)) { lg($1("#idLog"), `violation of PRIMARY or UNIQUE KEY constraint "PK_EDITORA" … ("ID_EDITORA" = ${id})`, "err");
+      lg($1("#idLog"), "👉 O gerador chegou no 5 que você digitou na mão! Por isso: deixe o IDENTITY trabalhar sozinho.", "y"); idDraw(); return; }
+    idS.rows.push([id, nome]); lg($1("#idLog"), `✓ gerou ID ${id}`, "ok"); idDraw(); };
+  const ID = {
+    ins: idIns,
+    del() { if (!idS.rows.length) return; const r = idS.rows.pop(); lg($1("#idLog"), `DELETE FROM EDITORA WHERE ID_EDITORA = ${r[0]};`); lg($1("#idLog"), `O gerador <b>não volta</b>: o próximo continua ${idS.gen}. Buracos na numeração são normais.`, "y"); idDraw(); },
+    rb() { const id = idS.gen++; lg($1("#idLog"), `INSERT … (gerou ${id})`); lg($1("#idLog"), "ROLLBACK;"); lg($1("#idLog"), `A linha some, mas o ${id} já foi “gasto”. Gerador fica fora da transação.`, "y"); idDraw(); },
+    man() { if (idS.rows.some(r => r[0] === 5)) return lg($1("#idLog"), "Já existe ID 5.", "err"); lg($1("#idLog"), "INSERT INTO EDITORA (ID_EDITORA, NOME) VALUES (5, 'Manual');");
+      idS.rows.push([5, "Manual"]); idS.rows.sort((a, b) => a[0] - b[0]); lg($1("#idLog"), "✓ BY DEFAULT aceita ID manual… mas o gerador não fica sabendo. Continue inserindo 😈", "ok"); idDraw(); },
+    rst: idReset
+  };
+  document.querySelectorAll("#identsim [data-id]").forEach(b => b.addEventListener("click", () => ID[b.dataset.id]()));
+  idReset();
+
+  // ---- Ordem de criação ----
+  const TABS = [["EDITORA", []], ["AUTOR", []], ["ALUNO", []], ["LIVRO", ["EDITORA"]], ["LIVRO_AUTOR", ["LIVRO", "AUTOR"]], ["EMPRESTIMO", ["ALUNO", "LIVRO"]]];
+  let orModo = "c", feitas = [];
+  const orLog = $1("#orLog");
+  function orInit() {
+    feitas = []; orLog.innerHTML = "";
+    const lista = [...TABS].sort(() => Math.random() - .5);
+    $1("#pecas").innerHTML = lista.map(([t, d]) => `<button class="sbtn" data-t="${t}">${t}<small>${d.length ? "FK → " + d.join(", ") : "sem FK"}</small></button>`).join("");
+    if (orModo === "d") { TABS.forEach(([t]) => feitas.push(t)); lg(orLog, "-- banco completo com as 6 tabelas. Apague tudo!", "dim"); }
+    else lg(orLog, "-- banco vazio. Crie as 6 tabelas.", "dim");
+    $1("#orDica").innerHTML = orModo === "c" ? "Clique nas tabelas na ordem em que você executaria o <b>CREATE</b>. Errou? O Firebird reclama." : "Agora o contrário: <b>DROP</b>. Quem é referenciado por uma FK não pode sair antes das filhas.";
+    document.querySelectorAll("#pecas [data-t]").forEach(b => b.addEventListener("click", () => orClica(b)));
+  }
+  function orClica(b) {
+    const t = b.dataset.t, deps = TABS.find(x => x[0] === t)[1];
+    if (b.classList.contains("feito")) return;
+    if (orModo === "c") {
+      lg(orLog, `SQL&gt; CREATE TABLE ${t} (…);`);
+      const falta = deps.filter(d => !feitas.includes(d));
+      if (falta.length) { b.classList.remove("ruim"); void b.offsetWidth; b.classList.add("ruim");
+        return lg(orLog, `unsuccessful metadata update<br>-CREATE TABLE ${t} failed<br>-tabela referenciada ${falta.join(", ")} ainda não existe <span class="dim">(msg. simplificada)</span>`, "err"); }
+      feitas.push(t); b.classList.remove("ruim"); b.classList.add("feito"); lg(orLog, "✓ criada", "ok");
+      if (feitas.length === TABS.length) { lg(orLog, "🎉 Banco completo! Regra: primeiro os PAIS, depois os FILHOS.", "y"); confete(b); }
+    } else {
+      lg(orLog, `SQL&gt; DROP TABLE ${t};`);
+      const filhas = TABS.filter(x => x[1].includes(t) && feitas.includes(x[0])).map(x => x[0]);
+      if (filhas.length) { b.classList.remove("ruim"); void b.offsetWidth; b.classList.add("ruim");
+        return lg(orLog, `unsuccessful metadata update<br>-cannot delete: ${t} ainda é usada pela FK de ${filhas.join(", ")} <span class="dim">(msg. simplificada)</span>`, "err"); }
+      feitas = feitas.filter(x => x !== t); b.classList.remove("ruim"); b.classList.add("feito"); lg(orLog, "✓ apagada", "ok");
+      if (!feitas.length) { lg(orLog, "🎉 Tudo apagado! DROP é a ordem INVERSA do CREATE.", "y"); confete(b); }
+    }
+  }
+  document.querySelectorAll("#ordem [data-om]").forEach(b => b.addEventListener("click", () => { orModo = b.dataset.om; document.querySelectorAll("#ordem [data-om]").forEach(x => x.classList.toggle("on", x === b)); orInit(); }));
+  orInit();
 
   // ---- Anatomia: realça partes conforme os passos ----
   const cores = { m1: "rgba(255,107,107,.28)", m2: "rgba(127,209,216,.28)", m3: "rgba(255,200,90,.3)", m4: "rgba(126,226,168,.25)" };
