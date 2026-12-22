@@ -199,6 +199,36 @@
   .jogo .jexp.on { opacity:1; }
   .jogo .jprox { position:absolute; right:96px; top:776px; }
   .jogo .pontos { color:var(--acento); }
+
+  /* ===== CENAS VIVAS ===== */
+  .log { position:absolute; font:500 18px/1.42 var(--mono); background:#111; color:#E8EAE3; padding:16px 22px; border-radius:8px; overflow:hidden; }
+  .log .k { color:#FF7A90; } .log .s { color:#C3E88D; } .log .f { color:#82AAFF; } .log .n { color:#F78C6C; } .log .c, .log .dim { color:#9AA39D; } .log .y { color:#FFB020; } .log .er { color:#FF8A8A; } .log .ok { color:#5BD68F; } .log .p { color:#7FD1D8; }
+  .slide .log p { margin:0; white-space:pre-wrap; min-height:1.42em; font:inherit; } .slide .log p:not([class]), .slide .log p[class=""] { color:#E8EAE3; }
+  .voador { position:absolute; z-index:25; background:var(--acento); color:#fff; font:700 20px/1 var(--mono); padding:11px 16px; border-radius:6px; white-space:nowrap; pointer-events:none; } .voador .v { color:#B9FFD9; }
+  .campo { font:600 20px/1 var(--mono); padding:13px 14px; border:3px solid var(--tinta); background:#fff; color:var(--tinta); border-radius:4px; min-width:0; }
+  .linhasql { position:absolute; display:flex; gap:10px; } .linhasql .campo { flex:1; } .linhasql .sbtn { font-size:19px; padding:11px 16px; white-space:nowrap; }
+  .card.vez { background:#FFF6DF; box-shadow:inset 0 0 0 4px #FFB020; } .anc { position:absolute; width:2px; height:2px; }
+
+  .abas { position:absolute; display:flex; gap:8px; } .abas .sbtn { font:600 18px/1 var(--mono); padding:12px 15px; }
+  #enigmas .grade2 { top:262px; gap:12px; } #enigmas .card { min-height:92px; padding:14px 20px; transition:background .3s; } #enigmas .card h3 { font-size:20px; margin:0; } #enigmas .card pre, #enigmas .card .ver { display:none; } #enigmas .card.feito { background:#E2F5EC; } #enigmas .card.feito h3 { color:#0F8A4F; } #enigmas .linhasql { left:96px; top:478px; width:1408px; } #enigmas .linhasql .campo { font-size:17px; } #enigmas .log { left:96px; top:548px; width:1408px; height:282px; font-size:16px; line-height:1.36; }
+  #fim h1 { top:180px; line-height:1.12; }
+  .tb tr.fora { opacity:1; } .tb tr.fora td { opacity:.25; } .tb tr.cai td { background:#FCE3E4; color:var(--acento); text-decoration:line-through; }
+  .tb tr.vez td { background:#FFF1D6; color:#9A5A00; font-weight:700; } .tb tr.casa td { background:#E2F5EC; color:#0F8A4F; font-weight:700; }
+  .liso h1.mega { top:150px; line-height:1.27; } .liso p.lead { top:420px; width:660px; font-size:27px; } .liso > .log { left:96px; top:640px; width:680px; height:195px; box-sizing:border-box; font-size:17px; } .slide.liso > .log p { position:static; width:auto; } .slide .log p.ok { color:#5BD68F; } .slide .log p.er { color:#FF8A8A; } .slide .log p.y { color:#FFB020; } .slide .log p.dim { color:#9AA39D; }
+  #porque .grade3 { top:262px; } #porque .card { cursor:pointer; transition:background .3s; padding:18px 24px; } #porque .log { left:96px; top:510px; width:1408px; height:232px; box-sizing:border-box; } #porque .nota { top:764px; }
+  #setterm .log { left:96px; top:575px; width:660px; height:255px; box-sizing:border-box; font-size:17px; } #setterm .card { top:640px; }
+  #proc .code { font-size:17px; padding:24px 30px; } #proc .ln { transition:background .3s; border-radius:3px; } #proc.p1 .l1, #proc.p2 .l2, #proc.p3 .l3 { background:#4A3A10; } #proc .log { left:1040px; top:690px; width:464px; height:140px; box-sizing:border-box; font-size:16px; padding:12px 18px; } #proc .grade2 { top:262px; gap:12px; } #proc .card { padding:13px 20px; }
+  #spsim .etp { transition:background .3s, color .3s; }
+  #selec .code .ln.on, #psql .code .ln.on { background:#4A3A10; } #selec .res { top:430px; } #selec .tb caption { white-space:nowrap; } #selec .code { font-size:17px; line-height:1.42; padding:22px 30px; }
+  #psql .saida { min-height:250px; box-sizing:border-box; }
+  #func .code { font-size:17px; padding:22px 30px; } #func .linhasql { left:96px; top:686px; width:860px; align-items:center; font:600 19px/1 var(--mono); } #func .linhasql .campo { flex:none; width:110px; } #func .log { left:96px; top:752px; width:860px; height:88px; box-sizing:border-box; padding:12px 22px; font-size:17px; }
+  #trig .fluxo { top:450px; width:820px; } #trig .fluxo div { background:#fff; } #trig .log { display:block; top:424px; height:406px; padding:16px 20px; font-size:16px; } #trig .log p { animation:none; }
+  #ordem .pipe > div { transition:background .3s; } #ordem .pipe > div.vez { background:#FFF1D6; color:#111; } #ordem .code { top:490px; padding:20px 30px; line-height:1.42; } #ordem .card { top:500px; } #ordem .log { left:96px; top:750px; width:860px; height:92px; box-sizing:border-box; padding:12px 22px; font-size:17px; }
+  #excecao .code { font-size:17px; padding:22px 30px; line-height:1.48; } #excecao .log { left:96px; top:668px; width:900px; height:170px; box-sizing:border-box; padding:12px 22px; font-size:16px; line-height:1.36; }
+  #evento .log { left:96px; top:590px; width:720px; height:100px; box-sizing:border-box; padding:12px 22px; font-size:17px; } #evento .code { padding:22px 30px; } #evento .card { top:712px; }
+  #enigmas .grade2 { top:256px; gap:10px; } #enigmas .card { min-height:76px; padding:10px 20px; } #enigmas .card h3 { font-size:19px; }
+  #enigmas .linhasql { left:96px; top:452px; width:1408px; align-items:stretch; } #enigmas .linhasql textarea { height:176px; box-sizing:border-box; resize:none; font:600 16px/1.38 var(--mono); padding:12px 16px; } #enigmas .bots { display:flex; flex-direction:column; gap:10px; } #enigmas .log { top:640px; height:205px; box-sizing:border-box; }
+  #fim h1.mega { font-size:126px; line-height:1.3; width:1420px; }
 </style>
 </head>
 <body data-titulo="Banco de Dados · Aula 09" data-tema="papel">
@@ -216,12 +246,13 @@
 
   <section class="slide" id="porque" data-nome="Por que no banco">
     <header class="cab"><span class="cod">// 01 · motivação</span><h2 class="tit enx">Por que programar no banco?</h2></header>
-    <div class="grade3">
+    <div class="grade3" data-sem-clique>
       <div class="card canto pop" style="--d:100"><h3>Regra num lugar só</h3><p>“Só empresta com estoque” vale para o app, para o site e para quem usa o isql. Ninguém consegue pular a regra.</p></div>
       <div class="card canto pop" style="--d:200"><h3>Menos idas e voltas</h3><p>Um único <code>EXECUTE PROCEDURE</code> faz vários SELECTs e UPDATEs dentro do servidor, sem trafegar dado pela rede.</p></div>
       <div class="card canto pop" style="--d:300"><h3>Automático</h3><p>Triggers registram auditoria e atualizam o estoque sozinhos. Não dá para esquecer.</p></div>
     </div>
     <p class="nota" data-s="1">A linguagem procedural do Firebird se chama <b>PSQL</b>: é SQL com variáveis, IF, WHILE, laços e tratamento de erro.</p>
+    <div class="log en" style="--d:400"></div>
   </section>
 
   <section class="slide" id="setterm" data-nome="SET TERM">
@@ -238,7 +269,7 @@
   <span class="k">INSERT INTO</span> LOG <span class="k">VALUES</span> (<span class="s">'oi'</span>);
 <span class="k">END</span><mark>^</mark>
 <mark><span class="k">SET TERM</span> ; ^</mark></pre>
-    <div class="term">Unexpected end of command · o isql mandou só até o primeiro “;”</div>
+    <div class="log en" style="--d:400"></div>
     <i data-s="1" hidden></i>
     <div class="card canto" data-s="2"><p>O <code>SET TERM ^ ;</code> troca o terminador do <b>isql</b> por <code>^</code>. Assim os <code>;</code> de dentro do bloco passam inteiros para o servidor. Ferramentas gráficas, como IBExpert e FlameRobin, costumam cuidar disso sozinhas.</p></div>
   </section>
@@ -263,17 +294,18 @@
     <div class="veu"></div>
     <h1 class="mega"><span class="en">Procedure</span><span class="en destaque" style="--d:200">é uma receita.</span></h1>
     <p class="lead en" style="--d:400">São passos guardados no banco, com nome, ingredientes (parâmetros de entrada) e pratos prontos (parâmetros de saída). Basta chamar pelo nome.</p>
+    <div class="log en" style="--d:700"></div>
   </section>
 
   <section class="slide" id="proc" data-nome="Procedure executável">
     <header class="cab"><span class="cod">// 03 · executável</span><h2 class="tit enx">Uma procedure que faz o empréstimo</h2></header>
 <pre class="code en" style="--d:200"><span class="k">CREATE OR ALTER PROCEDURE</span> SP_EMPRESTAR (
-  P_MAT <span class="k">INTEGER</span>, P_LIVRO <span class="k">INTEGER</span>)
-<span class="k">RETURNS</span> (NOVO_ID <span class="k">INTEGER</span>)
+<span class="ln l1">  P_MAT <span class="k">INTEGER</span>, P_LIVRO <span class="k">INTEGER</span>)
+<span class="k">RETURNS</span> (NOVO_ID <span class="k">INTEGER</span>)</span>
 <span class="k">AS</span>
   <span class="k">DECLARE VARIABLE</span> V_EST <span class="k">INTEGER</span>;
 <span class="k">BEGIN</span>
-  <span class="k">SELECT</span> ESTOQUE <span class="k">FROM</span> LIVRO <span class="k">WHERE</span> ID = :P_LIVRO <span class="k">INTO</span> :V_EST;
+  <span class="ln l2"><span class="k">SELECT</span> ESTOQUE <span class="k">FROM</span> LIVRO <span class="k">WHERE</span> ID = :P_LIVRO <span class="k">INTO</span> :V_EST;</span>
   <span class="k">IF</span> (V_EST &lt; <span class="n">1</span>) <span class="k">THEN EXCEPTION</span> E_SEM_ESTOQUE;
   <span class="k">INSERT INTO</span> EMPRESTIMO (MATRICULA, LIVRO_ID, DT_EMPRESTIMO)
   <span class="k">VALUES</span> (:P_MAT, :P_LIVRO, <span class="k">CURRENT_DATE</span>)
@@ -281,12 +313,13 @@
 <span class="k">END</span>^
 
 <span class="c">-- chamando:</span>
-<span class="k">EXECUTE PROCEDURE</span> SP_EMPRESTAR(<span class="n">1</span>, <span class="n">10</span>);</pre>
+<span class="ln l3"><span class="k">EXECUTE PROCEDURE</span> SP_EMPRESTAR(<span class="n">1</span>, <span class="n">10</span>);</span></pre>
     <div class="grade2">
       <div class="card canto" data-s="1"><h3>Parâmetros</h3><p>A entrada vai entre parênteses e a saída em <code>RETURNS</code>. Dentro de SQL, as variáveis levam <b>dois-pontos</b>: <code>:P_LIVRO</code>.</p></div>
       <div class="card canto" data-s="2"><h3>SELECT … INTO</h3><p>Joga o resultado de um SELECT de uma linha dentro de uma variável.</p></div>
       <div class="card canto" data-s="3"><h3>Executável</h3><p>Faz um trabalho e devolve no máximo uma linha. Chama-se com <code>EXECUTE PROCEDURE</code>.</p></div>
     </div>
+    <div class="log en" style="--d:500"></div>
   </section>
 
   <section class="slide" id="spsim" data-nome="Simulador de procedure">
@@ -310,7 +343,7 @@
   <section class="slide" id="selec" data-nome="Procedure selecionável">
     <header class="cab"><span class="cod">// 04 · selecionável</span><h2 class="tit enx">SUSPEND: uma linha de cada vez</h2></header>
     <div class="ctl en" style="--d:150"><button class="fb" id="seP">▶ próximo passo</button><button class="fb" id="seZ">↺ recomeçar</button></div>
-<pre class="code en" style="--d:200" id="seCode"><span class="ln" data-l="0"><span class="k">CREATE PROCEDURE</span> SP_LEITORES</span><span class="ln" data-l="0"><span class="k">RETURNS</span> (NOME <span class="k">VARCHAR</span>(60), QTD <span class="k">INTEGER</span>)</span><span class="ln" data-l="0"><span class="k">AS BEGIN</span></span><span class="ln" data-l="1">  <span class="k">FOR SELECT</span> A.NOME, <span class="k">COUNT</span>(E.ID) <span class="k">FROM</span> ALUNO A</span><span class="ln" data-l="1">      <span class="k">LEFT JOIN</span> EMPRESTIMO E <span class="k">ON</span> E.MATRICULA = A.MATRICULA</span><span class="ln" data-l="1">     <span class="k">GROUP BY</span> A.NOME</span><span class="ln" data-l="2">      <span class="k">INTO</span> :NOME, :QTD</span><span class="ln" data-l="3">  <span class="k">DO SUSPEND</span>;   <span class="c">-- entrega a linha e espera</span></span><span class="ln" data-l="4"><span class="k">END</span>^</span>
+<pre class="code vivo en" style="--d:200" id="seCode"><span class="ln" data-l="0"><span class="k">CREATE PROCEDURE</span> SP_LEITORES</span><span class="ln" data-l="0"><span class="k">RETURNS</span> (NOME <span class="k">VARCHAR</span>(60), QTD <span class="k">INTEGER</span>)</span><span class="ln" data-l="0"><span class="k">AS BEGIN</span></span><span class="ln" data-l="1">  <span class="k">FOR SELECT</span> A.NOME, <span class="k">COUNT</span>(E.ID) <span class="k">FROM</span> ALUNO A</span><span class="ln" data-l="1">      <span class="k">LEFT JOIN</span> EMPRESTIMO E <span class="k">ON</span> E.MATRICULA = A.MATRICULA</span><span class="ln" data-l="1">     <span class="k">GROUP BY</span> A.NOME</span><span class="ln" data-l="2">      <span class="k">INTO</span> :NOME, :QTD</span><span class="ln" data-l="3">  <span class="k">DO SUSPEND</span>;   <span class="c">-- entrega a linha e espera</span></span><span class="ln" data-l="4"><span class="k">END</span>^</span>
 <span class="c">-- usa como tabela:</span>
 <span class="k">SELECT</span> * <span class="k">FROM</span> SP_LEITORES <span class="k">WHERE</span> QTD &gt; <span class="n">0</span>;</pre>
     <table class="tb en" style="--d:250" id="seVar"></table>
@@ -336,7 +369,7 @@
   <section class="slide" id="psql" data-nome="IF e WHILE">
     <header class="cab"><span class="cod">// 05 · lógica</span><h2 class="tit enx">Calculando a multa</h2></header>
     <div class="regua en" style="--d:150"><span>dias de atraso</span><input type="range" min="0" max="30" value="5" id="psD"><b id="psDv">5</b></div>
-<pre class="code en" style="--d:200" id="psCode"><span class="ln" data-l="a"><span class="k">DECLARE VARIABLE</span> V_MULTA <span class="k">NUMERIC</span>(9,2) = <span class="n">0</span>;</span><span class="ln" data-l="a"><span class="k">DECLARE VARIABLE</span> I <span class="k">INTEGER</span> = <span class="n">1</span>;</span><span class="ln" data-l="if"><span class="k">IF</span> (DIAS = <span class="n">0</span>) <span class="k">THEN</span></span><span class="ln" data-l="t">  V_MULTA = <span class="n">0</span>;   <span class="c">-- em dia</span></span><span class="ln" data-l="el"><span class="k">ELSE</span></span><span class="ln" data-l="w">  <span class="k">WHILE</span> (I &lt;= DIAS) <span class="k">DO</span></span><span class="ln" data-l="w">  <span class="k">BEGIN</span></span><span class="ln" data-l="w">    V_MULTA = V_MULTA + <span class="k">IIF</span>(I &lt;= <span class="n">7</span>, <span class="n">1.00</span>, <span class="n">2.00</span>);</span><span class="ln" data-l="w">    I = I + <span class="n">1</span>;</span><span class="ln" data-l="w">  <span class="k">END</span></span><span class="ln" data-l="tet"><span class="k">IF</span> (V_MULTA &gt; <span class="n">30</span>) <span class="k">THEN</span> V_MULTA = <span class="n">30</span>;  <span class="c">-- teto</span></span></pre>
+<pre class="code vivo en" style="--d:200" id="psCode"><span class="ln" data-l="a"><span class="k">DECLARE VARIABLE</span> V_MULTA <span class="k">NUMERIC</span>(9,2) = <span class="n">0</span>;</span><span class="ln" data-l="a"><span class="k">DECLARE VARIABLE</span> I <span class="k">INTEGER</span> = <span class="n">1</span>;</span><span class="ln" data-l="if"><span class="k">IF</span> (DIAS = <span class="n">0</span>) <span class="k">THEN</span></span><span class="ln" data-l="t">  V_MULTA = <span class="n">0</span>;   <span class="c">-- em dia</span></span><span class="ln" data-l="el"><span class="k">ELSE</span></span><span class="ln" data-l="w">  <span class="k">WHILE</span> (I &lt;= DIAS) <span class="k">DO</span></span><span class="ln" data-l="w">  <span class="k">BEGIN</span></span><span class="ln" data-l="w">    V_MULTA = V_MULTA + <span class="k">IIF</span>(I &lt;= <span class="n">7</span>, <span class="n">1.00</span>, <span class="n">2.00</span>);</span><span class="ln" data-l="w">    I = I + <span class="n">1</span>;</span><span class="ln" data-l="w">  <span class="k">END</span></span><span class="ln" data-l="tet"><span class="k">IF</span> (V_MULTA &gt; <span class="n">30</span>) <span class="k">THEN</span> V_MULTA = <span class="n">30</span>;  <span class="c">-- teto</span></span></pre>
     <div class="saida en" style="--d:250"><small>V_MULTA</small><b id="psV">R$ 5,00</b><span id="psX"></span></div>
     <div class="card canto en" style="--d:300"><p>Atribuição é com <code>=</code>, sem SET. As variáveis são declaradas antes do BEGIN, e cada comando termina em <code>;</code>. Blocos de várias linhas ficam entre <code>BEGIN … END</code>.</p></div>
   </section>
@@ -358,6 +391,8 @@
   <span class="k">FROM</span> EMPRESTIMO <span class="k">WHERE</span> DT_DEVOLUCAO <span class="k">IS NULL</span>;</pre>
     <table class="tb en" style="--d:300"><caption>RESULTADO</caption><tr><th>ID</th><th>DIAS</th><th>MULTA</th></tr><tr><td>102</td><td>3</td><td>4.50</td></tr><tr><td>103</td><td>0</td><td>0.00</td></tr><tr><td>107</td><td>25</td><td>30.00</td></tr></table>
     <div class="card canto" data-s="1"><p><b>Function</b> (Firebird 3+) devolve <b>um valor</b> com <code>RETURN</code> e cabe em qualquer expressão. Já a <b>procedure</b> é chamada com EXECUTE ou fica no FROM, como se fosse tabela.</p></div>
+    <div class="linhasql en" style="--d:400" data-sem-clique>dias de atraso: <input class="campo" id="fnD" inputmode="numeric" value="12" aria-label="Dias de atraso"><button class="sbtn prim" id="fnV">▶ FN_MULTA(dias)</button></div>
+    <div class="log en" style="--d:500"></div>
   </section>
 
   <section class="slide jogo" id="jrec" data-nome="Jogo: qual recurso?">
@@ -394,6 +429,7 @@
     <div class="veu"></div>
     <h1 class="mega"><span class="en">Trigger</span><span class="en destaque" style="--d:200">é um alarme.</span></h1>
     <p class="lead en" style="--d:400">Ninguém chama um trigger. Ele dispara sozinho quando alguém faz INSERT, UPDATE ou DELETE na tabela, antes (BEFORE) ou depois (AFTER) da gravação.</p>
+    <div class="log en" style="--d:700"></div>
   </section>
 
   <section class="slide" id="trig" data-nome="Laboratório de trigger">
@@ -402,7 +438,7 @@
     <table class="tb tL en" style="--d:200" id="trL"></table>
     <div class="fluxo" id="trF"></div>
     <div class="on2 en" style="--d:250"><div class="cx2"><small>OLD</small><span id="trO">—</span></div><div class="cx2"><small>NEW</small><span id="trN">—</span></div></div>
-    <div class="log en" style="--d:300" id="trLog"><small>-- LOG_EMPRESTIMO (auditoria)</small></div>
+    <div class="log en" style="--d:300" id="trLog"></div>
   </section>
 
   <section class="slide" id="ordem" data-nome="BEFORE e AFTER">
@@ -421,6 +457,7 @@
     <mark>NEW.DT_PREVISTA = NEW.DT_EMPRESTIMO + <span class="n">7</span>;</mark>
 <span class="k">END</span>^</pre>
     <div class="card canto" data-s="4"><p><b>POSITION</b> define a ordem entre vários triggers do mesmo evento (menor roda primeiro). Um trigger <code>BEFORE INSERT OR UPDATE</code> usa <code>INSERTING</code> / <code>UPDATING</code> para saber qual ação o disparou.</p></div>
+    <div class="log en" style="--d:400"></div>
   </section>
 
   <section class="slide jogo" id="jba" data-nome="Jogo: BEFORE ou AFTER?">
@@ -466,7 +503,8 @@
     <mark><span class="k">EXCEPTION</span> E_SEM_ESTOQUE;</mark>
   <span class="k">UPDATE</span> LIVRO <span class="k">SET</span> ESTOQUE = ESTOQUE - <span class="n">1</span> <span class="k">WHERE</span> ID = NEW.LIVRO_ID;
 <span class="k">END</span>^</pre>
-    <div class="term" data-s="1">exception 1 · E_SEM_ESTOQUE · Livro sem estoque</div>
+    <div class="log en" style="--d:400"></div>
+    <i data-s="1" hidden></i>
     <div class="grade2">
       <div class="card canto" data-s="2"><h3>Desfaz o comando</h3><p>A exceção cancela o INSERT e tudo o que o trigger já tinha feito. A mensagem chega ao aplicativo.</p></div>
       <div class="card canto" data-s="3"><h3>WHEN … DO</h3><p>Dá para capturar um erro dentro do bloco: <code>WHEN EXCEPTION E_SEM_ESTOQUE DO …</code> ou <code>WHEN ANY DO …</code></p></div>
@@ -478,6 +516,7 @@
     <div class="veu"></div>
     <h1 class="mega"><span class="en">Eventos:</span><span class="en destaque" style="--d:200">o banco avisa.</span></h1>
     <p class="lead en" style="--d:400">Com <b>POST_EVENT</b>, o banco toca um sino. Os programas que se registraram para ouvir aquele nome recebem o aviso, sem ficar consultando o banco o tempo todo.</p>
+    <div class="log en" style="--d:700"></div>
   </section>
 
   <section class="slide" id="evento" data-nome="POST_EVENT">
@@ -497,6 +536,7 @@
       <div class="cli" style="top:280px"><b>App</b><span>ouvindo…</span></div>
     </div>
     <div class="card canto en" style="--d:300"><p id="evP">Os três clientes se registraram para o evento NOVO_EMPRESTIMO. Faça um INSERT.</p></div>
+    <div class="log en" style="--d:400"></div>
   </section>
 
   <section class="slide quiz" id="q5" data-nome="Quiz 5">
@@ -522,23 +562,25 @@ ACTIVE AFTER UPDATE AS BEGIN
   IF (OLD.DT_DEVOLUCAO IS NULL AND NEW.DT_DEVOLUCAO IS NOT NULL) THEN
     UPDATE LIVRO SET ESTOQUE = ESTOQUE + 1 WHERE ID = NEW.LIVRO_ID;
 END^</pre></div>
-      <div class="card canto pop" style="--d:200"><h3>2. Procedure selecionável com os empréstimos atrasados.</h3><span class="ver">👆 clique para ver</span><pre>CREATE PROCEDURE SP_ATRASADOS RETURNS (ID INTEGER, DIAS INTEGER)
+      <div class="card canto pop" style="--d:200"><h3>2. Procedure selecionável com o ID e os dias de atraso de cada empréstimo atrasado.</h3><span class="ver">👆 clique para ver</span><pre>CREATE PROCEDURE SP_ATRASADOS RETURNS (ID INTEGER, DIAS INTEGER)
 AS BEGIN
   FOR SELECT ID, DATEDIFF(DAY, DT_PREVISTA, CURRENT_DATE) FROM EMPRESTIMO
    WHERE DT_DEVOLUCAO IS NULL AND DT_PREVISTA &lt; CURRENT_DATE
     INTO :ID, :DIAS DO SUSPEND;
 END^</pre></div>
-      <div class="card canto pop" style="--d:300"><h3>3. Function que diz se um aluno pode emprestar (menos de 3 em aberto).</h3><span class="ver">👆 clique para ver</span><pre>CREATE FUNCTION FN_PODE (P_MAT INTEGER) RETURNS BOOLEAN AS
+      <div class="card canto pop" style="--d:300"><h3>3. Function que recebe a matrícula e diz se o aluno pode emprestar (menos de 3 em aberto).</h3><span class="ver">👆 clique para ver</span><pre>CREATE FUNCTION FN_PODE (P_MAT INTEGER) RETURNS BOOLEAN AS
 BEGIN
   RETURN (SELECT COUNT(*) FROM EMPRESTIMO
            WHERE MATRICULA = :P_MAT AND DT_DEVOLUCAO IS NULL) &lt; 3;
 END^</pre></div>
-      <div class="card canto pop" style="--d:400"><h3>4. Auditoria: gravar no LOG cada DELETE de empréstimo.</h3><span class="ver">👆 clique para ver</span><pre>CREATE TRIGGER TR_EMP_AD FOR EMPRESTIMO
+      <div class="card canto pop" style="--d:400"><h3>4. Auditoria: gravar em LOG_EMPRESTIMO cada empréstimo apagado.</h3><span class="ver">👆 clique para ver</span><pre>CREATE TRIGGER TR_EMP_AD FOR EMPRESTIMO
 ACTIVE AFTER DELETE AS BEGIN
   INSERT INTO LOG_EMPRESTIMO (ID_EMP, ACAO, USUARIO, QUANDO)
   VALUES (OLD.ID, 'DELETE', CURRENT_USER, CURRENT_TIMESTAMP);
 END^</pre></div>
     </div>
+    <div class="linhasql en" style="--d:500" data-sem-clique><textarea class="campo" id="enSql" spellcheck="false" autocomplete="off" aria-label="Sua rotina" placeholder="escolha um desafio e escreva a rotina aqui"></textarea><div class="bots"><button class="sbtn prim">▶ Testar</button><button class="sbtn">👁 Resposta</button></div></div>
+    <div class="log en" style="--d:550" data-sem-clique></div>
   </section>
 
   <section class="slide" id="final" data-nome="Placar e desafio">
@@ -556,7 +598,8 @@ END^</pre></div>
 </div>
 
 </div>
-<script src="../deck/deck.js?v=3"></script>
+<script src="../deck/deck.js?v=4"></script>
+<script src="../deck/vivo.js?v=7"></script>
 <script>
 {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -564,6 +607,36 @@ END^</pre></div>
   const para = el => { el.addEventListener("click", e => e.stopPropagation()); el.addEventListener("keydown", e => e.stopPropagation()); };
   const k = s => `<span class="k">${s}</span>`;
   const td = v => v === null ? `<td class="null">NULL</td>` : `<td>${esc(v)}</td>`;
+  const S = id => { const r = document.getElementById(id); return [q => r.querySelector(q), q => [...r.querySelectorAll(q)], r]; };
+  const treme = el => el.animate([0, -10, 10, -10, 10, 0].map(x => ({ transform: `translateX(${x}px)` })), 500);
+  const q0 = v => v === null ? "NULL" : typeof v === "string" ? `'${v}'` : v, poe = (b, t, ls) => ls.forEach(r => b.roda(`INSERT INTO ${t} VALUES (${r.map(q0)})`));
+  const cria = (b, t, cols, ls) => { b.roda(`CREATE TABLE ${t} (${cols})`); poe(b, t, ls); };
+  const dia = n => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+  const PSQL = {
+    ex: "CREATE EXCEPTION E_SEM_ESTOQUE 'Livro sem estoque'",
+    prev: "CREATE TRIGGER TR_EMP_BI FOR EMPRESTIMO ACTIVE BEFORE INSERT POSITION 0 AS BEGIN IF (NEW.DT_PREVISTA IS NULL) THEN NEW.DT_PREVISTA = NEW.DT_EMPRESTIMO + 7; END",
+    est: "CREATE TRIGGER TR_EMP_ESTOQUE FOR EMPRESTIMO ACTIVE BEFORE INSERT POSITION 1 AS DECLARE VARIABLE V INTEGER; BEGIN SELECT ESTOQUE FROM LIVRO WHERE ID = NEW.LIVRO_ID INTO :V; IF (V < 1) THEN EXCEPTION E_SEM_ESTOQUE; UPDATE LIVRO SET ESTOQUE = ESTOQUE - 1 WHERE ID = NEW.LIVRO_ID; END",
+    dev: "CREATE TRIGGER TR_DEVOLVE FOR EMPRESTIMO ACTIVE AFTER UPDATE AS BEGIN IF (OLD.DT_DEVOLUCAO IS NULL AND NEW.DT_DEVOLUCAO IS NOT NULL) THEN UPDATE LIVRO SET ESTOQUE = ESTOQUE + 1 WHERE ID = NEW.LIVRO_ID; END",
+    log: "CREATE TRIGGER TR_EMP_LOG FOR EMPRESTIMO ACTIVE AFTER INSERT OR UPDATE OR DELETE AS BEGIN IF (INSERTING) THEN INSERT INTO LOG_EMPRESTIMO (ID_EMP, ACAO, USUARIO, QUANDO) VALUES (NEW.ID, 'INSERT', CURRENT_USER, CURRENT_TIMESTAMP); IF (UPDATING) THEN INSERT INTO LOG_EMPRESTIMO (ID_EMP, ACAO, USUARIO, QUANDO) VALUES (NEW.ID, 'UPDATE', CURRENT_USER, CURRENT_TIMESTAMP); IF (DELETING) THEN INSERT INTO LOG_EMPRESTIMO (ID_EMP, ACAO, USUARIO, QUANDO) VALUES (OLD.ID, 'DELETE', CURRENT_USER, CURRENT_TIMESTAMP); END",
+    volta: "CREATE TRIGGER TR_EMP_BD FOR EMPRESTIMO ACTIVE BEFORE DELETE AS BEGIN IF (OLD.DT_DEVOLUCAO IS NULL) THEN UPDATE LIVRO SET ESTOQUE = ESTOQUE + 1 WHERE ID = OLD.LIVRO_ID; END",
+    aviso: "CREATE TRIGGER TR_EMP_AVISO FOR EMPRESTIMO ACTIVE AFTER INSERT AS BEGIN POST_EVENT 'NOVO_EMPRESTIMO'; END",
+    sp: "CREATE OR ALTER PROCEDURE SP_EMPRESTAR (P_MAT INTEGER, P_LIVRO INTEGER) RETURNS (NOVO_ID INTEGER) AS DECLARE VARIABLE V_EST INTEGER; BEGIN SELECT ESTOQUE FROM LIVRO WHERE ID = :P_LIVRO INTO :V_EST; IF (V_EST < 1) THEN EXCEPTION E_SEM_ESTOQUE; INSERT INTO EMPRESTIMO (MATRICULA, LIVRO_ID, DT_EMPRESTIMO) VALUES (:P_MAT, :P_LIVRO, CURRENT_DATE) RETURNING ID INTO :NOVO_ID; END",
+    fn: "CREATE OR ALTER FUNCTION FN_MULTA (DIAS INTEGER) RETURNS NUMERIC(9,2) DETERMINISTIC AS BEGIN IF (DIAS <= 0) THEN RETURN 0; RETURN MINVALUE(DIAS * 1.50, 30); END" };
+  const novoBanco = (...rot) => { const b = new V.Banco();
+    cria(b, "ALUNO", "MATRICULA INTEGER PRIMARY KEY, NOME VARCHAR(40)", [[1, "Ana"], [2, "Beto"], [3, "Carla"], [4, "Duda"]]);
+    cria(b, "LIVRO", "ID INTEGER PRIMARY KEY, TITULO VARCHAR(80), ESTOQUE INTEGER", [[10, "Torto Arado", 2], [11, "Dom Casmurro", 0], [12, "O Cortiço", 1]]);
+    cria(b, "EMPRESTIMO", "ID INTEGER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY, MATRICULA INTEGER, LIVRO_ID INTEGER, DT_EMPRESTIMO DATE, DT_PREVISTA DATE, DT_DEVOLUCAO DATE", [[101, 1, 10, dia(-30), dia(-23), dia(-25)], [102, 1, 11, dia(-10), dia(-3), null], [103, 3, 12, dia(-7), dia(0), null]]); b.t.EMPRESTIMO.g = 104;
+    cria(b, "LOG_EMPRESTIMO", "ID_EMP INTEGER, ACAO VARCHAR(20), USUARIO VARCHAR(31), QUANDO TIMESTAMP", []);
+    b.roda(PSQL.ex); rot.forEach(r => { const x = b.roda(PSQL[r] || r); if (x[0][1] === "er") console.error(r, x); }); b.roda("COMMIT"); return b; };
+  const mostra = async (t, g, r, vel = 200) => { for (const [x, c] of r) await t.linha(g, esc(x), c, vel); };
+  const diz = async (t, g, db, sql, vel = 60, quem = "SQL&gt;") => { await t.linha(g, `<span class="p">${quem}</span> ${V.sql(sql)};`, "", vel); const r = db.roda(sql); await t.espera(200); await mostra(t, g, r); return r; };
+  const executa = async (t, g, db, sql, vel = 45) => { g.innerHTML = ""; await t.linha(g, `<span class="p">SQL&gt;</span> ${V.sql(sql)}`, "", vel); const r = db.roda(sql); await t.espera(200); for (const [x, c] of r) await t.linha(g, esc(x), c, 500); return r; };
+  // slides com vários exemplos: passam sozinhos até alguém clicar
+  const vitrine = (id, botoes, mostra, pausa) => { const [q, qa] = S(id), bs = qa(botoes), ve = (t, k) => { bs.forEach((b, j) => b.classList.toggle(b.classList.contains("card") ? "vez" : "on", j === k)); return mostra(t, k, q(".log")); };
+    bs.forEach((b, k) => b.addEventListener("click", e => { e.stopPropagation(); V.toca(id, ve, k); }));
+    V.cena(id, async t => { q(".log").innerHTML = ""; await t.espera(1300); for (;;) for (let k = 0; k < bs.length; k++) { await ve(t, k); await t.espera(pausa); } }); };
+
+
   // ---- Quiz ----
   const quizzes = $$(".quiz");
   let pontos = 0;
@@ -596,11 +669,32 @@ END^</pre></div>
   }});
 
 
+  // ---- por que no banco ----
+  const EMPR = (a, l) => `INSERT INTO EMPRESTIMO (MATRICULA, LIVRO_ID, DT_EMPRESTIMO) VALUES (${a}, ${l}, CURRENT_DATE)`;
+  vitrine("porque", ".card", async (t, k, g) => { g.innerHTML = "";
+    if (k === 0) { const db = novoBanco("prev", "est"); await t.linha(g, "-- Dom Casmurro está sem estoque. Três programas tentam emprestar assim mesmo:", "dim", 70);
+      for (const [q, a] of [["app do celular&gt;", 1], ["site&gt;          ", 2], ["isql&gt;          ", 3]]) { await t.linha(g, `<span class="p">${q}</span> ${V.sql(EMPR(a, 11))};`, "", 90); await t.espera(250); const r = db.roda(EMPR(a, 11)); await t.linha(g, "   ✖ " + r.slice(2, 4).map(x => x[0].slice(1)).join(": "), "er", 90); await t.espera(400); } }
+    if (k === 1) { const db = novoBanco("prev", "sp"); await t.linha(g, "-- sem procedure, o aplicativo vai e volta pela rede 3 vezes:", "dim", 70);
+      for (const x of ["🌐 1. SELECT ESTOQUE …  → volta 2", "🌐 2. INSERT INTO EMPRESTIMO …  → volta ok", "🌐 3. SELECT MAX(ID) …  → volta 104"]) { await t.linha(g, x, "y", 60); await t.espera(500); }
+      await t.linha(g, "-- com procedure, uma viagem só:", "dim", 70); const r = db.roda("EXECUTE PROCEDURE SP_EMPRESTAR(1, 10)"); await t.linha(g, `<span class="p">🌐 1.</span> ${V.sql("EXECUTE PROCEDURE SP_EMPRESTAR(1, 10);")}  <span class="ok">→ volta NOVO_ID = ${r[2][0].trim()}</span>`, "", 60); }
+    if (k === 2) { const db = novoBanco("prev", "est"); const e = () => { db.roda("SELECT ESTOQUE FROM LIVRO WHERE ID = 10"); return db.ult.lin[0][0]; };
+      await t.linha(g, `-- estoque do Torto Arado: ${e()}`, "dim", 60); await diz(t, g, db, EMPR(1, 10), 90); await t.linha(g, `-- estoque do Torto Arado: ${e()}   👈 ninguém escreveu esse UPDATE: foi o trigger`, "ok", 60); await t.espera(400); db.roda("SELECT DT_PREVISTA FROM EMPRESTIMO WHERE ID = 105"); await t.linha(g, `-- data prevista preenchida sozinha: ${db.ult.lin[0][0]}`, "ok", 60); }
+  }, 4500);
+
   // ---- SET TERM (passos) ----
-  addEventListener("deck:passo", e => {
-    const { slide, passo } = e.detail;
-    if (slide.id === "setterm") { slide.classList.toggle("p1", passo === 1); slide.classList.toggle("p2", passo >= 2); }
-  });
+  { const [q, , raiz] = S("setterm"), TX = { ".c1": q(".c1").textContent, ".c2": q(".c2").textContent }, tx = c => TX[c]; V.passos("setterm", async (t, p) => { raiz.classList.toggle("p1", p === 1); raiz.classList.toggle("p2", p >= 2); const g = q(".log"); g.innerHTML = "";
+      const db = new V.Banco(); db.roda("CREATE TABLE LOG (TEXTO VARCHAR(20))");
+      if (!p) { await t.espera(3500); await t.linha(g, "-- o que o isql vai fazer com isso? avance →", "dim", 50); }
+      if (p === 1) { await t.linha(g, "-- o isql lê até o primeiro ; e manda para o servidor:", "dim", 60); const cs = V.comandos(tx(".c1")); for (const [k, c] of cs.entries()) { await t.linha(g, `📦 pacote ${k + 1}: ${k ? "" : "… "}${esc(c.sql.replace(/\s+/g, " ").slice(-34))}`, "y", 70); const r = db.roda(k ? c.sql.replace(/^--.*\n/, "") : c.sql); await mostra(t, g, r.filter(x => /^(State|-Unex|-Tok)/.test(x[0]))); await t.espera(600); } }
+      if (p === 2) { const cs = V.comandos(tx(".c2")); await t.linha(g, "-- agora o pacote só fecha no ^", "dim", 60); await t.linha(g, "📦 pacote único: CREATE PROCEDURE … END", "y", 70); await mostra(t, g, db.roda(cs[0].sql)); await diz(t, g, db, "EXECUTE PROCEDURE SP_OLA"); await diz(t, g, db, "SELECT * FROM LOG"); } }); }
+
+  // ---- receita ----
+  { const [q] = S("receita"); V.cena("receita", async t => { const g = q(".log"), db = new V.Banco(); await t.espera(1300); db.roda("CREATE PROCEDURE SP_VITAMINA (FRUTA VARCHAR(20), COPOS INTEGER) RETURNS (PRONTO VARCHAR(60)) AS BEGIN PRONTO = COPOS || ' copo(s) de vitamina de ' || FRUTA; END");
+      for (;;) for (const [f, c] of [["banana", 2], ["morango", 5]]) { g.innerHTML = ""; await t.linha(g, "-- ingredientes entram, prato pronto sai", "dim", 60); await diz(t, g, db, `EXECUTE PROCEDURE SP_VITAMINA('${f}', ${c})`, 40); await t.espera(4000); } }); }
+
+  // ---- procedure executável ----
+  { const [q, , raiz] = S("proc"); V.passos("proc", async (t, p) => { [1, 2, 3].forEach(k => raiz.classList.toggle("p" + k, p === k)); const g = q(".log"); if (p < 3) { g.innerHTML = ""; if (p === 0) { await t.espera(9000); await t.linha(g, "-- avance para ver as partes →", "dim", 50); } return; }
+      g.innerHTML = ""; const db = novoBanco("prev", "sp"); await diz(t, g, db, "EXECUTE PROCEDURE SP_EMPRESTAR(1, 10)", 45); }); }
 
   // ---- selecionável ----
   const LD = [["Ana", 2], ["Beto", 0], ["Carla", 1], ["Duda", 0]];
@@ -618,9 +712,12 @@ END^</pre></div>
     $("#seMsg").innerHTML = s[2]; $("#seP").disabled = se >= SEQ.length - 1;
   }
   para($("#seP")); para($("#seZ"));
-  $("#seP").addEventListener("click", () => { se++; seShow(); });
-  $("#seZ").addEventListener("click", () => { se = -1; seShow(); });
-  seShow();
+  const seVai = async t => { if (se >= SEQ.length - 1) return; se++; const s = SEQ[se]; seShow();
+    if (s[0] === "2") { V.voa($("#seCode [data-l='1']"), $("#seVar"), esc(LD[s[1]].join(" · ")), 850); $("#seVar").rows[1].animate([{ opacity: 0 }, { opacity: 0, offset: .7 }, { opacity: 1 }], 900); }
+    if (s[0] === "3") { const l = $("#seRes").rows[$("#seRes").rows.length - 1]; V.voa($("#seVar"), l, "SUSPEND ↓", 850); l.animate([{ opacity: 0 }, { opacity: 0, offset: .7 }, { opacity: 1 }], 900); } await t.espera(900); };
+  $("#seP").addEventListener("click", () => V.toca("selec", seVai));
+  $("#seZ").addEventListener("click", () => V.toca("selec", async () => { se = -1; seShow(); }));
+  seShow(); { const h = $("#seCode").innerHTML; V.cena("selec", async t => { for (let n = 0; ; n++) { se = -1; seShow(); if (!n) { try { await t.escreve($("#seCode"), h, 75); } finally { $("#seCode").innerHTML = h; } } await t.espera(900); while (se < SEQ.length - 1) { await seVai(t); await t.espera(1300); } await t.espera(4500); } }); }
 
   // ---- multa ----
   const psD = $("#psD"); psD.addEventListener("keydown", e => e.stopPropagation()); para(psD);
@@ -631,56 +728,76 @@ END^</pre></div>
     $("#psV").textContent = "R$ " + m.toFixed(2).replace(".", ",");
     $("#psX").innerHTML = d === 0 ? "Entrou no IF: em dia, sem multa." : `O WHILE rodou <b>${d}×</b>: ${Math.min(d, 7)} dia(s) a R$ 1 e ${Math.max(0, d - 7)} a R$ 2.` + (teto ? " Bateu no <b>teto de R$ 30</b>." : "");
   }
-  psD.addEventListener("input", ps); ps();
+  const psAnda = async (t, d) => { psD.value = d; ps(); const V1 = $("#psV"), X = $("#psX"), final = [V1.textContent, X.innerHTML], w = $$("#psCode [data-l=w]"), tet = $("#psCode [data-l=tet]"), lig = (l, x) => l.forEach(y => y.classList.toggle("on", x)); lig($$("#psCode .ln"), false);
+    try { V1.textContent = "R$ 0,00"; X.innerHTML = "Começa com V_MULTA = 0 e I = 1."; await t.espera(700); const f = $("#psCode [data-l=if]"); lig([f], true); X.innerHTML = `DIAS = 0? ${d ? "Não: vai para o ELSE." : "Sim!"}`; await t.espera(900); lig([f], false);
+      if (!d) { lig([$("#psCode [data-l=t]")], true); await t.espera(900); }
+      let m = 0; for (let i = 1; i <= d; i++) { const v = i <= 7 ? 1 : 2; m += v; lig([w[3]], true); if (i < 9) V.voa(w[3], V1, `+ ${v},00`, 500); await t.espera(i < 9 ? 520 : 130); V1.textContent = `R$ ${m.toFixed(2).replace(".", ",")}`; X.innerHTML = `Volta <b>${i}</b> do WHILE: I = ${i}, soma ${v},00.`; lig([w[3]], false); await t.espera(i < 9 ? 130 : 40); }
+      if (d) { lig([tet], true); X.innerHTML = `V_MULTA &gt; 30? ${m > 30 ? "Sim: corta para 30." : "Não: fica como está."}`; await t.espera(1100); }
+    } finally { ps(); [V1.textContent, X.innerHTML] = final; } };
+  psD.addEventListener("input", () => V.toca("psql", async t => { ps(); await t.espera(600); await psAnda(t, +psD.value); })); ps();
+  { const h = $("#psCode").innerHTML; V.cena("psql", async t => { ps(); try { await t.escreve($("#psCode"), h, 80); } finally { $("#psCode").innerHTML = h; ps(); } await t.espera(500); for (;;) for (const d of [5, 0, 10, 25]) { await psAnda(t, d); await t.espera(3500); } }); }
+
+  // ---- function ----
+  { const [q, qa] = S("func"), g = q(".log"), i = $("#fnD"), db = novoBanco("fn"), rs = () => qa(".tb tr").slice(1), bom = []; db.roda(`INSERT INTO EMPRESTIMO (ID, MATRICULA, LIVRO_ID, DT_PREVISTA) VALUES (107, 2, 10, '${dia(-25)}')`); db.roda("SELECT ID, DATEDIFF(DAY, DT_PREVISTA, CURRENT_DATE) AS DIAS, FN_MULTA(DATEDIFF(DAY, DT_PREVISTA, CURRENT_DATE)) AS MULTA FROM EMPRESTIMO WHERE DT_DEVOLUCAO IS NULL"); bom.push(...db.ult.lin.map(l => l[2].toFixed(2)));
+    const calc = async (t, n) => { g.innerHTML = ""; await diz(t, g, db, `SELECT FN_MULTA(${n}) FROM RDB$DATABASE`, 60); g.innerHTML = `<p>${V.sql(`SELECT FN_MULTA(${n}) FROM RDB$DATABASE;`)}</p><p class="ok">→ ${db.ult.lin[0][0].toFixed(2)}   ${n <= 0 ? "(em dia: caiu no IF)" : n * 1.5 > 30 ? `(${n} × 1.50 = ${(n * 1.5).toFixed(2)}, mas o teto é 30)` : `(${n} × 1.50)`}</p>`; };
+    const vai = () => { const v = i.value.trim(); /^-?\d{1,4}$/.test(v) ? V.toca("func", calc, +v) : treme(i); }; $("#fnV").addEventListener("click", vai); para(i); i.addEventListener("keydown", e => { if (e.key === "Enter") vai(); }); i.addEventListener("focus", () => V.toca("func", async () => {}));
+    V.passos("func", async (t, p) => { if (p) return; try { rs().forEach(r => (r.cells[2].textContent = "…")); g.innerHTML = ""; await t.espera(7500); for (const [k, r] of rs().entries()) { r.className = "vez"; const m = q(".code mark"); V.voa(r.cells[1], m, r.cells[1].textContent + " dias", 900); await t.espera(950); V.voa(m, r.cells[2], bom[k], 800); await t.espera(800); r.cells[2].textContent = bom[k]; r.className = "casa"; await t.espera(500); } } finally { rs().forEach((r, k) => (r.cells[2].textContent = bom[k])); }
+      for (;;) for (const n of [12, 40, 0]) { await t.espera(1500); i.value = n; await calc(t, n); await t.espera(2500); } }); }
+
+  // ---- alarme ----
+  { const [q] = S("alarme"); V.cena("alarme", async t => { const g = q(".log"); await t.espera(1300); for (;;) { const db = novoBanco("log"); g.innerHTML = ""; await t.linha(g, "-- alguém mexe na gaveta…", "dim", 60); await diz(t, g, db, "DELETE FROM EMPRESTIMO WHERE ID = 103", 40); await t.linha(g, "🚨 disparou o trigger " + db.eco.find(e => e.t === "trigger").nome, "y", 60); await diz(t, g, db, "SELECT ID_EMP, ACAO, USUARIO FROM LOG_EMPRESTIMO", 50); await t.espera(5500); } }); }
 
   // ---- trigger lab ----
-  let est, emp, nid;
-  function trZera() { est = 1; emp = []; nid = 105; $("#trF").innerHTML = ""; $("#trO").textContent = "—"; $("#trN").textContent = "—"; $("#trLog").innerHTML = "<small>-- LOG_EMPRESTIMO (auditoria)</small>"; trTab(); }
-  function trTab() { $("#trL").innerHTML = `<caption>LIVRO 10 · Torto Arado</caption><tr><th>ESTOQUE</th><th>EM ABERTO</th></tr><tr class="${est ? "par" : "solo"}"><td>${est}</td><td>${emp.filter(x => !x.dev).map(x => x.id).join(", ") || "—"}</td></tr>`; }
-  const fl = (h, err) => `<div class="${err ? "erro" : ""}">${h}</div>`;
-  const reg = o => o ? `ID=${o.id}<br>LIVRO_ID=10<br>DT_DEVOLUCAO=${o.dev ? "2026-12-07" : "NULL"}` : "<i>não existe</i>";
-  const lg = t => { const d = document.createElement("div"); d.textContent = t; $("#trLog").appendChild(d); };
-  const TR = {
-    ins() {
-      const n = { id: nid, dev: false };
-      $("#trO").innerHTML = reg(null); $("#trN").innerHTML = reg(n);
-      if (est < 1) return fl("<b>BEFORE INSERT</b> TR_EMP_ESTOQUE: estoque = 0") + fl("EXCEPTION E_SEM_ESTOQUE → o INSERT é desfeito, nada é gravado", 1);
-      est--; emp.push(n); nid++; lg(`INSERT emp ${n.id} · SYSDBA · 2026-12-07`);
-      return fl("<b>BEFORE INSERT</b> TR_EMP_ESTOQUE: estoque ok → ESTOQUE − 1") + fl("gravação da linha " + n.id) + fl("<b>AFTER INSERT</b> TR_EMP_AI: linha no LOG");
-    },
-    dev() {
-      const o = emp.find(x => !x.dev);
-      if (!o) { $("#trO").textContent = "—"; $("#trN").textContent = "—"; return fl("UPDATE … WHERE DT_DEVOLUCAO IS NULL → 0 linhas; nenhum trigger dispara"); }
-      $("#trO").innerHTML = reg(o); o.dev = true; $("#trN").innerHTML = reg(o); est++; lg(`UPDATE emp ${o.id} devolvido`);
-      return fl("gravação: DT_DEVOLUCAO preenchida") + fl("<b>AFTER UPDATE</b> TR_DEVOLVE: OLD.DT_DEVOLUCAO era NULL e NEW não → ESTOQUE + 1");
-    },
-    del() {
-      const o = emp.pop();
-      if (!o) { $("#trO").textContent = "—"; $("#trN").textContent = "—"; return fl("DELETE → 0 linhas; nenhum trigger dispara"); }
-      $("#trO").innerHTML = reg(o); $("#trN").innerHTML = reg(null); if (!o.dev) est++; lg(`DELETE emp ${o.id} · OLD.ID=${o.id}`);
-      return fl("<b>BEFORE DELETE</b>: só existe OLD") + fl("linha apagada" + (o.dev ? "" : " · estoque volta")) + fl("<b>AFTER DELETE</b> TR_EMP_AD: OLD.ID vai para o LOG");
-    }
-  };
-  $$("#trig [data-t]").forEach(b => { para(b); b.addEventListener("click", () => { if (b.dataset.t === "z") return trZera(); $("#trF").innerHTML = TR[b.dataset.t](); trTab(); }); });
-  trZera();
+  let dbT;
+  const trL = () => dbT.t.LIVRO.l[0], trE = () => dbT.t.EMPRESTIMO.l.filter(e => e.LIVRO_ID === 10 && e.ID > 104);
+  const trTab = () => { const ab = trE().filter(e => !e.DT_DEVOLUCAO); $("#trL").innerHTML = `<caption>LIVRO 10 · Torto Arado</caption><tr><th>ESTOQUE</th><th>EM ABERTO</th></tr><tr class="${trL().ESTOQUE ? "par" : "solo"}"><td>${trL().ESTOQUE}</td><td>${ab.map(x => x.ID).join(", ") || "—"}</td></tr>`; };
+  const trZera = () => { dbT = novoBanco("prev", "est", "dev", "log", "volta"); dbT.roda("UPDATE LIVRO SET ESTOQUE = 1 WHERE ID = 10"); dbT.roda("COMMIT"); $("#trF").innerHTML = ""; $("#trO").textContent = $("#trN").textContent = "—"; $("#trLog").innerHTML = ""; trTab(); };
+  const reg = o => o ? `ID=${o.ID}<br>LIVRO_ID=${o.LIVRO_ID}<br>DT_DEVOLUCAO=${o.DT_DEVOLUCAO || "NULL"}` : "<i>não existe</i>";
+  const FAZ = { TR_EMP_BI: "preenche a data prevista", TR_EMP_ESTOQUE: "confere o estoque e tira 1", TR_DEVOLVE: "OLD era NULL e NEW não é → estoque + 1", TR_EMP_LOG: "anota no LOG_EMPRESTIMO", TR_EMP_BD: "ainda estava aberto → estoque + 1" };
+  const trFaz = async (t, a) => {
+    const g = $("#trLog"), F = $("#trF"), abertos = trE().filter(e => !e.DT_DEVOLUCAO), alvo = a === "ins" ? null : a === "dev" ? abertos[0] : trE().at(-1), id = alvo ? alvo.ID : 0, qual = id || 105, velha = alvo && { ...alvo };
+    const sql = a === "ins" ? EMPR(1, 10) : a === "dev" ? `UPDATE EMPRESTIMO SET DT_DEVOLUCAO = CURRENT_DATE WHERE ID = ${qual}` : `DELETE FROM EMPRESTIMO WHERE ID = ${qual}`;
+    const antes = dbT.t.LOG_EMPRESTIMO.l.length, est0 = trL().ESTOQUE; F.innerHTML = ""; $("#trO").textContent = $("#trN").textContent = "—";
+    const r = dbT.roda(sql), eco = dbT.eco, erro = r[0][1] === "er", nova = a === "ins" ? (erro ? { ID: "?", LIVRO_ID: 10 } : trE().at(-1)) : a === "dev" ? alvo : null;
+    try { await t.linha(g, `<span class="p">SQL&gt;</span> ${V.sql(sql)};`, "", 90); if (a === "ins" || id) { $("#trO").innerHTML = reg(velha); $("#trN").innerHTML = reg(nova); }
+      if (!eco.length) F.innerHTML = "<div>nenhuma linha encontrada → nenhum trigger dispara</div>";
+      for (const e of eco) { const d = document.createElement("div"), ult = erro && e === eco.at(-1); if (ult) d.className = "erro"; d.innerHTML = e.t === "grava" ? (e.tab === "EMPRESTIMO" ? `💾 gravação em EMPRESTIMO (${e.op})` : e.tab === "LIVRO" ? "💾 UPDATE em LIVRO, feito pelo trigger" : "💾 linha nova no LOG, feita pelo trigger") : `🚨 <b>${e.q} ${e.op}</b> ${e.nome}: ${ult ? "estoque 0 → EXCEPTION, tudo desfeito" : e.nome === "TR_EMP_BD" && velha?.DT_DEVOLUCAO ? "já estava devolvido → estoque não muda" : FAZ[e.nome]}`; F.append(d); if (e.t === "trigger") d.animate([{ boxShadow: "0 0 0 8px #FFB020" }, { boxShadow: "0 0 0 0 #FFB02000" }], 700); if (e.tab === "LIVRO") V.voa(d, $("#trL"), trL().ESTOQUE > est0 ? "+ 1" : "− 1", 750); await t.espera(750); }
+      for (const [x, c] of r) await t.linha(g, esc(x), c, 160); const l = dbT.t.LOG_EMPRESTIMO.l; if (l.length > antes) await t.linha(g, `LOG: ${l.at(-1).ID_EMP} · ${l.at(-1).ACAO} · ${l.at(-1).USUARIO} · ${l.at(-1).QUANDO}`, "ok", 90);
+    } finally { trTab(); while (g.children.length > 1 && g.scrollHeight > g.clientHeight) g.firstElementChild.remove(); } };
+  trZera(); $$("#trig [data-t]").forEach(b => { para(b); b.addEventListener("click", () => V.toca("trig", async t => { if (b.dataset.t === "z") return trZera(); await trFaz(t, b.dataset.t); })); });
+  V.cena("trig", async t => { for (;;) { trZera(); await t.espera(1500); for (const a of ["ins", "ins", "dev", "del"]) { const b = $(`#trig [data-t=${a}]`); b.classList.add("on"); try { await trFaz(t, a); await t.espera(3200); } finally { b.classList.remove("on"); } } await t.espera(2500); } });
+
+  // ---- BEFORE, gravação, AFTER ----
+  { const [q, qa] = S("ordem"), g = q(".log"); V.passos("ordem", async (t, p) => { const cx = qa(".pipe > div"), k = Math.min(p, 3), db = novoBanco("prev", "log"); cx.forEach((c, j) => c.classList.toggle("vez", j === k && j !== 2)); g.innerHTML = "";
+      if (!p) await t.espera(1200); if (p === 4) { await t.linha(g, "-- POSITION 0 roda antes de POSITION 1, que roda antes de POSITION 2…", "dim", 60); return; }
+      if (p) V.voa(cx[k - 1], cx[k], p === 1 ? "DT_PREVISTA = NULL" : "DT_PREVISTA = +7 dias", 1000);
+      if (p === 0) await t.linha(g, V.sql(EMPR(1, 10) + ";"), "", 60);
+      if (p === 1) { await t.espera(900); await t.linha(g, "chegou:  NEW.DT_PREVISTA = NULL", "er", 60); await t.linha(g, `saiu:    NEW.DT_PREVISTA = ${dia(7)}   👈 o trigger completou`, "ok", 60); }
+      if (p === 2) { await t.espera(900); db.roda(EMPR(1, 10)); db.roda("SELECT ID, DT_EMPRESTIMO, DT_PREVISTA FROM EMPRESTIMO WHERE ID = 105"); await t.linha(g, "💾 linha gravada: " + db.ult.lin[0].join(" · "), "ok", 60); }
+      if (p === 3) { await t.espera(900); db.roda(EMPR(1, 10)); const l = db.t.LOG_EMPRESTIMO.l[0]; await t.linha(g, `📝 auditoria: ${l.ID_EMP} · ${l.ACAO} · ${l.USUARIO} · ${l.QUANDO}`, "ok", 60); } }); }
+
+  // ---- exceção ----
+  { const [q] = S("excecao"); V.passos("excecao", async (t, p) => { const g = q(".log"); if (p > 1) return; g.innerHTML = ""; const db = novoBanco("prev", "est"); if (!p) { await t.espera(9000); await t.linha(g, "-- Dom Casmurro tem estoque 0. O que acontece? avance →", "dim", 50); return; }
+      await t.linha(g, `<span class="p">SQL&gt;</span> ${V.sql(EMPR(1, 11))};`, "", 80); const r = db.roda(EMPR(1, 11)); await mostra(t, g, [r[0], [r.slice(1, 4).map(x => x[0].replace(/^-/, "")).join(" · "), "er"], r.at(-1)], 90); await t.espera(600); db.roda("SELECT COUNT(*) FROM EMPRESTIMO WHERE LIVRO_ID = 11 AND ID > 104"); await t.linha(g, `-- empréstimos novos gravados: ${db.ult.lin[0][0]}`, "ok", 60); }); }
+
+  // ---- sino ----
+  { const [q, , raiz] = S("sino"); raiz.insertAdjacentHTML("beforeend", '<i class="anc" style="left:1160px;top:400px"></i><i class="anc" style="left:1490px;top:180px"></i><i class="anc" style="left:1490px;top:610px"></i>'); const [m, a, b] = raiz.querySelectorAll(".anc");
+    V.cena("sino", async t => { const g = q(".log"), l = (x, c) => t.linha(g, x, c, 50); await t.espera(1200); for (;;) { g.innerHTML = ""; await l("-- sem evento: perguntar o tempo todo", "dim"); for (let k = 0; k < 2; k++) { await l("painel: tem novidade? … banco: não", "er"); await t.espera(350); } await l("-- com POST_EVENT: o banco chama", "dim"); await t.espera(400); V.voa(m, a, "🔔 NOVO_EMPRESTIMO", 1300); V.voa(m, b, "🔔 NOVO_EMPRESTIMO", 1300); await t.espera(1100); await l("painel: recebi! atualizando a tela", "ok"); await t.espera(4500); } }); }
 
   // ---- eventos ----
-  let evPend = 0;
-  function evS() { $("#evS").textContent = evPend ? `${evPend} evento(s) na fila da transação` : "sem eventos pendentes"; }
+  let evPend = 0, dbV = novoBanco("prev", "aviso");
+  const evS = () => { $("#evS").textContent = evPend ? `${evPend} evento(s) na fila da transação` : "sem eventos pendentes"; };
   const cl = $$("#evento .cli");
-  $$("#evento [data-e]").forEach(b => { para(b); b.addEventListener("click", () => {
-    const c = $("#evC"), t = b.dataset.e;
-    c.classList.remove("envia"); cl.forEach(x => { x.classList.remove("toca"); x.querySelector("span").textContent = "ouvindo…"; });
-    if (t === "ins") { evPend++; $("#evP").innerHTML = "O trigger rodou POST_EVENT, mas os clientes <b>ainda não sabem de nada</b>: o aviso espera o fim da transação."; }
-    if (t === "cm") {
-      if (!evPend) { $("#evP").textContent = "COMMIT sem eventos pendentes: ninguém é avisado."; }
-      else { const n = evPend; requestAnimationFrame(() => c.classList.add("envia")); setTimeout(() => cl.forEach(x => { x.classList.add("toca"); x.querySelector("span").textContent = `🔔 NOVO_EMPRESTIMO ×${n}`; }), 450); $("#evP").innerHTML = `COMMIT! Agora sim, os clientes recebem o aviso (com a contagem: ${n}). Cada um decide o que fazer, por exemplo atualizar a tela.`; }
-      evPend = 0;
-    }
-    if (t === "rb") { $("#evP").innerHTML = evPend ? "ROLLBACK: o INSERT foi desfeito e o evento <b>sumiu da fila</b>. Ninguém foi avisado." : "ROLLBACK sem nada pendente."; evPend = 0; }
-    evS();
-  }); });
-  evS();
+  const evFaz = async (t, a) => { const c = $("#evC"), g = $("#evento .log"), P = $("#evP"), n = evPend, sql = { ins: EMPR(1, 10), cm: "COMMIT", rb: "ROLLBACK" }[a], srv = $("#evento .srv");
+    c.classList.remove("envia"); cl.forEach(x => { x.classList.remove("toca"); x.querySelector("span").textContent = "ouvindo…"; }); g.innerHTML = ""; const r = dbV.roda(sql); evPend = dbV.ev.length;
+    try { await t.linha(g, `<span class="p">SQL&gt;</span> ${V.sql(sql)};`, "", 90); evS(); for (const [x, k] of r) await t.linha(g, esc(x), k, 160);
+      if (a === "ins") { V.voa($("#evento .code mark"), srv, "🔔 na fila", 900); P.innerHTML = "O trigger rodou POST_EVENT, mas os clientes <b>ainda não sabem de nada</b>: o aviso espera o fim da transação."; }
+      if (a === "rb") P.innerHTML = n ? "ROLLBACK: o INSERT foi desfeito e o evento <b>sumiu da fila</b>. Ninguém foi avisado." : "ROLLBACK sem nada pendente.";
+      if (a === "cm" && !n) P.textContent = "COMMIT sem eventos pendentes: ninguém é avisado.";
+      if (a === "cm" && n) { c.classList.add("envia"); cl.forEach(x => V.voa(srv, x, "🔔", 700)); await t.espera(600); cl.forEach(x => { x.classList.add("toca"); x.querySelector("span").textContent = `🔔 NOVO_EMPRESTIMO ×${n}`; }); P.innerHTML = `COMMIT! Agora sim, os clientes recebem o aviso (com a contagem: ${n}). Cada um decide o que fazer, por exemplo atualizar a tela.`; }
+    } finally { evS(); } };
+  $$("#evento [data-e]").forEach(b => { para(b); b.addEventListener("click", () => V.toca("evento", evFaz, b.dataset.e)); }); evS();
+  V.cena("evento", async t => { dbV = novoBanco("prev", "aviso"); evPend = 0; evS(); $("#evento .log").innerHTML = ""; await t.espera(4500); for (;;) for (const a of ["ins", "rb", "ins", "ins", "cm"]) { const b = $(`#evento [data-e=${a}]`); b.classList.add("on"); try { await evFaz(t, a); await t.espera(2800); } finally { b.classList.remove("on"); } } });
 
 
   // ===== NOVOS =====
@@ -690,25 +807,19 @@ END^</pre></div>
   const spEtp = () => $$("#spsim .etp");
   const spLimpa = () => spEtp().forEach(e => { e.className = "etp"; e.dataset.x && (e.textContent = e.dataset.x); });
   spEtp().forEach(e => e.dataset.x = e.textContent);
-  $$("#spsim [data-al]").forEach(b => b.addEventListener("click", () => { spA = b.dataset.al; $$("#spsim [data-al]").forEach(x => x.classList.toggle("on", x === b)); spCall(); spLimpa(); }));
-  $$("#spsim [data-lv]").forEach(b => b.addEventListener("click", () => { spL = b.dataset.lv; $$("#spsim [data-lv]").forEach(x => x.classList.toggle("on", x === b)); spCall(); spLimpa(); }));
-  const pausa = ms => new Promise(r => setTimeout(r, ms));
-  $("#spGo").addEventListener("click", async () => {
-    const id = ++spRun; spLimpa(); const E = spEtp(), out = $("#spOut");
-    const passo = async (k, ok, txt) => { if (id !== spRun) throw 0; E[k].classList.add("on"); await pausa(650); if (id !== spRun) throw 0; E[k].classList.remove("on"); E[k].classList.add(ok ? "ok" : "er"); E[k].textContent = E[k].dataset.x + "  " + txt; };
-    try {
-      out.innerHTML = "executando…";
-      if (spA === "9") { await passo(0, false, "→ não encontrado"); out.innerHTML = "❌ <code>EXCEPTION E_ALUNO_INVALIDO</code>: matrícula 9 não existe. A procedure para aqui e nada é gravado."; return; }
-      await passo(0, true, "✓");
-      if (spA === "2") { await passo(1, false, "→ 3 atrasos"); out.innerHTML = "❌ <code>EXCEPTION E_BLOQUEADO</code>: o Beto tem 3 empréstimos atrasados. Regra de negócio aplicada no banco, para qualquer aplicativo."; return; }
-      await passo(1, true, "→ 0 ✓");
-      if (spL === "11") { await passo(2, false, "→ 0"); out.innerHTML = "❌ <code>EXCEPTION E_SEM_ESTOQUE</code>: Dom Casmurro está sem estoque."; return; }
-      await passo(2, true, "→ 2 ✓");
-      await passo(3, true, "→ ID 105");
-      await passo(4, true, "→ 105");
-      out.innerHTML = "✅ Empréstimo <b>105</b> criado. O aplicativo recebeu só o número; as 3 verificações e o INSERT aconteceram dentro do Firebird.";
-    } catch (e) {}
-  });
+  $$("#spsim [data-al]").forEach(b => b.addEventListener("click", () => { V.toca("spsim", async () => {}); spA = b.dataset.al; $$("#spsim [data-al]").forEach(x => x.classList.toggle("on", x === b)); spCall(); spLimpa(); }));
+  $$("#spsim [data-lv]").forEach(b => b.addEventListener("click", () => { V.toca("spsim", async () => {}); spL = b.dataset.lv; $$("#spsim [data-lv]").forEach(x => x.classList.toggle("on", x === b)); spCall(); spLimpa(); }));
+  const dbS = () => { const b = novoBanco("prev", "CREATE EXCEPTION E_ALUNO_INVALIDO 'Aluno não existe'", "CREATE EXCEPTION E_BLOQUEADO 'Aluno com atrasos'",
+      "CREATE PROCEDURE SP_EMPRESTAR (MATRICULA INTEGER, ID_LIVRO INTEGER) RETURNS (NOVO_ID INTEGER) AS DECLARE VARIABLE N INTEGER; BEGIN IF (NOT EXISTS (SELECT 1 FROM ALUNO WHERE MATRICULA = :MATRICULA)) THEN EXCEPTION E_ALUNO_INVALIDO; SELECT COUNT(*) FROM EMPRESTIMO WHERE MATRICULA = :MATRICULA AND DT_DEVOLUCAO IS NULL AND DT_PREVISTA < CURRENT_DATE INTO :N; IF (N >= 3) THEN EXCEPTION E_BLOQUEADO; SELECT ESTOQUE FROM LIVRO WHERE ID = :ID_LIVRO INTO :N; IF (N < 1) THEN EXCEPTION E_SEM_ESTOQUE; INSERT INTO EMPRESTIMO (MATRICULA, LIVRO_ID, DT_EMPRESTIMO) VALUES (:MATRICULA, :ID_LIVRO, CURRENT_DATE) RETURNING ID INTO :NOVO_ID; END");
+    b.roda("DELETE FROM EMPRESTIMO WHERE ID = 102"); poe(b, "EMPRESTIMO", [201, 202, 203].map(i => [i, 2, 12, dia(-20), dia(-13), null])); return b; };
+  const spRoda = async t => { spLimpa(); spCall(); const E = spEtp(), out = $("#spOut"), r = dbS().roda(`EXECUTE PROCEDURE SP_EMPRESTAR(${spA}, ${spL})`), ex = r[0][1] === "er" ? r[2][0].slice(1) : "", para = { E_ALUNO_INVALIDO: 0, E_BLOQUEADO: 1, E_SEM_ESTOQUE: 2 }[ex] ?? 9, novo = ex ? "" : r[2][0].trim();
+    const ok = ["→ existe ✓", "→ 0 ✓", "→ 2 ✓", "→ gravou ✓", "→ " + novo], ruim = ["→ não encontrado", "→ 3 atrasos", "→ 0"];
+    out.innerHTML = "executando…"; V.voa($("#spCall"), E[0], `(${spA}, ${spL})`, 900); await t.espera(900);
+    for (const [k, e] of E.entries()) { e.classList.add("on"); await t.espera(700); e.classList.remove("on"); const f = k === para; e.classList.add(f ? "er" : "ok"); e.textContent = e.dataset.x + "  " + (f ? ruim[k] : ok[k]); if (f) { treme(e); break; } }
+    if (!ex) { V.voa(E[4], out, "NOVO_ID = " + novo, 900); await t.espera(700); }
+    out.innerHTML = { E_ALUNO_INVALIDO: "❌ <code>EXCEPTION E_ALUNO_INVALIDO</code>: matrícula 9 não existe. A procedure para aqui e nada é gravado.", E_BLOQUEADO: "❌ <code>EXCEPTION E_BLOQUEADO</code>: o Beto tem 3 empréstimos atrasados. A regra vale para qualquer aplicativo.", E_SEM_ESTOQUE: "❌ <code>EXCEPTION E_SEM_ESTOQUE</code>: Dom Casmurro está sem estoque." }[ex] || `✅ Empréstimo <b>${novo}</b> criado. O aplicativo recebeu só o número; as 3 verificações e o INSERT aconteceram dentro do Firebird.`; };
+  $("#spGo").addEventListener("click", () => V.toca("spsim", spRoda));
+  V.cena("spsim", async t => { await t.espera(1200); for (;;) for (const [a, l] of [["1", "10"], ["2", "10"], ["1", "11"], ["9", "10"]]) { spA = a; spL = l; $$("#spsim [data-al]").forEach(x => x.classList.toggle("on", x.dataset.al === a)); $$("#spsim [data-lv]").forEach(x => x.classList.toggle("on", x.dataset.lv === l)); await spRoda(t); await t.espera(4000); } });
   spCall();
 
   // ---- Jogos ----
@@ -736,7 +847,26 @@ END^</pre></div>
   });
 
   // ---- Enigmas ----
-  $$("#enigmas .card").forEach(c => { c.setAttribute("data-sem-clique", ""); c.addEventListener("click", e => { e.stopPropagation(); c.classList.toggle("aberto"); }); });
+  { const [q, qa] = S("enigmas"), cs = qa(".card"), i = $("#enSql"), g = q(".log"), [bT, bV] = qa(".linhasql .sbtn"); let at = 0;
+    const PISTA = ["Tabelas EMPRESTIMO (LIVRO_ID, DT_DEVOLUCAO) e LIVRO (ID, ESTOQUE). Só soma quando OLD.DT_DEVOLUCAO era NULL e a NEW não é.", "Tabela EMPRESTIMO (ID, DT_PREVISTA, DT_DEVOLUCAO). RETURNS com 2 colunas, FOR SELECT … INTO … DO SUSPEND.", "Tabela EMPRESTIMO (MATRICULA, DT_DEVOLUCAO). RETURNS BOOLEAN. Em aberto é DT_DEVOLUCAO IS NULL.", "Tabela LOG_EMPRESTIMO (ID_EMP, ACAO, USUARIO, QUANDO). Num DELETE só existe o OLD."];
+    const base = () => { const b = novoBanco(); poe(b, "EMPRESTIMO", [[105, 2, 10, dia(-32), dia(-25), null], [106, 2, 12, dia(-8), dia(-1), null], [107, 2, 10, dia(-2), dia(5), null]]); b.roda("COMMIT"); return b; };
+    const separa = x => (/SET\s+TERM/i.test(x) ? V.comandos(x).map(c => c.sql) : /\b(PROCEDURE|FUNCTION|TRIGGER)\b/i.test(x) ? x.split("^") : x.split(";")).filter(c => c.replace(/--.*/g, "").trim());
+    const pro = (b, k) => k === 1 ? Object.values(b.pr).at(-1) : k === 2 ? Object.values(b.fn).at(-1) : Object.values(b.tr).at(-1);
+    // o que o professor faria para testar cada rotina
+    const PROVA = [() => ["UPDATE EMPRESTIMO SET DT_DEVOLUCAO = CURRENT_DATE WHERE ID = 102", "UPDATE EMPRESTIMO SET DT_PREVISTA = CURRENT_DATE WHERE ID = 105", "UPDATE EMPRESTIMO SET DT_DEVOLUCAO = CURRENT_DATE WHERE ID = 101", "SELECT ID, TITULO, ESTOQUE FROM LIVRO"], r => ["SELECT * FROM " + r.nome], r => [`SELECT NOME, ${r.nome}(MATRICULA) AS PODE FROM ALUNO`], () => ["DELETE FROM EMPRESTIMO WHERE ID = 103", "DELETE FROM EMPRESTIMO WHERE MATRICULA = 2", "SELECT ID_EMP, ACAO, USUARIO FROM LOG_EMPRESTIMO"]];
+    const TIPO = ["um trigger", "uma procedure", "uma function", "um trigger"];
+    const NAO = ["✖ O estoque não ficou certo. Some 1 só no livro devolvido, e só quando a DT_DEVOLUCAO passou de NULL para uma data.", "✖ Rodou, mas não são esses os atrasados. Em aberto (DT_DEVOLUCAO IS NULL) e com DT_PREVISTA antes de hoje.", "✖ Rodou, mas errou algum aluno. Pode quem tem menos de 3 em aberto (o Beto tem 3).", "✖ O LOG não ficou certo: é uma linha para cada empréstimo apagado, com OLD.ID e a data e hora."];
+    const escolhe = async (t, k) => { at = k; cs.forEach((c, j) => c.classList.toggle("vez", j === k)); i.value = ""; g.innerHTML = ""; await t.linha(g, "-- Desafio " + (k + 1) + ". " + PISTA[k], "y", 60); };
+    const testa = async t => { const tx = i.value.trim(), k = at; if (!tx) return i.focus(); g.innerHTML = ""; const a = base(), b = base();
+      for (const c of separa(tx)) { const r = a.roda(c); await mostra(t, g, r, 300); if (r[0]?.[1] === "er") return treme(cs[k]); }
+      const ra = pro(a, k); if (!ra) { treme(cs[k]); return t.linha(g, `✖ O desafio pede ${TIPO[k]}. Comece com CREATE ${["TRIGGER", "PROCEDURE", "FUNCTION", "TRIGGER"][k]} …`, "er", 60); }
+      separa(cs[k].querySelector("pre").textContent).forEach(c => b.roda(c)); const pa = PROVA[k](ra), pb = PROVA[k](pro(b, k)); await t.linha(g, "-- testando a sua rotina:", "dim", 90); let ok = true, f = u => u && JSON.stringify(u.lin.map(l => k === 3 ? l[0] : l).sort());
+      for (const [n, c] of pa.entries()) { const r = await diz(t, g, a, c, 160); b.roda(pb[n]); if (r[0][1] === "er") { treme(cs[k]); return; } } ok = f(a.ult) === f(b.ult); if (k === 3) ok = ok && a.t.LOG_EMPRESTIMO.l.every(l => l.QUANDO);
+      if (ok) { cs[k].classList.add("feito"); confete(cs[k]); const n = cs.filter(c => c.classList.contains("feito")).length; await t.linha(g, n === 4 ? "🏆 Os 4 desafios resolvidos!" : `✔ Acertou! ${n} de 4 resolvidos.`, "ok", 60); } else { treme(cs[k]); await t.linha(g, NAO[k], "er", 60); } };
+    cs.forEach((c, k) => { c.setAttribute("data-sem-clique", ""); c.addEventListener("click", e => { e.stopPropagation(); V.toca("enigmas", escolhe, k); i.focus(); }); });
+    bT.addEventListener("click", () => V.toca("enigmas", testa)); i.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter" && e.ctrlKey) V.toca("enigmas", testa); });
+    bV.addEventListener("click", () => V.toca("enigmas", async t => { const r = cs[at].querySelector("pre").textContent; for (let n = 1; n <= r.length; n++) { i.value = r.slice(0, n); await t.espera(18); } g.innerHTML = ""; await t.linha(g, "-- Uma resposta possível. Aperte Testar para ver a rotina trabalhando.", "dim", 60); }));
+    V.cena("enigmas", async t => { await t.espera(900); await escolhe(t, at); }); }
 }
 </script>
 </body>

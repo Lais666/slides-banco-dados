@@ -8,7 +8,7 @@
 (() => {
   const PAROU = Symbol("parou"), fichas = {}, cenas = {}, passos = {};
   const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-  const CHAVES = /^(CREATE|DATABASE|TABLE|INSERT|INTO|VALUES|SELECT|FROM|WHERE|UPDATE|SET|DELETE|DROP|ALTER|ADD|COMMIT|ROLLBACK|CONNECT|USER|PASSWORD|DEFAULT|CHARACTER|PRIMARY|FOREIGN|KEY|REFERENCES|NOT|NULL|AND|OR|LIKE|IS|IN|BETWEEN|ORDER|GROUP|BY|HAVING|ASC|DESC|CHECK|CONSTRAINT|UNIQUE|SHOW|TABLES|TRUE|FALSE|JOIN|INNER|LEFT|RIGHT|FULL|OUTER|CROSS|NATURAL|USING|ON|AS|COUNT|DISTINCT|FIRST|SKIP|CONTAINING|STARTING|WITH|RETURNING|OFFSET|FETCH|NEXT|ROWS|ONLY|CAST|IDENTITY|UNION|ALL|CASE|WHEN|THEN|ELSE|END|IIF|COALESCE|NULLIF|SUM|AVG|MIN|MAX|LIST|EXTRACT|YEAR|MONTH|DAY|DATEADD|DATEDIFF|CURRENT_DATE|CURRENT_TIMESTAMP|UPPER|LOWER|TRIM|SUBSTRING|POSITION|REPLACE|CHAR_LENGTH|ROUND|TRUNC|CEILING|FLOOR|ABS|MOD|LPAD|GRANT|REVOKE|TO|EXISTS|ANY|SOME|VIEW|OPTION|RECURSIVE|SAVEPOINT|RELEASE)$/i;
+  const CHAVES = /^(CREATE|DATABASE|TABLE|INSERT|INTO|VALUES|SELECT|FROM|WHERE|UPDATE|SET|DELETE|DROP|ALTER|ADD|COMMIT|ROLLBACK|CONNECT|USER|PASSWORD|DEFAULT|CHARACTER|PRIMARY|FOREIGN|KEY|REFERENCES|NOT|NULL|AND|OR|LIKE|IS|IN|BETWEEN|ORDER|GROUP|BY|HAVING|ASC|DESC|CHECK|CONSTRAINT|UNIQUE|SHOW|TABLES|TRUE|FALSE|JOIN|INNER|LEFT|RIGHT|FULL|OUTER|CROSS|NATURAL|USING|ON|AS|COUNT|DISTINCT|FIRST|SKIP|CONTAINING|STARTING|WITH|RETURNING|OFFSET|FETCH|NEXT|ROWS|ONLY|CAST|IDENTITY|UNION|ALL|CASE|WHEN|THEN|ELSE|END|IIF|COALESCE|NULLIF|SUM|AVG|MIN|MAX|LIST|EXTRACT|YEAR|MONTH|DAY|DATEADD|DATEDIFF|CURRENT_DATE|CURRENT_TIMESTAMP|UPPER|LOWER|TRIM|SUBSTRING|POSITION|REPLACE|CHAR_LENGTH|ROUND|TRUNC|CEILING|FLOOR|ABS|MOD|LPAD|GRANT|REVOKE|TO|EXISTS|ANY|SOME|VIEW|OPTION|RECURSIVE|SAVEPOINT|RELEASE|PROCEDURE|FUNCTION|TRIGGER|EXCEPTION|RETURNS|RETURN|DECLARE|VARIABLE|BEGIN|IF|WHILE|FOR|DO|SUSPEND|EXIT|LEAVE|EXECUTE|BLOCK|BEFORE|AFTER|ACTIVE|INACTIVE|INSERTING|UPDATING|DELETING|POST_EVENT|TERM|DETERMINISTIC|RETURNING_VALUES|MINVALUE|MAXVALUE|NEW|OLD|CURRENT_USER)$/i;
   const TIPOS = /^(SMALLINT|INTEGER|INT|BIGINT|NUMERIC|DECIMAL|FLOAT|DOUBLE|CHAR|VARCHAR|BLOB|DATE|TIME|TIMESTAMP|BOOLEAN)$/i;
   const sql = s => String(s).replace(/('(?:[^']|'')*'?)|(--.*)|([A-Za-z_]\w*)|(\d+(?:\.\d+)?)|([\s\S])/g, (m, str, com, pal, num) =>
     str ? `<span class="s">${esc(str)}</span>` : com ? `<span class="c">${esc(com)}</span>` : num ? `<span class="n">${num}</span>`
@@ -70,7 +70,7 @@
   const casas = c => (/^(?:NUM|DEC)/.test(c.t) ? +(/,\s*(\d+)/.exec(c.t)?.[1] || 0) : /^(FLO|DOU)/.test(c.t) ? 2 : 0);
   const emTexto = (v, e) => typeof v === "number" && e ? v.toFixed(e) : String(v);
   const hojeISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
-  const FUNCOES = { UPPER: x => x === null ? null : String(x).toUpperCase(), LOWER: x => x === null ? null : String(x).toLowerCase(), CHAR_LENGTH: x => x === null ? null : String(x).length, COALESCE: (...a) => a.find(x => x !== null) ?? null,
+  const FUNCOES = { MINVALUE: (...a) => a.includes(null) ? null : a.reduce((x, y) => y < x ? y : x), MAXVALUE: (...a) => a.includes(null) ? null : a.reduce((x, y) => y > x ? y : x), UPPER: x => x === null ? null : String(x).toUpperCase(), LOWER: x => x === null ? null : String(x).toLowerCase(), CHAR_LENGTH: x => x === null ? null : String(x).length, COALESCE: (...a) => a.find(x => x !== null) ?? null,
     NULLIF: (a, b) => a === b ? null : a, ROUND: (x, c = 0) => x === null ? null : arred(x, c), TRUNC: (x, c = 0) => x === null ? null : corta(x, c), CEILING: x => x === null ? null : Math.ceil(x - 1e-9), CEIL: x => x === null ? null : Math.ceil(x - 1e-9), FLOOR: x => x === null ? null : Math.floor(x + 1e-9), ABS: x => x === null ? null : Math.abs(x), MOD: (a, b) => a === null || b === null ? null : arred(a, 0) % arred(b, 0),
     REPLACE: (s, a, b) => s === null || a === null || b === null ? null : String(s).split(a).join(b), LEFT: (s, n) => s === null ? null : String(s).slice(0, n), RIGHT: (s, n) => s === null ? null : n ? String(s).slice(-n) : "", LPAD: (s, n, c = " ") => s === null ? null : String(s).slice(0, n).padStart(n, c), RPAD: (s, n, c = " ") => s === null ? null : String(s).slice(0, n).padEnd(n, c), REVERSE: s => s === null ? null : [...String(s)].reverse().join("") };
   const chave = c => c.k || c.n; // nome da coluna na linha; com JOIN vira APELIDO.COLUNA
@@ -100,11 +100,12 @@
     }
     sub(uma) { // devolve { c, e, d, linhas(l) }; roda de novo só quando depende da linha de fora
       const f = this.interna(), t = this.t, ctx = this.ctx, esc = { t, l: {}, acima: ctx.fora, usa: [] }, longe = []; for (let e = ctx.fora; e; e = e.acima) longe.push([e, e.usa.length]);
-      const r = this.db.bloco(f, { cte: ctx.cte, fora: esc, seco: true }), fixo = !esc.usa.length; let guardado;
+      const r = this.db.bloco(f, { cte: ctx.cte, fora: esc, seco: true }), fixo = !esc.usa.length && longe.every(([e, n]) => e.usa.length === n); let guardado;
       if (!this.dentro) this.livres.push(...esc.usa);
       if (uma && r.cab.length !== 1) falha(`A subconsulta trouxe ${r.cab.length} colunas. Aqui ela só pode ter uma.`, "Dynamic SQL Error", "-SQL error code = -104", "-Invalid command");
       return { n: r.cab[0], e: r.es[0], c: { n: r.cab[0], t: r.tp[0] }, d: r.tp[0] === "DATE", linhas: l => { if (fixo && guardado) return guardado; return (guardado = this.db.bloco(f, { cte: ctx.cte, fora: { t, l, acima: ctx.fora, usa: [] } }).lin); } };
     }
+    args() { const as = []; if (this.come(")")) return as; do as.push(this.expr()); while (this.come(",")); this.quer(")"); return as; }
     unidade() { const u = this.come("DAY", "WEEK", "MONTH", "YEAR", "WEEKDAY"); return u || this.erro("Aqui vai a unidade: DAY, WEEK, MONTH ou YEAR."); }
     especial(fn) { // funções com sintaxe própria; devolve null se não for uma delas
       const nulo = (as, f) => l => { const v = as.map(a => a.f(l)); return v.includes(null) ? null : f(...v); }, fecha = r => (this.quer(")"), r), tx = String; let a, b, c, u;
@@ -146,7 +147,9 @@
       if (x.k === "s") return k(x.v.slice(1, -1).replace(/''/g, "'"));
       if (x.k === "n") return k(+x.v, (x.v.split(".")[1] || "").length);
       if (x.k === "q") { const c = this.t.c.find(c => c.n === x.v.slice(1, -1)); if (!c) falha("Aspas duplas são para nomes de colunas. Texto vai entre 'aspas simples'.", "Dynamic SQL Error", "-SQL error code = -206", "-Column unknown", "-" + x.v); this.i++; const ch = chave(c); if (!this.dentro) this.livres.push(ch); return { n: c.n, e: casas(c), c, f: l => l[ch] }; }
+      if (x.v === ":") { this.i++; const y = this.f[this.i]; for (let e = this.ctx.fora; e; e = e.acima) { const c = e.vars && e.t.c.find(c => c.n === y?.u && !c.oculta); if (c) { this.i++; e.usa.push(c.n); return { n: c.n, e: casas(c), c, fora: true, d: c.t === "DATE", f: () => e.l[c.n] ?? null }; } } falha("Essa variável não foi declarada nesta rotina.", "Dynamic SQL Error", "-SQL error code = -206", "-Column unknown", "-" + (y?.u || ":")); }
       if (x.k !== "w") this.erro();
+      if (x.u === "CURRENT_USER" || (x.u === "USER" && !this.t.c.some(c => c.n === "USER"))) return { ...k("SYSDBA"), n: x.u };
       if (x.u === "NULL") return k(null); if (x.u === "TRUE") return k(true); if (x.u === "FALSE") return k(false); if (x.u === "CURRENT_DATE") return { ...k(hojeISO()), n: x.u, d: true }; if (x.u === "CURRENT_TIMESTAMP") return { ...k(hojeISO() + " " + new Date().toTimeString().slice(0, 8)), n: x.u, d: true };
       if (x.u === "CASE") { this.i++; return this.caso(); }
       const prox = this.f[this.i + 1];
@@ -155,8 +158,9 @@
         this.i += 2;
         if (x.u === "CAST") { const a = this.expr(); this.quer("AS"); let tp = ""; for (let n = 0; this.f[this.i] && (n || !this.ve(")")); this.i++) { const y = this.f[this.i].u; n += y === "(" ? 1 : y === ")" ? -1 : 0; tp += y; } this.quer(")"); const c = { n: "CAST", t: tp }; return { n: "CAST", e: casas(c), f: l => this.db.encaixa("", c, a.f(l)) }; }
         if (AGREGA.test(x.u)) return this.agrega(x.u); const es = this.especial(x.u); if (es) return es;
+        const pr = this.db.fn[x.u]; if (pr) { const as = this.args(), c = { n: x.u, t: pr.tipo }; this.db.confereArgs(pr, as); return { n: x.u, e: casas(c), d: c.t === "DATE", bool: c.t === "BOOLEAN", f: l => this.db.chama(pr, as.map(a => a.f(l))).ret }; }
         const fn = FUNCOES[x.u]; if (!fn) falha("Essa função não funciona aqui no simulador.", "Dynamic SQL Error", "-SQL error code = -804", "-Function unknown", "-" + x.u);
-        const as = [this.expr()]; while (this.come(",")) as.push(this.expr()); this.quer(")"); return { n: x.u, e: x.u === "COALESCE" ? Math.max(...as.map(a => a.e)) : /^(ROUND|TRUNC|ABS|NULLIF)$/.test(x.u) ? as[0].e : 0, d: x.u === "COALESCE" && as[0].d, f: l => fn(...as.map(a => a.f(l))) };
+        const as = [this.expr()]; while (this.come(",")) as.push(this.expr()); this.quer(")"); return { n: x.u, e: /^(COALESCE|M(IN|AX)VALUE)$/.test(x.u) ? Math.max(...as.map(a => a.e)) : /^(ROUND|TRUNC|ABS|NULLIF)$/.test(x.u) ? as[0].e : 0, d: x.u === "COALESCE" && as[0].d, f: l => fn(...as.map(a => a.f(l))) };
       }
       const [c, fora] = this.coluna(), ch = chave(c); if (fora) { fora.usa.push(ch); return { n: c.n, e: casas(c), c, fora: true, d: c.t === "DATE", f: () => fora.l[ch] ?? null }; }
       if (!this.dentro) this.livres.push(ch); return { n: c.n, e: casas(c), c, d: c.t === "DATE", f: l => l[ch] };
@@ -183,7 +187,7 @@
     ou() { let a = this.e(); while (this.come("OR")) { const x = a, y = this.e(); a = l => { const p = x(l), q = y(l); return p || q ? true : p === null || q === null ? null : false; }; } return a; }
     e() { let a = this.nao(); while (this.come("AND")) { const x = a, y = this.nao(); a = l => { const p = x(l), q = y(l); return p === false || q === false ? false : p === null || q === null ? null : true; }; } return a; }
     nao() { if (!this.come("NOT")) return this.teste(); const a = this.nao(); return l => { const v = a(l); return v === null ? null : !v; }; }
-    grupo() { if (!this.ve("(") || this.f[this.i + 1]?.u === "SELECT") return false; for (let j = this.i, n = 0; j < this.f.length; j++) { const u = this.f[j].u; if (u === "(" && this.f[j + 1]?.u === "SELECT") { for (let k = 0; j < this.f.length; j++) { if (this.f[j].v === "(") k++; else if (this.f[j].v === ")" && !--k) break; } continue; } if (u === "EXISTS") return true; if (u === "(") n++; else if (u === ")") { if (!--n) return false; } else if (this.f[j].k !== "s" && /^(<>|!=|>=|<=|=|<|>|LIKE|IS|IN|BETWEEN|CONTAINING|STARTING)$/.test(u)) return true; } return false; }
+    grupo() { if (!this.ve("(") || this.f[this.i + 1]?.u === "SELECT") return false; for (let j = this.i, n = 0; j < this.f.length; j++) { const u = this.f[j].u; if (u === "(" && this.f[j + 1]?.u === "SELECT") { for (let k = 0; j < this.f.length; j++) { if (this.f[j].v === "(") k++; else if (this.f[j].v === ")" && !--k) break; } continue; } if (u === "EXISTS") return true; if (u === "(") n++; else if (u === ")") { if (!--n) return false; } else if (this.f[j].k !== "s" && /^(<>|!=|>=|<=|=|<|>|LIKE|IS|IN|BETWEEN|CONTAINING|STARTING|AND|OR|NOT)$/.test(u)) return true; } return false; }
     teste() {
       if (this.ve("EXISTS") && this.f[this.i + 1]?.v === "(") { this.i += 2; if (!this.ve("SELECT")) this.erro("Depois do EXISTS vem uma subconsulta: EXISTS (SELECT …)."); const q = this.sub(); return l => q.linhas(l).length > 0; }
       if (this.grupo()) { this.i++; const a = this.ou(); this.quer(")"); return a; }
@@ -196,7 +200,7 @@
       if (op) { if (op === "STARTING") this.come("WITH"); const b = this.expr(); return sai(l => { let x = a.f(l), y = b.f(l); if (x === null || y === null) return null; x = emTexto(x, a.e); y = String(y);
         return op === "CONTAINING" ? x.toLowerCase().includes(y.toLowerCase()) : op === "STARTING" ? x.startsWith(y) : new RegExp("^" + y.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/%/g, ".*").replace(/_/g, ".") + "$", "s").test(x); }); }
       if (neg) this.erro();
-      const o = this.come("=", "<>", "!=", ">", "<", ">=", "<="); if (!o) this.erro("Confira o WHERE: falta comparar com alguma coisa.");
+      const o = this.come("=", "<>", "!=", ">", "<", ">=", "<="); if (!o && (a.bool || a.c?.t === "BOOLEAN")) return l => a.f(l); if (!o) this.erro("Confira o WHERE: falta comparar com alguma coisa.");
       const bate = r => r === null ? null : o === "=" ? r === 0 : o === "<>" || o === "!=" ? r !== 0 : o === ">" ? r > 0 : o === "<" ? r < 0 : o === ">=" ? r >= 0 : r <= 0;
       if (this.ve("ANY", "SOME", "ALL") && this.f[this.i + 1]?.v === "(") { const todos = this.come("ANY", "SOME", "ALL") === "ALL"; this.quer("("); if (!this.ve("SELECT")) this.erro("ANY e ALL precisam de uma subconsulta."); const q = this.sub(true); let v; const c = this.compara(a, { ...q, f: () => v }), rs = l => q.linhas(l).map(x => { v = x[0]; return c(l); }); return l => { const r = rs(l).map(bate); return r.includes(!todos) ? !todos : r.includes(null) ? null : todos; }; }
       const c = this.compara(a, this.expr());
@@ -204,7 +208,101 @@
     }
   }
   class Banco {
-    t = {}; salvo = {}; v = {}; sp = [];
+    t = {}; salvo = {}; v = {}; sp = []; pr = {}; fn = {}; tr = {}; ex = {}; ev = []; esc = null; fundo = 0; eco = [];
+    /* PSQL */
+    get cx() { return this.esc ? { fora: this.esc } : {}; }
+    foto() { return [this.ev.length, Object.values(this.t).map(t => [t, [...t.l], t.l.map(l => ({ ...l }))])]; }
+    volta([e, ts]) { this.ev.length = Math.min(this.ev.length, e); ts.forEach(([t, ls, cs]) => { t.l = ls; ls.forEach((l, i) => Object.assign(l, cs[i])); }); }
+    confereArgs(r, as) { if (as.length !== r.ent.length) falha(`${r.nome} recebe ${r.ent.length} parâmetro(s) e você mandou ${as.length}.`, "Dynamic SQL Error", "-SQL error code = -170", `-Parameter mismatch for ${r.fn ? "function" : "procedure"} ${r.nome}`); }
+    escopo(r, l = {}) { return { vars: true, t: { c: r.cols }, l, acima: null, usa: [] }; }
+    chama(r, vs = [], extra = {}, uma) { // roda uma rotina: { linhas, ret, l }
+      if (this.fundo > 60) falha("A rotina ficou chamando a si mesma sem parar.", "Too many concurrent executions of the same request");
+      const antes = this.esc, e = (this.esc = this.escopo(r, extra)), R = { linhas: [], ret: null, l: e.l, r, uma, voltas: 0 }; this.fundo++;
+      try { r.cols.forEach(c => { if (!c.oculta && !(c.n in e.l)) e.l[c.n] = null; }); r.ent.forEach((c, i) => (e.l[c.n] = this.encaixa("", c, vs[i])));
+        for (const d of r.decl) if (d.ini) e.l[d.c.n] = this.encaixa("", d.c, this.le(d.ini).f({})); const f = this.anda(r.corpo, R); if (r.fn && f !== "RET") falha("A function terminou sem passar por um RETURN.", "FUNCTION " + r.nome + " returned no value"); return R;
+      } catch (x) { if (x instanceof ErroSQL && !x.onde) { x.onde = true; x.linhas.push(`-At ${r.fn ? "function" : r.quando ? "trigger" : "procedure"} '${r.nome}'`); } throw x; } finally { this.esc = antes; this.fundo--; }
+    }
+    le(f, cond) { // expressão ou condição do PSQL
+      const novo = () => new Leitor(this, { c: [], l: [] }, f, "WHERE", this.cx); let L = novo(); if (cond) { const c = L.ou(); L.acabou(); return { f: c }; }
+      try { const e = L.expr(); L.acabou(); return e; } catch (er) { if (!(er instanceof ErroSQL)) throw er; try { L = novo(); const c = L.ou(); L.acabou(); return { f: c, e: 0, bool: true }; } catch (e2) { if (!(e2 instanceof ErroSQL)) throw e2; throw er; } }
+    }
+    poe(alvo, v, R) { const c = R.r.cols.find(c => (c.k || c.n) === alvo); this.esc.l[alvo] = this.encaixa("", { ...c, nn: false }, v ?? null); }
+    anda(n, R) {
+      if (++R.voltas > 20000) falha("O laço não termina nunca. Confira a condição do WHILE.", "Operation was cancelled"); this.aoPasso?.(n, this.esc.l, R.r);
+      switch (n.t) {
+        case "BLOCO": try { for (const c of n.cs) { const f = this.anda(c, R); if (f) return f; } } catch (e) { if (!(e instanceof ErroSQL)) throw e; const w = n.ws.find(w => w.any || (e.exc && w.exc === e.exc)); if (!w) throw e; const ant = R.erro; R.erro = e; const f = this.anda(w.c, R); R.erro = ant; return f; } return "";
+        case "IF": return this.le(n.q, true).f({}) === true ? this.anda(n.a, R) : n.b ? this.anda(n.b, R) : "";
+        case "WHILE": while (this.le(n.q, true).f({}) === true) { const f = this.anda(n.c, R); if (f === "SAI") break; if (f) return f; } return "";
+        case "FOR": for (const l of this.bloco(n.q, this.cx).lin) { n.em.forEach((v, i) => this.poe(v, l[i], R)); this.aoPasso?.({ t: "INTO", n }, this.esc.l, R.r); const f = this.anda(n.c, R); if (f === "SAI") break; if (f) return f; } return "";
+        case "SELECT": { const l = this.bloco(n.q, this.cx).lin; if (l.length > 1) falha("O SELECT … INTO trouxe várias linhas, mas a variável guarda uma só. Use FOR SELECT.", "multiple rows in singleton select"); if (l.length) n.em.forEach((v, i) => this.poe(v, l[0][i], R)); return ""; }
+        case "=": this.poe(n.v, this.le(n.e).f({}), R); return "";
+        case "SUSPEND": R.linhas.push(Object.fromEntries(R.r.sai.map(c => [c.n, this.esc.l[c.n]]))); return R.uma ? "FIM" : "";
+        case "EXIT": return "FIM"; case "LEAVE": return "SAI";
+        case "RETURN": R.ret = this.encaixa("", { n: R.r.nome, t: R.r.tipo }, this.le(n.e).f({})); return "RET";
+        case "EXCEPTION": { if (!n.n) { if (R.erro) throw R.erro; return ""; } const k = Object.keys(this.ex), msg = n.e ? String(this.le(n.e).f({})) : this.ex[n.n], e = new ErroSQL([`exception ${k.indexOf(n.n) + 1}`, "-" + n.n, "-" + msg], "A regra que mora no banco barrou: nada foi gravado."); e.exc = n.n; throw e; }
+        case "EVENTO": this.ev.push(String(this.le(n.e).f({}))); return "";
+        case "CHAMA": { const r = this.pr[n.n], as = n.as.map(a => this.le(a)); this.confereArgs(r, as); const x = this.chama(r, as.map(a => a.f({})), {}, true); n.em.forEach((v, i) => this.poe(v, x.l[r.sai[i]?.n], R)); return ""; }
+        case "DML": { const f = this.foto(); try { this.fundo++; this.exec(n.s); } catch (e) { if (e instanceof ErroSQL) this.volta(f); throw e; } finally { this.fundo--; } if (this.ultLinha) n.em.forEach((v, i) => this.poe(v, this.ultLinha[n.ret[i]], R)); return ""; }
+      }
+    }
+    dispara(tn, q, op, l, novo) { // devolve a linha NEW, que o BEFORE pode ter mudado
+      const ts = Object.values(this.tr).filter(r => r.ativo && r.tab === tn && r.quando === q && r.ops.includes(op)).sort((a, b) => a.pos - b.pos || a.ord - b.ord);
+      for (const r of ts) { const e = { INSERTING: op === "INSERT", UPDATING: op === "UPDATE", DELETING: op === "DELETE" }; r.cols.forEach(c => { if (c.a === "OLD") e[c.k] = l ? l[c.n] : null; if (c.a === "NEW") e[c.k] = novo ? novo[c.n] : null; });
+        this.eco.push({ t: "trigger", nome: r.nome, q, op }); const x = this.chama(r, [], e); if (novo && q === "BEFORE") r.cols.forEach(c => { if (c.a === "NEW") novo[c.n] = x.l[c.k]; }); }
+      return novo;
+    }
+    temTr(tn) { return Object.values(this.tr).some(r => r.tab === tn && r.ativo); }
+    rotina(s) { // CREATE PROCEDURE, FUNCTION, TRIGGER e EXECUTE BLOCK
+      const L = new Leitor(this, { c: [], l: [] }, fichasSQL(s), "WHERE"), f = L.f, nome = () => { const x = f[L.i]; if (x?.k !== "w") L.erro("Aqui vai um nome."); L.i++; return x.u; };
+      const TIPO = /^(SMALLINT|INTEGER|INT|BIGINT|DOUBLE PRECISION|FLOAT|DATE|TIMESTAMP|BOOLEAN|(NUMERIC|DECIMAL)\(\d+(,\d+)?\)|(VARCHAR|CHAR)\(\d+\))$/;
+      const tipo = () => { const y = []; for (let n = 0; f[L.i] && (n || !/^([,;)=]|AS|DEFAULT|DETERMINISTIC|NOT)$/.test(f[L.i].u)); L.i++) { n += f[L.i].v === "(" ? 1 : f[L.i].v === ")" ? -1 : 0; y.push(f[L.i].u); } const x = y.join(" ").replace(/ ?([(),]) ?/g, "$1"); if (!TIPO.test(x)) { if (f[L.i] || y.length) falha("Faltou um tipo válido: INTEGER, VARCHAR(40), NUMERIC(9,2)…", "Dynamic SQL Error", "-SQL error code = -104", "-Token unknown", "-" + (y[0] || f[L.i].v)); L.erro(); } return x.replace(/^INT$/, "INTEGER"); };
+      const lista = () => { const cs = []; if (L.come("(")) { if (L.come(")")) return cs; do { const n = nome(); cs.push({ n, t: tipo() }); } while (L.come(",")); L.quer(")"); } return cs; };
+      const modo = L.come("CREATE", "ALTER", "RECREATE", "EXECUTE"), oa = L.come("OR") && L.come("ALTER"), que = L.come("PROCEDURE", "FUNCTION", "TRIGGER", "BLOCK"), r = { nome: que === "BLOCK" ? "BLOCK" : nome(), ent: [], sai: [], decl: [], cols: [], sql: s };
+      const casa = { PROCEDURE: this.pr, FUNCTION: this.fn, TRIGGER: this.tr }[que], velha = casa?.[r.nome]; if (velha && modo === "CREATE" && !oa) falha("Já existe uma com esse nome. Use CREATE OR ALTER para trocar.", "unsuccessful metadata update", `-CREATE ${que} ${r.nome} failed`, `-${que[0] + que.slice(1).toLowerCase()} ${r.nome} already exists`);
+      if (que === "TRIGGER") {
+        L.come("FOR") || L.erro("Diga de qual tabela: CREATE TRIGGER nome FOR TABELA."); r.tab = nome(); const tb = this.tab(r.tab); r.ativo = L.come("ACTIVE", "INACTIVE") !== "INACTIVE"; r.quando = L.come("BEFORE", "AFTER") || L.erro("Diga quando: BEFORE ou AFTER."); r.ops = []; do r.ops.push(L.come("INSERT", "UPDATE", "DELETE") || L.erro("Diga o evento: INSERT, UPDATE ou DELETE.")); while (L.come("OR"));
+        r.pos = 0; if (L.come("POSITION")) r.pos = +f[L.i++]?.v || 0; r.ord = velha?.ord ?? Object.keys(this.tr).length;
+        const o = a => tb.c.map(c => ({ n: c.n, t: c.t, a, tn: a, k: a + "." + c.n, oculta: true })); if (r.ops.some(x => x !== "INSERT")) r.cols.push(...o("OLD")); if (r.ops.some(x => x !== "DELETE")) r.cols.push(...o("NEW")); ["INSERTING", "UPDATING", "DELETING"].forEach(n => r.cols.push({ n, t: "BOOLEAN" }));
+      } else { r.ent = que === "BLOCK" ? [] : lista(); if (que === "FUNCTION") { r.fn = true; L.quer("RETURNS"); r.tipo = tipo(); L.come("DETERMINISTIC"); } else if (L.come("RETURNS")) r.sai = lista(); r.cols.push(...r.ent, ...r.sai); }
+      L.come("AS") || L.erro("Antes do corpo vem a palavra AS.");
+      const junta = (fins, dica) => { const y = []; for (let n = 0; ; L.i++) { const x = f[L.i]; if (!x) L.erro(dica); if (!n && fins.includes(x.u)) { L.i++; return y; } if (x.u === "CASE") n++; else if (x.u === "END" && n) n--; else if (/^(BEGIN|END|DO|WHILE|SUSPEND)$/.test(x.u) || x.v === ";" || (x.u === "THEN" && !n)) L.erro(dica); y.push(x); } };
+      const PV = "Faltou o ponto e vírgula no fim do comando anterior.";
+      while (L.come("DECLARE")) { L.come("VARIABLE"); const c = { n: nome(), t: tipo() }; let ini = null; if (L.come("NOT")) L.quer("NULL"); if (L.come("=", "DEFAULT")) { ini = junta([";"], PV); } else L.come(";") || L.erro(PV); r.cols.push(c); r.decl.push({ c, ini }); }
+      const guarda = this.esc; this.esc = this.escopo(r); if (casa) casa[r.nome] = r;
+      const vars = (y, n) => { const L2 = parte(y.map(x => x.v).join(" ")).map(x => x.replace(/[: ]/g, "").toUpperCase()); L2.forEach(v => { const c = r.cols.find(c => (c.k || c.n) === v); if (!c) falha("Essa variável não foi declarada nesta rotina.", "Dynamic SQL Error", "-SQL error code = -206", "-Column unknown", "-" + v); }); if (n !== undefined && L2.length !== n) falha(`São ${n} coluna(s) e ${L2.length} variável(is) no INTO.`, "Dynamic SQL Error", "-SQL error code = -313", "-count of column list and variable list do not match"); return L2; };
+      const corta0 = (y, u) => { let n = 0; const k = y.findIndex(x => (x.v === "(" ? n++ : x.v === ")" && n--, x.u === u && !n)); return k < 0 ? [y, null] : [y.slice(0, k), y.slice(k + 1)]; };
+      const cond = fim => { if (!L.ve("(")) L.erro("A condição vai entre parênteses."); const q = junta([fim], `Faltou o ${fim} depois da condição.`); this.le(q, true); return q; }, expr = () => { const e = junta([";"], PV); if (!e.length) L.erro(); this.le(e); return e; };
+      const cmd = () => {
+        const x = f[L.i]; if (!x) L.erro("Faltou o END.");
+        if (L.come("BEGIN")) { const n = { t: "BLOCO", cs: [], ws: [] }; while (!L.ve("END", "WHEN")) n.cs.push(cmd()); while (L.come("WHEN")) { const w = L.come("ANY") ? { any: true } : (L.quer("EXCEPTION"), { exc: nome() }); L.quer("DO"); w.c = cmd(); n.ws.push(w); } L.quer("END"); return n; }
+        if (L.come("IF")) { const n = { t: "IF", q: cond("THEN"), a: cmd() }; if (L.come("ELSE")) n.b = cmd(); return n; }
+        if (L.come("WHILE")) { const q = cond("DO"); return { t: "WHILE", q, c: cmd() }; }
+        if (L.come("FOR")) { const [q, em] = corta0(junta(["DO"], "Faltou o DO do FOR SELECT."), "INTO"); if (!em) falha("O FOR SELECT precisa do INTO: para quais variáveis vai a linha?", "Dynamic SQL Error", "-SQL error code = -104", "-Token unknown", "-DO"); const n = this.bloco(q, { ...this.cx, seco: true }).cab.length, v = vars(em, n); return { t: "FOR", q, em: v, c: cmd() }; }
+        if (L.ve("SELECT", "WITH")) { const [q, em] = corta0(junta([";"], PV), "INTO"); if (!em) falha("Dentro da rotina, o SELECT precisa do INTO para guardar o resultado.", "Dynamic SQL Error", "-SQL error code = -104", "-Token unknown", "-;"); return { t: "SELECT", q, em: vars(em, this.bloco(q, { ...this.cx, seco: true }).cab.length) }; }
+        for (const u of ["SUSPEND", "EXIT", "LEAVE"]) if (L.ve(u)) { L.i++; L.come(";") || L.erro(PV); if (u === "SUSPEND" && !r.sai.length) falha("O SUSPEND entrega o que está no RETURNS, e esta rotina não tem.", "Dynamic SQL Error", "-SQL error code = -104", "-Token unknown", "-SUSPEND"); return { t: u }; }
+        if (L.come("RETURN")) { if (!r.fn) falha("RETURN com valor só existe em FUNCTION.", "Dynamic SQL Error", "-SQL error code = -104", "-Token unknown", "-RETURN"); return { t: "RETURN", e: expr() }; }
+        if (L.come("POST_EVENT")) return { t: "EVENTO", e: expr() };
+        if (L.come("EXCEPTION")) { if (L.come(";")) return { t: "EXCEPTION" }; const n = nome(); if (!(n in this.ex)) falha("Crie antes: CREATE EXCEPTION " + n + " 'mensagem'.", "Dynamic SQL Error", "-SQL error code = -204", "-Exception unknown", "-" + n); return L.come(";") ? { t: "EXCEPTION", n } : { t: "EXCEPTION", n, e: expr() }; }
+        if (L.come("EXECUTE")) { L.quer("PROCEDURE"); const n = nome(); if (!this.pr[n]) falha("Essa procedure não existe.", "Dynamic SQL Error", "-SQL error code = -204", "-Procedure unknown", "-" + n); const [a, em] = corta0(junta([";"], PV), "RETURNING_VALUES"), a2 = a[0]?.v === "(" ? a.slice(1, -1) : a, as = [[]]; let k = 0; a2.forEach(x => { if (x.v === "(") k++; if (x.v === ")") k--; x.v === "," && !k ? as.push([]) : as.at(-1).push(x); }); return { t: "CHAMA", n, as: a2.length ? as : [], em: em ? vars(em) : [] }; }
+        if (L.ve("INSERT", "UPDATE", "DELETE")) { let y = junta([";"], PV), ret = [], em = []; const [a, b] = corta0(y, "RETURNING"); if (b) { const [c, d] = corta0(b, "INTO"); y = a; ret = parte(c.map(x => x.v).join(" ")).map(x => x.toUpperCase()); if (d) em = vars(d, ret.length); } const tb = y.find((x, i) => i && !/^(INTO|FROM)$/.test(x.u)); this.alvo(tb?.v || ""); return { t: "DML", s: y.map(x => x.v).join(" ").replace(/ \. /g, ".").replace(/: /g, ":"), ret, em, tb: tb.u }; }
+        L.come(":"); if (x.k !== "w" && x.v !== ":") L.erro(); let v = nome(); if (L.come(".")) v += "." + nome(); if (!L.ve("=")) { L.i -= v.includes(".") ? 3 : 1; L.erro("Não reconheci esse comando do PSQL."); } L.i++;
+        if (/^OLD\./.test(v) || (/^NEW\./.test(v) && r.quando === "AFTER")) falha(v[0] === "O" ? "O OLD é só para ler. Para mudar o que será gravado, use o NEW." : "No AFTER a linha já foi gravada. Mude o NEW num trigger BEFORE.", "Dynamic SQL Error", "-SQL error code = -151", "-attempted update of read-only column " + v);
+        vars([{ v }]); return { t: "=", v, e: expr() };
+      };
+      try { if (!L.ve("BEGIN")) L.erro("O corpo começa com BEGIN."); r.decl.forEach(d => d.ini && this.le(d.ini)); r.corpo = cmd(); L.acabou(); } catch (e) { if (casa) { if (velha) casa[r.nome] = velha; else delete casa[r.nome]; } throw e; } finally { this.esc = guarda; }
+      if (que === "BLOCK") return this.mostra(r, this.chama(r, [], {}, false), true);
+      return [[`-- ${{ PROCEDURE: "procedure", FUNCTION: "function", TRIGGER: "trigger" }[que]} ${r.nome} ${velha ? "atualizada" : que === "TRIGGER" ? "criado" : "criada"}${que === "TRIGGER" ? `: vigia ${r.tab}, ${r.quando} ${r.ops.join(" OR ")}` : ""}`, "dim"]];
+    }
+    mostra(r, R, todas) { if (!r.sai.length) return [["-- executado", "dim"]]; const ls = todas ? R.linhas : [R.l]; this.ult = { cab: r.sai.map(c => c.n), lin: ls.map(l => r.sai.map(c => l[c.n])), ids: ls.map((_, i) => i) }; return ls.length ? this.grade(this.ult.cab, this.ult.lin, r.sai.map(casas)) : [["-- nenhuma linha", "dim"]]; }
+    psql(s) { // comandos sobre rotinas; devolve undefined se não for um deles
+      let m;
+      if (/^(CREATE|ALTER|RECREATE|CREATE OR ALTER) (PROCEDURE|FUNCTION|TRIGGER) /i.test(s) && !/^ALTER TRIGGER \w+ (IN)?ACTIVE$/i.test(s) || /^EXECUTE BLOCK\b/i.test(s)) return this.rotina(s);
+      if ((m = /^ALTER TRIGGER (\w+) (IN)?ACTIVE$/i.exec(s))) { const r = this.tr[m[1].toUpperCase()] || falha("Esse trigger não existe.", "unsuccessful metadata update", `-Trigger ${m[1].toUpperCase()} not found`); r.ativo = !m[2]; return [[`-- trigger ${r.nome} ${m[2] ? "desligado" : "ligado"}`, "dim"]]; }
+      if ((m = /^(CREATE|CREATE OR ALTER|RECREATE|ALTER) EXCEPTION (\w+) '((?:[^']|'')*)'$/i.exec(s))) { const n = m[2].toUpperCase(); if (n in this.ex && /^CREATE$/i.test(m[1])) falha("Essa exceção já existe.", "unsuccessful metadata update", `-CREATE EXCEPTION ${n} failed`, `-Exception ${n} already exists`); this.ex[n] = m[3].replace(/''/g, "'"); return [[`-- exceção ${n} criada`, "dim"]]; }
+      if ((m = /^DROP (PROCEDURE|FUNCTION|TRIGGER|EXCEPTION) (\w+)$/i.exec(s))) { const o = { P: this.pr, F: this.fn, T: this.tr, E: this.ex }[m[1][0].toUpperCase()], n = m[2].toUpperCase(); if (!(n in o)) falha("Não existe nada com esse nome.", "unsuccessful metadata update", `-DROP ${m[1].toUpperCase()} ${n} failed`, `-${n} not found`); delete o[n]; return [["-- apagado: " + n, "dim"]]; }
+      if ((m = /^SHOW (PROCEDURE|FUNCTION|TRIGGER|EXCEPTION)S?$/i.exec(s))) { const n = Object.keys({ P: this.pr, F: this.fn, T: this.tr, E: this.ex }[m[1][0].toUpperCase()]); return n.length ? n.map(x => ["       " + x, ""]) : [["-- nenhum", "dim"]]; }
+      if ((m = /^EXECUTE PROCEDURE (\w+) ?(.*)$/i.exec(s))) { const n = m[1].toUpperCase(), r = this.pr[n] || falha("Essa procedure não existe. Já fez o CREATE PROCEDURE?", "Dynamic SQL Error", "-SQL error code = -204", "-Procedure unknown", "-" + n); let a = m[2].trim(); if (a[0] !== "(") a = "(" + a + ")"; const L = new Leitor(this, { c: [], l: [] }, fichasSQL(a), "WHERE"); L.i = 1; const as = L.args(); L.acabou(); this.confereArgs(r, as); return this.mostra(r, this.chama(r, as.map(x => x.f({})), {}, true)); }
+    }
     copia(x) { return Object.fromEntries(Object.entries(x).map(([n, t]) => [n, { ...t, l: t.l.map(l => ({ ...l })) }])); }
     tab(n) { n = n.toUpperCase(); return this.t[n] || falha("Essa tabela não existe. Já fez o CREATE TABLE?", "Dynamic SQL Error", "-SQL error code = -204", "-Table unknown", "-" + n); }
     col(t, n) { n = n.toUpperCase(); return t.c.find(c => c.n === n) || falha("Essa coluna não existe na tabela.", "Dynamic SQL Error", "-SQL error code = -206", "-Column unknown", "-" + n); }
@@ -239,7 +337,7 @@
       r.cab.forEach((c, i) => { if (!r.nm[i]) falha(`A coluna ${i + 1} é um cálculo: dê um nome com AS.`, "Dynamic SQL Error", "-SQL error code = -104", "-Invalid command", `-no column name specified for column number ${i + 1} in ${onde}`); if (r.cab.indexOf(c) !== i) falha(`Há duas colunas chamadas ${c}. Troque o nome de uma com AS.`, "Dynamic SQL Error", "-SQL error code = -104", "-Invalid command", `-column ${c} was specified multiple times for ${onde}`); });
       return { a, nomes: [a], c: r.cab.map((c, i) => ({ n: c, t: r.tp[i], a, tn: a })), l: r.lin.map(x => Object.fromEntries(r.cab.map((c, i) => [c, x[i]]))) };
     }
-    onde(t, w) { if (!w) return () => true; const L = new Leitor(this, t, fichasSQL(w)), c = L.ou(); L.acabou(); return l => c(l) === true; }
+    onde(t, w) { if (!w) return () => true; const L = new Leitor(this, t, fichasSQL(w), "WHERE", this.cx), c = L.ou(); L.acabou(); return l => c(l) === true; }
     select(s) {
       const r = this.bloco(fichasSQL(s)); this.ult = { cab: r.cab, lin: r.lin, ids: r.ids };
       return r.lin.length ? this.grade(r.cab, r.lin, r.es) : [["-- nenhuma linha encontrada", "dim"]];
@@ -267,7 +365,11 @@
     }
     fonte(D) { // uma tabela do FROM, com apelido
       const nome = D.f[D.i], ctx = D.ctx; if (nome?.v === "(" && D.f[D.i + 1]?.u === "SELECT") {
-        D.i++; const r = this.bloco(D.interna(), { cte: ctx.cte, seco: ctx.seco }), x = D.f[D.i]; let a = "(derivada)"; if (D.come("AS") || (x?.k === "w" && !NAO_APELIDO.test(x.u))) a = D.f[D.i++]?.u || D.erro(); return this.tabela(r, a, `derived table ${a}`); }
+        D.i++; const r = this.bloco(D.interna(), { cte: ctx.cte, seco: ctx.seco, fora: this.esc }), x = D.f[D.i]; let a = "(derivada)"; if (D.come("AS") || (x?.k === "w" && !NAO_APELIDO.test(x.u))) a = D.f[D.i++]?.u || D.erro(); return this.tabela(r, a, `derived table ${a}`); }
+      const pr = nome && this.pr[nome.u]; if (pr) {
+        D.i++; let as = []; if (D.come("(")) { const g = D.t; D.t = { c: [], l: [] }; as = D.args(); D.t = g; } this.confereArgs(pr, as); if (!pr.sai.length) falha("Essa procedure não tem RETURNS, então não dá para usar no FROM. Chame com EXECUTE PROCEDURE.", "Dynamic SQL Error", "-SQL error code = -84", `-procedure ${nome.u} does not return any values`);
+        const x = D.f[D.i]; let a = nome.u; if (D.come("AS")) a = D.f[D.i++]?.u || D.erro(); else if (x?.k === "w" && !NAO_APELIDO.test(x.u)) { a = x.u; D.i++; }
+        return { a, nomes: [a], c: pr.sai.map(c => ({ ...c, a, tn: nome.u })), l: ctx.seco ? [] : this.chama(pr, as.map(e => e.f({}))).linhas }; }
       if (!nome || nome.k !== "w") falha("Depois do FROM vem o nome da tabela.", "Dynamic SQL Error", "-SQL error code = -104", nome ? "-Token unknown" : "-Unexpected end of command");
       D.i++; const vw = !ctx.cte?.[nome.u] && this.v[nome.u], t = nome.u === "RDB$DATABASE" ? { c: [], l: [{}] } : ctx.cte?.[nome.u] || (vw ? this.tabela(this.bloco(vw.f, { seco: ctx.seco }), nome.u, "view " + nome.u) : this.tab(nome.u)); let a = nome.u;
       const x = D.f[D.i], y = D.f[D.i + 1]; if (D.come("AS")) a = D.f[D.i]?.k === "w" ? D.f[D.i++].u : D.erro("Depois do AS vem o apelido."); else if (x?.k === "w" && !NAO_APELIDO.test(x.u) && (!y || y.v === "," || y.v === ")" || NAO_APELIDO.test(y.u))) { a = x.u; D.i++; }
@@ -337,25 +439,37 @@
       lin = lin.slice(skip, skip + first);
       return { ...cara, lin: lin.map(x => x[0]), ids: lin.map(x => x[1]) };
     }
+    insere(al, n, t, cs, vs, ret) {
+      const tem = this.temTr(n), l = {}, pd = c => c.id ? (t.g = (t.g || 0) + 1) : c.df?.x ? new Leitor(this, { c: [] }, fichasSQL(c.df.x)).expr().f({}) : c.df;
+      t.c.forEach(c => { const k = cs.indexOf(c); l[c.n] = this.encaixa(n, tem ? { ...c, nn: false } : c, k < 0 ? pd(c) : vs[k]); });
+      if (tem) { this.dispara(n, "BEFORE", "INSERT", null, l); t.c.forEach(c => (l[c.n] = this.encaixa(n, c, l[c.n]))); }
+      this.confere(al, l); this.unico(n, t, l); t.l.push(l); this.eco.push({ t: "grava", op: "INSERT", tab: n });
+      if (tem) this.dispara(n, "AFTER", "INSERT", null, l); this.ultLinha = l;
+      return [["-- 1 linha inserida", "dim"], ...(ret ? this.grade([this.col(t, ret).n], [[l[ret.toUpperCase()]]]) : [])];
+    }
     exec(s) {
-      s = s.replace(/--.*$/gm, "").trim().replace(/;\s*$/, "").replace(/\s+/g, " "); let m; this.ult = null;
-      if (!s) return [];
+      s = s.replace(/--.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, " ").trim().replace(/[;^]\s*$/, "").replace(/\s+/g, " "); let m; this.ult = null;
+      if (!s) return []; if (!this.fundo) this.eco = []; const ps = this.psql(s); if (ps) return ps;
       if ((m = /^CREATE TABLE (\w+) ?\((.*)\)$/i.exec(s))) {
         const n = m[1].toUpperCase(); if (this.t[n] || this.v[n]) falha("Essa tabela já existe.", "unsuccessful metadata update", `-CREATE TABLE ${n} failed`, `-Table ${n} already exists`);
         const c = [], pks = [];
         parte(m[2]).forEach(d => { let x;
           if ((x = /^(?:CONSTRAINT \w+ )?PRIMARY KEY ?\((\w+)\)$/i.exec(d))) return pks.push(x[1].toUpperCase());
-          x = /^(\w+) (SMALLINT|INTEGER|INT|BIGINT|DOUBLE PRECISION|FLOAT|DATE|BOOLEAN|(?:NUMERIC|DECIMAL|VARCHAR|CHAR) ?\([\d, ]+\))(.*)$/i.exec(d) || falha("Cada coluna precisa de nome e tipo: NOME VARCHAR(80).", "Dynamic SQL Error", "-SQL error code = -104", "-Token unknown", "-" + d);
+          x = /^(\w+) (SMALLINT|INTEGER|INT|BIGINT|DOUBLE PRECISION|FLOAT|DATE|TIMESTAMP|BOOLEAN|(?:NUMERIC|DECIMAL|VARCHAR|CHAR) ?\([\d, ]+\))(.*)$/i.exec(d) || falha("Cada coluna precisa de nome e tipo: NOME VARCHAR(80).", "Dynamic SQL Error", "-SQL error code = -104", "-Token unknown", "-" + d);
           const r = x[3], id = /AS IDENTITY/i.test(r), df = id ? null : /DEFAULT ('[^']*'|\S+)/i.exec(r), pk = /PRIMARY KEY/i.test(r);
-          c.push({ n: x[1].toUpperCase(), t: x[2].toUpperCase().replace(/^INT$/, "INTEGER"), pk, id, un: /UNIQUE/i.test(r), nn: pk || id || /NOT NULL/i.test(r), df: df ? this.val(df[1]) : null }); });
+          c.push({ n: x[1].toUpperCase(), t: x[2].toUpperCase().replace(/^INT$/, "INTEGER"), pk, id, un: /UNIQUE/i.test(r), nn: pk || id || /NOT NULL/i.test(r), df: df ? (/^CURRENT_(DATE|TIMESTAMP|USER)$/i.test(df[1]) ? { x: df[1] } : this.val(df[1])) : null }); });
         pks.forEach(p => { const x = c.find(y => y.n === p); if (x) x.pk = x.nn = true; });
         this.t[n] = { c, l: [] }; this.salvo[n] = { c, l: [] }; return [[`-- tabela ${n} criada com ${c.length} coluna(s)`, "dim"]];
       }
       if ((m = /^INSERT INTO (\w+) ?(?:\(([^)]*)\))? ?VALUES ?\((.*?)\)(?: RETURNING (\w+))?$/i.exec(s))) {
-        const al = this.alvo(m[1]), n = al.tn || al.n, t = al.t, cs = (m[2] ? m[2].split(",").map(x => this.col(al.vt, x.trim())) : al.vt.c).map(x => t.c.find(c => c.n === chave(x))), vs = parte(m[3]).map(x => this.val(x));
+        const al = this.alvo(m[1]), n = al.tn || al.n, t = al.t, cs = (m[2] ? m[2].split(",").map(x => this.col(al.vt, x.trim())) : al.vt.c).map(x => t.c.find(c => c.n === chave(x))), val = x => { if (!this.esc && !/^(CURRENT_(DATE|TIMESTAMP|USER)|USER)$/i.test(x) && !/[(+*|]/.test(x.replace(/'[^']*'/g, ""))) return this.val(x); const L = new Leitor(this, { c: [], l: [] }, fichasSQL(x), "WHERE", this.cx), e = L.expr(); L.acabou(); return e.f({}); }, vs = parte(m[3]).map(val);
         if (cs.length !== vs.length) falha(`São ${cs.length} coluna(s) e você mandou ${vs.length} valor(es).`, "Dynamic SQL Error", "-SQL error code = -804", "-Count of read-write columns does not equal count of values");
-        const l = {}; t.c.forEach(c => { const k = cs.indexOf(c); l[c.n] = this.encaixa(n, c, k < 0 ? (c.id ? (t.g = (t.g || 0) + 1) : c.df) : vs[k]); });
-        this.confere(al, l); this.unico(n, t, l); t.l.push(l); return [["-- 1 linha inserida", "dim"], ...(m[4] ? this.grade([this.col(t, m[4]).n], [[l[m[4].toUpperCase()]]]) : [])];
+        return this.insere(al, n, t, cs, vs, m[4]);
+      }
+      if ((m = /^INSERT INTO (\w+) ?(?:\(([^)]*)\))? ?((?:SELECT|WITH)\b.+)$/i.exec(s))) {
+        const al = this.alvo(m[1]), n = al.tn || al.n, t = al.t, cs = (m[2] ? m[2].split(",").map(x => this.col(al.vt, x.trim())) : al.vt.c).map(x => t.c.find(c => c.n === chave(x))), r = this.bloco(fichasSQL(m[3]), this.cx);
+        if (cs.length !== r.cab.length) falha(`São ${cs.length} coluna(s) e o SELECT trouxe ${r.cab.length}.`, "Dynamic SQL Error", "-SQL error code = -804", "-Count of read-write columns does not equal count of values");
+        r.lin.forEach(v => this.insere(al, n, t, cs, v)); return [[`-- ${r.lin.length} linha(s) inserida(s)`, "dim"]];
       }
       if (/^(SELECT|WITH)\b/i.test(s)) return this.select(s);
       if ((m = /^(CREATE OR ALTER|RECREATE|CREATE|ALTER) VIEW (\w+) ?(?:\(([^)]*)\) ?)?AS ((?:SELECT|WITH)\b.*?)( WITH CHECK OPTION)?$/i.exec(s))) {
@@ -369,19 +483,21 @@
       if ((m = /^(ROLLBACK TO|RELEASE)(?: SAVEPOINT)? (\w+)$/i.exec(s))) { const n = m[2].toUpperCase(), k = this.sp.findIndex(x => x[0] === n); if (k < 0) falha("Esse ponto não existe nesta transação. COMMIT e ROLLBACK apagam os pontos.", `Unable to find savepoint with name ${n} in transaction context`); if (/^REL/i.test(m[1])) { this.sp = this.sp.slice(0, k); return [["-- ponto liberado", "dim"]]; } this.t = this.copia(this.sp[k][1]); this.sp = this.sp.slice(0, k + 1); return [[`-- voltou ao ponto ${n}; a transação continua aberta`, "dim"]]; }
       if ((m = /^UPDATE (\w+) SET (.+)$/i.exec(s))) {
         for (let i = 0, n = 0, q = false; i < m[2].length; i++) { const c = m[2][i]; if (c === "'") q = !q; if (q) continue; if (c === "(") n++; if (c === ")") n--; if (!n && /^ WHERE ./i.test(m[2].slice(i, i + 8))) { m = [m[0], m[1], m[2].slice(0, i), m[2].slice(i + 7)]; break; } }
-        const av = this.alvo(m[1]), n = av.tn || av.n, t = av.t, sets = parte(m[2]).map(x => { const y = /^(\w+) ?= ?(.+)$/.exec(x) || falha("Use COLUNA = valor.", "Dynamic SQL Error", "-SQL error code = -104", "-Token unknown", "-" + x), c = this.col(av.vt, y[1]); const L = new Leitor(this, av.vt, fichasSQL(y[2])), e = L.expr(); L.acabou(); return [c, e]; });
-        const onde = this.onde(av.vt, m[3]), al = t.l.filter(l => av.cond(l) && onde(l)), antes = t.l.map(l => ({ ...l }));
-        try { al.forEach(l => { const vs = sets.map(([c, e]) => this.encaixa(n, c, e.f(l))); sets.forEach(([c], k) => (l[chave(c)] = vs[k])); this.confere(av, l); this.unico(n, t, l, l); }); } catch (e) { t.l = antes; throw e; }
+        const av = this.alvo(m[1]), n = av.tn || av.n, t = av.t, sets = parte(m[2]).map(x => { const y = /^(\w+) ?= ?(.+)$/.exec(x) || falha("Use COLUNA = valor.", "Dynamic SQL Error", "-SQL error code = -104", "-Token unknown", "-" + x), c = this.col(av.vt, y[1]); const L = new Leitor(this, av.vt, fichasSQL(y[2]), "WHERE", this.cx), e = L.expr(); L.acabou(); return [c, e]; });
+        const onde = this.onde(av.vt, m[3]), al = t.l.filter(l => av.cond(l) && onde(l)), antes = this.foto(), tem = this.temTr(n); this.ultLinha = null;
+        try { al.forEach(l => { const velha = { ...l }, nova = { ...l }, vs = sets.map(([c, e]) => this.encaixa(n, tem ? { ...c, nn: false } : c, e.f(l))); sets.forEach(([c], k) => (nova[chave(c)] = vs[k])); if (tem) { this.dispara(n, "BEFORE", "UPDATE", velha, nova); t.c.forEach(c => (nova[c.n] = this.encaixa(n, c, nova[c.n]))); }
+          Object.assign(l, nova); this.confere(av, l); this.unico(n, t, l, l); this.eco.push({ t: "grava", op: "UPDATE", tab: n }); if (tem) this.dispara(n, "AFTER", "UPDATE", velha, { ...l }); this.ultLinha = l; }); } catch (e) { if (e instanceof ErroSQL) this.volta(antes); throw e; }
         return [[`-- ${al.length} linha(s) alterada(s)`, "dim"], ...(m[3] ? [] : [["⚠ Sem WHERE, o UPDATE pegou todas as linhas!", "y"]])];
       }
       if ((m = /^DELETE FROM (\w+)(?: WHERE (.+))?$/i.exec(s))) {
-        const av = this.alvo(m[1]), t = av.t, f = this.onde(av.vt, m[2]), a = t.l.length, sai = t.l.filter(l => av.cond(l) && f(l)); t.l = t.l.filter(l => !sai.includes(l));
-        return [[`-- ${a - t.l.length} linha(s) apagada(s)`, "dim"], ...(m[2] ? [] : [["⚠ Sem WHERE, o DELETE apagou tudo!", "y"]])];
+        const av = this.alvo(m[1]), t = av.t, f = this.onde(av.vt, m[2]), n = av.tn || av.n, sai = t.l.filter(l => av.cond(l) && f(l)), tem = this.temTr(n);
+        for (const l of sai) { if (tem) this.dispara(n, "BEFORE", "DELETE", l, null); t.l = t.l.filter(x => x !== l); this.eco.push({ t: "grava", op: "DELETE", tab: n }); if (tem) this.dispara(n, "AFTER", "DELETE", l, null); }
+        return [[`-- ${sai.length} linha(s) apagada(s)`, "dim"], ...(m[2] ? [] : [["⚠ Sem WHERE, o DELETE apagou tudo!", "y"]])];
       }
       if ((m = /^DROP TABLE (\w+)$/i.exec(s))) { this.tab(m[1]); delete this.t[m[1].toUpperCase()]; delete this.salvo[m[1].toUpperCase()]; return [["-- tabela apagada", "dim"]]; }
       if (/^SHOW TABLES$/i.test(s)) { const n = Object.keys(this.t); return n.length ? n.map(x => ["       " + x, ""]) : [["There are no tables in this database", ""]]; }
-      if (/^ROLLBACK$/i.test(s)) { this.sp = []; const g = this.t; this.t = this.copia(this.salvo); for (const n in this.t) this.t[n].g = g[n]?.g; return [["-- desfeito: voltou ao último COMMIT", "dim"]]; }
-      if (/^COMMIT$/i.test(s)) { this.sp = []; this.salvo = this.copia(this.t); return [["-- confirmado", "dim"]]; }
+      if (/^ROLLBACK$/i.test(s)) { this.ev = []; this.sp = []; const g = this.t; this.t = this.copia(this.salvo); for (const n in this.t) this.t[n].g = g[n]?.g; return [["-- desfeito: voltou ao último COMMIT", "dim"]]; }
+      if (/^COMMIT$/i.test(s)) { this.sp = []; this.salvo = this.copia(this.t); const q = {}; this.ev.forEach(n => (q[n] = (q[n] || 0) + 1)); this.ev = []; this.avisos = q; return [["-- confirmado", "dim"], ...Object.entries(q).map(([n, k]) => [`🔔 evento ${n} entregue (${k}×)`, "ok"])]; }
       falha("Aqui funcionam: CREATE TABLE, INSERT, SELECT, UPDATE, DELETE, COMMIT, ROLLBACK, DROP TABLE e SHOW TABLES.", "Dynamic SQL Error", "-SQL error code = -104", "-Token unknown", "-" + s.split(" ")[0]);
     }
     grade(cab, lin, es = []) {
@@ -389,7 +505,9 @@
       const w = cab.map((c, i) => Math.min(36, Math.max(c.length, 6, ...lin.map(l => tx(l[i], i).length)))), pad = (s, i) => num[i] ? s.padStart(w[i]) : s.padEnd(w[i]);
       return [[cab.map(pad).join(" "), ""], [w.map(n => "=".repeat(n)).join(" "), ""], ...lin.map(l => [l.map((v, i) => pad(tx(v, i), i)).join(" "), ""])];
     }
-    roda(s) { try { return this.exec(s); } catch (e) { if (!(e instanceof ErroSQL)) throw e; return [["Statement failed", "er"], ...e.linhas.map(l => [l, "er"]), ["👉 " + e.dica, "y"]]; } }
+    roda(s) { const psql = [this.tr, this.pr, this.fn].some(o => Object.keys(o).length) || /^\s*EXECUTE\b/i.test(s), f = psql && this.foto(); try { return this.exec(s); } catch (e) { if (!(e instanceof ErroSQL)) throw e; if (psql) this.volta(f); return [["Statement failed", "er"], ...e.linhas.map(l => [l, "er"]), ["👉 " + e.dica, "y"]]; } }
   }
-  window.V = { ritmo: 1, cena: (id, f) => (cenas[id] = f), passos: (id, f) => (passos[id] = f), toca, voa, sql, esc, Banco };
+  // separa como o isql: corta em cada terminador e obedece ao SET TERM; o resto sem terminador vem com fim = false
+  const comandos = tx => { const o = []; let a = "", fim = ";"; for (const [x] of String(tx).matchAll(/'(?:[^']|'')*'|--.*|\/\*[\s\S]*?\*\/|[\s\S]/g)) { if (x !== fim) { a += x; continue; } const m = /^\s*SET\s+TERM\s+(\S+)\s*$/i.exec(a); if (m) fim = m[1]; else if (a.trim()) o.push({ sql: a.trim(), fim: true }); a = ""; } if (a.replace(/--.*/g, "").trim()) o.push({ sql: a.trim(), fim: false }); return o; };
+  window.V = { comandos, ritmo: 1, cena: (id, f) => (cenas[id] = f), passos: (id, f) => (passos[id] = f), toca, voa, sql, esc, Banco };
 })();
