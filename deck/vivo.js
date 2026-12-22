@@ -8,7 +8,7 @@
 (() => {
   const PAROU = Symbol("parou"), fichas = {}, cenas = {}, passos = {};
   const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-  const CHAVES = /^(CREATE|DATABASE|TABLE|INSERT|INTO|VALUES|SELECT|FROM|WHERE|UPDATE|SET|DELETE|DROP|ALTER|ADD|COMMIT|ROLLBACK|CONNECT|USER|PASSWORD|DEFAULT|CHARACTER|PRIMARY|FOREIGN|KEY|REFERENCES|NOT|NULL|AND|OR|LIKE|IS|IN|BETWEEN|ORDER|GROUP|BY|HAVING|ASC|DESC|CHECK|CONSTRAINT|UNIQUE|SHOW|TABLES|TRUE|FALSE|JOIN|INNER|LEFT|RIGHT|FULL|OUTER|CROSS|NATURAL|USING|ON|AS|COUNT|DISTINCT|FIRST|SKIP|CONTAINING|STARTING|WITH|RETURNING|OFFSET|FETCH|NEXT|ROWS|ONLY|CAST|IDENTITY|UNION|ALL|CASE|WHEN|THEN|ELSE|END|IIF|COALESCE|NULLIF|SUM|AVG|MIN|MAX|LIST|EXTRACT|YEAR|MONTH|DAY|DATEADD|DATEDIFF|CURRENT_DATE|CURRENT_TIMESTAMP|UPPER|LOWER|TRIM|SUBSTRING|POSITION|REPLACE|CHAR_LENGTH|ROUND|TRUNC|CEILING|FLOOR|ABS|MOD|LPAD|GRANT|REVOKE|TO|EXISTS|ANY|SOME|VIEW|OPTION|RECURSIVE|SAVEPOINT|RELEASE|PROCEDURE|FUNCTION|TRIGGER|EXCEPTION|RETURNS|RETURN|DECLARE|VARIABLE|BEGIN|IF|WHILE|FOR|DO|SUSPEND|EXIT|LEAVE|EXECUTE|BLOCK|BEFORE|AFTER|ACTIVE|INACTIVE|INSERTING|UPDATING|DELETING|POST_EVENT|TERM|DETERMINISTIC|RETURNING_VALUES|MINVALUE|MAXVALUE|NEW|OLD|CURRENT_USER)$/i;
+  const CHAVES = /^(CREATE|DATABASE|TABLE|INSERT|INTO|VALUES|SELECT|FROM|WHERE|UPDATE|SET|DELETE|DROP|ALTER|ADD|COMMIT|ROLLBACK|CONNECT|USER|PASSWORD|DEFAULT|CHARACTER|PRIMARY|FOREIGN|KEY|REFERENCES|NOT|NULL|AND|OR|LIKE|IS|IN|BETWEEN|ORDER|GROUP|BY|HAVING|ASC|DESC|CHECK|CONSTRAINT|UNIQUE|SHOW|TABLES|TRUE|FALSE|JOIN|INNER|LEFT|RIGHT|FULL|OUTER|CROSS|NATURAL|USING|ON|AS|COUNT|DISTINCT|FIRST|SKIP|CONTAINING|STARTING|WITH|RETURNING|OFFSET|FETCH|NEXT|ROWS|ONLY|CAST|IDENTITY|UNION|ALL|CASE|WHEN|THEN|ELSE|END|IIF|COALESCE|NULLIF|SUM|AVG|MIN|MAX|LIST|EXTRACT|YEAR|MONTH|DAY|DATEADD|DATEDIFF|CURRENT_DATE|CURRENT_TIMESTAMP|UPPER|LOWER|TRIM|SUBSTRING|POSITION|REPLACE|CHAR_LENGTH|ROUND|TRUNC|CEILING|FLOOR|ABS|MOD|LPAD|GRANT|REVOKE|TO|EXISTS|ANY|SOME|VIEW|OPTION|RECURSIVE|SAVEPOINT|RELEASE|PROCEDURE|FUNCTION|TRIGGER|EXCEPTION|RETURNS|RETURN|DECLARE|VARIABLE|BEGIN|IF|WHILE|FOR|DO|SUSPEND|EXIT|LEAVE|EXECUTE|BLOCK|BEFORE|AFTER|ACTIVE|INACTIVE|INSERTING|UPDATING|DELETING|POST_EVENT|TERM|DETERMINISTIC|RETURNING_VALUES|MINVALUE|MAXVALUE|NEW|OLD|CURRENT_USER|CURRENT_ROLE|ROLE|PUBLIC|PRIVILEGES)$/i;
   const TIPOS = /^(SMALLINT|INTEGER|INT|BIGINT|NUMERIC|DECIMAL|FLOAT|DOUBLE|CHAR|VARCHAR|BLOB|DATE|TIME|TIMESTAMP|BOOLEAN)$/i;
   const sql = s => String(s).replace(/('(?:[^']|'')*'?)|(--.*)|([A-Za-z_]\w*)|(\d+(?:\.\d+)?)|([\s\S])/g, (m, str, com, pal, num) =>
     str ? `<span class="s">${esc(str)}</span>` : com ? `<span class="c">${esc(com)}</span>` : num ? `<span class="n">${num}</span>`
@@ -149,7 +149,8 @@
       if (x.k === "q") { const c = this.t.c.find(c => c.n === x.v.slice(1, -1)); if (!c) falha("Aspas duplas são para nomes de colunas. Texto vai entre 'aspas simples'.", "Dynamic SQL Error", "-SQL error code = -206", "-Column unknown", "-" + x.v); this.i++; const ch = chave(c); if (!this.dentro) this.livres.push(ch); return { n: c.n, e: casas(c), c, f: l => l[ch] }; }
       if (x.v === ":") { this.i++; const y = this.f[this.i]; for (let e = this.ctx.fora; e; e = e.acima) { const c = e.vars && e.t.c.find(c => c.n === y?.u && !c.oculta); if (c) { this.i++; e.usa.push(c.n); return { n: c.n, e: casas(c), c, fora: true, d: c.t === "DATE", f: () => e.l[c.n] ?? null }; } } falha("Essa variável não foi declarada nesta rotina.", "Dynamic SQL Error", "-SQL error code = -206", "-Column unknown", "-" + (y?.u || ":")); }
       if (x.k !== "w") this.erro();
-      if (x.u === "CURRENT_USER" || (x.u === "USER" && !this.t.c.some(c => c.n === "USER"))) return { ...k("SYSDBA"), n: x.u };
+      if (x.u === "CURRENT_USER" || (x.u === "USER" && !this.t.c.some(c => c.n === "USER"))) return { ...k(this.db.quem), n: x.u };
+      if (x.u === "CURRENT_ROLE") return { ...k(this.db.papel || "NONE"), n: x.u };
       if (x.u === "NULL") return k(null); if (x.u === "TRUE") return k(true); if (x.u === "FALSE") return k(false); if (x.u === "CURRENT_DATE") return { ...k(hojeISO()), n: x.u, d: true }; if (x.u === "CURRENT_TIMESTAMP") return { ...k(hojeISO() + " " + new Date().toTimeString().slice(0, 8)), n: x.u, d: true };
       if (x.u === "CASE") { this.i++; return this.caso(); }
       const prox = this.f[this.i + 1];
@@ -158,7 +159,7 @@
         this.i += 2;
         if (x.u === "CAST") { const a = this.expr(); this.quer("AS"); let tp = ""; for (let n = 0; this.f[this.i] && (n || !this.ve(")")); this.i++) { const y = this.f[this.i].u; n += y === "(" ? 1 : y === ")" ? -1 : 0; tp += y; } this.quer(")"); const c = { n: "CAST", t: tp }; return { n: "CAST", e: casas(c), f: l => this.db.encaixa("", c, a.f(l)) }; }
         if (AGREGA.test(x.u)) return this.agrega(x.u); const es = this.especial(x.u); if (es) return es;
-        const pr = this.db.fn[x.u]; if (pr) { const as = this.args(), c = { n: x.u, t: pr.tipo }; this.db.confereArgs(pr, as); return { n: x.u, e: casas(c), d: c.t === "DATE", bool: c.t === "BOOLEAN", f: l => this.db.chama(pr, as.map(a => a.f(l))).ret }; }
+        const pr = this.db.fn[x.u]; if (pr) { this.db.exige("EXECUTE", x.u, "FUNCTION"); const as = this.args(), c = { n: x.u, t: pr.tipo }; this.db.confereArgs(pr, as); return { n: x.u, e: casas(c), d: c.t === "DATE", bool: c.t === "BOOLEAN", f: l => this.db.chama(pr, as.map(a => a.f(l))).ret }; }
         const fn = FUNCOES[x.u]; if (!fn) falha("Essa função não funciona aqui no simulador.", "Dynamic SQL Error", "-SQL error code = -804", "-Function unknown", "-" + x.u);
         const as = [this.expr()]; while (this.come(",")) as.push(this.expr()); this.quer(")"); return { n: x.u, e: /^(COALESCE|M(IN|AX)VALUE)$/.test(x.u) ? Math.max(...as.map(a => a.e)) : /^(ROUND|TRUNC|ABS|NULLIF)$/.test(x.u) ? as[0].e : 0, d: x.u === "COALESCE" && as[0].d, f: l => fn(...as.map(a => a.f(l))) };
       }
@@ -208,7 +209,7 @@
     }
   }
   class Banco {
-    t = {}; salvo = {}; v = {}; sp = []; pr = {}; fn = {}; tr = {}; ex = {}; ev = []; esc = null; fundo = 0; eco = [];
+    t = {}; salvo = {}; v = {}; sp = []; pr = {}; fn = {}; tr = {}; ex = {}; ev = []; esc = null; fundo = 0; eco = []; quem = "SYSDBA"; papel = ""; us = { SYSDBA: "masterkey" }; ro = {}; gr = []; livre = 0; rot = "";
     /* PSQL */
     get cx() { return this.esc ? { fora: this.esc } : {}; }
     foto() { return [this.ev.length, Object.values(this.t).map(t => [t, [...t.l], t.l.map(l => ({ ...l }))])]; }
@@ -217,10 +218,10 @@
     escopo(r, l = {}) { return { vars: true, t: { c: r.cols }, l, acima: null, usa: [] }; }
     chama(r, vs = [], extra = {}, uma) { // roda uma rotina: { linhas, ret, l }
       if (this.fundo > 60) falha("A rotina ficou chamando a si mesma sem parar.", "Too many concurrent executions of the same request");
-      const antes = this.esc, e = (this.esc = this.escopo(r, extra)), R = { linhas: [], ret: null, l: e.l, r, uma, voltas: 0 }; this.fundo++;
+      const rotAntes = this.rot; this.rot = `${r.quando ? "TRIGGER" : r.fn ? "FUNCTION" : "PROCEDURE"} ${r.nome}`; const antes = this.esc, e = (this.esc = this.escopo(r, extra)), R = { linhas: [], ret: null, l: e.l, r, uma, voltas: 0 }; this.fundo++;
       try { r.cols.forEach(c => { if (!c.oculta && !(c.n in e.l)) e.l[c.n] = null; }); r.ent.forEach((c, i) => (e.l[c.n] = this.encaixa("", c, vs[i])));
         for (const d of r.decl) if (d.ini) e.l[d.c.n] = this.encaixa("", d.c, this.le(d.ini).f({})); const f = this.anda(r.corpo, R); if (r.fn && f !== "RET") falha("A function terminou sem passar por um RETURN.", "FUNCTION " + r.nome + " returned no value"); return R;
-      } catch (x) { if (x instanceof ErroSQL && !x.onde) { x.onde = true; x.linhas.push(`-At ${r.fn ? "function" : r.quando ? "trigger" : "procedure"} '${r.nome}'`); } throw x; } finally { this.esc = antes; this.fundo--; }
+      } catch (x) { if (x instanceof ErroSQL && !x.onde) { x.onde = true; x.linhas.push(`-At ${r.fn ? "function" : r.quando ? "trigger" : "procedure"} '${r.nome}'`); } throw x; } finally { this.esc = antes; this.fundo--; this.rot = rotAntes; }
     }
     le(f, cond) { // expressão ou condição do PSQL
       const novo = () => new Leitor(this, { c: [], l: [] }, f, "WHERE", this.cx); let L = novo(); if (cond) { const c = L.ou(); L.acabou(); return { f: c }; }
@@ -241,7 +242,7 @@
         case "RETURN": R.ret = this.encaixa("", { n: R.r.nome, t: R.r.tipo }, this.le(n.e).f({})); return "RET";
         case "EXCEPTION": { if (!n.n) { if (R.erro) throw R.erro; return ""; } const k = Object.keys(this.ex), msg = n.e ? String(this.le(n.e).f({})) : this.ex[n.n], e = new ErroSQL([`exception ${k.indexOf(n.n) + 1}`, "-" + n.n, "-" + msg], "A regra que mora no banco barrou: nada foi gravado."); e.exc = n.n; throw e; }
         case "EVENTO": this.ev.push(String(this.le(n.e).f({}))); return "";
-        case "CHAMA": { const r = this.pr[n.n], as = n.as.map(a => this.le(a)); this.confereArgs(r, as); const x = this.chama(r, as.map(a => a.f({})), {}, true); n.em.forEach((v, i) => this.poe(v, x.l[r.sai[i]?.n], R)); return ""; }
+        case "CHAMA": { this.exige("EXECUTE", n.n, "PROCEDURE"); const r = this.pr[n.n], as = n.as.map(a => this.le(a)); this.confereArgs(r, as); const x = this.chama(r, as.map(a => a.f({})), {}, true); n.em.forEach((v, i) => this.poe(v, x.l[r.sai[i]?.n], R)); return ""; }
         case "DML": { const f = this.foto(); try { this.fundo++; this.exec(n.s); } catch (e) { if (e instanceof ErroSQL) this.volta(f); throw e; } finally { this.fundo--; } if (this.ultLinha) n.em.forEach((v, i) => this.poe(v, this.ultLinha[n.ret[i]], R)); return ""; }
       }
     }
@@ -251,6 +252,49 @@
         this.eco.push({ t: "trigger", nome: r.nome, q, op }); const x = this.chama(r, [], e); if (novo && q === "BEFORE") r.cols.forEach(c => { if (c.a === "NEW") novo[c.n] = x.l[c.k]; }); }
       return novo;
     }
+    /* quem pode o quê */
+    solto(f) { this.livre++; try { return f(); } finally { this.livre--; } }
+    le1(n) { const t = this.tab(n); this.exige("SELECT", n); return t; }
+    meus() { const p = ["PUBLIC", "USER " + this.quem], r = Object.keys(this.ro).filter(r => (this.papel === r && this.temRole(r)) || this.gr.some(g => g.r === r && g.para === "USER " + this.quem && g.padrao)); if (this.rot) p.push(this.rot); return [...p, ...r.map(x => "ROLE " + x)]; }
+    temRole(r) { return this.gr.some(g => g.r === r && (g.para === "USER " + this.quem || g.para === "PUBLIC")); }
+    pode(pv, ob, col) { if (this.quem === "SYSDBA" || this.livre) return true; const m = this.meus(); return this.gr.some(g => g.pv === pv && g.ob === ob && m.includes(g.para) && (!g.cols || (col && g.cols.includes(col)))); }
+    exige(pv, ob, tipo, cols) {
+      ob = ob.toUpperCase(); tipo ||= this.v[ob] ? "VIEW" : "TABLE"; const ruim = (cols || [undefined]).find(c => !this.pode(pv, ob, c)); if (!(cols || [undefined]).some(c => !this.pode(pv, ob, c))) return;
+      const parcial = ruim && this.gr.some(g => g.pv === pv && g.ob === ob && g.cols && this.meus().includes(g.para)), r = Object.keys(this.ro).find(r => r !== this.papel && this.temRole(r) && this.gr.some(g => g.para === "ROLE " + r && g.pv === pv && g.ob === ob));
+      falha(r ? `${this.quem} tem a role ${r}, mas a conexão não informou a role.` : parcial ? `${this.quem} só pode mudar algumas colunas, e ${ruim} não está entre elas.` : this.rot && this.rot !== `${tipo} ${ob}` ? `Nem ${this.quem} nem a rotina ${this.rot.split(" ")[1]} têm ${pv} em ${ob}. Dê o privilégio à rotina.` : `Falta um GRANT ${pv} ON ${tipo === "PROCEDURE" || tipo === "FUNCTION" ? tipo + " " : ""}${ob} TO ${this.quem}.`, `no permission for ${pv} access to ${parcial ? `COLUMN ${ob}.${ruim}` : `${tipo} ${ob}`}`, `-Effective user is ${this.quem}`);
+    }
+    entra(u, papel = "") { this.quem = u.toUpperCase(); this.papel = papel.toUpperCase(); if (!this.temRole(this.papel) && this.quem !== "SYSDBA") this.papel = ""; return this; }
+    dcl(s) { // usuários, roles, GRANT e REVOKE; undefined se não for um deles
+      let m; const adm = o => { if (this.quem !== "SYSDBA") falha("Só o administrador (SYSDBA) pode fazer isso.", "unsuccessful metadata update", `-${o} failed`, `-no permission for ${o} access`); }, nm = x => x.trim().toUpperCase();
+      const token = x => falha("Confira o comando perto daqui.", "Dynamic SQL Error", "-SQL error code = -104", "-Token unknown", "-" + x);
+      if ((m = /^CONNECT (?:'[^']*'|"[^"]*"|\S+) USER '?(\w+)'? PASSWORD '([^']*)'(?: ROLE '?(\w+)'?)?$/i.exec(s))) { const u = nm(m[1]); if (this.us[u] !== m[2]) falha("Usuário ou senha errados. O Firebird não diz qual dos dois.", "Your user name and password are not defined. Ask your database administrator to set up a Firebird login."); this.entra(u, m[3] || ""); return [[`Database: BIBLIO, User: ${this.quem}${this.papel ? ", Role: " + this.papel : ""}`, "ok"]]; }
+      if ((m = /^(CREATE|ALTER|CREATE OR ALTER) USER (\w+)(?: SET)? PASSWORD (.+)$/i.exec(s))) { const u = nm(m[2]), se = /^'([^']+)'/.exec(m[3]) || falha("A senha vai entre aspas simples.", "Dynamic SQL Error", "-SQL error code = -104", "-Token unknown", "-" + m[3]); if (!(this.quem === u && /^ALTER$/i.test(m[1]))) adm("CREATE USER"); if (this.us[u] && /^CREATE$/i.test(m[1])) falha("Esse usuário já existe. Para trocar a senha, use ALTER USER.", "add record error", "-violation of PRIMARY or UNIQUE KEY constraint", `-Problematic key value is ("USER" = '${u}')`); if (!this.us[u] && /^ALTER$/i.test(m[1])) falha("Esse usuário não existe.", "record not found for user: " + u); const novo = !this.us[u]; this.us[u] = se[1]; return [[novo ? `-- usuário ${u} criado` : `-- senha de ${u} trocada`, "dim"]]; }
+      if (/^CREATE USER \w+$/i.test(s)) falha("Faltou a senha: CREATE USER nome PASSWORD 'senha'.", "Dynamic SQL Error", "-SQL error code = -104", "-Unexpected end of command");
+      if ((m = /^DROP (USER|ROLE) (\w+)$/i.exec(s))) { const u = nm(m[2]), ca = /^U/i.test(m[1]) ? this.us : this.ro; adm("DROP " + nm(m[1])); if (!ca[u]) falha("Não existe nada com esse nome.", `record not found for ${m[1].toLowerCase()}: ${u}`); delete ca[u]; if (ca === this.ro) this.gr = this.gr.filter(g => g.r !== u && g.para !== "ROLE " + u); return [["-- apagado: " + u, "dim"]]; }
+      if ((m = /^CREATE ROLE (\w+)$/i.exec(s))) { const r = nm(m[1]); adm("CREATE ROLE"); if (this.ro[r] || this.us[r]) falha("Já existe uma role ou um usuário com esse nome.", "unsuccessful metadata update", `-CREATE ROLE ${r} failed`, `-SQL role ${r} already exists`); this.ro[r] = true; return [[`-- role ${r} criada (o chaveiro ainda está vazio)`, "dim"]]; }
+      if ((m = /^SET ROLE (\w+)$/i.exec(s))) { const r = nm(m[1]); if (r !== "NONE" && !this.temRole(r)) falha(`${this.quem} não recebeu essa role.`, `Role ${r} is invalid or unavailable`); this.papel = r === "NONE" ? "" : r; return [[`-- role em uso: ${r}`, "dim"]]; }
+      if (/^SHOW USERS$/i.test(s)) return Object.keys(this.us).map(x => ["       " + x, ""]);
+      if (/^SHOW ROLES$/i.test(s)) { const r = Object.keys(this.ro); return r.length ? r.map(x => ["       " + x, ""]) : [["There are no roles in this database", ""]]; }
+      if (/^SHOW GRANTS?$/i.test(s)) return this.gr.length ? this.gr.map(g => [this.txGrant(g), ""]) : [["There is no privilege granted in this database", ""]];
+      if (!(m = /^(GRANT|REVOKE)\b ?(.*)$/i.exec(s))) return;
+      const dar = /^G/i.test(m[1]); let r = m[2], op = false; if (dar && / WITH (GRANT|ADMIN) OPTION$/i.test(r)) { op = true; r = r.replace(/ WITH (GRANT|ADMIN) OPTION$/i, ""); } if (!dar) r = r.replace(/^(GRANT|ADMIN) OPTION FOR /i, "");
+      const lig = dar ? "TO" : "FROM", k = r.toUpperCase().lastIndexOf(` ${lig} `); if (k < 0) falha(dar ? "O GRANT dá PARA alguém: GRANT … TO nome." : "O REVOKE tira DE alguém: REVOKE … FROM nome.", "Dynamic SQL Error", "-SQL error code = -104", ...(/ (TO|FROM) /i.test(r) ? ["-Token unknown", "-" + (dar ? "FROM" : "TO")] : ["-Unexpected end of command"]));
+      const quem = r.slice(k + lig.length + 2).split(",").map(x => { const y = /^(?:(USER|ROLE|PROCEDURE|FUNCTION|TRIGGER|VIEW) )?(\w+)$/i.exec(x.trim()) || token(x.trim() || lig), n = nm(y[2]); if (n === "PUBLIC") return n; const tp = y[1] ? nm(y[1]) : this.ro[n] ? "ROLE" : "USER"; if (tp === "ROLE" && !this.ro[n]) falha("Crie a role antes: CREATE ROLE " + n + ".", "unsuccessful metadata update", `-SQL role ${n} does not exist`); return tp + " " + n; });
+      const oque = r.slice(0, k).trim(), av = quem.filter(q => q.startsWith("USER ") && !this.us[q.slice(5)]).map(q => [`⚠ O usuário ${q.slice(5)} ainda não foi criado (CREATE USER).`, "y"]), igual = (a, b) => a.para === b.para && a.r === b.r && a.pv === b.pv && a.ob === b.ob;
+      const nq = quem.map(q => q.split(" ").at(-1)).join(", ");
+      if (!/ ON /i.test(" " + oque + " ")) { // GRANT role TO pessoa
+        const padrao = /^DEFAULT /i.test(oque), rs = oque.replace(/^DEFAULT /i, "").split(",").map(nm); rs.forEach(x => { if (/^(SELECT|INSERT|UPDATE|DELETE|ALL|EXECUTE)\b/.test(x)) falha("Faltou dizer em qual tabela: ON nome.", "Dynamic SQL Error", "-SQL error code = -104", "-Token unknown", "-" + lig); if (!/^\w+$/.test(x)) token(x); if (!this.ro[x]) falha("Essa role não existe. Crie com CREATE ROLE.", "unsuccessful metadata update", `-${dar ? "GRANT" : "REVOKE"} failed`, `-SQL role ${x} does not exist`); }); adm("GRANT");
+        for (const q of quem) for (const x of rs) { const g = { r: x, para: q, padrao, op }; this.gr = this.gr.filter(y => !igual(y, g)); if (dar) this.gr.push(g); } return [[`-- ${rs.join(", ")} ${dar ? "→" : "tirada de"} ${nq}`, "dim"], ...av]; }
+      const y = /^(.+?) ON (?:(TABLE|VIEW|PROCEDURE|FUNCTION) )?(\w+)$/i.exec(oque) || token(oque.split(/ ON /i)[1] || "ON"), ob = nm(y[3]), tp = y[2] ? nm(y[2]) : "TABLE", rot = tp === "PROCEDURE" || tp === "FUNCTION";
+      if (rot ? !this[tp === "PROCEDURE" ? "pr" : "fn"][ob] : !this.t[ob] && !this.v[ob]) falha(!rot && (this.pr[ob] || this.fn[ob]) ? `${ob} é uma rotina: GRANT EXECUTE ON ${this.pr[ob] ? "PROCEDURE" : "FUNCTION"} ${ob} …` : "Não existe nada com esse nome no banco.", "unsuccessful metadata update", `-${dar ? "GRANT" : "REVOKE"} failed`, `-${rot ? tp[0] + tp.slice(1).toLowerCase() : "table/view"} ${ob} does not exist`);
+      const pvs = parte(y[1]).flatMap(x => { const z = /^(SELECT|INSERT|UPDATE|DELETE|REFERENCES|EXECUTE|ALL(?: PRIVILEGES)?) ?(?:\(([^)]*)\))?$/i.exec(x) || token(x), pv = nm(z[1]); if ((pv === "EXECUTE") !== rot) falha(rot ? "Em procedure e function o privilégio é EXECUTE." : "EXECUTE é para PROCEDURE e FUNCTION. Escreva ON PROCEDURE nome.", "Dynamic SQL Error", "-SQL error code = -104", "-Token unknown", "-" + (rot ? tp : ob)); let cols = null; if (z[2]) { if (pv !== "UPDATE" && pv !== "REFERENCES") falha("Lista de colunas só vale para UPDATE e REFERENCES. Para esconder colunas do SELECT, use uma view.", "Dynamic SQL Error", "-SQL error code = -104", "-Token unknown", "-("); cols = z[2].split(",").map(nm); const T = this.t[ob]; if (T) cols.forEach(c => this.col(T, c)); } return (/^ALL/.test(pv) ? ["SELECT", "INSERT", "UPDATE", "DELETE", "REFERENCES"] : [pv]).map(p => ({ pv: p, cols })); });
+      if (this.quem !== "SYSDBA") for (const { pv } of pvs) if (!this.gr.some(g => g.op && g.pv === pv && g.ob === ob && this.meus().includes(g.para))) falha(`${this.quem} não recebeu esse privilégio WITH GRANT OPTION, então não pode repassar.`, "unsuccessful metadata update", `-${dar ? "GRANT" : "REVOKE"} failed`, `-no ${pv} privilege with grant option on table/view ${ob}`);
+      let n = 0; for (const q of quem) for (const { pv, cols } of pvs) { const g = { pv, ob, tipo: rot ? tp : "", cols, para: q, op, de: this.quem }, v = this.gr.find(x => igual(x, g)); if (v) n++;
+        if (dar) { if (v) { v.cols = v.cols && cols ? [...new Set([...v.cols, ...cols])] : null; v.op ||= op; } else this.gr.push(g); } else if (v && cols && v.cols) { v.cols = v.cols.filter(c => !cols.includes(c)); if (!v.cols.length) this.gr.splice(this.gr.indexOf(v), 1); } else if (v) this.gr.splice(this.gr.indexOf(v), 1); }
+      if (!dar && !n) return [["⚠ Ninguém tinha esse privilégio assim. Será que ele veio por uma role?", "y"], ...av];
+      return [[`-- ${dar ? "privilégio dado a" : "privilégio tirado de"} ${nq}`, "dim"], ...av];
+    }
+    txGrant(g) { const p = g.para.replace(/^USER /, ""); return g.r ? `GRANT ${g.padrao ? "DEFAULT " : ""}${g.r} TO ${p}` : `GRANT ${g.pv}${g.cols ? ` (${g.cols.join(", ")})` : ""} ON ${g.tipo ? g.tipo + " " : ""}${g.ob} TO ${p}${g.op ? " WITH GRANT OPTION" : ""}`; }
     temTr(tn) { return Object.values(this.tr).some(r => r.tab === tn && r.ativo); }
     rotina(s) { // CREATE PROCEDURE, FUNCTION, TRIGGER e EXECUTE BLOCK
       const L = new Leitor(this, { c: [], l: [] }, fichasSQL(s), "WHERE"), f = L.f, nome = () => { const x = f[L.i]; if (x?.k !== "w") L.erro("Aqui vai um nome."); L.i++; return x.u; };
@@ -301,7 +345,7 @@
       if ((m = /^(CREATE|CREATE OR ALTER|RECREATE|ALTER) EXCEPTION (\w+) '((?:[^']|'')*)'$/i.exec(s))) { const n = m[2].toUpperCase(); if (n in this.ex && /^CREATE$/i.test(m[1])) falha("Essa exceção já existe.", "unsuccessful metadata update", `-CREATE EXCEPTION ${n} failed`, `-Exception ${n} already exists`); this.ex[n] = m[3].replace(/''/g, "'"); return [[`-- exceção ${n} criada`, "dim"]]; }
       if ((m = /^DROP (PROCEDURE|FUNCTION|TRIGGER|EXCEPTION) (\w+)$/i.exec(s))) { const o = { P: this.pr, F: this.fn, T: this.tr, E: this.ex }[m[1][0].toUpperCase()], n = m[2].toUpperCase(); if (!(n in o)) falha("Não existe nada com esse nome.", "unsuccessful metadata update", `-DROP ${m[1].toUpperCase()} ${n} failed`, `-${n} not found`); delete o[n]; return [["-- apagado: " + n, "dim"]]; }
       if ((m = /^SHOW (PROCEDURE|FUNCTION|TRIGGER|EXCEPTION)S?$/i.exec(s))) { const n = Object.keys({ P: this.pr, F: this.fn, T: this.tr, E: this.ex }[m[1][0].toUpperCase()]); return n.length ? n.map(x => ["       " + x, ""]) : [["-- nenhum", "dim"]]; }
-      if ((m = /^EXECUTE PROCEDURE (\w+) ?(.*)$/i.exec(s))) { const n = m[1].toUpperCase(), r = this.pr[n] || falha("Essa procedure não existe. Já fez o CREATE PROCEDURE?", "Dynamic SQL Error", "-SQL error code = -204", "-Procedure unknown", "-" + n); let a = m[2].trim(); if (a[0] !== "(") a = "(" + a + ")"; const L = new Leitor(this, { c: [], l: [] }, fichasSQL(a), "WHERE"); L.i = 1; const as = L.args(); L.acabou(); this.confereArgs(r, as); return this.mostra(r, this.chama(r, as.map(x => x.f({})), {}, true)); }
+      if ((m = /^EXECUTE PROCEDURE (\w+) ?(.*)$/i.exec(s))) { const n = m[1].toUpperCase(), r = this.pr[n] || falha("Essa procedure não existe. Já fez o CREATE PROCEDURE?", "Dynamic SQL Error", "-SQL error code = -204", "-Procedure unknown", "-" + n); this.exige("EXECUTE", n, "PROCEDURE"); let a = m[2].trim(); if (a[0] !== "(") a = "(" + a + ")"; const L = new Leitor(this, { c: [], l: [] }, fichasSQL(a), "WHERE"); L.i = 1; const as = L.args(); L.acabou(); this.confereArgs(r, as); return this.mostra(r, this.chama(r, as.map(x => x.f({})), {}, true)); }
     }
     copia(x) { return Object.fromEntries(Object.entries(x).map(([n, t]) => [n, { ...t, l: t.l.map(l => ({ ...l })) }])); }
     tab(n) { n = n.toUpperCase(); return this.t[n] || falha("Essa tabela não existe. Já fez o CREATE TABLE?", "Dynamic SQL Error", "-SQL error code = -204", "-Table unknown", "-" + n); }
@@ -319,7 +363,7 @@
       if (/INT/.test(c.t)) { const x = Number(v); if (typeof v === "boolean" || v === "" || isNaN(x)) conv(); if (c.t !== "BIGINT" && Math.abs(x) > 2147483647) falha("Passou do limite do INTEGER.", "arithmetic exception, numeric overflow, or string truncation"); return arred(x, 0); }
       if (/^(NUM|DEC|FLO|DOU)/.test(c.t)) { const x = Number(v); if (typeof v === "boolean" || v === "" || isNaN(x)) conv(); const e = /,\s*(\d+)/.exec(c.t); return e ? +x.toFixed(+e[1]) : x; }
       if (/CHAR/.test(c.t)) { v = typeof v === "boolean" ? String(v).toUpperCase() : String(v); const m = +/\((\d+)/.exec(c.t)?.[1] || 1; if (v.length > m) falha(`Só cabem ${m} letras em ${c.n}.`, "arithmetic exception, numeric overflow, or string truncation", "-string right truncation", `-expected length ${m}, actual ${v.length}`); return v; }
-      if (c.t === "DATE") return dataOk(String(v)) ? v : conv();
+      if (c.t === "DATE") { if (this.datas) { const b = /^(\d{1,2})([/.])(\d{1,2})\2(\d{4})$/.exec(v); if (b) { const [d, q] = b[2] === "/" ? [b[3], b[1]] : [b[1], b[3]], i = `${b[4]}-${q.padStart(2, "0")}-${d.padStart(2, "0")}`; return dataOk(i) ? i : conv(); } } return dataOk(String(v)) ? v : conv(); }
       if (c.t === "BOOLEAN") { if (typeof v === "boolean") return v; if (/^(true|false)$/i.test(v)) return /^true$/i.test(v); conv(); }
       return v;
     }
@@ -329,7 +373,7 @@
     }
     alvo(n) { // tabela ou view atualizável
       n = n.toUpperCase(); const v = this.v[n]; if (!v) { const t = this.tab(n); return { n, t, vt: t, cond: () => true }; }
-      const b = this.bloco(v.f, { seco: true }).base; if (!b) falha("Essa view tem JOIN, GROUP BY, DISTINCT ou cálculo. Altere direto na tabela.", "Dynamic SQL Error", "-SQL error code = -150", `-Cannot update read-only view ${n}`);
+      const b = this.solto(() => this.bloco(v.f, { seco: true }).base); if (!b) falha("Essa view tem JOIN, GROUP BY, DISTINCT ou cálculo. Altere direto na tabela.", "Dynamic SQL Error", "-SQL error code = -150", `-Cannot update read-only view ${n}`);
       const t = this.t[b.tn]; return { n, t, tn: b.tn, vt: { c: b.m.map(([x, y]) => ({ ...t.c.find(c => c.n === y), n: x, k: y })) }, cond: l => b.cond(l) === true, check: v.check };
     }
     confere(a, l) { if (a.check && !a.cond(l)) falha("WITH CHECK OPTION: a view não mostraria essa linha, então ela não entra.", `Operation violates CHECK constraint CHECK_1 on view or table ${a.n}`); }
@@ -366,12 +410,12 @@
     fonte(D) { // uma tabela do FROM, com apelido
       const nome = D.f[D.i], ctx = D.ctx; if (nome?.v === "(" && D.f[D.i + 1]?.u === "SELECT") {
         D.i++; const r = this.bloco(D.interna(), { cte: ctx.cte, seco: ctx.seco, fora: this.esc }), x = D.f[D.i]; let a = "(derivada)"; if (D.come("AS") || (x?.k === "w" && !NAO_APELIDO.test(x.u))) a = D.f[D.i++]?.u || D.erro(); return this.tabela(r, a, `derived table ${a}`); }
-      const pr = nome && this.pr[nome.u]; if (pr) {
+      const pr = nome && this.pr[nome.u]; if (pr) { this.exige("EXECUTE", nome.u, "PROCEDURE");
         D.i++; let as = []; if (D.come("(")) { const g = D.t; D.t = { c: [], l: [] }; as = D.args(); D.t = g; } this.confereArgs(pr, as); if (!pr.sai.length) falha("Essa procedure não tem RETURNS, então não dá para usar no FROM. Chame com EXECUTE PROCEDURE.", "Dynamic SQL Error", "-SQL error code = -84", `-procedure ${nome.u} does not return any values`);
         const x = D.f[D.i]; let a = nome.u; if (D.come("AS")) a = D.f[D.i++]?.u || D.erro(); else if (x?.k === "w" && !NAO_APELIDO.test(x.u)) { a = x.u; D.i++; }
         return { a, nomes: [a], c: pr.sai.map(c => ({ ...c, a, tn: nome.u })), l: ctx.seco ? [] : this.chama(pr, as.map(e => e.f({}))).linhas }; }
       if (!nome || nome.k !== "w") falha("Depois do FROM vem o nome da tabela.", "Dynamic SQL Error", "-SQL error code = -104", nome ? "-Token unknown" : "-Unexpected end of command");
-      D.i++; const vw = !ctx.cte?.[nome.u] && this.v[nome.u], t = nome.u === "RDB$DATABASE" ? { c: [], l: [{}] } : ctx.cte?.[nome.u] || (vw ? this.tabela(this.bloco(vw.f, { seco: ctx.seco }), nome.u, "view " + nome.u) : this.tab(nome.u)); let a = nome.u;
+      D.i++; const vw = !ctx.cte?.[nome.u] && this.v[nome.u], t = nome.u === "RDB$DATABASE" ? { c: [], l: [{}] } : ctx.cte?.[nome.u] || (vw ? (this.exige("SELECT", nome.u, "VIEW"), this.solto(() => this.tabela(this.bloco(vw.f, { seco: ctx.seco }), nome.u, "view " + nome.u))) : this.le1(nome.u)); let a = nome.u;
       const x = D.f[D.i], y = D.f[D.i + 1]; if (D.come("AS")) a = D.f[D.i]?.k === "w" ? D.f[D.i++].u : D.erro("Depois do AS vem o apelido."); else if (x?.k === "w" && !NAO_APELIDO.test(x.u) && (!y || y.v === "," || y.v === ")" || NAO_APELIDO.test(y.u))) { a = x.u; D.i++; }
       return { a, c: t.c.map(c => ({ ...c, a, tn: nome.u })), l: t.l, nomes: [a], tn: this.t[nome.u] === t ? nome.u : null };
     }
@@ -449,7 +493,9 @@
     }
     exec(s) {
       s = s.replace(/--.*$/gm, "").replace(/\/\*[\s\S]*?\*\//g, " ").trim().replace(/[;^]\s*$/, "").replace(/\s+/g, " "); let m; this.ult = null;
-      if (!s) return []; if (!this.fundo) this.eco = []; const ps = this.psql(s); if (ps) return ps;
+      if (!s) return []; if (!this.fundo) this.eco = []; const dc = this.dcl(s); if (dc) return dc;
+      if (this.quem !== "SYSDBA" && !this.livre && (m = /^(CREATE|ALTER|DROP|RECREATE)(?: OR ALTER)? (\w+)/i.exec(s))) falha(`${this.quem} não pode criar nem mudar a estrutura do banco.`, "unsuccessful metadata update", `-${m[1].toUpperCase()} ${m[2].toUpperCase()} failed`, `-No permission for ${m[1].toUpperCase()} ${m[2].toUpperCase()} operation`);
+      const ps = this.psql(s); if (ps) return ps;
       if ((m = /^CREATE TABLE (\w+) ?\((.*)\)$/i.exec(s))) {
         const n = m[1].toUpperCase(); if (this.t[n] || this.v[n]) falha("Essa tabela já existe.", "unsuccessful metadata update", `-CREATE TABLE ${n} failed`, `-Table ${n} already exists`);
         const c = [], pks = [];
@@ -462,12 +508,12 @@
         this.t[n] = { c, l: [] }; this.salvo[n] = { c, l: [] }; return [[`-- tabela ${n} criada com ${c.length} coluna(s)`, "dim"]];
       }
       if ((m = /^INSERT INTO (\w+) ?(?:\(([^)]*)\))? ?VALUES ?\((.*?)\)(?: RETURNING (\w+))?$/i.exec(s))) {
-        const al = this.alvo(m[1]), n = al.tn || al.n, t = al.t, cs = (m[2] ? m[2].split(",").map(x => this.col(al.vt, x.trim())) : al.vt.c).map(x => t.c.find(c => c.n === chave(x))), val = x => { if (!this.esc && !/^(CURRENT_(DATE|TIMESTAMP|USER)|USER)$/i.test(x) && !/[(+*|]/.test(x.replace(/'[^']*'/g, ""))) return this.val(x); const L = new Leitor(this, { c: [], l: [] }, fichasSQL(x), "WHERE", this.cx), e = L.expr(); L.acabou(); return e.f({}); }, vs = parte(m[3]).map(val);
+        this.alvo(m[1]); this.exige("INSERT", m[1]); const al = this.alvo(m[1]), n = al.tn || al.n, t = al.t, cs = (m[2] ? m[2].split(",").map(x => this.col(al.vt, x.trim())) : al.vt.c).map(x => t.c.find(c => c.n === chave(x))), val = x => { if (!this.esc && !/^(CURRENT_(DATE|TIMESTAMP|USER|ROLE)|USER)$/i.test(x) && !/[(+*|]/.test(x.replace(/'[^']*'/g, ""))) return this.val(x); const L = new Leitor(this, { c: [], l: [] }, fichasSQL(x), "WHERE", this.cx), e = L.expr(); L.acabou(); return e.f({}); }, vs = parte(m[3]).map(val);
         if (cs.length !== vs.length) falha(`São ${cs.length} coluna(s) e você mandou ${vs.length} valor(es).`, "Dynamic SQL Error", "-SQL error code = -804", "-Count of read-write columns does not equal count of values");
         return this.insere(al, n, t, cs, vs, m[4]);
       }
       if ((m = /^INSERT INTO (\w+) ?(?:\(([^)]*)\))? ?((?:SELECT|WITH)\b.+)$/i.exec(s))) {
-        const al = this.alvo(m[1]), n = al.tn || al.n, t = al.t, cs = (m[2] ? m[2].split(",").map(x => this.col(al.vt, x.trim())) : al.vt.c).map(x => t.c.find(c => c.n === chave(x))), r = this.bloco(fichasSQL(m[3]), this.cx);
+        this.alvo(m[1]); this.exige("INSERT", m[1]); const al = this.alvo(m[1]), n = al.tn || al.n, t = al.t, cs = (m[2] ? m[2].split(",").map(x => this.col(al.vt, x.trim())) : al.vt.c).map(x => t.c.find(c => c.n === chave(x))), r = this.bloco(fichasSQL(m[3]), this.cx);
         if (cs.length !== r.cab.length) falha(`São ${cs.length} coluna(s) e o SELECT trouxe ${r.cab.length}.`, "Dynamic SQL Error", "-SQL error code = -804", "-Count of read-write columns does not equal count of values");
         r.lin.forEach(v => this.insere(al, n, t, cs, v)); return [[`-- ${r.lin.length} linha(s) inserida(s)`, "dim"]];
       }
@@ -483,14 +529,14 @@
       if ((m = /^(ROLLBACK TO|RELEASE)(?: SAVEPOINT)? (\w+)$/i.exec(s))) { const n = m[2].toUpperCase(), k = this.sp.findIndex(x => x[0] === n); if (k < 0) falha("Esse ponto não existe nesta transação. COMMIT e ROLLBACK apagam os pontos.", `Unable to find savepoint with name ${n} in transaction context`); if (/^REL/i.test(m[1])) { this.sp = this.sp.slice(0, k); return [["-- ponto liberado", "dim"]]; } this.t = this.copia(this.sp[k][1]); this.sp = this.sp.slice(0, k + 1); return [[`-- voltou ao ponto ${n}; a transação continua aberta`, "dim"]]; }
       if ((m = /^UPDATE (\w+) SET (.+)$/i.exec(s))) {
         for (let i = 0, n = 0, q = false; i < m[2].length; i++) { const c = m[2][i]; if (c === "'") q = !q; if (q) continue; if (c === "(") n++; if (c === ")") n--; if (!n && /^ WHERE ./i.test(m[2].slice(i, i + 8))) { m = [m[0], m[1], m[2].slice(0, i), m[2].slice(i + 7)]; break; } }
-        const av = this.alvo(m[1]), n = av.tn || av.n, t = av.t, sets = parte(m[2]).map(x => { const y = /^(\w+) ?= ?(.+)$/.exec(x) || falha("Use COLUNA = valor.", "Dynamic SQL Error", "-SQL error code = -104", "-Token unknown", "-" + x), c = this.col(av.vt, y[1]); const L = new Leitor(this, av.vt, fichasSQL(y[2]), "WHERE", this.cx), e = L.expr(); L.acabou(); return [c, e]; });
+        const av = this.alvo(m[1]), n = av.tn || av.n, t = av.t, sets = parte(m[2]).map(x => { const y = /^(\w+) ?= ?(.+)$/.exec(x) || falha("Use COLUNA = valor.", "Dynamic SQL Error", "-SQL error code = -104", "-Token unknown", "-" + x), c = this.col(av.vt, y[1]); const L = new Leitor(this, av.vt, fichasSQL(y[2]), "WHERE", this.cx), e = L.expr(); L.acabou(); return [c, e]; }); this.exige("UPDATE", m[1], "", sets.map(([c]) => c.n));
         const onde = this.onde(av.vt, m[3]), al = t.l.filter(l => av.cond(l) && onde(l)), antes = this.foto(), tem = this.temTr(n); this.ultLinha = null;
         try { al.forEach(l => { const velha = { ...l }, nova = { ...l }, vs = sets.map(([c, e]) => this.encaixa(n, tem ? { ...c, nn: false } : c, e.f(l))); sets.forEach(([c], k) => (nova[chave(c)] = vs[k])); if (tem) { this.dispara(n, "BEFORE", "UPDATE", velha, nova); t.c.forEach(c => (nova[c.n] = this.encaixa(n, c, nova[c.n]))); }
           Object.assign(l, nova); this.confere(av, l); this.unico(n, t, l, l); this.eco.push({ t: "grava", op: "UPDATE", tab: n }); if (tem) this.dispara(n, "AFTER", "UPDATE", velha, { ...l }); this.ultLinha = l; }); } catch (e) { if (e instanceof ErroSQL) this.volta(antes); throw e; }
         return [[`-- ${al.length} linha(s) alterada(s)`, "dim"], ...(m[3] ? [] : [["⚠ Sem WHERE, o UPDATE pegou todas as linhas!", "y"]])];
       }
       if ((m = /^DELETE FROM (\w+)(?: WHERE (.+))?$/i.exec(s))) {
-        const av = this.alvo(m[1]), t = av.t, f = this.onde(av.vt, m[2]), n = av.tn || av.n, sai = t.l.filter(l => av.cond(l) && f(l)), tem = this.temTr(n);
+        const av = this.alvo(m[1]); this.exige("DELETE", m[1]); const t = av.t, f = this.onde(av.vt, m[2]), n = av.tn || av.n, sai = t.l.filter(l => av.cond(l) && f(l)), tem = this.temTr(n);
         for (const l of sai) { if (tem) this.dispara(n, "BEFORE", "DELETE", l, null); t.l = t.l.filter(x => x !== l); this.eco.push({ t: "grava", op: "DELETE", tab: n }); if (tem) this.dispara(n, "AFTER", "DELETE", l, null); }
         return [[`-- ${sai.length} linha(s) apagada(s)`, "dim"], ...(m[2] ? [] : [["⚠ Sem WHERE, o DELETE apagou tudo!", "y"]])];
       }

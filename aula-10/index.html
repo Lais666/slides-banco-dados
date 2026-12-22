@@ -202,6 +202,34 @@
   .jogo .jexp.on { opacity:1; }
   .jogo .jprox { position:absolute; right:96px; top:776px; }
   .jogo .pontos { color:var(--acento); }
+
+  /* ===== CENAS VIVAS ===== */
+  .log { position:absolute; font:500 18px/1.42 var(--mono); background:#111; color:#E8EAE3; padding:16px 22px; border-radius:8px; overflow:hidden; }
+  .log .k { color:#FF7A90; } .log .s { color:#C3E88D; } .log .f { color:#82AAFF; } .log .n { color:#F78C6C; } .log .c, .log .dim { color:#9AA39D; } .log .y { color:#FFB020; } .log .er { color:#FF8A8A; } .log .ok { color:#5BD68F; } .log .p { color:#7FD1D8; }
+  .slide .log p { margin:0; white-space:pre-wrap; min-height:1.42em; font:inherit; } .slide .log p:not([class]), .slide .log p[class=""] { color:#E8EAE3; }
+  .voador { position:absolute; z-index:25; background:var(--acento); color:#fff; font:700 20px/1 var(--mono); padding:11px 16px; border-radius:6px; white-space:nowrap; pointer-events:none; } .voador .v { color:#B9FFD9; }
+  .campo { font:600 20px/1 var(--mono); padding:13px 14px; border:3px solid var(--tinta); background:#fff; color:var(--tinta); border-radius:4px; min-width:0; }
+  .linhasql { position:absolute; display:flex; gap:10px; } .linhasql .campo { flex:1; } .linhasql .sbtn { font-size:19px; padding:11px 16px; white-space:nowrap; }
+  .card.vez { background:#FFF6DF; box-shadow:inset 0 0 0 4px #FFB020; } .anc { position:absolute; width:2px; height:2px; }
+
+  .abas { position:absolute; display:flex; gap:8px; } .abas .sbtn { font:600 18px/1 var(--mono); padding:12px 15px; }
+  #enigmas .grade2 { top:262px; gap:12px; } #enigmas .card { min-height:92px; padding:14px 20px; transition:background .3s; } #enigmas .card h3 { font-size:20px; margin:0; } #enigmas .card pre, #enigmas .card .ver { display:none; } #enigmas .card.feito { background:#E2F5EC; } #enigmas .card.feito h3 { color:#0F8A4F; } #enigmas .linhasql { left:96px; top:478px; width:1408px; } #enigmas .linhasql .campo { font-size:17px; } #enigmas .log { left:96px; top:548px; width:1408px; height:282px; font-size:16px; line-height:1.36; }
+  #fim h1 { top:180px; line-height:1.12; }
+  .tb tr.fora { opacity:1; } .tb tr.fora td { opacity:.25; } .tb tr.cai td { background:#FCE3E4; color:var(--acento); text-decoration:line-through; }
+  .tb tr.vez td { background:#FFF1D6; color:#9A5A00; font-weight:700; } .tb tr.casa td { background:#E2F5EC; color:#0F8A4F; font-weight:700; }
+  .liso h1.mega { top:150px; line-height:1.27; } .liso p.lead { top:420px; width:660px; font-size:27px; } .liso > .log { left:96px; top:640px; width:680px; height:195px; box-sizing:border-box; font-size:17px; } .slide.liso > .log p { position:static; width:auto; } .slide .log p.ok { color:#5BD68F; } .slide .log p.er { color:#FF8A8A; } .slide .log p.y { color:#FFB020; } .slide .log p.dim { color:#9AA39D; }
+  #tres .grade3 { top:256px; } #tres .card { cursor:pointer; transition:background .3s; padding:16px 24px; gap:4px; } #tres .card .num { font-size:54px; } #tres .log { left:96px; top:560px; width:1408px; height:275px; box-sizing:border-box; }
+  #usuarios .code { font-size:17px; padding:22px 30px; } #usuarios .log { left:96px; top:618px; width:860px; height:222px; box-sizing:border-box; font-size:17px; }
+  #grant .dica { top:488px; margin:0; } #checklist .lista { top:262px; gap:9px; } #checklist .lista label { padding:9px 16px; } #grant .log { left:96px; top:534px; width:820px; height:300px; box-sizing:border-box; font-size:17px; } #grant .teste .out { height:190px; box-sizing:border-box; white-space:pre-wrap; font-size:16px; overflow:hidden; } #grant .card { top:640px; } #grant .mz td.c.pisca { box-shadow:inset 0 0 0 4px #FFB020; }
+  #roles .diag { top:256px; } #roles .code { top:500px; font-size:16px; line-height:1.45; padding:18px 28px; } #roles .card { top:500px; } #roles .log { left:96px; top:688px; width:900px; height:154px; line-height:1.36; box-sizing:border-box; padding:12px 22px; font-size:16px; }
+  #detalhes .grade2 { top:252px; gap:12px; } #detalhes .card { cursor:pointer; transition:background .3s; padding:13px 22px; gap:5px; } #detalhes .card h3 { font-size:23px; } #detalhes .card code { font-size:16px; } #detalhes .card p { font-size:17px; } #detalhes .card p code { display:inline; } #detalhes .log { left:96px; top:640px; width:1408px; height:200px; box-sizing:border-box; font-size:17px; line-height:1.38; padding:13px 22px; }
+  #injec .sqlv { white-space:pre-wrap; } #injec .resl { min-height:170px; box-sizing:border-box; }
+  #gbak .fluxo { top:256px; } #gbak .arq { padding:16px; transition:background .3s; } #gbak .code { top:410px; font-size:14.5px; padding:14px 26px; line-height:1.42; } #gbak .card { top:420px; padding:16px 22px; } #gbak .card p { font-size:18px; } #gbak .log { left:96px; top:640px; width:900px; height:200px; box-sizing:border-box; font-size:16px; padding:12px 22px; }
+  #bkpsim .pol { top:262px; } #bkpsim .semana { top:345px; } #bkpsim .dia { transition:background .4s, border-color .4s, opacity .4s; } #bkpsim .dia.espera { opacity:.35; } #bkpsim .boom { top:570px; } #bkpsim .dia.fogo small { color:#fff; } #bkpsim .resb { left:450px; width:1054px; top:560px; min-height:120px; box-sizing:border-box; } #bkpsim .reg3 { top:715px; }
+  #csv .out div { font-size:14.5px; } #csv .out div.av { border-color:#FFB020; color:#8A5200; } #csv .out div.bom { color:#0F6B3F; }
+  #roteiro .linha { top:256px; gap:12px; } #roteiro .etapa { min-height:0; padding:12px 18px; transition:background .3s; } #roteiro .etapa b { font-size:34px; } #roteiro .etapa.vez { background:#FFF6DF; box-shadow:inset 0 0 0 4px #FFB020; } #roteiro .log { left:96px; top:596px; width:1408px; height:244px; box-sizing:border-box; }
+  #enigmas .grade2 { top:256px; gap:10px; } #enigmas .card { min-height:76px; padding:10px 20px; } #enigmas .card h3 { font-size:19px; }
+  #enigmas .linhasql { left:96px; top:452px; width:1408px; align-items:stretch; } #enigmas .linhasql textarea { height:150px; box-sizing:border-box; resize:none; font:600 17px/1.4 var(--mono); padding:12px 16px; } #enigmas .bots { display:flex; flex-direction:column; gap:10px; } #enigmas .log { left:96px; width:1408px; top:616px; height:226px; box-sizing:border-box; }
 </style>
 </head>
 <body data-titulo="Banco de Dados · Aula 10" data-tema="papel">
@@ -218,12 +246,13 @@
   </section>
 
   <section class="slide" id="tres" data-nome="Três partes">
-    <header class="cab"><span class="cod">// 01 · hoje</span><h2 class="tit enx">Três partes, um banco pronto</h2></header>
-    <div class="grade3">
+    <header class="cab"><span class="cod">// 01 · hoje</span><h2 class="tit enx">Um banco pronto em três partes</h2></header>
+    <div class="grade3" data-sem-clique>
       <div class="card canto pop" style="--d:100"><span class="num">1</span><h3>Segurança (DCL)</h3><p>Usuários, GRANT, REVOKE e roles: cada pessoa acessa só o que precisa.</p></div>
       <div class="card canto pop" style="--d:220"><span class="num">2</span><h3>Migração</h3><p>Backup e restore com gbak, importação de CSV e troca de servidor ou de versão.</p></div>
       <div class="card canto pop" style="--d:340"><span class="num">3</span><h3>Projeto final</h3><p>Do DER ao backup: tudo o que vimos nas aulas 1 a 9, num sistema só.</p></div>
     </div>
+    <div class="log en" style="--d:500"></div>
   </section>
 
   <section class="slide" id="usuarios" data-nome="Usuários">
@@ -243,13 +272,14 @@
       <div class="card canto" data-s="2"><h3>Privilégio</h3><p>Ver ou mudar dados exige <b>GRANT</b>. Sem ele, até um SELECT é recusado.</p></div>
       <div class="card canto" data-s="3"><h3>Dono e SYSDBA</h3><p>Quem criou o objeto e o SYSDBA podem tudo. Troque a senha padrão <code>masterkey</code>.</p></div>
     </div>
+    <div class="log en" style="--d:500"></div>
   </section>
 
   <section class="slide" id="grant" data-nome="Matriz de permissões">
     <header class="cab"><span class="cod">// 03 · laboratório</span><h2 class="tit enx">Matriz de permissões</h2></header>
     <table class="mz en" style="--d:200" id="gMz"></table>
     <p class="dica en" style="--d:250">Clique numa célula para dar ou tirar a permissão na tabela LIVRO.</p>
-    <div class="sqlg en" style="--d:300" id="gSql"></div>
+    <div class="log en" style="--d:300" id="gSql"></div>
     <div class="teste en" style="--d:300">
       <div class="ctl2" id="gU"></div>
       <div class="ctl2" id="gA"></div>
@@ -278,6 +308,7 @@
     <div class="veu"></div>
     <h1 class="mega"><span class="en">Role</span><span class="en destaque" style="--d:200">é um chaveiro.</span></h1>
     <p class="lead en" style="--d:400">Em vez de entregar dez chaves para cada funcionário, você monta um chaveiro (a role) e entrega o chaveiro. Trocou a fechadura? É só trocar a chave no chaveiro.</p>
+    <div class="log en" style="--d:500"></div>
   </section>
 
   <section class="slide" id="roles" data-nome="CREATE ROLE">
@@ -295,20 +326,22 @@
 <span class="k">GRANT EXECUTE ON PROCEDURE</span> SP_EMPRESTAR <span class="k">TO</span> BIBLIOTECARIO;
 <mark><span class="k">GRANT</span> BIBLIOTECARIO <span class="k">TO</span> ANA_BIB, CARLOS_BIB, JOANA_BIB;</mark></pre>
     <div class="card canto" data-s="3"><p>A role vale quando a conexão a informa, por exemplo <code>isql -user ANA_BIB -role BIBLIOTECARIO</code>. No Firebird 4+, <code>GRANT DEFAULT BIBLIOTECARIO TO USER ANA_BIB</code> ativa a role sozinha.</p></div>
+    <div class="log en" style="--d:500"></div>
   </section>
 
   <section class="slide" id="detalhes" data-nome="Detalhes do GRANT">
     <header class="cab"><span class="cod">// 05 · detalhes</span><h2 class="tit enx">GRANT fino</h2></header>
-    <div class="grade2">
+    <div class="grade2" data-sem-clique>
       <div class="card canto pop" style="--d:100"><h3>Só algumas colunas</h3><code>GRANT UPDATE (ESTOQUE, PRECO)
   ON LIVRO TO ANA_BIB;</code><p>Pode mudar o estoque e o preço, mas não o título.</p></div>
-      <div class="card canto pop" style="--d:200"><h3>Procedures e functions</h3><code>GRANT EXECUTE ON PROCEDURE SP_EMPRESTAR
-  TO APP_ALUNO;</code><p>O app empresta pela procedure, sem ter INSERT direto na tabela.</p></div>
+      <div class="card canto pop" style="--d:200"><h3>Procedures e functions</h3><code>GRANT EXECUTE ON PROCEDURE SP_EMPRESTAR TO APP_ALUNO;
+GRANT INSERT ON EMPRESTIMO TO PROCEDURE SP_EMPRESTAR;</code><p>O app só executa. Quem recebe o INSERT na tabela é a <b>procedure</b>.</p></div>
       <div class="card canto pop" style="--d:300"><h3>Repassar</h3><code>GRANT SELECT ON LIVRO TO ANA_BIB
   WITH GRANT OPTION;</code><p>ANA_BIB pode dar o mesmo SELECT a outras pessoas. Use com cuidado.</p></div>
       <div class="card canto pop" style="--d:400"><h3>Tirar e para todos</h3><code>REVOKE INSERT ON LIVRO FROM ANA_BIB;
 GRANT SELECT ON EDITORA TO PUBLIC;</code><p><b>REVOKE</b> retira o privilégio. <b>PUBLIC</b> vale para todos os usuários.</p></div>
     </div>
+    <div class="log en" style="--d:500"></div>
   </section>
 
   <section class="slide" id="injec" data-nome="SQL injection">
@@ -340,6 +373,7 @@ GRANT SELECT ON EDITORA TO PUBLIC;</code><p><b>REVOKE</b> retira o privilégio. 
     <div class="veu"></div>
     <h1 class="mega"><span class="en">Migrar</span><span class="en destaque" style="--d:200">é fazer mudança.</span></h1>
     <p class="lead en" style="--d:400">Trocar de servidor, subir de versão ou trazer dados de outro sistema: primeiro se encaixota (backup), depois se transporta e se desencaixota (restore ou importação).</p>
+    <div class="log en" style="--d:500"></div>
   </section>
 
   <section class="slide" id="gbak" data-nome="gbak">
@@ -359,7 +393,8 @@ gbak -c -user SYSDBA -pas ****** C:\bkp\BIBLIO.FBK localhost:C:\dados\NOVO.FDB
 
 <span class="c"># conferir o banco depois</span>
 gfix -v -full -user SYSDBA -pas ****** localhost:C:\dados\NOVO.FDB</pre>
-    <div class="card canto" data-s="3"><p>O restore <b>reconstrói</b> o banco: recria os índices, limpa versões antigas de registros e grava no formato (ODS) da versão nova. É o caminho seguro para migrar de versão.</p></div>
+    <div class="card canto" data-s="3"><p>O restore <b>reconstrói</b> o banco: recria os índices, limpa versões antigas de registros e grava no formato (ODS) da versão nova. É o caminho seguro para migrar de versão.</p><p><b>Atenção:</b> roles e GRANTs vão no .FBK, mas usuários e senhas não. Recrie-os no servidor novo.</p></div>
+    <div class="log en" style="--d:500"></div>
   </section>
 
   <section class="slide" id="bkpsim" data-nome="Simulador de backup">
@@ -418,10 +453,11 @@ Iracema;1865;19,90;15/02/2027</pre>
     <div class="veu"></div>
     <h1 class="mega"><span class="en">Projeto final:</span><span class="en destaque" style="--d:200">juntando as peças.</span></h1>
     <p class="lead en" style="--d:400">Cada grupo escolhe um negócio real (petshop, academia, oficina, clínica…) e entrega um banco completo no Firebird, do papel ao backup.</p>
+    <div class="log en" style="--d:500"></div>
   </section>
 
   <section class="slide" id="roteiro" data-nome="Etapas do projeto">
-    <header class="cab"><span class="cod">// 08 · roteiro</span><h2 class="tit enx">Oito etapas, nove aulas</h2></header>
+    <header class="cab"><span class="cod">// 08 · roteiro</span><h2 class="tit enx">Oito etapas, dez aulas</h2></header>
     <div class="linha">
       <div class="etapa pop" style="--d:100"><b>1</b><h3>Levantar requisitos</h3><small>aula 1 · o que guardar</small></div>
       <div class="etapa" data-s="1"><b>2</b><h3>DER conceitual</h3><small>aula 2 · entidades e cardinalidade</small></div>
@@ -432,6 +468,7 @@ Iracema;1865;19,90;15/02/2027</pre>
       <div class="etapa" data-s="6"><b>7</b><h3>Views, procedures e triggers</h3><small>aulas 8 e 9 · lógica no banco</small></div>
       <div class="etapa" data-s="7"><b>8</b><h3>Usuários e backup</h3><small>aula 10 · GRANT, role, gbak</small></div>
     </div>
+    <div class="log en" style="--d:500"></div>
   </section>
 
   <section class="slide" id="checklist" data-nome="Checklist de entrega">
@@ -445,12 +482,12 @@ Iracema;1865;19,90;15/02/2027</pre>
     <div class="jbox en" style="--d:150" data-sem-clique><div class="jtopo"><span class="jprog"></span><span>acertos: <b class="pontos">0</b></span></div><p class="jperg"></p><div class="jops"></div><p class="jexp"></p></div>
     <button class="sbtn prim jprox">Próximo →</button>
     <script type="application/json" class="jdados">[
-      {"q":"O app dos alunos precisa <b>só consultar</b> os livros.","ops":["GRANT ALL ON LIVRO TO APP_ALUNO","GRANT SELECT ON LIVRO TO APP_ALUNO","GRANT SELECT ON LIVRO TO PUBLIC WITH GRANT OPTION","Usar o SYSDBA no app"],"ok":1,"exp":"Menor privilégio: só <b>SELECT</b>. Nunca coloque o SYSDBA dentro de um aplicativo."},
-      {"q":"Chegaram 3 bibliotecárias novas com as mesmas permissões.","ops":["3 GRANTs em cada tabela","GRANT BIBLIOTECARIO TO …","GRANT ALL TO PUBLIC","Dar a senha do SYSDBA"],"ok":1,"exp":"A <b>role</b> já tem as permissões: basta conceder a role às pessoas."},
-      {"q":"O estagiário saiu da empresa e não pode mais alterar empréstimos.","ops":["DROP TABLE EMPRESTIMO","REVOKE UPDATE ON EMPRESTIMO FROM ESTAGIARIO","GRANT SELECT TO ESTAGIARIO","ALTER TABLE EMPRESTIMO"],"ok":1,"exp":"<b>REVOKE</b> retira o privilégio. Melhor ainda: <code>DROP USER</code> se a conta não for mais usada."},
-      {"q":"Fazer backup do banco em uso, sem tirar todo mundo do sistema.","ops":["Copiar o .FDB no Explorer","gbak -b","gbak -c","DROP DATABASE"],"ok":1,"exp":"<b>gbak -b</b> faz um backup consistente com usuários conectados. Copiar o .FDB aberto pode gerar um arquivo corrompido."},
-      {"q":"Migrar o banco do Firebird 3 para o Firebird 5.","ops":["Copiar o .FDB para o servidor novo","gbak -b no antigo + gbak -c no novo","ALTER DATABASE VERSION 5","Exportar para Excel"],"ok":1,"exp":"Backup no antigo e <b>restore</b> no novo: o banco é reconstruído no formato (ODS) da versão nova."},
-      {"q":"Tela de login do sistema web da biblioteca.","ops":["Montar o SQL juntando o texto digitado","Usar consulta parametrizada (?)","Guardar a senha em texto puro","Logar todos como SYSDBA"],"ok":1,"exp":"<b>Parâmetros</b> impedem SQL injection. E senha se guarda com hash, nunca em texto puro."}
+      {"q": "O app dos alunos precisa <b>só consultar</b> os livros.", "ops": ["GRANT ALL ON LIVRO TO APP_ALUNO", "GRANT SELECT ON LIVRO TO PUBLIC WITH GRANT OPTION", "GRANT SELECT ON LIVRO TO APP_ALUNO", "Usar o SYSDBA no app"], "ok": 2, "exp": "Menor privilégio: só <b>SELECT</b>. Nunca coloque o SYSDBA dentro de um aplicativo."},
+      {"q": "Chegaram 3 bibliotecárias novas com as mesmas permissões.", "ops": ["GRANT BIBLIOTECARIO TO …", "3 GRANTs em cada tabela", "GRANT ALL TO PUBLIC", "Dar a senha do SYSDBA"], "ok": 0, "exp": "A <b>role</b> já tem as permissões: basta conceder a role às pessoas."},
+      {"q": "O estagiário saiu da empresa e não pode mais alterar empréstimos.", "ops": ["DROP TABLE EMPRESTIMO", "GRANT SELECT TO ESTAGIARIO", "ALTER TABLE EMPRESTIMO", "REVOKE UPDATE ON EMPRESTIMO FROM ESTAGIARIO"], "ok": 3, "exp": "<b>REVOKE</b> retira o privilégio. Melhor ainda: <code>DROP USER</code> se a conta não for mais usada."},
+      {"q": "Fazer backup do banco em uso, sem tirar todo mundo do sistema.", "ops": ["Copiar o .FDB no Explorer", "gbak -b", "gbak -c", "DROP DATABASE"], "ok": 1, "exp": "<b>gbak -b</b> faz um backup consistente com usuários conectados. Copiar o .FDB aberto pode gerar um arquivo corrompido."},
+      {"q": "Migrar o banco do Firebird 3 para o Firebird 5.", "ops": ["gbak -b no antigo + gbak -c no novo", "Copiar o .FDB para o servidor novo", "ALTER DATABASE VERSION 5", "Exportar para Excel"], "ok": 0, "exp": "Backup no antigo e <b>restore</b> no novo: o banco é reconstruído no formato (ODS) da versão nova."},
+      {"q": "Tela de login do sistema web da biblioteca.", "ops": ["Montar o SQL juntando o texto digitado", "Guardar a senha em texto puro", "Usar consulta parametrizada (?)", "Logar todos como SYSDBA"], "ok": 2, "exp": "<b>Parâmetros</b> impedem SQL injection. E senha se guarda com hash, nunca em texto puro."}
     ]</script>
   </section>
 
@@ -479,13 +516,14 @@ GRANT LEITOR TO APP_ALUNO;</pre></div>
       <div class="card canto pop" style="--d:200"><h3>2. RELATORIO enxerga só a view de ranking, nunca as tabelas.</h3><span class="ver">👆 clique para ver</span><pre>GRANT SELECT ON VW_RANKING TO RELATORIO;
 -- sem GRANT em ALUNO/EMPRESTIMO:
 -- a view acessa as tabelas por ele</pre></div>
-      <div class="card canto pop" style="--d:300"><h3>3. Backup do banco BIBLIO para D:\bkp com data no nome.</h3><span class="ver">👆 clique para ver</span><pre>gbak -b -user SYSDBA -pas ******
+      <div class="card canto pop" style="--d:300"><h3>3. Backup do banco BIBLIO para D:\bkp com a data no nome do arquivo.</h3><span class="ver">👆 clique para ver</span><pre>gbak -b -user SYSDBA -pas ******
   localhost:C:\dados\BIBLIO.FDB
   D:\bkp\BIBLIO_2026-12-09.FBK</pre></div>
-      <div class="card canto pop" style="--d:400"><h3>4. Tirar de ANA_BIB o poder de apagar empréstimos.</h3><span class="ver">👆 clique para ver</span><pre>REVOKE DELETE ON EMPRESTIMO FROM ANA_BIB;
--- se veio pela role:
+      <div class="card canto pop" style="--d:400"><h3>4. ANA_BIB apaga empréstimos por um GRANT direto e também pela role BIBLIOTECARIO. Tire dos dois.</h3><span class="ver">👆 clique para ver</span><pre>REVOKE DELETE ON EMPRESTIMO FROM ANA_BIB;
 REVOKE DELETE ON EMPRESTIMO FROM BIBLIOTECARIO;</pre></div>
     </div>
+    <div class="linhasql en" style="--d:500" data-sem-clique><textarea class="campo" id="enSql" spellcheck="false" autocomplete="off" aria-label="Seu comando" placeholder="escolha um desafio e escreva o comando aqui"></textarea><div class="bots"><button class="sbtn prim">▶ Testar</button><button class="sbtn">👁 Resposta</button></div></div>
+    <div class="log en" style="--d:550" data-sem-clique></div>
   </section>
 
   <section class="slide" id="final" data-nome="Placar e desafio">
@@ -503,7 +541,8 @@ REVOKE DELETE ON EMPRESTIMO FROM BIBLIOTECARIO;</pre></div>
 </div>
 
 </div>
-<script src="../deck/deck.js?v=3"></script>
+<script src="../deck/deck.js?v=4"></script>
+<script src="../deck/vivo.js?v=8"></script>
 <script>
 {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -511,6 +550,30 @@ REVOKE DELETE ON EMPRESTIMO FROM BIBLIOTECARIO;</pre></div>
   const para = el => { el.addEventListener("click", e => e.stopPropagation()); el.addEventListener("keydown", e => e.stopPropagation()); };
   const k = s => `<span class="k">${s}</span>`;
   const td = v => v === null ? `<td class="null">NULL</td>` : `<td>${esc(v)}</td>`;
+  const S = id => { const r = document.getElementById(id); return [q => r.querySelector(q), q => [...r.querySelectorAll(q)], r]; };
+  const treme = el => el.animate([0, -10, 10, -10, 10, 0].map(x => ({ transform: `translateX(${x}px)` })), 500);
+  const q0 = v => v === null ? "NULL" : typeof v === "string" ? `'${v}'` : v, poe = (b, t, ls) => ls.forEach(r => b.roda(`INSERT INTO ${t} VALUES (${r.map(q0)})`));
+  const cria = (b, t, cols, ls) => { b.roda(`CREATE TABLE ${t} (${cols})`); poe(b, t, ls); };
+  const dia = n => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+  const novoBanco = (...mais) => { const b = new V.Banco();
+    cria(b, "ALUNO", "MATRICULA INTEGER PRIMARY KEY, NOME VARCHAR(40)", [[1, "Ana"], [2, "Beto"], [3, "Carla"], [4, "Duda"]]);
+    cria(b, "EDITORA", "ID INTEGER PRIMARY KEY, NOME VARCHAR(40)", [[1, "Todavia"], [2, "Ática"]]);
+    cria(b, "LIVRO", "ID INTEGER PRIMARY KEY, TITULO VARCHAR(80), PRECO NUMERIC(9,2), ESTOQUE INTEGER", [[10, "Torto Arado", 59.9, 2], [11, "Dom Casmurro", 30, 5], [12, "O Cortiço", 25, 1]]);
+    cria(b, "EMPRESTIMO", "ID INTEGER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY, MATRICULA INTEGER, LIVRO_ID INTEGER, DT_EMPRESTIMO DATE", [[101, 1, 10, dia(-9)], [102, 1, 11, dia(-4)], [103, 3, 12, dia(-1)]]); b.t.EMPRESTIMO.g = 104;
+    ["CREATE VIEW VW_RANKING AS SELECT A.NOME, COUNT(*) AS QTD FROM EMPRESTIMO E JOIN ALUNO A ON A.MATRICULA = E.MATRICULA GROUP BY A.NOME",
+      "CREATE PROCEDURE SP_EMPRESTAR (P_MAT INTEGER, P_LIVRO INTEGER) AS BEGIN INSERT INTO EMPRESTIMO (MATRICULA, LIVRO_ID, DT_EMPRESTIMO) VALUES (:P_MAT, :P_LIVRO, CURRENT_DATE); END",
+      ...["ANA_BIB", "CARLOS_BIB", "JOANA_BIB", "APP_ALUNO", "RELATORIO"].map(u => `CREATE USER ${u} PASSWORD 'x'`), ...mais, "COMMIT"].forEach(r => { const x = b.roda(r); if (x.some(y => y[1])  && x[0][1] === "er") console.error(r, x); }); return b; };
+  const mostra = async (t, g, r, vel = 200) => { for (const [x, c] of r) await t.linha(g, esc(x), c, vel); };
+  const diz = async (t, g, db, sql, vel = 60, quem = "SQL&gt;") => { await t.linha(g, `<span class="p">${quem}</span> ${V.sql(sql)};`, "", vel); const r = db.roda(sql); await t.espera(200); await mostra(t, g, r); return r; };
+  // slides com vários exemplos: passam sozinhos até alguém clicar
+  const vitrine = (id, botoes, mostra, pausa) => { const [q, qa] = S(id), bs = qa(botoes), ve = (t, k) => { bs.forEach((b, j) => b.classList.toggle(b.classList.contains("card") ? "vez" : "on", j === k)); return mostra(t, k, q(".log")); };
+    bs.forEach((b, k) => b.addEventListener("click", e => { e.stopPropagation(); V.toca(id, ve, k); }));
+    V.cena(id, async t => { q(".log").innerHTML = ""; await t.espera(1300); for (;;) for (let k = 0; k < bs.length; k++) { await ve(t, k); await t.espera(pausa); } }); };
+
+
+  // roda como a pessoa conectada; o erro aparece resumido
+  const como = async (t, g, db, u, sql, vel = 70, dica = false) => { const [n, p = ""] = u.split("/"); db.entra(n, p); await t.linha(g, `<span class="p">${n}${db.papel ? " (role " + db.papel + ")" : ""}&gt;</span> ${V.sql(sql)};`, "", vel); const r = db.roda(sql); await t.espera(200);
+    if (r[0]?.[1] === "er") { await t.linha(g, "   ✖ " + esc(r[1][0]), "er", 110); if (dica) await t.linha(g, "   " + esc(r.at(-1)[0]), "y", 110); } else await mostra(t, g, r); return r; };
   // ---- Quiz ----
   const quizzes = $$(".quiz");
   let pontos = 0;
@@ -543,115 +606,147 @@ REVOKE DELETE ON EMPRESTIMO FROM BIBLIOTECARIO;</pre></div>
   }});
 
 
+  // ---- três partes ----
+  vitrine("tres", ".card", async (t, k, g) => { g.innerHTML = "";
+    if (k === 0) { const db = novoBanco(); await como(t, g, db, "RELATORIO", "SELECT TITULO, ESTOQUE FROM LIVRO", 60, true); await t.espera(700); await como(t, g, db, "SYSDBA", "GRANT SELECT ON LIVRO TO RELATORIO", 60); await t.espera(400); await como(t, g, db, "RELATORIO", "SELECT TITULO, ESTOQUE FROM LIVRO", 60); }
+    if (k === 1) { const db = novoBanco(); await t.linha(g, "-- encaixotar no servidor antigo", "dim", 60); await t.linha(g, "gbak -b  BIBLIO.FDB  BIBLIO.FBK", "", 50); for (const n of ["ALUNO", "LIVRO", "EMPRESTIMO"]) { await t.linha(g, `   📦 ${n}: ${db.t[n].l.length} linhas na caixa`, "y", 70); await t.espera(250); }
+      await t.linha(g, "-- desencaixotar no servidor novo", "dim", 60); await t.linha(g, "gbak -c  BIBLIO.FBK  NOVO.FDB", "", 50); await t.linha(g, "   ✔ tabelas, dados, índices, triggers e procedures no lugar", "ok", 70); }
+    if (k === 2) for (const x of ["1 e 2 · requisitos e DER", "3 · modelo lógico em 3FN", "4 e 5 · CREATE TABLE e INSERT", "6, 7 e 8 · consultas, JOIN e subconsultas", "9 · procedures e triggers", "10 · usuários e backup"]) { await t.linha(g, `aula ${x}  <span class="ok">✔ entra no projeto</span>`, "", 60); await t.espera(200); }
+  }, 4500);
+
+  // ---- usuários (passos) ----
+  { const [q] = S("usuarios"); let db; V.passos("usuarios", async (t, p) => { const g = q(".log"); g.innerHTML = ""; db = new V.Banco(); cria(db, "LIVRO", "ID INTEGER PRIMARY KEY, TITULO VARCHAR(40)", [[10, "Torto Arado"], [11, "Dom Casmurro"]]); const D = (s, v = 60) => diz(t, g, db, s, v, db.quem + "&gt;");
+      if (!p) { await t.espera(7000); await D("CREATE USER ANA_BIB PASSWORD 'Troque@123'"); await D("SHOW USERS"); return; } db.roda("CREATE USER ANA_BIB PASSWORD 'Troque@123'");
+      if (p === 1) { await t.linha(g, "-- primeiro com a senha errada:", "dim", 60); const r = db.roda("CONNECT 'BIBLIO' USER ANA_BIB PASSWORD '123'"); await t.linha(g, V.sql("CONNECT 'BIBLIO' USER ANA_BIB PASSWORD '123';"), "", 60); await t.linha(g, "✖ " + r[1][0], "er", 110); await t.espera(700); await t.linha(g, V.sql("CONNECT 'BIBLIO' USER ANA_BIB PASSWORD 'Troque@123';"), "", 60); await mostra(t, g, db.roda("CONNECT 'BIBLIO' USER ANA_BIB PASSWORD 'Troque@123'")); }
+      if (p === 2) { await como(t, g, db, "ANA_BIB", "SELECT * FROM LIVRO", 60); await t.espera(800); await como(t, g, db, "SYSDBA", "GRANT SELECT ON LIVRO TO ANA_BIB", 60); await t.espera(500); await como(t, g, db, "ANA_BIB", "SELECT * FROM LIVRO", 60); }
+      if (p === 3) { await D("SELECT CURRENT_USER, CURRENT_ROLE FROM RDB$DATABASE"); await D("ALTER USER SYSDBA PASSWORD 'Muito#Dificil7'"); await t.linha(g, "-- masterkey nunca mais 🔒", "ok", 60); } }); }
+
   // ---- matriz de permissões ----
   const US = ["ANA_BIB", "APP_ALUNO", "RELATORIO"], AC = ["SELECT", "INSERT", "UPDATE", "DELETE"];
-  const P = { ANA_BIB: { SELECT: 1, INSERT: 1, UPDATE: 1, DELETE: 0 }, APP_ALUNO: { SELECT: 1 }, RELATORIO: {} };
-  let uSel = "RELATORIO", aSel = "SELECT";
-  const gl = (c, t) => { const d = document.createElement("div"); d.className = c; d.textContent = t; $("#gSql").appendChild(d); while ($("#gSql").children.length > 12) $("#gSql").firstChild.remove(); };
+  const CMD = { SELECT: "SELECT TITULO, ESTOQUE FROM LIVRO", INSERT: "INSERT INTO LIVRO VALUES (13, 'Iracema', 19.90, 3)", UPDATE: "UPDATE LIVRO SET PRECO = 50 WHERE ID = 11", DELETE: "DELETE FROM LIVRO WHERE ID = 12" };
+  let uSel = "RELATORIO", aSel = "SELECT", dbG;
+  const gTem = (u, a) => dbG.gr.some(g => g.para === "USER " + u && g.pv === a && g.ob === "LIVRO");
+  const gZera = () => { dbG = novoBanco("GRANT SELECT, INSERT, UPDATE ON LIVRO TO ANA_BIB", "GRANT SELECT ON LIVRO TO APP_ALUNO"); $("#gSql").innerHTML = '<p class="dim">-- os comandos de verdade aparecem aqui</p>'; mz(); };
   function mz() {
-    $("#gMz").innerHTML = `<tr><th>LIVRO</th>${AC.map(a => `<th>${a}</th>`).join("")}</tr>` + US.map(u => `<tr><td class="u">${u}</td>${AC.map(a => `<td class="c ${P[u][a] ? "sim" : "nao"}" data-u="${u}" data-a="${a}">${P[u][a] ? "✔" : "·"}</td>`).join("")}</tr>`).join("");
-    $$("#gMz td.c").forEach(td => td.addEventListener("click", e => {
-      e.stopPropagation(); const { u, a } = td.dataset; P[u][a] = !P[u][a];
-      gl(P[u][a] ? "g" : "r", P[u][a] ? `SQL> GRANT ${a} ON LIVRO TO ${u};` : `SQL> REVOKE ${a} ON LIVRO FROM ${u};`);
-      mz(); teste();
-    }));
+    $("#gMz").innerHTML = `<tr><th>LIVRO</th>${AC.map(a => `<th>${a}</th>`).join("")}</tr>` + US.map(u => `<tr><td class="u">${u}</td>${AC.map(a => `<td class="c ${gTem(u, a) ? "sim" : "nao"}" data-u="${u}" data-a="${a}">${gTem(u, a) ? "✔" : "·"}</td>`).join("")}</tr>`).join("");
   }
-  function teste() {
-    $("#gU").innerHTML = US.map(u => `<button class="fb${u === uSel ? " on" : ""}" data-u="${u}">${u}</button>`).join("");
-    $("#gA").innerHTML = AC.map(a => `<button class="fb${a === aSel ? " on" : ""}" data-a="${a}">${a}</button>`).join("");
-    $$("#gU .fb").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); uSel = b.dataset.u; teste(); }));
-    $$("#gA .fb").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); aSel = b.dataset.a; teste(); }));
-    const ok = !!P[uSel][aSel], o = $("#gOut"), cmd = { SELECT: "SELECT * FROM LIVRO;", INSERT: "INSERT INTO LIVRO …;", UPDATE: "UPDATE LIVRO SET PRECO = 50 …;", DELETE: "DELETE FROM LIVRO WHERE ID = 9;" }[aSel];
-    o.className = "out" + (ok ? "" : " no");
-    o.innerHTML = `${uSel}&gt; ${cmd}<br>` + (ok ? "✔ executado" : `✘ no permission for ${aSel} access to TABLE LIVRO<br>Effective user is ${uSel}`);
-  }
-  gl("", "-- comandos gerados aparecem aqui"); mz(); teste();
+  const gBot = () => { $$("#gU .fb").forEach(b => b.classList.toggle("on", b.dataset.u === uSel)); $$("#gA .fb").forEach(b => b.classList.toggle("on", b.dataset.a === aSel)); };
+  const gMuda = async (t, u, a) => { const tem = gTem(u, a), sql = tem ? `REVOKE ${a} ON LIVRO FROM ${u}` : `GRANT ${a} ON LIVRO TO ${u}`; dbG.entra("SYSDBA"); dbG.roda(sql); mz(); const c = $(`#gMz [data-u=${u}][data-a=${a}]`); c.classList.add("pisca"); V.voa(c, $("#gSql"), tem ? "REVOKE" : "GRANT", 700); await t.linha($("#gSql"), `<span class="p">SYSDBA&gt;</span> ${V.sql(sql)};`, "", 60); await t.espera(300); uSel = u; aSel = a; await gTesta(t); };
+  const gTesta = async t => { gBot(); const o = $("#gOut"); o.className = "out"; o.textContent = ""; await t.escreve(o, `${uSel}&gt; ${esc(CMD[aSel])};`, 60); await t.espera(250); dbG.entra(uSel); const r = dbG.roda(CMD[aSel]), er = r[0][1] === "er"; dbG.roda("ROLLBACK"); o.classList.toggle("no", er); o.innerHTML += "<br>" + esc((er ? ["✘ " + r[1][0], r[2][0], r.at(-1)[0]] : ["✔ executado", ...r.map(x => x[0])]).join("\n")); if (er) treme(o); };
+  $("#gU").innerHTML = US.map(u => `<button class="fb" data-u="${u}">${u}</button>`).join(""); $("#gA").innerHTML = AC.map(a => `<button class="fb" data-a="${a}">${a}</button>`).join("");
+  $$("#gU .fb").forEach(b => { para(b); b.addEventListener("click", () => { uSel = b.dataset.u; V.toca("grant", gTesta); }); }); $$("#gA .fb").forEach(b => { para(b); b.addEventListener("click", () => { aSel = b.dataset.a; V.toca("grant", gTesta); }); });
+  $("#gMz").addEventListener("click", e => { e.stopPropagation(); const c = e.target.closest("td.c"); if (c) V.toca("grant", gMuda, c.dataset.u, c.dataset.a); }); gZera(); gBot();
+  V.cena("grant", async t => { for (;;) { gZera(); uSel = "RELATORIO"; aSel = "SELECT"; await t.espera(1500); await gTesta(t); await t.espera(2200); for (const [u, a] of [["RELATORIO", "SELECT"], ["ANA_BIB", "DELETE"], ["APP_ALUNO", "SELECT"]]) { await gMuda(t, u, a); await t.espera(2800); } } });
+
+  // ---- chaveiro ----
+  { const [q, , raiz] = S("chaves"), PT = [1000, 1115, 1230, 1345, 1455].map(x => { const i = document.createElement("i"); i.className = "anc"; i.style.cssText = `left:${x}px;top:600px`; raiz.append(i); return i; }), o = document.createElement("i"); o.className = "anc"; o.style.cssText = "left:800px;top:330px"; raiz.append(o);
+    V.cena("chaves", async t => { const g = q(".log"); await t.espera(1200); for (;;) { g.innerHTML = ""; await t.linha(g, "-- 3 pessoas, 10 permissões cada uma", "dim", 60); await t.linha(g, "sem role: 10 × 3 = 30 GRANTs", "er", 45); await t.espera(700); await t.linha(g, "com role: 10 no chaveiro + 3 entregas = 13", "ok", 45);
+      for (const [k, x] of ["SELECT", "INSERT", "UPDATE", "DELETE", "EXECUTE"].entries()) { V.voa(o, PT[k], "🔑 " + x, 1000); await t.espera(350); } await t.espera(800); await t.linha(g, "-- mudou uma regra? 1 comando na role vale para todos", "y", 60); await t.espera(5000); } }); }
+
+  // ---- roles (passos) ----
+  { const [q, qa] = S("roles"), G4 = ["CREATE ROLE BIBLIOTECARIO", "GRANT SELECT, INSERT, UPDATE ON LIVRO TO BIBLIOTECARIO", "GRANT ALL ON EMPRESTIMO TO BIBLIOTECARIO", "GRANT EXECUTE ON PROCEDURE SP_EMPRESTAR TO BIBLIOTECARIO"], G5 = "GRANT BIBLIOTECARIO TO ANA_BIB, CARLOS_BIB, JOANA_BIB";
+    V.passos("roles", async (t, p) => { const g = q(".log"), [gente, papel, priv] = qa(".col"); g.innerHTML = "";
+      if (!p) { await t.espera(8000); await t.linha(g, "-- avance: primeiro o chaveiro ganha as chaves →", "dim", 60); return; }
+      if (p === 1) { const db = novoBanco(); await t.espera(700); for (const [k, x] of G4.entries()) { if (k) V.voa(priv.children[k - 1], q(".code"), "🔑", 800); await como(t, g, db, "SYSDBA", x, 110); await t.espera(250); } }
+      if (p === 2) { const db = novoBanco(...G4); await t.espera(700); [...gente.children].forEach(c => V.voa(papel, c, "🔑 BIBLIOTECARIO", 1200)); await como(t, g, db, "SYSDBA", G5, 80); await t.espera(400); await t.linha(g, "✔ um comando, três pessoas prontas para trabalhar", "ok", 60); }
+      if (p === 3) { const db = novoBanco(...G4, G5), s = "SELECT COUNT(*) FROM EMPRESTIMO"; await como(t, g, db, "ANA_BIB", s, 60, true); await t.espera(900); await como(t, g, db, "ANA_BIB/BIBLIOTECARIO", s, 60); } }); }
+
+  // ---- GRANT fino ----
+  vitrine("detalhes", ".card", async (t, k, g) => { g.innerHTML = ""; const db = novoBanco(), c = (u, x, d) => como(t, g, db, u, x, 80, d);
+    if (k === 0) { await c("SYSDBA", "GRANT UPDATE (ESTOQUE, PRECO) ON LIVRO TO ANA_BIB"); await c("ANA_BIB", "UPDATE LIVRO SET ESTOQUE = 9 WHERE ID = 10"); await t.espera(500); await c("ANA_BIB", "UPDATE LIVRO SET TITULO = 'Oi' WHERE ID = 10", true); }
+    if (k === 1) { const e = "EXECUTE PROCEDURE SP_EMPRESTAR(1, 10)"; db.roda("GRANT EXECUTE ON PROCEDURE SP_EMPRESTAR TO APP_ALUNO"); await t.linha(g, "-- só com o EXECUTE ainda não basta:", "dim", 80); await c("APP_ALUNO", e, true); await t.espera(900); await c("SYSDBA", "GRANT INSERT ON EMPRESTIMO TO PROCEDURE SP_EMPRESTAR"); await c("APP_ALUNO", e); await t.linha(g, "   ✔ emprestou, sem ter INSERT na tabela", "ok", 90); }
+    if (k === 2) { await c("SYSDBA", "GRANT SELECT ON LIVRO TO ANA_BIB WITH GRANT OPTION"); await c("ANA_BIB", "GRANT SELECT ON LIVRO TO RELATORIO"); await t.espera(400); await c("RELATORIO", "SELECT COUNT(*) FROM LIVRO"); }
+    if (k === 3) { db.roda("GRANT INSERT ON LIVRO TO ANA_BIB"); await c("SYSDBA", "REVOKE INSERT ON LIVRO FROM ANA_BIB"); await c("ANA_BIB", "INSERT INTO LIVRO VALUES (13, 'Iracema', 19.90, 3)"); await t.espera(500); await c("SYSDBA", "GRANT SELECT ON EDITORA TO PUBLIC"); await c("RELATORIO", "SELECT COUNT(*) FROM EDITORA"); }
+  }, 5000);
+
+  // ---- mudança ----
+  { const [q, , raiz] = S("mudanca"); raiz.insertAdjacentHTML("beforeend", '<i class="anc" style="left:960px;top:330px"></i><i class="anc" style="left:1460px;top:500px"></i>'); const [a, b] = raiz.querySelectorAll(".anc");
+    V.cena("mudanca", async t => { const g = q(".log"); await t.espera(1200); for (;;) { g.innerHTML = ""; await t.linha(g, "-- 1. encaixotar   2. transportar   3. desencaixotar", "dim", 60); const db = novoBanco(); for (const n of ["ALUNO", "EDITORA", "LIVRO", "EMPRESTIMO"]) { V.voa(a, b, "📦 " + n, 1300); await t.linha(g, `📦 ${n.padEnd(11)} ${db.t[n].l.length} linhas   ✔ chegou`, "ok", 45); await t.espera(500); } await t.linha(g, "-- conferiu? só então desligue o antigo", "y", 60); await t.espera(5000); } }); }
+
+  // ---- gbak (passos) ----
+  { const [q, qa] = S("gbak"), db = novoBanco(), TB = ["ALUNO", "EDITORA", "LIVRO", "EMPRESTIMO"]; V.passos("gbak", async (t, p) => { const g = q(".log"), [a, b, c] = qa(".arq"), l = (x, k = "", v = 130) => t.linha(g, x, k, v); g.innerHTML = "";
+      if (!p) { await t.espera(8000); await l("-- avance para fazer o backup →", "dim", 60); return; }
+      if (p === 1) { await l("gbak -b -v … BIBLIO.FDB BIBLIO.FBK", "p", 60); await l("gbak:readied database BIBLIO.FDB for backup"); for (const n of TB) { V.voa(a, b, "📦 " + n, 900); await l("gbak:    writing data for table " + n, "dim"); await l(`gbak:${db.t[n].l.length} records written`); await t.espera(250); } await l("gbak:closing file, committing, and finishing.", "ok"); }
+      if (p === 2) { await l("gbak -c -v … BIBLIO.FBK NOVO.FDB", "p", 60); await l("gbak:created database NOVO.FDB"); for (const n of TB) { V.voa(b, c, "📦 " + n, 900); await l("gbak:    restoring data for table " + n, "dim"); await l(`gbak:   ${db.t[n].l.length} records restored`); await t.espera(250); } await l("gbak:activating and creating deferred indexes", "y"); await l("gbak:finishing, closing, and going home", "ok"); }
+      if (p === 3) { await l("-- conferindo tabela por tabela".padEnd(36) + "antigo".padStart(13) + "novo".padStart(7), "dim", 70); for (const n of TB) { const k = db.t[n].l.length; await l(`${n.padEnd(36)}${String(k).padStart(13)}${String(k).padStart(7)}   ✔`, "ok", 90); await t.espera(200); } await l("-- usuários: rode o CREATE USER de novo", "y", 70); } }); }
 
   // ---- CSV ----
   const LV = [["Dom Casmurro", 1899, "30,00", "25/12/2026"], ["Memórias Póstumas", 1881, "42,50", "03/01/2027"], ["Iracema", 1865, "19,90", "15/02/2027"]];
   const iso = d => { const [a, b, c] = d.split("/"); return `${c}-${b}-${a}`; };
-  function csv(m) {
-    $$("#csv [data-v]").forEach(b => b.classList.toggle("on", b.dataset.v === m));
-    const out = LV.map((l, i) => {
-      if (m === "ok") return `<div style="animation-delay:${i * 90}ms">INSERT INTO LIVRO (TITULO, ANO, PRECO, CADASTRO) VALUES ('${l[0]}', ${l[1]}, ${l[2].replace(",", ".")}, DATE '${iso(l[3])}'); ✔</div>`;
-      const mes = +l[3].split("/")[0];
-      const erro = mes > 12 ? `✘ conversion error from string "${l[3]}"` : `⚠ gravou ${l[3].split("/")[1]} de ${["jan","fev","mar","abr","mai","jun","jul","ago","set","out","nov","dez"][mes - 1]} (dia e mês trocados)`;
-      return `<div class="erro" style="animation-delay:${i * 90}ms">VALUES ('${l[0]}', ${l[1]}, ${l[2]}, '${l[3]}')<br>problema 1: ✘ ${l[2]} sem aspas vira dois valores<br>problema 2: ${erro}</div>`;
-    });
-    $("#csvOut").innerHTML = out.join("");
+  const csv = async (t, m) => {
+    $$("#csv [data-v]").forEach(b => b.classList.toggle("on", b.dataset.v === m)); const o = $("#csvOut"), db = new V.Banco(); db.datas = true; db.roda("CREATE TABLE LIVRO (TITULO VARCHAR(40), ANO INTEGER, PRECO NUMERIC(9,2), CADASTRO DATE)"); o.innerHTML = "";
     $("#csvP").innerHTML = m === "ok" ? "Tratado: <b>ponto</b> no decimal, data em <b>ISO</b> (AAAA-MM-DD) e conexão com <b>charset UTF8</b> para os acentos de “Memórias”." : "Do jeito que veio do Excel brasileiro: a vírgula decimal quebra os valores, e as datas com barra são lidas como mês/dia. Um erro aparece; o outro passa calado.";
-  }
-  $$("#csv [data-v]").forEach(b => { para(b); b.addEventListener("click", () => csv(b.dataset.v)); });
-  csv("cru");
+    const cx = async (sql, vel = 110) => { const d = document.createElement("div"); o.append(d); V.voa($("#csv .cru"), d, "📄 linha", 700); await t.espera(350); await t.escreve(d, esc(sql) + ";", vel); await t.espera(200); return [d, db.roda(sql)]; };
+    for (const l of LV) { if (m === "ok") { const [d, r] = await cx(`INSERT INTO LIVRO VALUES ('${l[0]}', ${l[1]}, ${l[2].replace(",", ".")}, DATE '${iso(l[3])}')`); d.classList.add("bom"); d.innerHTML += r[0][1] === "er" ? " ✘" : " ✔"; await t.espera(500); continue; }
+      const [d, r] = await cx(`INSERT INTO LIVRO VALUES ('${l[0]}', ${l[1]}, ${l[2]}, '${l[3]}')`); d.className = "erro"; d.innerHTML += `<br>preço: ✘ ${esc(r.at(-1)[0].slice(3))}`; await t.espera(600);
+      const r2 = db.roda(`INSERT INTO LIVRO VALUES ('${l[0]}', ${l[1]}, ${l[2].replace(",", ".")}, '${l[3]}')`); if (r2[0][1] === "er") d.innerHTML += `<br>data: ✘ ${esc(r2[1][0])}`; else { d.className = "av"; const v = db.t.LIVRO.l.at(-1).CADASTRO; d.innerHTML += `<br>data: ⚠ aceitou calado e gravou ${v} (dia e mês trocados)`; } await t.espera(900); }
+    if (m === "ok") { const d = document.createElement("div"); d.className = "bom"; o.append(d); db.roda("SELECT COUNT(*) FROM LIVRO"); await t.escreve(d, `SELECT COUNT(*) FROM LIVRO;  →  ${db.ult.lin[0][0]} livros, nenhum perdido ✔`, 60); } };
+  $$("#csv [data-v]").forEach(b => { para(b); b.addEventListener("click", () => V.toca("csv", csv, b.dataset.v)); });
+  V.cena("csv", async t => { $("#csvOut").innerHTML = ""; $("#csvP").innerHTML = "Os dados vieram do Excel. Será que entram direto?"; await t.espera(3500); for (;;) for (const m of ["cru", "ok"]) { await csv(t, m); await t.espera(6500); } });
+
+  // ---- projeto ----
+  { const [q] = S("projeto"); V.cena("projeto", async t => { const g = q(".log"); await t.espera(1200); for (;;) for (const [n, x] of [["🐶 petshop", "TUTOR 1 ─── N PET 1 ─── N CONSULTA"], ["🏋 academia", "ALUNO N ─── N MODALIDADE (MATRICULA)"], ["🔧 oficina", "CLIENTE 1 ─── N CARRO 1 ─── N SERVICO"], ["🏥 clínica", "PACIENTE N ─── N MEDICO (CONSULTA)"]]) { g.innerHTML = ""; await t.linha(g, "-- e se o cliente fosse…", "dim", 60); await t.linha(g, n, "y", 30); await t.espera(400); await t.linha(g, x, "ok", 40); await t.espera(400); await t.linha(g, "qual pergunta o dono faria ao banco?", "", 45); await t.espera(3500); } }); }
+
+  // ---- roteiro (passos): um petshop nascendo ----
+  { const [q, qa] = S("roteiro"), E = [
+      ["petshop: quem são os tutores? quantos pets cada um tem? quando foi a última consulta?"], ["TUTOR (1,1) ───< tem >─── (0,n) PET"], ["TUTOR (ID PK, NOME)          PET (ID PK, NOME, TUTOR_ID FK → TUTOR)"],
+      [, "CREATE TABLE TUTOR (ID INTEGER PRIMARY KEY, NOME VARCHAR(40) NOT NULL)", "CREATE TABLE PET (ID INTEGER PRIMARY KEY, NOME VARCHAR(40) NOT NULL, TUTOR_ID INTEGER)"],
+      [, "INSERT INTO TUTOR VALUES (1, 'Rosa')", "INSERT INTO PET VALUES (1, 'Rex', 1)", "INSERT INTO PET VALUES (2, 'Mia', 1)"],
+      [, "SELECT T.NOME, COUNT(*) AS PETS FROM TUTOR T JOIN PET P ON P.TUTOR_ID = T.ID GROUP BY T.NOME"],
+      [, "CREATE VIEW VW_PETS AS SELECT P.NOME AS PET, T.NOME AS TUTOR FROM PET P JOIN TUTOR T ON T.ID = P.TUTOR_ID", "SELECT * FROM VW_PETS"],
+      [, "CREATE ROLE ATENDENTE", "GRANT SELECT ON VW_PETS TO ATENDENTE"]];
+    V.passos("roteiro", async (t, p) => { const g = q(".log"), db = new V.Banco(); g.innerHTML = ""; qa(".etapa").forEach((e, k) => e.classList.toggle("vez", k === p)); for (const e of E.slice(0, p)) e.slice(1).forEach(x => db.roda(x)); await t.espera(700); await t.linha(g, `-- etapa ${p + 1}, no exemplo do petshop:`, "dim", 60);
+      const [tx, ...sq] = E[p]; if (tx) await t.linha(g, tx, "y", 45); for (const x of sq) await diz(t, g, db, x, 60); if (p === 7) { await t.linha(g, "gbak -b PETSHOP.FDB PETSHOP.FBK", "", 50); await t.linha(g, "✔ projeto pronto para apresentar", "ok", 50); } }); }
 
   // ---- checklist ----
   const CK = [["DER e modelo lógico em 3FN", 15], ["Script DDL com PK, FK e CHECK", 15], ["Carga com pelo menos 20 linhas por tabela", 10], ["10 consultas (JOIN, GROUP BY, subconsulta)", 15], ["2 views", 10], ["2 procedures e 1 function", 10], ["2 triggers (auditoria e regra)", 10], ["Usuários, role e GRANTs", 10], ["Backup .fbk restaurado e testado", 5]];
   $("#ckL").innerHTML = CK.map((c, i) => `<label data-i="${i}"><input type="checkbox">${c[0]}<small>${c[1]} pts</small></label>`).join("");
   function ckUp() {
     let n = 0; $$("#ckL label").forEach((l, i) => { const on = l.querySelector("input").checked; l.classList.toggle("ok", on); if (on) n += CK[i][1]; });
-    $("#ckN").textContent = n; $("#ckB").style.width = n + "%";
+    V.toca("checklist", async t => { const e = $("#ckN"); let v = +e.textContent; while (v !== n) { v += v < n ? 1 : -1; e.textContent = v; await t.espera(28); } if (n === 100) confete(e); }); $("#ckB").style.width = n + "%";
     $("#ckP").textContent = n === 100 ? "Pronto para apresentar! 🎉" : n >= 70 ? "Quase lá: falta pouco." : n > 0 ? "Bom começo. Sigam as etapas." : "Marque o que o grupo já tem pronto.";
   }
-  $$("#ckL label").forEach(l => { l.addEventListener("click", e => e.stopPropagation()); l.querySelector("input").addEventListener("change", ckUp); });
+  $$("#ckL label").forEach(l => { l.addEventListener("click", e => e.stopPropagation()); l.querySelector("input").addEventListener("change", e => { const s = l.querySelector("small"); e.target.checked ? V.voa(s, $("#ckN"), "+" + parseInt(s.textContent), 800) : V.voa($("#ckN"), s, "−" + parseInt(s.textContent), 800); ckUp(); }); });
 
 
   // ===== NOVOS =====
   const esc10 = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   // ---- SQL injection ----
   const USU = [["admin", "S3nh@Forte"], ["ana", "Ana@2026"], ["beto", "Beto#99"]];
+  const dbI = new V.Banco(); cria(dbI, "USUARIO", "LOGIN VARCHAR(20), SENHA VARCHAR(20)", USU);
   let ijModo = "c";
-  function ijRun() {
-    const L = $("#ijL").value, S = $("#ijS").value, res = $("#ijRes");
-    if (ijModo === "p") {
-      $("#ijSql").innerHTML = `SELECT * FROM USUARIO<br>WHERE LOGIN = <i>?</i> AND SENHA = <i>?</i><br><span style="color:#8A8A85">-- parâmetros: [${esc10(L)}] [${esc10(S)}]</span>`;
-      const u = USU.find(x => x[0] === L && x[1] === S);
-      res.className = "resl " + (u ? "ok" : "er");
-      res.innerHTML = u ? `✅ Bem-vindo(a), <b>${u[0]}</b>.` : `🔒 Login ou senha inválidos. O texto digitado é tratado <b>só como valor</b>, nunca como código SQL: <code>' OR '1'='1</code> vira uma senha estranha, e não um comando.`;
-      return;
-    }
-    const mark = v => v.includes("'") ? `<u>${esc10(v)}</u>` : esc10(v);
-    $("#ijSql").innerHTML = `SELECT * FROM USUARIO<br>WHERE LOGIN = '${mark(L)}' AND SENHA = '${mark(S)}'`;
-    res.className = "resl er";
-    if (/'\s*--/.test(L)) { const lg = L.split("'")[0]; const u = USU.find(x => x[0] === lg);
-      res.innerHTML = u ? `💀 Entrou como <b>${u[0]}</b> sem senha! O <code>--</code> transformou o resto (a checagem da senha) em comentário.` : "Login não encontrado."; return; }
-    if (/'\s*OR\s*'1'\s*=\s*'1/i.test(S) || /'\s*OR\s*'1'\s*=\s*'1/i.test(L)) { res.innerHTML = `💀 Entrou como <b>${USU[0][0]}</b>! <code>OR '1'='1'</code> é sempre verdadeiro, então a consulta devolveu <b>todos</b> os usuários e o sistema pegou o primeiro.`; return; }
-    if (((L + S).match(/'/g) || []).length % 2) { res.innerHTML = `💥 Statement failed, SQLSTATE = 42000<br>Dynamic SQL Error · Token unknown. O apóstrofo do nome quebrou o SQL: até um cliente honesto (d'Ávila) derruba o sistema.`; return; }
-    const u = USU.find(x => x[0] === L && x[1] === S);
-    res.className = "resl " + (u ? "ok" : "er");
-    res.innerHTML = u ? `✅ Bem-vindo(a), <b>${u[0]}</b>. Funciona… até alguém digitar um apóstrofo.` : "🔒 Login ou senha inválidos.";
-  }
-  $("#ijGo").addEventListener("click", ijRun);
-  ["#ijL", "#ijS"].forEach(q => { $(q).addEventListener("click", e => e.stopPropagation()); $(q).addEventListener("keydown", e => e.stopPropagation()); });
-  $$("#injec [data-ij]").forEach(b => b.addEventListener("click", () => { const [l, s2] = b.dataset.ij.split("|"); $("#ijL").value = l; $("#ijS").value = s2; ijRun(); }));
-  $$("#injec [data-im]").forEach(b => b.addEventListener("click", () => { ijModo = b.dataset.im; $$("#injec [data-im]").forEach(x => x.classList.toggle("on", x === b)); ijRun(); }));
-  ijRun();
+  const ijTx = () => { const L = $("#ijL").value, S2 = $("#ijS").value, mk = v => v.includes("'") ? `<u>${esc10(v)}</u>` : esc10(v); // o SQL se monta enquanto a pessoa digita
+    $("#ijSql").innerHTML = ijModo === "p" ? `SELECT LOGIN FROM USUARIO\nWHERE LOGIN = <i>?</i> AND SENHA = <i>?</i>\n<span style="color:#9AA39D">-- parâmetros: [${esc10(L)}] [${esc10(S2)}]</span>` : `SELECT LOGIN FROM USUARIO\nWHERE LOGIN = '${mk(L)}' AND SENHA = '${mk(S2)}'`; };
+  const ijRun = async t => { ijTx(); const L = $("#ijL").value, S2 = $("#ijS").value, res = $("#ijRes"), certo = USU.find(x => x[0] === L && x[1] === S2), diga = (c, h) => { res.className = "resl " + c; res.innerHTML = h; };
+    diga("", "⏳ perguntando ao banco…"); V.voa($("#ijGo"), $("#ijSql"), "🔐", 600); await t.espera(700); V.voa($("#ijSql"), res, "SELECT", 600); await t.espera(600);
+    if (ijModo === "p") return certo ? diga("ok", `✅ Bem-vindo(a), <b>${certo[0]}</b>.`) : diga("er", `🔒 Login ou senha inválidos. ${/'/.test(L + S2) ? "O texto digitado é tratado <b>só como valor</b>, nunca como código SQL: vira um nome ou uma senha estranha, e não um comando." : ""}`);
+    const r = dbI.roda(`SELECT LOGIN FROM USUARIO WHERE LOGIN = '${L}' AND SENHA = '${S2}'`), ls = dbI.ult?.lin || [];
+    if (r[0][1] === "er") { treme(res); return diga("er", `💥 <code>${esc10(r.slice(1, -1).map(x => x[0].replace(/^-/, "")).join(" · "))}</code><br>O apóstrofo digitado quebrou o SQL. Até um cliente honesto, como d'Ávila, derruba a tela.`); }
+    if (!ls.length) return diga("er", "🔒 Login ou senha inválidos. O banco devolveu <b>0</b> linhas."); if (certo) return diga("ok", `✅ Bem-vindo(a), <b>${certo[0]}</b>. Funciona… até alguém digitar um apóstrofo.`);
+    treme($("#ijSql")); diga("er", `💀 Entrou como <b>${ls[0][0]}</b> sem saber a senha! O banco devolveu <b>${ls.length}</b> linha(s). ${/--/.test(L) ? "O <code>--</code> transformou a checagem da senha em comentário." : "A condição ficou sempre verdadeira, e o sistema pegou o primeiro da lista."}`); };
+  const ijPoe = async (t, v) => { const [l, s2] = v.split("|"); $("#ijL").value = $("#ijS").value = ""; ijTx(); for (const [q, x] of [["#ijL", l], ["#ijS", s2]]) for (let n = 1; n <= x.length; n++) { $(q).value = x.slice(0, n); ijTx(); await t.espera(70); } await t.espera(300); await ijRun(t); };
+  const ijM = m => { ijModo = m; $$("#injec [data-im]").forEach(x => x.classList.toggle("on", x.dataset.im === m)); ijTx(); };
+  $("#ijGo").addEventListener("click", () => V.toca("injec", ijRun));
+  ["#ijL", "#ijS"].forEach(q => { para($(q)); $(q).addEventListener("focus", () => V.toca("injec", async () => {})); $(q).addEventListener("input", ijTx); $(q).addEventListener("keydown", e => { if (e.key === "Enter") V.toca("injec", ijRun); }); });
+  $$("#injec [data-ij]").forEach(b => b.addEventListener("click", () => V.toca("injec", ijPoe, b.dataset.ij)));
+  $$("#injec [data-im]").forEach(b => b.addEventListener("click", () => { ijM(b.dataset.im); V.toca("injec", ijRun); })); ijTx();
+  V.cena("injec", async t => { await t.espera(1500); for (;;) for (const [m, k] of [["c", 0], ["c", 1], ["c", 2], ["c", 3], ["p", 2]]) { ijM(m); await ijPoe(t, $$("#injec [data-ij]")[k].dataset.ij); await t.espera(4500); } });
 
   // ---- backup ----
-  const DIAS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+  const DIAS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"], EMPS = [0, 22, 18, 25, 20, 9, 0];
   let bkP = 1;
-  const temBkp = d => bkP === 1 ? d === 0 : bkP === 2 || bkP === 3 ? d <= 4 : false;
-  function bkDraw(boom) {
-    $$("#bkpsim [data-pb]").forEach(b => b.classList.toggle("on", +b.dataset.pb === bkP));
-    $("#bkW").innerHTML = DIAS.map((d, i) => {
-      let cls = "dia", ic = temBkp(i) ? (bkP === 3 ? "📄" : "💾") : "", sub = temBkp(i) ? (bkP === 3 ? "cópia do .FDB" : "gbak 23h") : "trabalho normal";
-      if (boom) { const ult = [...Array(5).keys()].filter(temBkp).pop();
-        if (i === 5) { cls += " fogo"; ic = "🔥"; sub = "15h: disco queimou"; }
-        else if (i < 5) cls += (ult !== undefined && i <= ult && bkP !== 3) ? " salvo" : " perdido";
-        if (i === 6) sub = "—"; }
-      return `<div class="${cls}">${d}<span class="b">${ic}</span><small>${sub}</small></div>`;
-    }).join("");
-  }
-  $$("#bkpsim [data-pb]").forEach(b => b.addEventListener("click", () => { bkP = +b.dataset.pb; bkDraw(false); $("#bkRes").innerHTML = "Política escolhida. Agora provoque o desastre →"; }));
-  $("#bkBoom").addEventListener("click", () => {
-    bkDraw(true);
-    $("#bkRes").innerHTML = [
-      "💀 <b>Tudo perdido.</b> Alunos, livros, empréstimos: o sistema da biblioteca recomeça do zero.",
-      "😰 Volta o backup de domingo: <b>perdeu segunda a sexta</b> (5 dias de empréstimos e devoluções).",
-      "😌 Volta o gbak de quinta, 23h: perdeu <b>só a manhã de sexta</b>. Ainda dá para melhorar com backup incremental (nbackup).",
-      "🎲 As cópias do .FDB foram feitas com o servidor gravando: na hora de abrir, <b>arquivo corrompido</b>. Parecia backup, mas não era."
-    ][bkP];
-  });
-  bkDraw(false);
+  const temBkp = d => bkP === 1 ? d === 0 : bkP === 2 || bkP === 3 ? d <= 4 : false, bkD = () => $$("#bkW .dia");
+  const bkZera = () => { $$("#bkpsim [data-pb]").forEach(b => b.classList.toggle("on", +b.dataset.pb === bkP)); $("#bkW").innerHTML = DIAS.map(d => `<div class="dia espera">${d}<span class="b"></span><small>…</small></div>`).join(""); };
+  const bkPoe = (i, ic, tx) => { const d = bkD()[i]; d.classList.remove("espera"); d.querySelector(".b").textContent = ic; d.querySelector("small").innerHTML = tx; };
+  const bkTexto = i => (EMPS[i] ? `${EMPS[i]} empréstimos` : "fechado") + (temBkp(i) ? (bkP === 3 ? "<br>cópia do .FDB" : "<br>gbak 23h") : "");
+  const bkSemana = async t => { bkZera(); $("#bkRes").innerHTML = "A semana está passando…"; for (let i = 0; i < 6; i++) { bkPoe(i, temBkp(i) ? (bkP === 3 ? "📄" : "💾") : "", bkTexto(i)); bkD()[i].animate([{ transform: "translateY(14px)" }, { transform: "none" }], 300); await t.espera(450); } $("#bkRes").innerHTML = "Sexta, 14h59. Tudo tranquilo… agora provoque o desastre."; };
+  const bkFogo = async t => { bkZera(); for (let i = 0; i < 6; i++) bkPoe(i, temBkp(i) ? (bkP === 3 ? "📄" : "💾") : "", bkTexto(i)); const D = bkD(), R = $("#bkRes"); D[5].classList.add("fogo"); bkPoe(5, "🔥", "15h: disco queimou"); treme($("#bkW")); bkPoe(6, "", "—"); R.innerHTML = "🔥 O disco queimou! Procurando o último backup…"; await t.espera(1500);
+    const ult = [4, 3, 2, 1, 0].find(temBkp), bom = ult !== undefined && bkP !== 3; if (ult !== undefined) { V.voa(D[ult], D[5], bom ? "💾 gbak -c" : "📄 .FDB", 1200); await t.espera(1300); }
+    let perda = 0; for (let i = 0; i < 6; i++) { const ok = bom && i <= ult; if (i < 5) D[i].classList.add(ok ? "salvo" : "perdido"); if (!ok) { perda += EMPS[i]; R.innerHTML = `Empréstimos da semana perdidos: <b>${perda}</b>`; } await t.espera(420); } await t.espera(500);
+    R.innerHTML = [`💀 <b>Tudo perdido.</b> Não só os ${perda} empréstimos da semana: alunos, livros e anos de histórico. O sistema recomeça do zero.`, `😰 Volta o backup de domingo: <b>${perda} empréstimos perdidos</b>, de segunda até sexta às 15h.`, `😌 Volta o gbak de quinta, 23h: perdeu <b>só os ${perda} empréstimos de sexta</b>. Com o backup incremental (nbackup) ao longo do dia, seria ainda menos.`, "🎲 As cópias do .FDB foram feitas com o servidor gravando. Na hora de abrir: <b>arquivo corrompido</b>. Parecia backup, mas não era."][bkP]; };
+  $$("#bkpsim [data-pb]").forEach(b => b.addEventListener("click", () => { bkP = +b.dataset.pb; V.toca("bkpsim", bkSemana); }));
+  $("#bkBoom").addEventListener("click", () => V.toca("bkpsim", bkFogo)); bkZera();
+  V.cena("bkpsim", async t => { await t.espera(1200); for (;;) for (const p of [0, 1, 2, 3]) { bkP = p; await bkSemana(t); await t.espera(1300); await bkFogo(t); await t.espera(5500); } });
 
   // ---- Jogos ----
   $$(".jogo").forEach(j => {
@@ -678,7 +773,28 @@ REVOKE DELETE ON EMPRESTIMO FROM BIBLIOTECARIO;</pre></div>
   });
 
   // ---- Enigmas ----
-  $$("#enigmas .card").forEach(c => { c.setAttribute("data-sem-clique", ""); c.addEventListener("click", e => { e.stopPropagation(); c.classList.toggle("aberto"); }); });
+  { const [q, qa] = S("enigmas"), cs = qa(".card"), i = $("#enSql"), g = q(".log"), [bT, bV] = qa(".linhasql .sbtn"); let at = 0;
+    const PISTA = ["Quatro comandos: crie a role LEITOR, dê a ela o SELECT nas duas tabelas e entregue a role ao APP_ALUNO.", "A view se chama VW_RANKING. Um GRANT só resolve.", "É no terminal, não no SQL: gbak -b -user … -pas … origem destino. O banco está em localhost:C:\\dados\\BIBLIO.FDB.", "REVOKE … FROM. São dois comandos, e ela precisa continuar consultando os empréstimos."];
+    const L10 = "BIBLIOTECARIO", base = k => k === 3 ? novoBanco("CREATE ROLE " + L10, "GRANT ALL ON EMPRESTIMO TO " + L10, `GRANT ${L10} TO ANA_BIB, CARLOS_BIB`, "GRANT SELECT, DELETE ON EMPRESTIMO TO ANA_BIB") : novoBanco();
+    // [quem conecta, comando, deve funcionar?, o que dizer se não bater]
+    const PROVA = [[["APP_ALUNO/LEITOR", "SELECT * FROM LIVRO", true, "O APP_ALUNO, com a role LEITOR, deveria consultar LIVRO."], ["APP_ALUNO/LEITOR", "SELECT * FROM EDITORA", true, "Faltou a EDITORA."], ["APP_ALUNO/LEITOR", "DELETE FROM LIVRO WHERE ID = 10", false, "A role deveria só consultar."], ["APP_ALUNO/LEITOR", "SELECT * FROM EMPRESTIMO", false, "Sobrou permissão: era só LIVRO e EDITORA."], ["APP_ALUNO", "SELECT * FROM LIVRO", false, "Funcionou sem a role: o GRANT era para a LEITOR, não direto para o APP_ALUNO."]],
+      [["RELATORIO", "SELECT * FROM VW_RANKING", true, "O RELATORIO ainda não vê a VW_RANKING."], ["RELATORIO", "SELECT * FROM ALUNO", false, "Ele não pode ver a tabela ALUNO."], ["RELATORIO", "SELECT * FROM EMPRESTIMO", false, "Ele não pode ver a tabela EMPRESTIMO."]], [],
+      [["ANA_BIB", "DELETE FROM EMPRESTIMO WHERE ID = 101", false, "Ela ainda apaga pelo GRANT direto."], ["ANA_BIB/" + L10, "DELETE FROM EMPRESTIMO WHERE ID = 102", false, "Ela ainda apaga quando usa a role."], ["ANA_BIB/" + L10, "SELECT COUNT(*) FROM EMPRESTIMO", true, "Tirou demais: ela precisa continuar consultando."]]];
+    const gbak = x => { const p = x.replace(/[\^\n]/g, " ").trim().split(/\s+/), a = []; if (!/^gbak(\.exe)?$/i.test(p[0])) return "Comece com o programa: gbak."; const op = []; for (let k = 1; k < p.length; k++) { if (p[k][0] === "-") { op.push(p[k].toLowerCase()); if (/^-(user|pas|password)$/i.test(p[k])) k++; } else a.push(p[k]); }
+      if (op.some(o => /^-(c|create|r|rep)/.test(o))) return "Esse é o restore. Para fazer o backup é -b."; if (!op.some(o => /^-b(ackup.*)?$/.test(o))) return "Faltou a opção de backup: -b."; if (!op.includes("-user") || !op.some(o => /^-pas/.test(o))) return "Faltou dizer quem é: -user e -pas."; if (a.length !== 2) return "São dois arquivos: primeiro o banco, depois o backup."; if (!/BIBLIO\.FDB$/i.test(a[0])) return "Primeiro vai o banco (BIBLIO.FDB), depois o arquivo de backup."; if (!/^D:[\\/]bkp[\\/]/i.test(a[1])) return "O backup vai para D:\\bkp\\."; if (!/\.f?bk$/i.test(a[1])) return "O arquivo de backup costuma terminar em .FBK."; return /\d{4}\D?\d{2}\D?\d{2}|\d{2}\D?\d{2}\D?\d{4}/.test(a[1]) ? "" : "Faltou a data no nome do arquivo."; };
+    const escolhe = async (t, k) => { at = k; cs.forEach((c, j) => c.classList.toggle("vez", j === k)); i.value = ""; g.innerHTML = ""; await t.linha(g, "-- Desafio " + (k + 1) + ". " + PISTA[k], "y", 60); };
+    const testa = async t => { const tx = i.value.trim(), k = at, erro = async m => { treme(cs[k]); await t.linha(g, "✖ " + m, "er", 60); }; if (!tx) return i.focus(); g.innerHTML = "";
+      if (k === 2) { const e = gbak(tx); if (e) return erro(e); for (const n of ["ALUNO", "LIVRO", "EMPRESTIMO"]) { await t.linha(g, "gbak:    writing data for table " + n, "dim", 120); await t.espera(200); } await t.linha(g, "gbak:closing file, committing, and finishing.", "", 120); }
+      else { const db = base(k); for (const c of V.comandos(tx)) { const r = db.roda(c.sql); await mostra(t, g, r, 300); if (r[0]?.[1] === "er") return treme(cs[k]); } await t.linha(g, "-- testando quem pode o quê:", "dim", 90);
+        for (const [u, sql, deve, m] of PROVA[k]) { const [n, p = ""] = u.split("/"); db.entra(n, p); const fez = db.roda(sql)[0][1] !== "er", ok = fez === deve; await t.linha(g, `<span class="p">${n}${p ? " (role " + p + ")" : ""}&gt;</span> ${V.sql(sql)};  <span class="${ok ? "ok" : "er"}">${fez ? "deixou" : "barrou"} ${ok ? "✔" : "✖"}</span>`, "", 160); if (!ok) return erro(m); } }
+      cs[k].classList.add("feito"); confete(cs[k]); const n = cs.filter(c => c.classList.contains("feito")).length; await t.linha(g, n === 4 ? "🏆 Os 4 desafios resolvidos!" : `✔ Acertou! ${n} de 4 resolvidos.`, "ok", 60); };
+    cs.forEach((c, k) => { c.setAttribute("data-sem-clique", ""); c.addEventListener("click", e => { e.stopPropagation(); V.toca("enigmas", escolhe, k); i.focus(); }); });
+    bT.addEventListener("click", () => V.toca("enigmas", testa)); i.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter" && e.ctrlKey) V.toca("enigmas", testa); });
+    bV.addEventListener("click", () => V.toca("enigmas", async t => { const r = cs[at].querySelector("pre").textContent; for (let n = 1; n <= r.length; n++) { i.value = r.slice(0, n); await t.espera(18); } g.innerHTML = ""; await t.linha(g, "-- Uma resposta possível. Aperte Testar para ver quem passa e quem é barrado.", "dim", 60); }));
+    V.cena("enigmas", async t => { await t.espera(900); await escolhe(t, at); }); }
+
+  // ---- formatura ----
+  { const [, qa] = S("fim"); V.cena("fim", async t => { await t.espera(1600); for (let k = 0; k < 6; k++) { confete(qa("h1 span")[k % 2]); await t.espera(900); } }); }
 }
 </script>
 </body>
