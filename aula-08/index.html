@@ -205,6 +205,34 @@
   .jogo .jexp.on { opacity:1; }
   .jogo .jprox { position:absolute; right:96px; top:776px; }
   .jogo .pontos { color:var(--acento); }
+
+  /* ===== CENAS VIVAS ===== */
+  .log { position:absolute; font:500 18px/1.42 var(--mono); background:#111; color:#E8EAE3; padding:16px 22px; border-radius:8px; overflow:hidden; }
+  .log .k { color:#FF7A90; } .log .s { color:#C3E88D; } .log .f { color:#82AAFF; } .log .n { color:#F78C6C; } .log .c, .log .dim { color:#9AA39D; } .log .y { color:#FFB020; } .log .er { color:#FF8A8A; } .log .ok { color:#5BD68F; } .log .p { color:#7FD1D8; }
+  .slide .log p { margin:0; white-space:pre-wrap; min-height:1.42em; font:inherit; } .slide .log p:not([class]), .slide .log p[class=""] { color:#E8EAE3; }
+  .voador { position:absolute; z-index:25; background:var(--acento); color:#fff; font:700 20px/1 var(--mono); padding:11px 16px; border-radius:6px; white-space:nowrap; pointer-events:none; } .voador .v { color:#B9FFD9; }
+  .campo { font:600 20px/1 var(--mono); padding:13px 14px; border:3px solid var(--tinta); background:#fff; color:var(--tinta); border-radius:4px; min-width:0; }
+  .linhasql { position:absolute; display:flex; gap:10px; } .linhasql .campo { flex:1; } .linhasql .sbtn { font-size:19px; padding:11px 16px; white-space:nowrap; }
+  .card.vez { background:#FFF6DF; box-shadow:inset 0 0 0 4px #FFB020; } .anc { position:absolute; width:2px; height:2px; }
+
+  .abas { position:absolute; display:flex; gap:8px; } .abas .sbtn { font:600 18px/1 var(--mono); padding:12px 15px; }
+  #enigmas .grade2 { top:262px; gap:12px; } #enigmas .card { min-height:92px; padding:14px 20px; transition:background .3s; } #enigmas .card h3 { font-size:20px; margin:0; } #enigmas .card pre, #enigmas .card .ver { display:none; } #enigmas .card.feito { background:#E2F5EC; } #enigmas .card.feito h3 { color:#0F8A4F; } #enigmas .linhasql { left:96px; top:478px; width:1408px; } #enigmas .linhasql .campo { font-size:17px; } #enigmas .log { left:96px; top:548px; width:1408px; height:282px; font-size:16px; line-height:1.36; }
+  #fim h1 { top:180px; line-height:1.12; }
+  .tb tr.fora { opacity:1; } .tb tr.fora td { opacity:.25; } .tb tr.cai td { background:#FCE3E4; color:var(--acento); text-decoration:line-through; }
+  .tb tr.vez td { background:#FFF1D6; color:#9A5A00; font-weight:700; } .tb tr.casa td { background:#E2F5EC; color:#0F8A4F; font-weight:700; } .tb tr.nao td { background:#FCE3E4; color:var(--acento); }
+  .liso h1.mega { top:150px; line-height:1.12; } .liso p.lead { top:395px; width:640px; } .liso > .log { left:96px; top:600px; width:660px; height:220px; } .slide.liso > .log p { position:static; width:auto; } .slide .log p.ok { color:#5BD68F; } .slide .log p.er { color:#FF8A8A; } .slide .log p.y { color:#FFB020; } .slide .log p.dim { color:#9AA39D; }
+  #onde .card { cursor:pointer; transition:background .3s; } #onde .grade2 { top:256px; gap:10px; } #onde .card { padding:10px 22px; } #onde .card h3 { margin-bottom:4px; } #onde .log { left:96px; top:628px; width:1408px; height:222px; box-sizing:border-box; font-size:17px; line-height:1.36; padding:14px 22px; }
+  #escalar .codeq { top:362px; padding:14px 24px; white-space:pre-wrap; min-height:142px; box-sizing:border-box; } #escalar .log { left:96px; top:530px; width:860px; height:185px; }
+  #inex .narr { left:96px; top:556px; width:820px; font:600 21px/1.35 var(--mono); min-height:58px; color:var(--tinta2); }
+  #cte .log { top:590px; width:690px; height:135px; font-size:17px; box-sizing:border-box; padding:14px 22px; } #cte .l1 { left:96px; } #cte .l2 { left:814px; } #cte .card { top:742px; padding:14px 22px; } #cte .card p { font-size:18px; } #cte .code { top:302px; font-size:17px; line-height:1.45; } #cte .rot { top:272px; }
+  #view .card { top:660px; } #view .code { line-height:1.45; }
+  #check .campo { width:120px; } #check .ctl { align-items:center; font:600 20px/1 var(--mono); } #check .log { left:96px; top:640px; width:820px; height:180px; }
+  #tcl .conta b { width:max-content; }
+  #isola .linhas .ev.vez { background:#FFF6DF; border-color:#FFB020; }
+  #conflito .log { left:96px; top:600px; width:1408px; height:225px; } #conflito .sbtn.vez { background:#FFD56B; }
+  #conflito .linhaC { box-sizing:border-box; }
+  #cofre h1.mega, #fotografia h1.mega { line-height:1.27; } #cofre > .log, #fotografia > .log { top:626px; height:210px; box-sizing:border-box; }
+  #fim h1.mega { font-size:140px; line-height:1.3; width:1420px; }
 </style>
 </head>
 <body data-titulo="Banco de Dados · Aula 08" data-tema="papel">
@@ -231,7 +259,7 @@
 
   <section class="slide" id="onde" data-nome="Onde ela cabe">
     <header class="cab"><span class="cod">// 02 · onde usar</span><h2 class="tit enx">Quatro lugares para ela</h2></header>
-    <div class="grade2">
+    <div class="grade2" data-sem-clique>
       <div class="card canto pop" style="--d:100"><h3>No WHERE</h3><code>WHERE PRECO &gt; (SELECT AVG(PRECO) FROM LIVRO)
 WHERE MATRICULA IN (SELECT MATRICULA FROM EMPRESTIMO)</code><p>Filtra comparando com um valor ou com uma lista.</p></div>
       <div class="card canto pop" style="--d:200"><h3>No SELECT</h3><code>SELECT NOME,
@@ -242,6 +270,7 @@ WHERE MATRICULA IN (SELECT MATRICULA FROM EMPRESTIMO)</code><p>Filtra comparando
  WHERE T.QTD &gt; 1</code><p><b>Tabela derivada</b>: o resultado vira uma tabela temporária com alias.</p></div>
       <div class="card canto pop" style="--d:400"><h3>No HAVING</h3><code>HAVING COUNT(*) &gt; (SELECT AVG(…) …)</code><p>Compara o resultado de um grupo com outro cálculo.</p></div>
     </div>
+    <div class="log en" style="--d:500"></div>
   </section>
 
   <section class="slide" id="escalar" data-nome="Uma linha ou várias?">
@@ -250,7 +279,7 @@ WHERE MATRICULA IN (SELECT MATRICULA FROM EMPRESTIMO)</code><p>Filtra comparando
     <div class="codeq en" style="--d:200" id="esCode"></div>
     <div class="tbl2 en" style="--d:250"><table class="tb"><caption>LIVRO</caption><tr><th>TITULO</th><th>PRECO</th><th>EDITORA</th></tr>
       <tr><td>Torto Arado</td><td>72.00</td><td>Todavia</td></tr><tr><td>Dom Casmurro</td><td>30.00</td><td>Ática</td></tr><tr><td>O Cortiço</td><td>70.00</td><td>Ática</td></tr><tr><td>Vidas Secas</td><td>28.00</td><td>Record</td></tr><tr><td>Iracema</td><td>30.00</td><td>Record</td></tr></table></div>
-    <div class="logt en" style="--d:300" id="esLog"><p class="dim">Escolha uma editora: quantas linhas a subconsulta devolve?</p></div>
+    <div class="log en" style="--d:300"></div>
     <p class="nota5 en" style="--d:350" id="esNota">Com <b>=</b>, <b>&gt;</b>, <b>&lt;</b> a subconsulta precisa ser <b>escalar</b>: no máximo 1 linha e 1 coluna.</p>
   </section>
 
@@ -272,9 +301,10 @@ WHERE MATRICULA IN (SELECT MATRICULA FROM EMPRESTIMO)</code><p>Filtra comparando
   <section class="slide" id="inex" data-nome="IN e EXISTS">
     <header class="cab"><span class="cod">// 03 · listas</span><h2 class="tit enx">IN, EXISTS e a armadilha do NULL</h2></header>
     <div class="ctl en" style="--d:150"><button class="fb" data-m="IN">IN</button><button class="fb" data-m="EXISTS">EXISTS</button><button class="fb" data-m="NOTIN">NOT IN</button><button class="fb" data-m="NOTEX">NOT EXISTS</button></div>
-    <pre class="code en" style="--d:200" id="ixCode"></pre>
+    <pre class="code vivo en" style="--d:200" id="ixCode"></pre>
     <table class="tb tA en" style="--d:250" id="ixA"></table>
     <table class="tb tE en" style="--d:300"><caption>EMPRESTIMO</caption><tr><th>ID</th><th>MATRICULA</th></tr><tr><td>101</td><td>1</td></tr><tr><td>102</td><td>1</td></tr><tr><td>103</td><td>3</td></tr><tr><td>104</td><td class="null">NULL</td></tr></table>
+    <div class="narr" id="ixN"></div>
     <div class="res" id="ixRes"></div>
     <div class="card canto en" style="--d:350"><h3 id="ixT"></h3><p id="ixP"></p></div>
   </section>
@@ -282,7 +312,7 @@ WHERE MATRICULA IN (SELECT MATRICULA FROM EMPRESTIMO)</code><p>Filtra comparando
   <section class="slide" id="correl" data-nome="Correlacionada">
     <header class="cab"><span class="cod">// 04 · correlacionada</span><h2 class="tit enx">Uma subconsulta para cada linha</h2></header>
     <div class="ctl en" style="--d:150"><button class="fb" id="coPasso">▶ próximo aluno</button><button class="fb" id="coZera">↺ recomeçar</button></div>
-    <pre class="code en" style="--d:200" id="coCode"></pre>
+    <pre class="code vivo en" style="--d:200" id="coCode"></pre>
     <table class="tb tA en" style="--d:250" id="coA"></table>
     <table class="tb tE en" style="--d:300" id="coE"></table>
     <div class="card canto en" style="--d:350"><p id="coP"></p></div>
@@ -323,6 +353,8 @@ WHERE MATRICULA IN (SELECT MATRICULA FROM EMPRESTIMO)</code><p>Filtra comparando
 )
 <span class="k">SELECT</span> NOME, QTD <span class="k">FROM</span> LEITORES <span class="k">WHERE</span> QTD &gt; <span class="n">0</span>;</pre>
     <div class="card canto" data-s="1"><p>As duas dão o mesmo resultado. A <b>CTE</b> dá nome ao passo intermediário, lê de cima para baixo e pode ser usada mais de uma vez. Com <code>WITH RECURSIVE</code>, ela percorre hierarquias, como categorias dentro de categorias.</p></div>
+    <div class="log l1 en" style="--d:500"></div>
+    <div class="log l2 en" style="--d:600"></div>
   </section>
 
   <section class="slide jogo" id="jferr" data-nome="Jogo: qual ferramenta?">
@@ -344,11 +376,12 @@ WHERE MATRICULA IN (SELECT MATRICULA FROM EMPRESTIMO)</code><p>Filtra comparando
     <div class="veu"></div>
     <h1 class="mega"><span class="en">VIEW</span><span class="en destaque" style="--d:200">é uma janela.</span></h1>
     <p class="lead en" style="--d:400">É uma consulta salva com nome, que se usa como se fosse tabela. Ela não guarda dados: mostra só a parte da tabela que interessa.</p>
+    <div class="log en" style="--d:700"></div>
   </section>
 
   <section class="slide" id="view" data-nome="CREATE VIEW">
     <header class="cab"><span class="cod">// 06 · view</span><h2 class="tit enx">Salvando a consulta com nome</h2></header>
-    <div class="ctl en" style="--d:150"><button class="fb on" data-v="BASE">tabela EMPRESTIMO</button><button class="fb" data-v="VIEW">VW_ABERTOS</button></div>
+    <div class="ctl en" style="--d:150"><button class="fb on" data-v="BASE">tabela EMPRESTIMO</button><button class="fb" data-v="VIEW">VW_ABERTOS</button><button class="fb" id="vDev">📗 devolver o 102</button></div>
 <pre class="code en" style="--d:200"><span class="k">CREATE OR ALTER VIEW</span> VW_ABERTOS <span class="k">AS</span>
   <span class="k">SELECT</span> ID, MATRICULA, DT_PREVISTA
     <span class="k">FROM</span> EMPRESTIMO
@@ -363,15 +396,15 @@ WHERE MATRICULA IN (SELECT MATRICULA FROM EMPRESTIMO)</code><p>Filtra comparando
 
   <section class="slide" id="check" data-nome="WITH CHECK OPTION">
     <header class="cab"><span class="cod">// 07 · atualizável</span><h2 class="tit enx">Dá para inserir numa view?</h2></header>
-    <div class="ctl en" style="--d:150"><button class="fb" data-c="OK">INSERT ano 2024</button><button class="fb" data-c="NAO">INSERT ano 1990</button></div>
-<pre class="code en" style="--d:200"><span class="k">CREATE VIEW</span> VW_LIVROS_NOVOS <span class="k">AS</span>
+    <div class="ctl en" style="--d:150"><button class="fb" data-c="OK">INSERT ano 2024</button><button class="fb" data-c="NAO">INSERT ano 1990</button> outro ano: <input class="campo" id="ckIn" inputmode="numeric" value="2020" aria-label="Ano do livro"><button class="sbtn prim" id="ckVai">▶ Testar</button></div>
+<pre class="code vivo en" style="--d:200"><span class="k">CREATE VIEW</span> VW_LIVROS_NOVOS <span class="k">AS</span>
   <span class="k">SELECT</span> ID, TITULO, ANO <span class="k">FROM</span> LIVRO
    <span class="k">WHERE</span> ANO &gt;= <span class="n">2020</span>
   <mark><span class="k">WITH CHECK OPTION</span></mark>;
 
 <span class="k">INSERT INTO</span> VW_LIVROS_NOVOS (ID, TITULO, ANO)
 <span class="k">VALUES</span> (<span class="n">50</span>, <span class="s">'Novo livro'</span>, <span class="n" id="ckAno">2024</span>);</pre>
-    <div class="term" id="ckTerm">clique em um dos INSERT acima</div>
+    <div class="log en" style="--d:400"></div>
     <div class="grade2">
       <div class="card canto" data-s="1"><h3>View atualizável</h3><p>Ela aceita INSERT, UPDATE e DELETE quando lê de <b>uma única tabela</b>, sem DISTINCT, GROUP BY, agregação nem JOIN.</p></div>
       <div class="card canto" data-s="2"><h3>Com CHECK OPTION</h3><p>Recusa gravar uma linha que a própria view não conseguiria mostrar.</p></div>
@@ -399,6 +432,7 @@ WHERE MATRICULA IN (SELECT MATRICULA FROM EMPRESTIMO)</code><p>Filtra comparando
     <div class="veu"></div>
     <h1 class="mega"><span class="en">Transação:</span><span class="en destaque" style="--d:200">tudo ou nada.</span></h1>
     <p class="lead en" style="--d:400">Tirar R$ 100 de uma conta e pôr na outra são dois UPDATEs. Os dois acontecem juntos com <b>COMMIT</b>, ou nenhum acontece com <b>ROLLBACK</b>.</p>
+    <div class="log en" style="--d:700"></div><i class="anc" style="left:1010px;top:500px"></i><i class="anc" style="left:1390px;top:500px"></i>
   </section>
 
   <section class="slide" id="tcl" data-nome="Simulador TCL">
@@ -435,6 +469,7 @@ WHERE MATRICULA IN (SELECT MATRICULA FROM EMPRESTIMO)</code><p>Filtra comparando
     <div class="veu"></div>
     <h1 class="mega" style="font-size:88px"><span class="en">Cada transação</span><span class="en destaque" style="--d:200">vê a sua foto.</span></h1>
     <p class="lead en" style="--d:400">O Firebird usa <b>MVCC</b>: guarda versões dos registros. Quem lê não trava quem escreve, e cada transação enxerga a versão que o seu nível de isolamento permite.</p>
+    <div class="log en" style="--d:700"></div>
   </section>
 
   <section class="slide" id="isola" data-nome="Isolamento">
@@ -457,7 +492,7 @@ WHERE MATRICULA IN (SELECT MATRICULA FROM EMPRESTIMO)</code><p>Filtra comparando
     <div class="ses sB en" style="--d:250" data-sem-clique><h3>Sessão B</h3>
       <button class="sbtn" data-cf="Bupd">UPDATE CONTA SET SALDO = SALDO − 50 WHERE ID = 1;</button>
       <button class="sbtn" data-cf="Bcm">COMMIT;</button><button class="sbtn" data-cf="rst">↺ Recomeçar</button></div>
-    <div class="logt en" style="--d:300" id="cfLog"><p class="dim">Duas transações SNAPSHOT (padrão do isql), com WAIT. Comece pela sessão A.</p></div>
+    <div class="log en" style="--d:300" id="cfLog"></div>
   </section>
 
   <section class="slide quiz" id="q5" data-nome="Quiz 5">
@@ -478,22 +513,24 @@ WHERE MATRICULA IN (SELECT MATRICULA FROM EMPRESTIMO)</code><p>Filtra comparando
   <section class="slide liso" id="enigmas" data-nome="Desafios">
     <header class="cab"><span class="cod">// 10 · desafios</span><h2 class="tit enx">Escreva a consulta</h2></header>
     <div class="grade2">
-      <div class="card canto pop" style="--d:100"><h3>1. Livros mais caros que a média da própria editora.</h3><span class="ver">👆 clique para ver</span><pre>SELECT L.TITULO, L.PRECO
+      <div class="card canto pop" style="--d:100"><h3>1. Título e preço dos livros mais caros que a média da própria editora.</h3><span class="ver">👆 clique para ver</span><pre>SELECT L.TITULO, L.PRECO
   FROM LIVRO L
  WHERE L.PRECO &gt; (SELECT AVG(X.PRECO) FROM LIVRO X
                   WHERE X.EDITORA_ID = L.EDITORA_ID);</pre></div>
-      <div class="card canto pop" style="--d:200"><h3>2. Livros que nunca foram emprestados (sem JOIN).</h3><span class="ver">👆 clique para ver</span><pre>SELECT L.TITULO FROM LIVRO L
+      <div class="card canto pop" style="--d:200"><h3>2. Título dos livros que nunca foram emprestados, sem usar JOIN.</h3><span class="ver">👆 clique para ver</span><pre>SELECT L.TITULO FROM LIVRO L
  WHERE NOT EXISTS (SELECT 1 FROM EMPRESTIMO E
                     WHERE E.LIVRO_ID = L.ID);</pre></div>
-      <div class="card canto pop" style="--d:300"><h3>3. Uma view com o ranking de leitores.</h3><span class="ver">👆 clique para ver</span><pre>CREATE OR ALTER VIEW VW_RANKING AS
+      <div class="card canto pop" style="--d:300"><h3>3. Uma view com o ranking de leitores: nome do aluno e quantos empréstimos.</h3><span class="ver">👆 clique para ver</span><pre>CREATE OR ALTER VIEW VW_RANKING AS
 SELECT A.NOME, COUNT(E.ID) AS QTD
   FROM ALUNO A LEFT JOIN EMPRESTIMO E
     ON E.MATRICULA = A.MATRICULA
  GROUP BY A.NOME;</pre></div>
-      <div class="card canto pop" style="--d:400"><h3>4. Transferência segura de 100 entre duas contas.</h3><span class="ver">👆 clique para ver</span><pre>UPDATE CONTA SET SALDO = SALDO - 100 WHERE ID = 1;
+      <div class="card canto pop" style="--d:400"><h3>4. Transferência segura de 100 da conta 1 para a conta 2.</h3><span class="ver">👆 clique para ver</span><pre>UPDATE CONTA SET SALDO = SALDO - 100 WHERE ID = 1;
 UPDATE CONTA SET SALDO = SALDO + 100 WHERE ID = 2;
 COMMIT;  -- ou ROLLBACK se algo falhar</pre></div>
     </div>
+    <div class="linhasql en" style="--d:500" data-sem-clique><input class="campo" id="enSql" spellcheck="false" autocomplete="off" aria-label="Sua consulta" placeholder="escolha um desafio e escreva o SQL aqui"><button class="sbtn prim">▶ Testar</button><button class="sbtn">👁 Resposta</button></div>
+    <div class="log en" style="--d:550" data-sem-clique></div>
   </section>
 
   <section class="slide" id="final" data-nome="Placar e desafio">
@@ -509,7 +546,8 @@ COMMIT;  -- ou ROLLBACK se algo falhar</pre></div>
   </section>
 
 </div>
-<script src="../deck/deck.js?v=3"></script>
+<script src="../deck/deck.js?v=4"></script>
+<script src="../deck/vivo.js?v=6"></script>
 <script>
 {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -550,17 +588,36 @@ COMMIT;  -- ou ROLLBACK se algo falhar</pre></div>
 
   const AL = [[1, "Ana"], [2, "Beto"], [3, "Carla"], [4, "Duda"]];
   const EMm = [1, 1, 3, null];
+  const S = id => { const r = document.getElementById(id); return [q => r.querySelector(q), q => [...r.querySelectorAll(q)], r]; };
+  const treme = el => el.animate([0, -10, 10, -10, 10, 0].map(x => ({ transform: `translateX(${x}px)` })), 500);
+  const q0 = v => v === null ? "NULL" : typeof v === "string" ? `'${v}'` : v, poe = (b, t, ls) => ls.forEach(r => b.roda(`INSERT INTO ${t} VALUES (${r.map(q0)})`));
+  const cria = (b, t, cols, ls) => { b.roda(`CREATE TABLE ${t} (${cols})`); poe(b, t, ls); };
+  const novoBanco = () => { const b = new V.Banco();
+    cria(b, "ALUNO", "MATRICULA INTEGER PRIMARY KEY, NOME VARCHAR(40)", AL);
+    cria(b, "LIVRO", "ID INTEGER PRIMARY KEY, TITULO VARCHAR(80), PRECO NUMERIC(8,2), EDITORA_ID INTEGER, ANO SMALLINT", [[1, "Dom Casmurro", 30, 1, 1899], [2, "O Cortiço", 70, 1, 1890], [3, "Torto Arado", 72, 2, 2019], [4, "Vidas Secas", 28, 3, 1938], [5, "Iracema", 34, 3, 1865]]);
+    cria(b, "EMPRESTIMO", "ID INTEGER PRIMARY KEY, MATRICULA INTEGER, LIVRO_ID INTEGER, DT_PREVISTA DATE, DT_DEVOLUCAO DATE", [[101, 1, 1, "2026-10-27", "2026-10-25"], [102, 1, 2, "2026-11-12", null], [103, 3, 3, "2026-11-19", null], [104, null, 4, "2026-11-27", "2026-11-22"]]);
+    cria(b, "CONTA", "ID INTEGER PRIMARY KEY, NOME VARCHAR(20), SALDO INTEGER", [[1, "Ana", 500], [2, "Beto", 200]]); b.roda("COMMIT"); return b; };
+  const dbA = novoBanco();
+  const executa = async (t, g, db, sql, vel = 45) => { g.innerHTML = ""; await t.linha(g, `<span class="p">SQL&gt;</span> ${V.sql(sql)}`, "", vel); const r = db.roda(sql); await t.espera(200); for (const [x, c] of r) await t.linha(g, esc(x), c, 500); return r; };
+  // slides com vários exemplos: passam sozinhos até alguém clicar
+  const vitrine = (id, botoes, mostra, pausa) => { const [q, qa] = S(id), bs = qa(botoes), ve = (t, k) => { bs.forEach((b, j) => b.classList.toggle(b.classList.contains("card") ? "vez" : "on", j === k)); return mostra(t, k, q(".log")); };
+    bs.forEach((b, k) => b.addEventListener("click", e => { e.stopPropagation(); V.toca(id, ve, k); }));
+    V.cena(id, async t => { q(".log").innerHTML = ""; await t.espera(1300); for (;;) for (let k = 0; k < bs.length; k++) { await ve(t, k); await t.espera(pausa); } }); };
+
+
 
   // ---- pergunta (passos) ----
-  addEventListener("deck:passo", e => {
-    const { slide, passo } = e.detail;
-    if (slide.id === "pergunta") {
-      slide.classList.toggle("p1", passo >= 1); slide.classList.toggle("p2", passo >= 2);
-      $$("#pergunta tr.pr").forEach(r => r.classList.toggle("par", passo >= 2));
-      if (passo >= 2) { $("#pgT").textContent = "2 · o valor entra no lugar"; $("#pgP").innerHTML = "A consulta de fora vira <code>WHERE PRECO &gt; 50.00</code> e devolve <b>Torto Arado</b> e <b>O Cortiço</b>."; }
-      else { $("#pgT").textContent = "1 · a de dentro roda primeiro"; $("#pgP").innerHTML = "A subconsulta entre parênteses calcula a média: (30 + 72 + 28 + 70) / 4 = <b>50.00</b>."; }
-    }
-  });
+  { const [q, qa, raiz] = S("pergunta"), T = $("#pgT"), P = $("#pgP"), PR = [30, 72, 28, 70], rs = () => qa(".tb tr").slice(1);
+    V.passos("pergunta", async (t, p) => { raiz.classList.toggle("p1", p >= 1); raiz.classList.toggle("p2", p >= 2); rs().forEach(r => (r.className = ""));
+      if (p === 1) { T.textContent = "1 · a de dentro roda primeiro"; P.innerHTML = "A subconsulta soma os preços…"; await t.espera(900); let soma = 0;
+        for (const [k, v] of PR.entries()) { rs()[k].className = "vez"; soma += v; P.innerHTML = `A subconsulta calcula a média: ${PR.slice(0, k + 1).join(" + ")} = <b>${soma}</b>`; await t.espera(750); }
+        P.innerHTML = `A subconsulta calcula a média: (${PR.join(" + ")}) / 4 = <b>50.00</b>.`; V.voa(P, q(".code .sub"), "50.00", 1300); }
+      if (p >= 2) { T.textContent = "2 · o valor entra no lugar"; const ok = []; for (const [k, r] of rs().entries()) { r.className = "vez"; P.innerHTML = `A consulta de fora testa: <code>${PR[k]}.00 &gt; 50.00</code>?`; await t.espera(850); r.className = PR[k] > 50 ? "casa" : "nao"; if (PR[k] > 50) ok.push(r.cells[0].textContent); await t.espera(350); }
+        P.innerHTML = `A consulta de fora virou <code>WHERE PRECO &gt; 50.00</code> e devolveu <b>${ok.join("</b> e <b>")}</b>.`; } }); }
+
+  // ---- Quatro lugares ----
+  const ON = ["SELECT TITULO, PRECO FROM LIVRO\n WHERE PRECO > (SELECT AVG(PRECO) FROM LIVRO);", "SELECT NOME, (SELECT COUNT(*) FROM EMPRESTIMO E WHERE E.MATRICULA = A.MATRICULA) AS QTD\n  FROM ALUNO A;", "SELECT * FROM (SELECT MATRICULA, COUNT(*) AS QTD\n                 FROM EMPRESTIMO GROUP BY MATRICULA) T\n WHERE T.QTD > 1;", "SELECT EDITORA_ID, AVG(PRECO) AS MEDIA FROM LIVRO GROUP BY EDITORA_ID\nHAVING AVG(PRECO) > (SELECT AVG(PRECO) FROM LIVRO);"];
+  vitrine("onde", ".card", (t, k, g) => executa(t, g, dbA, ON[k], 60), 3200);
 
   // ---- IN / EXISTS ----
   const IX = {
@@ -569,19 +626,25 @@ COMMIT;  -- ou ROLLBACK se algo falhar</pre></div>
     NOTIN: { op: "NOT IN", ok: () => false, t: "0 linhas! 😱", p: "<code>2 &lt;&gt; NULL</code> é desconhecido, então <b>ninguém</b> passa no NOT IN. Um único NULL na lista estraga tudo." },
     NOTEX: { op: "NOT EXISTS", ok: a => !EMm.includes(a[0]), t: "O jeito seguro", p: "NOT EXISTS só pergunta se há linha e não compara com NULL. Beto e Duda aparecem, como esperado." }
   };
-  function ix(m) {
+  const ixA = async (t, m) => {
     $$("#inex [data-m]").forEach(b => b.classList.toggle("on", b.dataset.m === m));
     const c = IX[m], ex = m === "EXISTS" || m === "NOTEX";
     $("#ixCode").innerHTML = `${k("SELECT")} A.NOME ${k("FROM")} ALUNO A\n ${k("WHERE")} ` + (ex
       ? `<mark>${k(c.op)}</mark> (\n   ${k("SELECT")} <span class="n">1</span> ${k("FROM")} EMPRESTIMO E\n    ${k("WHERE")} E.MATRICULA = A.MATRICULA);`
       : `A.MATRICULA <mark>${k(c.op)}</mark> (\n   ${k("SELECT")} E.MATRICULA\n     ${k("FROM")} EMPRESTIMO E);`);
-    $("#ixA").innerHTML = `<caption>ALUNO</caption><tr><th>MATRICULA</th><th>NOME</th></tr>` + AL.map(a => `<tr class="${c.ok(a) ? "par" : "fora"}">${td(a[0])}${td(a[1])}</tr>`).join("");
-    const rs = AL.filter(c.ok);
-    $("#ixRes").innerHTML = rs.length ? rs.map((a, i) => `<i style="animation-delay:${i * 90}ms">${a[1]}</i>`).join("") : `<em>nenhuma linha</em>`;
-    $("#ixT").textContent = c.t; $("#ixP").innerHTML = c.p;
-  }
-  $$("#inex [data-m]").forEach(b => { para(b); b.addEventListener("click", () => ix(b.dataset.m)); });
-  ix("IN");
+    const N = $("#ixN"), R = $("#ixRes"), card = $("#inex .card"), es = () => $$("#inex .tE tr").slice(1), cod = $("#ixCode").innerHTML;
+    $("#ixA").innerHTML = `<caption>ALUNO</caption><tr><th>MATRICULA</th><th>NOME</th></tr>` + AL.map(a => `<tr>${td(a[0])}${td(a[1])}</tr>`).join("");
+    es().forEach(r => (r.className = "")); R.innerHTML = ""; N.innerHTML = ""; card.style.visibility = "hidden"; $("#ixT").textContent = c.t; $("#ixP").innerHTML = c.p;
+    try { await t.escreve($("#ixCode"), cod, 60); } finally { $("#ixCode").innerHTML = cod; }
+    await t.espera(500);
+    for (const [i, a] of AL.entries()) { const L = $("#ixA").rows[i + 1], ok = c.ok(a); L.className = "vez";
+      if (ex) { N.innerHTML = `${a[1]}: há empréstimo com MATRICULA ${a[0]}?`; let achou = false; for (const [j, r] of es().entries()) { r.className = "vez"; await t.espera(330); achou = EMm[j] === a[0]; r.className = achou ? "casa" : ""; if (achou) break; } N.innerHTML += achou ? " <b>achou, para aqui.</b>" : " <b>não achou.</b>"; await t.espera(900); es().forEach(r => (r.className = "")); }
+      else { const nt = m === "NOTIN", ps = [...new Set(EMm)]; N.innerHTML = `${a[1]}: `; for (const v of ps) { const x = v === null ? "?" : nt ? (a[0] !== v ? "✔" : "✘") : (a[0] === v ? "✔" : "✘"); es().forEach((r, j) => (r.className = EMm[j] === v ? (x === "✔" ? "casa" : x === "?" ? "vez" : "nao") : "")); N.innerHTML += `${a[0]}${nt ? "&lt;&gt;" : "="}${v === null ? "NULL" : v} <b style="color:${x === "✔" ? "#0F8A4F" : x === "?" ? "#9A5A00" : "var(--acento)"}">${x}</b> `; await t.espera(520); if (x === (nt ? "✘" : "✔")) break; }
+        N.innerHTML += ok ? "→ <b>entra</b>" : nt && !EMm.includes(a[0]) ? "→ <b>desconhecido, sai</b>" : "→ <b>sai</b>"; await t.espera(1000); es().forEach(r => (r.className = "")); }
+      L.className = ok ? "par" : "fora"; if (ok) { V.voa(L, R, a[1], 650); await t.espera(500); R.insertAdjacentHTML("beforeend", `<i>${a[1]}</i>`); } }
+    if (!R.children.length) R.innerHTML = "<em>nenhuma linha</em>"; card.style.visibility = ""; };
+  $$("#inex [data-m]").forEach(b => { para(b); b.addEventListener("click", () => V.toca("inex", ixA, b.dataset.m)); });
+  V.cena("inex", async t => { await t.espera(700); for (;;) for (const m of ["IN", "EXISTS", "NOTIN", "NOTEX"]) { await ixA(t, m); await t.espera(4200); } });
 
   // ---- correlacionada ----
   const EMf = [[101, 1], [102, 1], [103, 3], [104, null]];
@@ -597,15 +660,33 @@ COMMIT;  -- ou ROLLBACK se algo falhar</pre></div>
     $("#coPasso").disabled = co >= AL.length - 1;
   }
   para($("#coPasso")); para($("#coZera"));
-  $("#coPasso").addEventListener("click", () => { co++; corr(); });
-  $("#coZera").addEventListener("click", () => { co = -1; corr(); });
+  const coVai = async t => { if (co >= AL.length - 1) return; co++; corr(); const q = $("#coA").rows[co + 1].cells[1], n = q.textContent; q.textContent = "…"; try { V.voa($("#coA").rows[co + 1].cells[0], $("#coCode mark"), `MATRICULA ${AL[co][0]}`, 900); await t.espera(950); for (const r of $$("#coE tr.foco")) { V.voa(r, q, "+1", 700); await t.espera(600); } } finally { q.textContent = n; } };
+  $("#coPasso").addEventListener("click", () => V.toca("correl", coVai));
+  $("#coZera").addEventListener("click", () => V.toca("correl", async () => { co = -1; corr(); }));
   corr();
+  V.cena("correl", async t => { for (;;) { co = -1; corr(); const h = $("#coCode").innerHTML; try { await t.escreve($("#coCode"), h, 50); } finally { $("#coCode").innerHTML = h; } await t.espera(900); while (co < AL.length - 1) { await coVai(t); await t.espera(1900); } await t.espera(4000); } });
+
+  // ---- derivada e CTE ----
+  { const [q] = S("cte"); V.cena("cte", async t => { const a = q(".l1"), b = q(".l2"); a.innerHTML = b.innerHTML = ""; await t.espera(6500);
+      const g = "SELECT A.NOME, COUNT(E.ID) AS QTD FROM ALUNO A LEFT JOIN EMPRESTIMO E ON E.MATRICULA = A.MATRICULA GROUP BY A.NOME";
+      for (const [x, c] of dbA.roda(`SELECT T.NOME, T.QTD FROM (${g}) T WHERE T.QTD > 0`)) await t.linha(a, esc(x), c, 70); await t.espera(500);
+      for (const [x, c] of dbA.roda(`WITH LEITORES AS (${g}) SELECT NOME, QTD FROM LEITORES WHERE QTD > 0`)) await t.linha(b, esc(x), c, 70); }); }
+
+  // ---- janela, cofre, fotografia ----
+  { const [q] = S("janela"); V.cena("janela", async t => { const g = q(".log"), b = novoBanco(), d = async (s, v = 45) => { await t.linha(g, `<span class="p">SQL&gt;</span> ${V.sql(s)}`, "", v); for (const [x, c] of b.roda(s)) await t.linha(g, esc(x), c, 200); };
+      b.roda("CREATE VIEW VW_ABERTOS AS SELECT ID, MATRICULA, DT_PREVISTA FROM EMPRESTIMO WHERE DT_DEVOLUCAO IS NULL"); g.innerHTML = ""; await t.espera(1400); await d("SELECT * FROM VW_ABERTOS;"); await t.espera(2000);
+      g.innerHTML = ""; await t.linha(g, "-- o livro 102 foi devolvido:", "dim", 50); await d("UPDATE EMPRESTIMO SET DT_DEVOLUCAO = '2026-11-20' WHERE ID = 102;", 60); await t.espera(700); await d("SELECT * FROM VW_ABERTOS;"); await t.linha(g, "👉 ninguém mexeu na view: ela mostra o agora", "y", 45); }); }
+  { const [q, qa] = S("cofre"); V.cena("cofre", async t => { const g = q(".log"), [a, b] = qa(".anc"), l = (x, c, v = 45) => t.linha(g, x, c, v); await t.espera(1400); for (;;) { g.innerHTML = "";
+      await l("Ana 500 · Beto 200", "dim"); await l("UPDATE: Ana − 100 → 400"); await t.espera(500); await l("💥 faltou luz antes do outro UPDATE!", "er"); await t.espera(700); await l("ROLLBACK → Ana 500 · Beto 200. Nada se perdeu.", "y"); await t.espera(1900);
+      await l("UPDATE: Ana − 100 → 400"); V.voa(a, b, "R$ 100", 1500); await t.espera(1200); await l("UPDATE: Beto + 100 → 300"); await l("COMMIT ✔ Ana 400 · Beto 300", "ok"); await t.espera(4500); } }); }
+  { const [q] = S("fotografia"); V.cena("fotografia", async t => { const g = q(".log"), l = (x, c, v = 45) => t.linha(g, x, c, v); g.innerHTML = ""; await t.espera(1400);
+      await l("B abre a transação: tira a foto (saldo 500)", "ok"); await t.espera(500); await l("A muda o saldo para 400 e dá COMMIT"); await t.espera(500); await l("B consulta: 500 (a foto dela)", "ok"); await t.espera(500); await l("C abre agora: tira outra foto → 400", "y"); await t.espera(500); await l("Ninguém ficou esperando ninguém.", "dim"); }); }
 
   // ---- view ----
-  const EV = [[101, 1, "Dom Casmurro", "2026-10-27", "2026-10-25"], [102, 1, "O Cortiço", "2026-11-12", null], [103, 3, "Torto Arado", "2026-11-19", null], [104, null, "Vidas Secas", "2026-11-27", "2026-11-22"]];
+  const EV = [[101, 1, 1, "2026-10-27", "2026-10-25"], [102, 1, 2, "2026-11-12", null], [103, 3, 3, "2026-11-19", null], [104, null, 4, "2026-11-27", "2026-11-22"]];
   function vw(m) {
     $$("#view [data-v]").forEach(b => b.classList.toggle("on", b.dataset.v === m));
-    const v = m === "VIEW", cols = ["ID", "MATRICULA", "LIVRO", "DT_PREVISTA", "DT_DEVOLUCAO"], vis = [1, 1, 0, 1, 0];
+    const v = m === "VIEW", cols = ["ID", "MATRICULA", "LIVRO_ID", "DT_PREVISTA", "DT_DEVOLUCAO"], vis = [1, 1, 0, 1, 0];
     $("#vTb").innerHTML = `<caption>${v ? "SELECT * FROM VW_ABERTOS" : "EMPRESTIMO (tabela real)"}</caption><tr>` + cols.map((c, i) => `<th class="${v && !vis[i] ? "oculta" : ""}">${c}</th>`).join("") + "</tr>" +
       EV.map(r => `<tr class="${v ? (r[4] === null ? "par" : "fora") : ""}">` + r.map((x, i) => td(x).replace("<td", `<td${v && !vis[i] ? ' class="oculta' + (x === null ? " null" : "") + '"' : ""}`)).join("") + "</tr>").join("");
     $("#view").classList.toggle("janela", v);
@@ -613,18 +694,24 @@ COMMIT;  -- ou ROLLBACK se algo falhar</pre></div>
     mo.style.width = (t.offsetWidth + 40) + "px"; mo.style.height = (t.offsetHeight + 44) + "px";
     $("#vP").innerHTML = v ? "A view mostra só <b>3 colunas</b> e só os empréstimos <b>em aberto</b>. Os dados continuam na tabela EMPRESTIMO." : "A tabela real tem todas as colunas e todos os empréstimos, inclusive os já devolvidos.";
   }
-  $$("#view [data-v]").forEach(b => { para(b); b.addEventListener("click", () => vw(b.dataset.v)); });
-  Deck.on("view", { entra() { setTimeout(() => vw($("#view").classList.contains("janela") ? "VIEW" : "BASE"), 500); } });
+  const vDev = v => { EV[1][4] = v ? "2026-11-20" : null; $("#vDev").textContent = v ? "↺ desfazer" : "📗 devolver o 102"; };
+  const vModo = () => $("#view").classList.contains("janela") ? "VIEW" : "BASE";
+  $$("#view [data-v]").forEach(b => { para(b); b.addEventListener("click", () => V.toca("view", async () => vw(b.dataset.v))); });
+  para($("#vDev")); const vTroca = () => { const v = !EV[1][4]; vDev(v); vw(vModo()); $("#vTb").rows[2].animate([{ background: "#FFD56B" }, { background: "transparent" }], 900); $("#vP").innerHTML = v ? (vModo() === "VIEW" ? "O empréstimo 102 foi devolvido e <b>sumiu da view</b> na hora. Ninguém precisou mexer nela." : "Gravamos a DT_DEVOLUCAO do 102 na tabela. Agora veja o que a view mostra.") : "O 102 voltou a ficar em aberto."; };
+  $("#vDev").addEventListener("click", () => V.toca("view", async () => vTroca()));
+  V.cena("view", async t => { vDev(false); vw("BASE"); await t.espera(500); vw("BASE"); await t.espera(5000); for (;;) { vw("VIEW"); await t.espera(4000); vTroca(); await t.espera(4500); vw("BASE"); await t.espera(3500); vTroca(); await t.espera(2500); } });
   vw("BASE");
 
   // ---- check option ----
-  $$("#check [data-c]").forEach(b => { para(b); b.addEventListener("click", () => {
-    $$("#check [data-c]").forEach(x => x.classList.toggle("on", x === b));
-    const ok = b.dataset.c === "OK", t = $("#ckTerm");
-    $("#ckAno").textContent = ok ? "2024" : "1990";
-    t.className = "term" + (ok ? " ok" : "");
-    t.innerHTML = ok ? "1 row inserted · ANO 2024 satisfaz ANO &gt;= 2020 ✔" : "Operation violates CHECK constraint … on view or table VW_LIVROS_NOVOS ✘";
-  }); });
+  { const [q, qa] = S("check"), g = q(".log"), C = q(".code"), molde = C.innerHTML, i = $("#ckIn");
+    const ck = async (t, ano, b) => { qa("[data-c]").forEach(x => x.classList.toggle("on", x === b)); const h = molde.replace(/(id="ckAno">)\d+/, `$1${ano}`); C.innerHTML = h; g.innerHTML = ""; const n = $("#ckAno"); try { await t.escreve(n, ano, 8); } finally { n.textContent = ano; }
+      const db = novoBanco(); db.roda("CREATE VIEW VW_LIVROS_NOVOS AS SELECT ID, TITULO, ANO FROM LIVRO WHERE ANO >= 2020 WITH CHECK OPTION"); await t.espera(400);
+      const r = db.roda(`INSERT INTO VW_LIVROS_NOVOS (ID, TITULO, ANO) VALUES (50, 'Novo livro', ${ano})`); for (const [x, c] of r) await t.linha(g, esc(x), c, 70);
+      if (r[0][1] !== "er") { await t.linha(g, `✔ ${ano} satisfaz ANO >= 2020. Agora a view mostra:`, "ok", 60); for (const [x, c] of db.roda("SELECT * FROM VW_LIVROS_NOVOS")) await t.linha(g, esc(x), c, 200); } };
+    const A = { OK: "2024", NAO: "1990" }, vai = () => { const v = i.value.trim(); /^\d{1,4}$/.test(v) ? V.toca("check", ck, v) : treme(i); };
+    qa("[data-c]").forEach(b => { para(b); b.addEventListener("click", () => V.toca("check", ck, A[b.dataset.c], b)); });
+    para(i); para($("#ckVai")); i.addEventListener("focus", () => V.toca("check", async () => {})); $("#ckVai").addEventListener("click", vai); i.addEventListener("keydown", e => { if (e.key === "Enter") vai(); });
+    V.cena("check", async t => { C.innerHTML = molde; g.innerHTML = ""; try { await t.escreve(C, molde, 60); } finally { C.innerHTML = molde; } await t.espera(700); for (;;) for (const b of qa("[data-c]")) { await ck(t, A[b.dataset.c], b); await t.espera(4000); } }); }
 
   // ---- TCL ----
   let gr = { A: 500, B: 200 }, at, sp, aberta, log;
@@ -637,6 +724,7 @@ COMMIT;  -- ou ROLLBACK se algo falhar</pre></div>
     const soma = at.A + at.B;
     $("#tEst").innerHTML = (aberta ? "🟡 transação aberta" : "⚪ sem transação") + (sp ? ` · SAVEPOINT S1 (Ana ${sp.A}, Beto ${sp.B})` : "") + ` · soma = ${soma}` + (soma !== 700 ? " ⚠ dinheiro sumiu!" : "");
     $("#tLog").innerHTML = log.slice(-18).map(l => `<div class="${l[0]}">${l[1]}</div>`).join("");
+    const TL = $("#tLog"); while (TL.offsetHeight && TL.children.length > 1 && TL.firstElementChild.offsetTop < 14) TL.firstElementChild.remove();
     $("#tcl [data-t=rbs]").disabled = !sp;
   }
   const TC = {
@@ -647,8 +735,13 @@ COMMIT;  -- ou ROLLBACK se algo falhar</pre></div>
     rb: () => { tZera(); return ["r", "SQL> ROLLBACK;  -- tudo desfeito"]; },
     cm: () => { gr = { ...at }; tZera(); return ["c", "SQL> COMMIT;  -- gravado de vez"]; }
   };
-  $$("#tcl [data-t]").forEach(b => { para(b); b.addEventListener("click", () => { log.push(TC[b.dataset.t]()); tShow(); }); });
-  log.push(["x", "-- clique nos comandos ao lado"]); tShow();
+  const tFaz = async (t, c) => { const a0 = at.A, b0 = at.B, l = TC[c](); log.push(l); tShow(); for (const [el, v] of [[$("#tA"), at.A - a0], [$("#tB"), at.B - b0]]) if (v) { el.animate([{ transform: "scale(1.35)" }, { transform: "none" }], 450); }
+    if (c === "tira") V.voa($("#tA"), $("#tEst"), "− 100", 900); if (c === "poe") V.voa($("#tEst"), $("#tB"), "+ 100", 900);
+    const d = $("#tLog").lastElementChild, txt = l[1]; try { await t.escreve(d, esc(txt), 70); } finally { d.textContent = txt; } };
+  $$("#tcl [data-t]").forEach(b => { para(b); b.addEventListener("click", () => V.toca("tcl", tFaz, b.dataset.t)); });
+  V.cena("tcl", async t => { for (;;) { gr = { A: 500, B: 200 }; tZera(); log = [["x", "-- olhe a soma: ela tem que dar 700"]]; tShow(); await t.espera(1600);
+      for (const [c, dica] of [["tira", "-- a soma quebrou no meio do caminho"], ["rb", "-- voltou tudo: 500 e 200"], ["tira"], ["poe", "-- a soma fechou"], ["cm", "-- agora é definitivo"], ["tira"], ["sp", "-- marcou o ponto"], ["poe"], ["rbs", "-- só o que veio depois do S1 sumiu"], ["rb"]]) { const b = $(`#tcl [data-t=${c}]`); b.classList.add("on"); try { await tFaz(t, c); if (dica) { log.push(["x", dica]); tShow(); } await t.espera(1500); } finally { b.classList.remove("on"); } } await t.espera(3500); } });
+  tShow();
 
   // ---- isolamento ----
   let iso = "SNAP", iPasso = 0;
@@ -661,8 +754,9 @@ COMMIT;  -- ou ROLLBACK se algo falhar</pre></div>
       : ["Duas transações começam ao mesmo tempo. Avance com → ou clique.", "A altera o saldo para 400, mas ainda não confirmou.", "B lê <b>500</b>: ninguém vê alteração não confirmada.", "A dá COMMIT.", "Em READ COMMITTED, B passa a ver <b>400</b>: cada SELECT enxerga o último valor confirmado."];
     $("#iP").innerHTML = P[iPasso];
   }
-  addEventListener("deck:passo", e => { if (e.detail.slide.id === "isola") { iPasso = e.detail.passo; isoShow(); } });
-  $$("#isola [data-i]").forEach(b => { para(b); b.addEventListener("click", () => { iso = b.dataset.i; isoShow(); }); });
+  const isoP = async (t, p) => { iPasso = p; isoShow(); $$("#isola .ev").forEach(e => e.classList.toggle("vez", +e.dataset.e === p + 1)); const fim = $("#iP").innerHTML; for (const e of $$("#isola .ev.vez b")) e.animate([{ transform: "scale(1.5)", transformOrigin: "left" }, { transform: "none", transformOrigin: "left" }], 600); try { await t.escreve($("#iP"), fim, 60); } finally { $("#iP").innerHTML = fim; } };
+  V.passos("isola", isoP);
+  $$("#isola [data-i]").forEach(b => { para(b); b.addEventListener("click", () => { iso = b.dataset.i; V.toca("isola", async t => { for (let p = 0; p < 5; p++) { await isoP(t, p); await t.espera(1300); } }); }); });
   isoShow();
 
 
@@ -670,21 +764,21 @@ COMMIT;  -- ou ROLLBACK se algo falhar</pre></div>
   const lg = (el, h, c) => { const p = document.createElement("p"); if (c) p.className = c; p.innerHTML = h; el.appendChild(p); while (el.scrollHeight > el.clientHeight && el.children.length > 1) el.firstElementChild.remove(); };
   // ---- escalar ----
   const LV = [["Torto Arado", 72, "Todavia"], ["Dom Casmurro", 30, "Ática"], ["O Cortiço", 70, "Ática"], ["Vidas Secas", 28, "Record"], ["Iracema", 30, "Record"]];
-  function esc8(ed) {
+  const esc8 = async (t, ed) => {
     $$("#escalar [data-ed]").forEach(b => b.classList.toggle("on", b.dataset.ed === ed));
-    $("#esCode").innerHTML = `SELECT TITULO FROM LIVRO<br>WHERE PRECO <b>=</b> (SELECT PRECO FROM LIVRO<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;WHERE EDITORA = '${ed}');`;
-    const sub = LV.filter(l => l[2] === ed).map(l => l[1]), L = $("#esLog"); L.innerHTML = "";
-    lg(L, `subconsulta devolveu ${sub.length} linha(s): (${sub.map(x => x.toFixed(2)).join(", ") || "nada"})`, "dim");
-    if (sub.length === 1) { const r = LV.filter(l => l[1] === sub[0]).map(l => l[0]); lg(L, `✓ ${r.join(", ")}`, "ok"); lg(L, "1 linha → funciona como um valor comum.", "y"); }
-    else if (!sub.length) { lg(L, "(nenhuma linha)", "ok"); lg(L, "0 linhas → a subconsulta vale NULL, e PRECO = NULL nunca é verdadeiro.", "y"); }
-    else { lg(L, "Statement failed, SQLSTATE = 21000", "err"); lg(L, "multiple rows in singleton select", "err"); lg(L, "2 linhas → o “=” não sabe com qual comparar. Troque por IN.", "y"); }
-  }
-  $$("#escalar [data-ed]").forEach(b => b.addEventListener("click", () => esc8(b.dataset.ed)));
-  esc8("Todavia");
+    const C = $("#esCode"), g = $("#escalar .log"), sql = `SELECT TITULO FROM LIVRO\n WHERE PRECO = (SELECT PRECO FROM LIVRO\n                 WHERE EDITORA = '${ed}');`, rs = $$("#escalar .tb tr").slice(1); g.innerHTML = ""; rs.forEach(r => (r.className = ""));
+    try { await t.escreve(C, esc(sql), 60); } finally { C.innerHTML = esc(sql); } await t.espera(300);
+    const sub = LV.filter(l => l[2] === ed).map(l => l[1]); for (const [i, l] of LV.entries()) if (l[2] === ed) { rs[i].className = "vez"; V.voa(rs[i].cells[1], C, l[1].toFixed(2), 900); await t.espera(700); }
+    await t.linha(g, `-- a subconsulta devolveu ${sub.length} linha(s): ${sub.map(x => x.toFixed(2)).join(" e ") || "nada"}`, "dim", 60);
+    const r = dbE.roda(sql), er = r[0][1] === "er"; for (const [x, c] of r) await t.linha(g, esc(x), c, 90); if (sub.length === 2) rs.forEach(x => x.className && (x.className = "nao")); if (sub.length === 1) rs.forEach(x => x.className && (x.className = "casa"));
+    if (!er) await t.linha(g, sub.length ? "👉 1 linha → funciona como um valor comum." : "👉 0 linhas → vale NULL, e PRECO = NULL nunca é verdadeiro.", "y", 60); };
+  const dbE = new V.Banco(); cria(dbE, "LIVRO", "TITULO VARCHAR(40), PRECO NUMERIC(8,2), EDITORA VARCHAR(20)", LV);
+  $$("#escalar [data-ed]").forEach(b => b.addEventListener("click", () => V.toca("escalar", esc8, b.dataset.ed)));
+  V.cena("escalar", async t => { await t.espera(800); for (;;) for (const e of ["Todavia", "Ática", "Globo"]) { await esc8(t, e); await t.espera(4000); } });
 
   // ---- conflito ----
   let cf;
-  const cfLog = $("#cfLog");
+  const cfLog = $("#cfLog"), cfL = (h, c) => { h.split("<br>").forEach(x => lg(cfLog, x, { err: "er" }[c] || c)); cfLog.lastElementChild.animate([{ opacity: 0, transform: "translateX(-20px)" }, { opacity: 1, transform: "none" }], 350); };
   const cfDraw = () => {
     $("#cfSaldo").textContent = cf.saldo; $("#cfLock").textContent = cf.dono ? "🔒" : "";
     $("#cfDono").textContent = cf.dono ? `alterada por ${cf.dono} (pendente: ${cf.pend})` : "livre";
@@ -694,25 +788,26 @@ COMMIT;  -- ou ROLLBACK se algo falhar</pre></div>
   };
   const cfReset = () => { cf = { saldo: 500, dono: null, pend: null, A: "ini", B: "ini" }; cfLog.innerHTML = `<p class="dim">Duas transações SNAPSHOT (padrão do isql), com WAIT. Comece pela sessão A.</p>`; cfDraw(); };
   const CF = {
-    Aupd() { cf.A = "upd"; cf.dono = "A"; cf.pend = 400; lg(cfLog, "A: UPDATE … SALDO − 100 → nova versão 400 (ainda não confirmada)"); cfDraw(); },
+    Aupd() { cf.A = "upd"; cf.dono = "A"; cf.pend = 400; cfL( "A: UPDATE … SALDO − 100 → nova versão 400 (ainda não confirmada)"); cfDraw(); },
     Bupd() {
-      lg(cfLog, "B: UPDATE … SALDO − 50");
-      if (cf.dono === "A") { cf.B = "esperando"; lg(cfLog, "⏳ B fica <b>esperando</b>: a linha tem uma versão pendente da sessão A.", "y"); }
-      else if (cf.A === "commit") { cf.B = "erro"; lg(cfLog, "Statement failed, SQLSTATE = 40001<br>deadlock<br>-update conflicts with concurrent update", "err"); lg(cfLog, "B começou antes do COMMIT de A: no SNAPSHOT ela não pode alterar uma versão que não enxerga. Faça ROLLBACK e tente de novo.", "y"); }
-      else { cf.B = "upd"; cf.dono = "B"; cf.pend = cf.saldo - 50; lg(cfLog, `✓ nova versão ${cf.pend} (pendente)`, "ok"); }
+      cfL( "B: UPDATE … SALDO − 50");
+      if (cf.dono === "A") { cf.B = "esperando"; cfL( "⏳ B fica <b>esperando</b>: a linha tem uma versão pendente da sessão A.", "y"); }
+      else if (cf.A === "commit") { cf.B = "erro"; cfL( "Statement failed, SQLSTATE = 40001<br>deadlock<br>-update conflicts with concurrent update", "err"); cfL( "B começou antes do COMMIT de A: no SNAPSHOT ela não pode alterar uma versão que não enxerga. Faça ROLLBACK e tente de novo.", "y"); }
+      else { cf.B = "upd"; cf.dono = "B"; cf.pend = cf.saldo - 50; cfL( `✓ nova versão ${cf.pend} (pendente)`, "ok"); }
       cfDraw();
     },
-    Acm() { cf.A = "commit"; cf.saldo = 400; cf.dono = null; lg(cfLog, "A: COMMIT ✓ saldo gravado: 400", "ok");
-      if (cf.B === "esperando") { cf.B = "erro"; lg(cfLog, "B acorda… Statement failed, SQLSTATE = 40001<br>deadlock<br>-update conflicts with concurrent update", "err");
-        lg(cfLog, "👉 O Firebird não deixou B “passar por cima” da mudança de A. Ninguém perdeu os 100: é o isolamento funcionando.", "y"); }
+    Acm() { cf.A = "commit"; cf.saldo = 400; cf.dono = null; cfL( "A: COMMIT ✓ saldo gravado: 400", "ok");
+      if (cf.B === "esperando") { cf.B = "erro"; cfL( "B acorda… Statement failed, SQLSTATE = 40001<br>deadlock<br>-update conflicts with concurrent update", "err");
+        cfL( "👉 O Firebird não deixou B “passar por cima” da mudança de A. Ninguém perdeu os 100: é o isolamento funcionando.", "y"); }
       cfDraw(); },
-    Arb() { cf.A = "rollback"; cf.dono = null; lg(cfLog, "A: ROLLBACK ↺ a versão 400 é descartada.", "y");
-      if (cf.B === "esperando") { cf.B = "upd"; cf.dono = "B"; cf.pend = 450; lg(cfLog, "B acorda e segue: 500 − 50 = 450 (pendente)", "ok"); }
+    Arb() { cf.A = "rollback"; cf.dono = null; cfL( "A: ROLLBACK ↺ a versão 400 é descartada.", "y");
+      if (cf.B === "esperando") { cf.B = "upd"; cf.dono = "B"; cf.pend = 450; cfL( "B acorda e segue: 500 − 50 = 450 (pendente)", "ok"); }
       cfDraw(); },
-    Bcm() { cf.B = "commit"; cf.saldo = cf.pend; cf.dono = null; lg(cfLog, `B: COMMIT ✓ saldo gravado: ${cf.saldo}`, "ok"); cfDraw(); },
+    Bcm() { cf.B = "commit"; cf.saldo = cf.pend; cf.dono = null; cfL( `B: COMMIT ✓ saldo gravado: ${cf.saldo}`, "ok"); cfDraw(); },
     rst: cfReset
   };
-  $$("#conflito [data-cf]").forEach(b => b.addEventListener("click", () => CF[b.dataset.cf]()));
+  $$("#conflito [data-cf]").forEach(b => b.addEventListener("click", () => V.toca("conflito", async () => CF[b.dataset.cf]())));
+  V.cena("conflito", async t => { cfReset(); await t.espera(2200); for (;;) for (const ss of [["Aupd", "Bupd", "Acm"], ["Aupd", "Bupd", "Arb", "Bcm"]]) { cfReset(); await t.espera(1200); for (const c of ss) { const b = $(`#conflito [data-cf="${c}"]`); b.classList.add("vez"); try { await t.espera(700); } finally { b.classList.remove("vez"); } CF[c](); $("#cfSaldo").animate([{ transform: "scale(1.4)" }, { transform: "none" }], 400); await t.espera(2300); } await t.espera(3500); } });
   cfReset();
 
   // ---- Jogos ----
@@ -740,7 +835,20 @@ COMMIT;  -- ou ROLLBACK se algo falhar</pre></div>
   });
 
   // ---- Enigmas ----
-  $$("#enigmas .card").forEach(c => { c.setAttribute("data-sem-clique", ""); c.addEventListener("click", e => { e.stopPropagation(); c.classList.toggle("aberto"); }); });
+  { const [q, qa] = S("enigmas"), cs = qa(".card"), i = $("#enSql"), g = q(".log"), [bT, bV] = qa(".linhasql .sbtn"); let at = 0;
+    const PISTA = ["Tabela LIVRO (ID, TITULO, PRECO, EDITORA_ID). A subconsulta usa a editora do livro de fora.", "Tabelas LIVRO (ID, TITULO) e EMPRESTIMO (LIVRO_ID). Pense em NOT EXISTS.", "Tabelas ALUNO (MATRICULA, NOME) e EMPRESTIMO (ID, MATRICULA). Quem tem zero também aparece. O COUNT precisa de AS.", "Tabela CONTA (ID, NOME, SALDO). São dois UPDATEs e a confirmação, separados por ponto e vírgula."];
+    const varios = async (t, db, sql) => { const cs = sql.split(";").filter(x => x.replace(/--.*/g, "").trim()); let r = []; if (cs.length < 2) return executa(t, g, db, sql, 120); g.innerHTML = ""; for (const c of cs) { await t.linha(g, `<span class="p">SQL&gt;</span> ${V.sql(c.trim())};`, "", 120); const x = db.roda(c); r = [...r, ...x]; for (const [a, b] of x) await t.linha(g, esc(a), b, 500); if (x[0]?.[1] === "er") break; } return r; };
+    const ranking = db => { for (const n in db.v) { db.roda("SELECT * FROM " + n); if (db.ult && db.ult.cab.length === 2) return db.ult; } return null; };
+    const escolhe = async (t, k) => { at = k; cs.forEach((c, j) => c.classList.toggle("vez", j === k)); i.value = ""; g.innerHTML = ""; await t.linha(g, "-- Desafio " + (k + 1) + ". " + PISTA[k], "y", 60); };
+    const testa = async t => { const sql = i.value.trim(), k = at; if (!sql) return i.focus(); const a = novoBanco(), b = novoBanco(), cer = cs[k].querySelector("pre").textContent; cer.split(";").forEach(x => b.roda(x)); const r = await varios(t, a, sql), ub = k === 2 ? ranking(b) : k < 2 ? b.ult : null, ua = k === 2 ? ranking(a) : a.ult;
+      if (r.some(x => x[1] === "er")) return;
+      const ord = /ORDER BY/i.test(cer), ch = u => u.lin.map(r => r.map(String).sort().join("¦")), f = u => JSON.stringify(ord ? ch(u) : ch(u).sort()), ok = ub ? !!ua && f(ua) === f(ub) : JSON.stringify(a.salvo.CONTA.l) === JSON.stringify(b.salvo.CONTA.l);
+      if (ok && k === 1 && /\bJOIN\b/i.test(sql)) { treme(cs[k]); return t.linha(g, "✖ O resultado está certo, mas o desafio é fazer sem JOIN.", "er", 60); } if (ok) { cs[k].classList.add("feito"); confete(cs[k]); const n = cs.filter(c => c.classList.contains("feito")).length; await t.linha(g, n === 4 ? "🏆 Os 4 desafios resolvidos!" : `✔ Acertou! ${n} de 4 resolvidos.`, "ok", 60); }
+      else { treme(cs[k]); await t.linha(g, k === 2 && !ua ? "✖ Ainda não há uma view com 2 colunas. Comece com CREATE VIEW nome AS…" : k === 3 && JSON.stringify(a.t.CONTA.l) === JSON.stringify(b.t.CONTA.l) ? "✖ Os saldos estão certos, mas faltou confirmar com COMMIT." : k === 3 ? "✖ Rodou, mas os saldos gravados deveriam ser 400 e 300." : ub && !ua ? "✖ Rodou, mas o desafio pede uma consulta (SELECT)." : ub && ua.cab.length !== ub.cab.length ? `✖ Rodou, mas o desafio pede ${ub.cab.length} coluna(s) e vieram ${ua.cab.length}.` : ub && ch(ua).sort().join() === ch(ub).sort().join() ? "✖ As linhas estão certas, mas a ordem não." : ub ? `✖ Rodou, mas não é isso: vieram ${ua.ids.length} linha(s) e o esperado são ${ub.ids.length}. Compare os valores.` : "✖ Rodou, mas a tabela não ficou como o desafio pede.", "er", 60); } };
+    cs.forEach((c, k) => { c.setAttribute("data-sem-clique", ""); c.addEventListener("click", e => { e.stopPropagation(); V.toca("enigmas", escolhe, k); i.focus(); }); });
+    bT.addEventListener("click", () => V.toca("enigmas", testa)); i.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") V.toca("enigmas", testa); });
+    bV.addEventListener("click", () => V.toca("enigmas", async t => { const r = cs[at].querySelector("pre").textContent.replace(/\s+/g, " "); for (let n = 1; n <= r.length; n++) { i.value = r.slice(0, n); await t.espera(28); } g.innerHTML = ""; await t.linha(g, "-- Uma resposta possível. Aperte Testar para ver o resultado.", "dim", 60); }));
+    V.cena("enigmas", async t => { await t.espera(900); await escolhe(t, at); }); }
 }
 </script>
 </body>
