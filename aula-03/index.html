@@ -165,6 +165,33 @@
   .jogo .jexp.on { opacity:1; }
   .jogo .jprox { position:absolute; right:96px; top:776px; }
   .jogo .pontos { color:var(--acento); }
+  /* ===== CENAS VIVAS ===== */
+  .log { font:500 20px/1.5 var(--mono); background:#111; color:#E8EAE3; padding:18px 24px; border-radius:8px; overflow:hidden; }
+  .log .k { color:#FF7A90; } .log .s { color:#C3E88D; } .log .c, .log .dim { color:#9AA39D; } .log .f { color:#82AAFF; } .log .n { color:#F78C6C; } .log .ok { color:#5BD68F; } .log .er { color:#FF8A8A; } .log .y { color:#FFB020; }
+  .log p { margin:0; white-space:pre-wrap; min-height:1.5em; }
+  .voador { position:absolute; z-index:25; background:var(--acento); color:#fff; font:700 22px/1 var(--mono); padding:12px 18px; border-radius:6px; white-space:nowrap; pointer-events:none; }
+  .campo { font:600 21px/1 var(--mono); padding:13px 16px; border:3px solid var(--tinta); background:#fff; color:var(--tinta); }
+  .tb tr.oculta { opacity:0; transform:translateX(-24px); } .tb tr { transition:opacity .5s, transform .5s var(--ease); }
+  .tb td.novo, .tb td.dup, .tb td.mv { animation:pisca .5s var(--ease); } @keyframes pisca { 40% { transform:scale(1.14); } }
+  .abana { animation:treme .5s; }
+  #planilha .acao { width:400px; display:flex; flex-direction:column; gap:12px; } #planilha .acao button { font-size:28px; padding:15px 22px; text-align:left; } #planilha .msg { left:540px; width:964px; margin:0; } #planilha .tb td, #planilha .tb th { padding:10px 16px; }
+  #mapear .card { height:380px; justify-content:flex-start; padding:24px; position:relative; } #mapear .mini { position:relative; width:100%; height:180px; margin-top:auto; } #mapear .de, #mapear .pa { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; transition:opacity .6s, transform .7s var(--mola); font:700 19px/1 var(--mono); }
+  #mapear .pa { opacity:0; transform:scale(.5); } #mapear .vira .de { opacity:0; transform:scale(1.4); } #mapear .vira .pa { opacity:1; transform:none; }
+  #mapear .de i { font-style:normal; border:3px solid var(--tinta); padding:14px 18px; background:#fff; } #mapear .de i.at { border-color:var(--acento2); border-radius:50%; padding:14px 22px; } #mapear .de b { color:var(--acento); }
+  #mapear .pa u { text-decoration:none; width:100%; border:2px solid var(--linha); background:#fff; padding:11px 12px; margin-top:-12px; } #mapear .pa u.h { background:var(--tinta); color:#fff; } #mapear .pa u.fk { background:var(--acento2); color:#fff; } #mapear .pa u.h:not(:first-child) { margin-top:4px; }
+  #transforma .ent { top:320px; } #transforma .seta { top:345px; } #transforma .at { left:140px; top:470px; width:300px; display:flex; flex-direction:column; gap:10px; } #transforma .at i { font:600 20px/1 var(--mono); text-align:center; padding:13px; border:3px solid var(--acento2); border-radius:50px; background:#fff; transition:opacity .5s; } #transforma .at i.foi { opacity:.25; }
+  #transforma .tb { top:300px; } #transforma .tb td, #transforma .tb th { padding:11px 18px; } #transforma .nov { left:640px; top:620px; display:flex; gap:12px; } #transforma .nota { top:742px; margin:0; }
+  #chaves .foto { height:190px; } #chaves .log { left:1050px; top:510px; width:454px; height:300px; font-size:18px; }
+  #pkfk .tb tr { transition:opacity .6s; } #pkfk .tb tr.sumiu { opacity:0; }
+  #ondel .logt { font-size:18px; }
+  #anomalias .card { height:430px; justify-content:flex-start; position:relative; } #anomalias .icw { position:absolute; right:24px; top:20px; width:46px; height:46px; } #anomalias .nota { top:762px; margin:0; } #anomalias .mini { width:100%; margin-top:auto; } #anomalias .mini div { display:grid; grid-template-columns:70px 1fr 1fr; font:600 18px/1 var(--mono); border:2px solid var(--linha); border-top:0; background:#fff; padding:13px 12px; transition:opacity .6s, background .4s, transform .5s; } #anomalias .mini div:first-child { background:var(--tinta); color:#fff; } #anomalias .mini .ruim { background:#FCE3E4; color:var(--acento); } #anomalias .mini .sumiu { opacity:0; transform:translateX(60px); } #anomalias .mini p { margin:12px 0 0; min-height:30px; font:700 20px/1.3 var(--txt); color:var(--acento); }
+  #df .exemplo { font-size:36px; gap:20px; } #df .acha { left:900px; top:270px; width:604px; background:#fff; border:3px solid var(--tinta); padding:20px 24px; } #df .acha p { margin:0 0 12px; font:600 22px/1.3 var(--txt); } #df .acha div { display:flex; gap:10px; } #df .acha .sbtn { font-size:19px; padding:11px 14px; } #df .acha .res { margin:14px 0 0; font:700 21px/1.4 var(--mono); color:var(--acento2); min-height:59px; } #df .lista { top:530px; }
+  #desnorm .col { top:280px; min-height:300px; width:680px; } #desnorm .dem { top:610px; width:680px; height:200px; background:#fff; border:3px solid var(--tinta); padding:20px 26px; } #desnorm .da { left:96px; } #desnorm .db { left:824px; } #desnorm .dem p { margin:0 0 16px; font:600 22px/1.3 var(--txt); } #desnorm .dem div { display:flex; gap:12px; } #desnorm .dem i { font:700 18px/1 var(--mono); padding:16px 14px; border:3px solid var(--linha); background:#fff; transition:.5s var(--ease); } #desnorm .dem i.on { background:#D7F0F2; border-color:var(--acento2); color:#066; } #desnorm .dem i.junta { background:#FCE3E4; border-color:var(--acento); }  #desnorm .dem small { display:block; margin-top:14px; font:600 20px/1.3 var(--txt); color:var(--tinta2); min-height:27px; }
+  #dicio .texto { top:270px; font-size:29px; margin:0; } #dicio .bal { left:96px; top:690px; margin:0; max-width:720px; background:#fff; border:3px solid var(--tinta); border-radius:4px 22px 22px 22px; padding:16px 22px; font:600 25px/1.35 var(--txt); min-height:68px; min-width:300px; }
+  #dicex .tb tr:not(:first-child) { cursor:pointer; } #dicex .tb { top:266px; } #dicex .tb td, #dicex .tb th { padding:11px 16px; } #dicex .diz { left:96px; top:748px; width:1408px; margin:0; font:600 27px/1.35 var(--txt); color:var(--acento2); }
+  #meta .code { top:262px; font-size:20px; } #meta .log { left:96px; top:700px; width:1408px; height:112px; }
+  #escada .regra { top:256px; margin:0; } #escada .area { top:384px; gap:20px 15px; align-items:flex-start; } .tb th.pk.fk::before { content:"🔑↗ "; }
+  #fim h1 { top:180px; line-height:1.12; }
 </style>
 </head>
 <body data-titulo="Banco de Dados · Aula 03" data-tema="papel">
@@ -188,17 +215,17 @@
       <tr><td>2</td><td>05/03</td><td class="x-d">Ana Souza</td><td class="x-d">2DS-A</td><td class="x-m">9911-1111, 9822-2222</td><td>O Cortiço</td><td class="x-d">Ática</td></tr>
       <tr><td>3</td><td>05/03</td><td>Beto Lima</td><td class="x-e">2DS-B</td><td>9733-3333</td><td>Dom Casmurro</td><td class="x-d">Atica</td></tr>
     </table>
-    <div class="acao en" style="--d:300"><button id="achar">Caçar problemas</button></div>
+    <div class="acao en" style="--d:300"><button id="maisum">+ Ana pega outro livro</button><button id="achar">Caçar problemas</button></div>
     <p class="msg en" style="--d:400" id="msgplan">Funciona… até a escola ter 2.000 alunos. Onde estão os problemas?</p>
   </section>
 
   <section class="slide" id="mapear" data-nome="Do DER às tabelas">
     <header class="cab"><span class="cod">// 02 · mapeamento</span><h2 class="tit enx">Do DER às tabelas</h2></header>
     <div class="grade4">
-      <div class="card canto pop" style="--d:100"><div class="icw" data-ic="quadro"></div><h3>Entidade</h3><p>vira <b>tabela</b>.</p><code>ALUNO → tabela ALUNO</code></div>
-      <div class="card canto" data-s="1"><div class="icw" data-ic="caneta"></div><h3>Atributo</h3><p>vira <b>coluna</b>; o identificador vira <b>PK</b>.</p><code>matricula → PK</code></div>
-      <div class="card canto" data-s="2"><div class="icw" data-ic="seta"></div><h3>1 : N</h3><p>a <b>FK</b> vai para o lado <b>N</b>.</p><code>EMPRESTIMO.matricula</code></div>
-      <div class="card canto" data-s="3"><div class="icw" data-ic="repete"></div><h3>N : N</h3><p>vira <b>tabela associativa</b> com 2 FKs.</p><code>LIVRO_AUTOR</code></div>
+      <div class="card canto pop" style="--d:100"><div class="icw" data-ic="quadro"></div><h3>Entidade</h3><p>vira <b>tabela</b>.</p><div class="mini"><div class="de"><i>ALUNO</i></div><div class="pa"><u class="h">ALUNO</u><u>…</u><u>…</u></div></div></div>
+      <div class="card canto" data-s="1"><div class="icw" data-ic="caneta"></div><h3>Atributo</h3><p>vira <b>coluna</b>; o identificador vira <b>PK</b>.</p><div class="mini"><div class="de"><i class="at">matricula</i><i class="at">nome</i></div><div class="pa"><u class="h">ALUNO</u><u>🔑 MATRICULA</u><u>NOME</u></div></div></div>
+      <div class="card canto" data-s="2"><div class="icw" data-ic="seta"></div><h3>1 : N</h3><p>a <b>FK</b> vai para o lado <b>N</b>.</p><div class="mini"><div class="de"><i>ALUNO</i><b>1 │ N</b><i>EMPRESTIMO</i></div><div class="pa"><u class="h">EMPRESTIMO</u><u>🔑 ID</u><u class="fk">↗ MATRICULA</u></div></div></div>
+      <div class="card canto" data-s="3"><div class="icw" data-ic="repete"></div><h3>N : N</h3><p>vira <b>tabela associativa</b> com 2 FKs.</p><div class="mini"><div class="de"><i>LIVRO</i><b>N │ N</b><i>AUTOR</i></div><div class="pa"><u class="h">LIVRO_AUTOR</u><u class="fk">↗ ID_LIVRO</u><u class="fk">↗ ID_AUTOR</u></div></div></div>
     </div>
     <p class="nota" data-s="4">E o 1:1? A FK vai para um dos lados, de preferência o que tem participação obrigatória, ou as duas tabelas viram uma só.</p>
   </section>
@@ -214,6 +241,8 @@
       <tr><td>2026002</td><td>Beto Lima</td><td>beto@escola.br</td><td>2007-11-30</td></tr>
     </table>
     <p class="nota" data-s="2">Cada <b>instância</b> da entidade vira uma <b>linha</b>. A chave primária (🔑) garante que ninguém se repita.</p>
+    <div class="at en" style="--d:250"><i>matricula</i><i>nome</i><i>email</i><i>nascimento</i></div>
+    <div class="nov" data-s="2" data-sem-clique><input class="campo" id="trNome" maxlength="18" placeholder="digite um nome" aria-label="Nome do aluno" autocomplete="off"><button class="sbtn prim" id="trAdd">+ Criar a linha</button></div>
   </section>
 
   <section class="slide quiz" id="q1" data-nome="Quiz 1">
@@ -254,6 +283,7 @@
       <div class="card canto" data-s="3"><h3>Composta</h3><p>PK com 2+ colunas: <code>(id_livro, id_autor)</code>.</p></div>
     </div>
     <figure class="foto zoom" style="--d:300; margin:0"><img src="img/chaves.jpg" alt=""><span class="tag">PK 🔑 · FK ↗</span></figure>
+    <div class="log en" style="--d:400"></div>
   </section>
 
   <section class="slide" id="pkfk" data-nome="Integridade referencial">
@@ -311,9 +341,9 @@
   <section class="slide" id="anomalias" data-nome="Anomalias">
     <header class="cab"><span class="cod">// 06 · anomalias</span><h2 class="tit enx">Os 3 bugs da planilha</h2></header>
     <div class="grade3">
-      <div class="card canto pop" style="--d:100"><div class="icw" data-ic="x"></div><h3>Inserção</h3><p>Não dá para cadastrar um livro novo <b>sem inventar um empréstimo</b>.</p></div>
-      <div class="card canto pop" style="--d:250"><div class="icw" data-ic="repete"></div><h3>Atualização</h3><p>Ana mudou de turma? Edite <b>todas</b> as linhas… e torça para não esquecer nenhuma.</p></div>
-      <div class="card canto pop" style="--d:400"><div class="icw" data-ic="olho"></div><h3>Exclusão</h3><p>Apagou o único empréstimo do Beto? O <b>Beto sumiu</b> do sistema.</p></div>
+      <div class="card canto pop" style="--d:100"><div class="icw" data-ic="x"></div><h3>Inserção</h3><p>Não dá para cadastrar um livro novo <b>sem inventar um empréstimo</b>.</p><div class="mini"><div><span>EMP</span><span>ALUNO</span><span>LIVRO</span></div><div><span>1</span><span>Ana</span><span>O Cortiço</span></div><div><span>?</span><span>?</span><span>Iracema</span></div><p></p></div></div>
+      <div class="card canto pop" style="--d:250"><div class="icw" data-ic="repete"></div><h3>Atualização</h3><p>Ana mudou de turma? Edite <b>todas</b> as linhas… e torça para não esquecer nenhuma.</p><div class="mini"><div><span>EMP</span><span>ALUNO</span><span>TURMA</span></div><div><span>1</span><span>Ana</span><span>2DS-A</span></div><div><span>2</span><span>Ana</span><span>2DS-A</span></div><p></p></div></div>
+      <div class="card canto pop" style="--d:400"><div class="icw" data-ic="olho"></div><h3>Exclusão</h3><p>Apagou o único empréstimo do Beto? O <b>Beto sumiu</b> do sistema.</p><div class="mini"><div><span>EMP</span><span>ALUNO</span><span>TURMA</span></div><div><span>2</span><span>Ana</span><span>2DS-A</span></div><div><span>3</span><span>Beto</span><span>2DS-B</span></div><p></p></div></div>
     </div>
     <p class="nota" data-s="1">A cura para os três tem nome: <b>normalização</b>.</p>
   </section>
@@ -346,6 +376,7 @@
       <li data-s="2"><b>Parcial</b>: depende de só <b>parte</b> de uma chave composta → resolve na <b>2FN</b>.</li>
       <li data-s="3"><b>Transitiva</b>: depende de outro campo que <b>não é chave</b> (editora → cidade) → resolve na <b>3FN</b>.</li>
     </ul>
+    <div class="acha en" style="--d:250" data-sem-clique><p>Quem é o aluno?</p><div><button class="sbtn" data-m="0">2026001</button><button class="sbtn" data-m="1">2026002</button><button class="sbtn" data-m="n">só o nome “Ana Souza”</button></div><p class="res"></p></div>
   </section>
 
   <section class="slide" id="escada" data-nome="Escada da normalização">
@@ -405,6 +436,8 @@
     <header class="cab"><span class="cod">// 09 · bom senso</span><h2 class="tit enx">Normalizar sempre?</h2></header>
     <div class="col cx canto a enx" style="--d:150"><h3>Normalize quando…</h3><ul><li>o sistema grava e altera muito (OLTP)</li><li>a consistência é obrigatória</li><li>é o seu caso em 95% das vezes</li></ul></div>
     <div class="col cx canto b enr" data-s="1"><h3>Desnormalize quando…</h3><ul><li>relatórios pesados precisam de velocidade</li><li>houver medição que justifique</li><li>for uma decisão <b>consciente</b> e documentada</li></ul></div>
+    <div class="dem da en" style="--d:300"><p>Ana mudou de turma. Quantos lugares alterar?</p><div><i>ALUNO</i><i>EMPRESTIMO</i><i>LIVRO</i><i>EDITORA</i></div><small></small></div>
+    <div class="dem db" data-s="1"><p>O relatório do mês precisa de tudo junto:</p><div><i>ALUNO</i><i>EMPRESTIMO</i><i>LIVRO</i><i>EDITORA</i></div><small></small></div>
   </section>
 
   <section class="slide liso" id="dicio" data-nome="Dicionário de dados">
@@ -412,6 +445,7 @@
     <div class="veu"></div>
     <header class="cab"><span class="cod">// 10 · documentação</span><h2 class="tit enx">Dicionário de dados</h2></header>
     <p class="texto en" style="--d:300">É o “manual” do banco: cada tabela e cada campo com <b>tipo</b>, <b>tamanho</b>, se aceita <b>nulo</b>, <b>chaves</b>, <b>regras</b> e o <b>significado</b>. Sem ele, ninguém entende o banco depois de seis meses, nem você.</p>
+    <p class="bal en" style="--d:600"></p>
   </section>
 
   <section class="slide" id="dicex" data-nome="Exemplo de dicionário">
@@ -425,6 +459,7 @@
       <tr><td>DT_PREVISTA</td><td>DATE</td><td>NÃO</td><td>—</td><td>—</td><td>Deve ser ≥ DT_RETIRADA</td></tr>
       <tr><td>DT_DEVOLUCAO</td><td>DATE</td><td>SIM</td><td>—</td><td>NULL</td><td>Nulo = ainda não devolvido</td></tr>
     </table>
+    <p class="diz en" style="--d:400"></p>
   </section>
 
   <section class="slide" id="meta" data-nome="Dicionário no Firebird">
@@ -440,6 +475,7 @@
   <span class="k">FROM</span> RDB$RELATION_FIELDS
  <span class="k">WHERE</span> RDB$RELATION_NAME = <span class="s">'EMPRESTIMO'</span>;</pre>
     <div class="dica card canto" data-s="1"><div class="icw" data-ic="livro"></div><h3>Tabelas RDB$</h3><p>O Firebird guarda a estrutura do banco em tabelas de sistema que começam com <b>RDB$</b>. O dicionário de dados mora dentro do próprio banco!</p></div>
+    <div class="log" data-s="1"></div>
   </section>
 
   <section class="slide quiz" id="q5" data-nome="Quiz 5">
@@ -470,7 +506,8 @@
   </section>
 
 </div>
-<script src="../deck/deck.js?v=3"></script>
+<script src="../deck/deck.js?v=4"></script>
+<script src="../deck/vivo.js?v=2"></script>
 <script>
 {
   // ---- Quiz ----
@@ -510,18 +547,20 @@
   document.getElementById("achar").addEventListener("click", e => {
     e.stopPropagation();
     e.currentTarget.classList.add("on");
-    document.querySelectorAll("#planilha .x-d, #planilha .x-e").forEach(c => c.classList.add("dup"));
-    document.querySelectorAll("#planilha .x-m").forEach(c => c.classList.add("mv"));
+    V.toca("planilha", async t => { document.querySelectorAll("#planilha tr").forEach(r => r.classList.remove("oculta"));
+      for (const c of document.querySelectorAll("#planilha .x-d, #planilha .x-e, #planilha .x-m")) { c.classList.add(c.classList.contains("x-m") ? "mv" : "dup"); await t.espera(130); } });
     document.getElementById("msgplan").innerHTML = "<b style='color:var(--acento)'>Vermelho</b>: dados repetidos (e “Atica” sem acento já é uma inconsistência!). <b style='color:#9A5A00'>Amarelo</b>: vários valores numa célula só.";
   });
 
   // ---- PK/FK interativo ----
   const term = document.getElementById("pkterm");
-  const limpa = () => document.querySelectorAll("#pkfk tr.hl").forEach(t => t.classList.remove("hl"));
+  const pkDiz = h => V.toca("pkfk", t => t.escreve(term, h, 60));
+  const limpa = () => document.querySelectorAll("#pkfk tr").forEach(t => t.classList.remove("hl", "sumiu"));
   document.querySelectorAll("#tEmp tr[data-a]").forEach(tr => tr.addEventListener("click", e => {
     e.stopPropagation(); limpa();
     tr.classList.add("hl"); document.querySelector(`#tAluno tr[data-m="${tr.dataset.a}"]`).classList.add("hl");
-    term.innerHTML = `SQL&gt; -- a FK ${tr.dataset.a} aponta para a PK de ALUNO <span class="ok">✓ ${document.querySelector(`#tAluno tr[data-m="${tr.dataset.a}"] td:last-child`).textContent}</span>`;
+    V.voa(tr.lastElementChild, document.querySelector(`#tAluno tr[data-m="${tr.dataset.a}"]`), "🔑 " + tr.dataset.a, 900);
+    pkDiz(`SQL&gt; -- a FK ${tr.dataset.a} aponta para a PK de ALUNO <span class="ok">✓ ${document.querySelector(`#tAluno tr[data-m="${tr.dataset.a}"] td:last-child`).textContent}</span>`);
   }));
   const msg = {
     bDelAna: `SQL&gt; DELETE FROM ALUNO WHERE MATRICULA = 2026001;<br><span class="err">violation of FOREIGN KEY constraint "FK_EMP_ALUNO" on table "EMPRESTIMO"</span> — Ana tem empréstimos!`,
@@ -532,7 +571,8 @@
     e.stopPropagation(); limpa();
     if (id === "bDelAna") document.querySelectorAll('#tEmp tr[data-a="2026001"], #tAluno tr[data-m="2026001"]').forEach(t => t.classList.add("hl"));
     if (id === "bDelCarla") document.querySelector('#tAluno tr[data-m="2026003"]').classList.add("hl");
-    term.innerHTML = msg[id];
+    V.toca("pkfk", async t => { await t.escreve(term, msg[id], 60); if (id !== "bDelCarla") return; const c = document.querySelector('#tAluno tr[data-m="2026003"]'); c.classList.add("sumiu"); await t.espera(2600); c.classList.remove("sumiu"); });
+    if (id === "bInsFant") { const a = document.getElementById("tAluno"); V.voa(document.getElementById("bInsFant"), a, "9999?", 900).then(() => a.animate([0,-10,10,-10,10,0].map(x => ({ transform: `translateX(${x}px)` })), 500)); }
   }));
 
 
@@ -552,7 +592,7 @@
     else A.innerHTML = `<table class="tb">${tabela("ALUNO", ["*MATRICULA","NOME","TURMA"], an.al)}</table><table class="tb">${tabela("LIVRO", ["*ID","TITULO"], an.li)}</table><table class="tb">${tabela("EMPRESTIMO", ["*ID","^MATRICULA","^LIVRO"], an.em)}</table>`;
     Object.keys(an.novo).forEach(k => { const [sel, r, c] = an.novo[k]; const td = A.querySelector(`${sel} tr[data-i="${r}"] td:nth-child(${c})`); if (td) td.classList.add("novo"); });
   }
-  const anLog = h => $1("#anLog").innerHTML = h;
+  const anLog = h => V.toca("anomsim", t => t.escreve($1("#anLog"), h, 75));
   const AC = {
     upd() { if (anModo === "p") { an.p[0][2] = "2DS-C"; an.novo = { a: ["#anP", 0, 3] }; anDraw();
         anLog(`UPDATE ... SET TURMA = '2DS-C' WHERE EMP = 1; <span class="y">-- esqueceu a linha 2!</span><br><span class="err">❌ Anomalia de ATUALIZAÇÃO: a Ana está em 2DS-A <b>e</b> em 2DS-C ao mesmo tempo. Qual é a verdade?</span>`); }
@@ -579,26 +619,25 @@
   function odDraw() { $1("#odA").innerHTML = tabela("ALUNO", ["*MATRICULA","NOME"], od.al); $1("#odE").innerHTML = tabela("EMPRESTIMO", ["*ID","DATA","^MATRICULA"], od.em); }
   const odSql = () => `ALTER TABLE EMPRESTIMO ADD CONSTRAINT FK_EMP_ALUNO<br>&nbsp;&nbsp;FOREIGN KEY (MATRICULA) REFERENCES ALUNO <span class="y">ON DELETE ${odRegra}</span>;`;
   document.querySelectorAll("#ondel [data-r]").forEach(b => b.addEventListener("click", () => {
-    odRegra = b.dataset.r; document.querySelectorAll("#ondel [data-r]").forEach(x => x.classList.toggle("on", x === b)); odInit(); $1("#odLog").innerHTML = odSql();
+    odRegra = b.dataset.r; document.querySelectorAll("#ondel [data-r]").forEach(x => x.classList.toggle("on", x === b)); odInit(); V.toca("ondel", t => t.escreve($1("#odLog"), odSql(), 70));
   }));
-  $1("#odGo").addEventListener("click", () => {
+  const odCena = async t => {
     odInit();
-    const ana = () => $1('#odA tr[data-i="0"]'), emps = () => [...document.querySelectorAll("#odE tr[data-i]")].filter(tr => tr.lastElementChild.textContent === "2026001");
-    let h = odSql() + "<br>SQL&gt; DELETE FROM ALUNO WHERE MATRICULA = 2026001;<br>";
-    if (odRegra === "NO ACTION") {
-      ana().classList.add("hl"); emps().forEach(t => t.classList.add("hl"));
-      h += `<span class="err">Statement failed, SQLSTATE = 23000<br>violation of FOREIGN KEY constraint "FK_EMP_ALUNO" on table "EMPRESTIMO"<br>-Foreign key references are present for the record</span><br><span class="y">👉 Mais seguro: obriga a resolver os empréstimos antes.</span>`;
-    } else if (odRegra === "CASCADE") {
-      ana().classList.add("some"); emps().forEach(t => t.classList.add("some"));
-      setTimeout(() => { od.al.shift(); od.em = od.em.filter(e => e[2] !== "2026001"); odDraw(); }, 1300);
-      h += `<span class="ok">✓ 1 aluno apagado… e 2 empréstimos apagados em cascata.</span><br><span class="y">⚠️ Poderoso e perigoso: o histórico da Ana sumiu.</span>`;
-    } else {
-      ana().classList.add("some");
-      setTimeout(() => { od.al.shift(); od.em.forEach(e => { if (e[2] === "2026001") e[2] = null; }); odDraw(); }, 1300);
-      h += `<span class="ok">✓ Aluno apagado. Os empréstimos 1 e 2 ficam com MATRICULA = NULL.</span><br><span class="y">⚠️ Só funciona se a coluna aceitar NULL.</span>`;
-    }
-    $1("#odLog").innerHTML = h;
-  });
+    const log = $1("#odLog"), ana = () => $1('#odA tr[data-i="0"]'), emps = () => [...document.querySelectorAll("#odE tr[data-i]")].filter(tr => tr.lastElementChild.textContent === "2026001");
+    const base = odSql() + "<br>SQL&gt; DELETE FROM ALUNO WHERE MATRICULA = 2026001;<br>", diz = h => { log.innerHTML = base + "<span></span>"; return t.escreve(log.lastElementChild, h, 80); };
+    await t.escreve(log, base, 90); ana().classList.add("hl"); await t.espera(350);
+    for (const e of emps()) { V.voa(ana(), e, "Ana?", 600); await t.espera(450); e.classList.add("hl"); }
+    await t.espera(400);
+    if (odRegra === "NO ACTION") { $1("#odA").animate([0,-10,10,-10,10,0].map(x => ({ transform: `translateX(${x}px)` })), 500);
+      return diz(`<span class="err">violation of FOREIGN KEY constraint "FK_EMP_ALUNO" on table "EMPRESTIMO"<br>-Foreign key references are present for the record</span><br><span class="y">👉 Mais seguro: obriga a resolver os empréstimos antes.</span>`); }
+    const casc = odRegra === "CASCADE"; ana().classList.add("some"); await t.espera(600);
+    if (casc) for (const e of emps()) { e.classList.add("some"); await t.espera(450); }
+    await t.espera(500); od.al.shift(); if (casc) od.em = od.em.filter(e => e[2] !== "2026001"); else od.em.forEach(e => { if (e[2] === "2026001") e[2] = null; }); odDraw();
+    if (!casc) document.querySelectorAll("#odE td.nulo").forEach(c => c.classList.add("novo"));
+    await diz(casc ? `<span class="ok">✓ 1 aluno apagado… e 2 empréstimos apagados em cascata.</span><br><span class="y">⚠️ Poderoso e perigoso: o histórico da Ana sumiu.</span>` : `<span class="ok">✓ Aluno apagado. Os empréstimos 1 e 2 ficam com MATRICULA = NULL.</span><br><span class="y">⚠️ Só funciona se a coluna aceitar NULL.</span>`);
+  };
+  $1("#odGo").addEventListener("click", () => V.toca("ondel", odCena));
+  V.cena("ondel", async t => { odInit(); await t.espera(500); await t.escreve($1("#odLog"), odSql(), 50); });
   odInit();
 
   // ---- Jogos ----
@@ -639,14 +678,14 @@
       T("EMPRESTIMO", ["*id_emp", "data", "matricula", "aluno"], [["1","03/03","26001","Ana"],["2","05/03","26002","Beto"]]),
       T("ITEM_EMPRESTIMO", ["*id_emp", "*isbn"], [["1","978-01"],["1","978-02"],["2","978-01"]]),
       T("LIVRO", ["*isbn", "titulo", "editora", "cidade"], [["978-01","Dom Casmurro","Ática","SP"],["978-02","O Cortiço","Ática","SP"]]),
-      T("ALUNO_TELEFONE", ["*matricula", "*telefone"], [["26001","9911"],["26001","9822"]]) ] },
+      T("ALUNO_TELEFONE", ["*matricula", "*telefone"], [["26001","9911"],["26001","9822"],["26002","9733"]]) ] },
     { r: "<b>3FN</b>: sem dependência <b>transitiva</b>. Aluno e editora ganham tabelas próprias.", t: [
       T("ALUNO", ["*matricula", "nome"], [["26001","Ana"],["26002","Beto"]]),
       T("EMPRESTIMO", ["*id_emp", "data", "↗matricula"], [["1","03/03","26001"],["2","05/03","26002"]]),
-      T("ITEM_EMPRESTIMO", ["*↗id_emp", "*↗isbn"], [["1","978-01"],["1","978-02"]]),
+      T("ITEM_EMPRESTIMO", ["*↗id_emp", "*↗isbn"], [["1","978-01"],["1","978-02"],["2","978-01"]]),
       T("LIVRO", ["*isbn", "titulo", "↗id_editora"], [["978-01","Dom Casmurro","1"],["978-02","O Cortiço","1"]]),
       T("EDITORA", ["*id_editora", "nome", "cidade"], [["1","Ática","SP"]]),
-      T("ALUNO_TELEFONE", ["*↗matricula", "*telefone"], [["26001","9911"],["26001","9822"]]) ] }
+      T("ALUNO_TELEFONE", ["*↗matricula", "*telefone"], [["26001","9911"],["26001","9822"],["26002","9733"]]) ] }
   ];
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   function fase(n) {
@@ -658,11 +697,102 @@
       return `<table class="tb" style="animation-delay:${i * 110}ms"><caption>${esc(t.nome)}</caption><tr>${th}</tr>${tr}</table>`;
     }).join("");
   }
+  let andar = -1;
+  const VAO = [[], [["telefones", "ALUNO_TELEFONE"]], [["titulo", "LIVRO"], ["editora", "LIVRO"], ["data", "EMPRESTIMO"]], [["aluno", "ALUNO"], ["editora", "EDITORA"], ["cidade", "EDITORA"]]];
+  const sobe = async (t, n) => {
+    const area = document.getElementById("area"), slide = document.getElementById("escada"), regra = document.getElementById("regra"), sombras = [];
+    document.querySelectorAll("#escada .btns button").forEach(x => x.classList.toggle("on", +x.dataset.f === n));
+    try {
+      if (n === andar + 1 && n) {
+        for (const [col] of VAO[n]) for (const tb of area.querySelectorAll("table")) { const ths = [...tb.querySelectorAll("th")], k = ths.findIndex(h => h.textContent === col); if (k < 0) continue; tb.querySelectorAll("tr").forEach(r => r.children[k].classList.add("dup"));
+          const r = ths[k].getBoundingClientRect(), z = slide.getBoundingClientRect(), e = z.width / 1600, g = document.createElement("i"); g.style.cssText = `position:absolute;left:${(r.left - z.left) / e}px;top:${(r.top - z.top) / e}px;width:${r.width / e}px;height:${r.height / e}px;pointer-events:none`; slide.append(g); sombras.push([g, col]); break; }
+        await t.espera(1300);
+      }
+      const sobiu = n === andar + 1; andar = n; fase(n);
+      const vezes = [...area.querySelectorAll("td")].filter(c => c.textContent === "Ática").length;
+      const nota = `${fases[n].r}<br>“Ática” está escrita <b style="color:var(--acento)">${vezes} ${vezes > 1 ? "vezes" : "vez"}</b>.`;
+      if (sobiu) VAO[n].forEach(([col, tab]) => { const g = sombras.find(x => x[1] === col), c = [...area.querySelectorAll("caption")].find(x => x.textContent === tab); if (g && c) V.voa(g[0], c.parentNode, col, 1000); });
+      await t.escreve(regra, nota, 60);
+    } finally { sombras.forEach(([g]) => setTimeout(() => g.remove(), 50)); }
+  };
+  V.cena("escada", async t => { andar = -1; await t.espera(500); for (let n = 0; n < 4; n++) { await sobe(t, n); await t.espera(2600); } });
   document.querySelectorAll("#escada .btns button").forEach(b => b.addEventListener("click", e => {
     e.stopPropagation();
-    document.querySelectorAll("#escada .btns button").forEach(x => x.classList.toggle("on", x === b));
-    fase(+b.dataset.f);
+    V.toca("escada", sobe, +b.dataset.f);
   }));
+}
+</script>
+<script>
+{
+  const S = id => { const r = document.getElementById(id); return [q => r.querySelector(q), q => [...r.querySelectorAll(q)], r]; };
+
+  // ---- Planilha: digitar tudo de novo a cada empréstimo ----
+  {
+    const [q, qa] = S("planilha"), L = [["4", "09/03", "Iracema"], ["5", "12/03", "Senhora"]], base = qa("tr").length, tb = q("tbody") || q("table"), msg = q(".msg"), ini = msg.innerHTML;
+    V.cena("planilha", async t => { qa("tr").slice(base).forEach(r => r.remove()); qa("td").forEach(c => c.classList.remove("dup", "mv")); q("#achar").classList.remove("on"); const rs = qa("tr").slice(1); rs.forEach(r => r.classList.add("oculta")); msg.innerHTML = ""; await t.espera(700); for (const r of rs) { r.classList.remove("oculta"); await t.espera(450); } await t.escreve(msg, ini); });
+    q("#maisum").addEventListener("click", () => V.toca("planilha", async t => { qa("tr").forEach(r => r.classList.remove("oculta")); const n = qa("tr").length - base; if (n >= L.length) return t.escreve(msg, "Já deu para sentir: é a <b>mesma Ana</b>, digitada de novo a cada livro. 😵"); const v = [L[n][0], L[n][1], "Ana Souza", "2DS-A", "9911-1111, 9822-2222", L[n][2], "Ática"], tr = document.createElement("tr"); tb.append(tr); const tds = v.map((x, k) => { const c = document.createElement("td"); c.innerHTML = "&nbsp;"; if (k === 2 || k === 3 || k === 6) c.className = "x-d"; if (k === 4) c.className = "x-m"; tr.append(c); return c; });
+      try { for (let k = 0; k < 7; k++) await t.escreve(tds[k], v[k], 26); } finally { tds.forEach((c, k) => (c.textContent = v[k])); }
+      await t.escreve(msg, `Para anotar <b>um</b> livro, foi preciso digitar de novo nome, turma e telefones. A Ana já aparece <b style="color:var(--acento)">${n + 3} vezes</b>.`); }));
+  }
+
+  // ---- DER vira tabela, carta por carta ----
+  { const [, qa] = S("mapear"); V.passos("mapear", async (t, p) => { const c = qa(".card"); c.forEach((x, k) => x.classList.toggle("vira", k < p)); if (p < 4) { await t.espera(1500); c[p].classList.add("vira"); } }); }
+
+  // ---- Elipses viram colunas ----
+  {
+    const [q, qa] = S("transforma"), base = qa("tr").length;
+    V.passos("transforma", async (t, p) => { const at = qa(".at i"), th = qa("th"), rs = qa("tr").slice(1); if (p !== 1) { at.forEach(a => a.classList.toggle("foi", p > 0)); th.forEach(h => (h.style.opacity = "")); rs.forEach(r => r.classList.remove("oculta")); if (!p) qa("tr").slice(base).forEach(r => r.remove()); return; }
+      at.forEach(a => a.classList.remove("foi")); th.forEach(h => (h.style.opacity = 0)); rs.forEach(r => r.classList.add("oculta")); await t.espera(700);
+      for (let k = 0; k < 4; k++) { at[k].classList.add("foi"); V.voa(at[k], th[k], at[k].textContent, 700).then(() => (th[k].style.opacity = "")); await t.espera(480); } await t.espera(500); for (const r of rs) { r.classList.remove("oculta"); await t.espera(400); } });
+    const add = () => V.toca("transforma", async t => { const i = q("#trNome"), n = i.value.trim(), k = qa("tr").length; if (!n) return i.focus(); if (k >= base + 2) { i.value = ""; i.placeholder = "já deu para ver 🙂"; return; } i.value = ""; const v = [2026000 + k, n, n.split(/\s+/)[0].toLowerCase().normalize("NFD").replace(/[^a-z]/g, "") + "@escola.br", "2008-01-0" + k], tr = document.createElement("tr"); q("table").append(tr); const tds = v.map(() => { const c = document.createElement("td"); c.className = "novo"; c.innerHTML = "&nbsp;"; tr.append(c); return c; }); try { for (let j = 0; j < 4; j++) await t.escreve(tds[j], V.esc(v[j]), 30); } finally { tds.forEach((c, j) => (c.textContent = v[j])); } });
+    q("#trAdd").addEventListener("click", add); q("#trNome").addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") add(); });
+  }
+
+  // ---- Cada chave, um teste ----
+  {
+    const [q] = S("chaves"), T = [[["ALUNO 2026001 Ana", ""], ["✔ entrou", "ok"], ["ALUNO 2026001 Beto", ""], ["✖ PK repetida: esse número já é da Ana", "er"]], [["EMPRESTIMO do aluno 2026001", ""], ["✔ achou a Ana em ALUNO", "ok"], ["EMPRESTIMO do aluno 9999", ""], ["✖ FK: não existe aluno 9999", "er"]], [["Beto com CPF 111", ""], ["✔ entrou", "ok"], ["Carla com CPF 111", ""], ["✖ UNIQUE: esse CPF já é do Beto", "er"]], [["(livro 2, autor 2)", ""], ["✔ entrou", "ok"], ["(livro 2, autor 3)", ""], ["✔ entrou: o par é diferente", "ok"], ["(livro 2, autor 2)", ""], ["✖ esse par já existe", "er"]]];
+    V.passos("chaves", async (t, p) => { const g = q(".log"); g.innerHTML = ""; await t.espera(500); await t.linha(g, "-- " + ["primária", "estrangeira", "candidata", "composta"][p], "dim", 40); for (const [x, c] of T[p]) { await t.linha(g, c ? x : "INSERT " + x, c, 36); await t.espera(c ? 600 : 250); } });
+  }
+
+  V.cena("pkfk", async t => { await t.espera(1200); document.querySelector("#tEmp tr[data-a]").dispatchEvent(new MouseEvent("click")); });
+
+  // ---- Os três bugs acontecendo ----
+  {
+    const [, qa] = S("anomalias");
+    V.cena("anomalias", async t => { const M = qa(".mini"), d = (k, n) => M[k].children[n], p = k => M[k].querySelector("p");
+      for (;;) { M.forEach(m => { m.querySelector("p").textContent = ""; [...m.children].forEach(x => x.classList.remove("ruim", "sumiu", "abana")); }); d(1, 1).lastChild.textContent = "2DS-A"; d(0, 2).classList.add("sumiu"); await t.espera(1300);
+        d(0, 2).classList.remove("sumiu"); await t.espera(600); d(0, 2).classList.add("ruim", "abana"); await t.escreve(p(0), "✖ Sem empréstimo, não entra."); await t.espera(900);
+        await t.escreve(d(1, 1).lastChild, "2DS-C", 14); d(1, 1).classList.add("ruim"); d(1, 2).classList.add("ruim"); await t.escreve(p(1), "✖ E agora, qual é a turma?"); await t.espera(900);
+        d(2, 2).classList.add("ruim"); await t.espera(700); d(2, 2).classList.add("sumiu"); await t.escreve(p(2), "✖ Cadê o Beto?"); await t.espera(5000); } });
+  }
+
+  // ---- Dependência funcional: a matrícula acha, o nome não ----
+  {
+    const [q, qa] = S("df"), R = { 0: "→ Ana Souza, 2DS-A ✔", 1: "→ Beto Lima, 2DS-B ✔", n: '<span style="color:var(--acento)">→ Ana Souza 2DS-A<br>→ Ana Souza 2DS-C. Qual das duas? 🤔</span>' };
+    const ve = async (t, k) => { qa(".acha .sbtn").forEach(b => b.classList.toggle("on", b.dataset.m === String(k))); await t.escreve(q(".res"), R[k], 34); };
+    qa(".acha .sbtn").forEach(b => b.addEventListener("click", () => V.toca("df", ve, b.dataset.m))); V.cena("df", async t => { q(".res").textContent = ""; await t.espera(1200); for (const k of [0, 1, "n"]) { await ve(t, k); await t.espera(1500); } });
+  }
+
+  // ---- Normalizado × desnormalizado ----
+  {
+    const [q, qa] = S("desnorm");
+    V.passos("desnorm", async (t, p) => { const a = qa(".da i"), b = qa(".db i"), x = q(".da small"), y = q(".db small"); [...a, ...b].forEach(i => i.classList.remove("on", "junta")); y.textContent = "";
+      if (!p) { x.textContent = ""; await t.espera(1300); a[0].classList.add("on"); return t.escreve(x, "Um só: a tabela ALUNO. O resto nem percebe."); }
+      a[0].classList.add("on"); x.textContent = "Um só: a tabela ALUNO. O resto nem percebe."; await t.espera(900); for (const i of b) { i.classList.add("junta"); await t.espera(420); } await t.escreve(y, "4 tabelas para juntar, ou 1 cópia já pronta para ler."); });
+  }
+
+  // ---- Seis meses depois ----
+  { const [q] = S("dicio"); V.cena("dicio", async t => { const b = q(".bal"); b.textContent = ""; await t.espera(1400); for (;;) for (const f of ["🧑‍💻 O que é a coluna DT_DEV?", "🧑‍💻 Data nula quer dizer que perdeu o livro?", "🧑‍💻 Quem criou isso? …Ah, fui eu. 😅"]) { await t.escreve(b, f, 28); await t.espera(2300); } }); }
+
+  // ---- Dicionário lido em português ----
+  {
+    const [q, qa] = S("dicex"), F = ["O próprio banco gera esse número. Ninguém digita e ele nunca se repete.", "Todo empréstimo tem dono: precisa ser a matrícula de um aluno que existe.", "Precisa ser um livro cadastrado na tabela LIVRO.", "Se ninguém informar a data, o banco coloca a de hoje.", "Dia combinado para devolver. Não pode ser antes da retirada.", "Pode ficar vazia: enquanto estiver vazia, o livro ainda está com o aluno."], rs = qa("tr").slice(1);
+    const le = async (t, k) => { rs.forEach((r, j) => { r.classList.remove("oculta"); r.classList.toggle("hl", j === k); }); await t.escreve(q(".diz"), "🗣️ " + F[k], 40); };
+    rs.forEach((r, k) => r.addEventListener("click", e => { e.stopPropagation(); V.toca("dicex", le, k); }));
+    V.cena("dicex", async t => { q(".diz").textContent = ""; rs.forEach(r => { r.classList.remove("hl"); r.classList.add("oculta"); }); await t.espera(600); for (const r of rs) { r.classList.remove("oculta"); await t.espera(260); } for (let k = 0; k < 6; k++) { await le(t, k); await t.espera(1900); } });
+  }
+
+  { const [q] = S("meta"); V.passos("meta", async (t, p) => { const g = q(".log"); g.innerHTML = ""; if (!p) return; await t.espera(400); await t.linha(g, "-- resposta do banco (resumo)", "dim", 40); await t.linha(g, "MATRICULA      &lt;null&gt;   ← ninguém descreveu ainda", "", 50); await t.linha(g, "DT_DEVOLUCAO   Nulo = livro ainda não devolvido", "ok", 50); }); }
 }
 </script>
 </body>
