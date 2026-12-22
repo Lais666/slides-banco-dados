@@ -189,6 +189,34 @@
   .jogo .jexp.on { opacity:1; }
   .jogo .jprox { position:absolute; right:96px; top:776px; }
   .jogo .pontos { color:var(--acento); }
+  /* ===== CENAS VIVAS ===== */
+  .log { position:absolute; font:500 18px/1.42 var(--mono); background:#111; color:#E8EAE3; padding:16px 22px; border-radius:8px; overflow:hidden; }
+  .log .k { color:#FF7A90; } .log .s { color:#C3E88D; } .log .f { color:#82AAFF; } .log .n { color:#F78C6C; } .log .c, .log .dim { color:#9AA39D; } .log .y { color:#FFB020; } .log .er { color:#FF8A8A; } .log .ok { color:#5BD68F; } .log .p { color:#7FD1D8; }
+  .slide .log p { margin:0; white-space:pre-wrap; min-height:1.42em; font:inherit; } .slide .log p:not([class]), .slide .log p[class=""] { color:#E8EAE3; }
+  .voador { position:absolute; z-index:25; background:var(--acento); color:#fff; font:700 20px/1 var(--mono); padding:11px 16px; border-radius:6px; white-space:nowrap; pointer-events:none; } .voador .v { color:#B9FFD9; }
+  .campo { font:600 20px/1 var(--mono); padding:13px 14px; border:3px solid var(--tinta); background:#fff; color:var(--tinta); border-radius:4px; min-width:0; }
+  .linhasql { position:absolute; display:flex; gap:10px; } .linhasql .campo { flex:1; } .linhasql .sbtn { font-size:19px; padding:11px 16px; white-space:nowrap; }
+  .card.vez { background:#FFF6DF; box-shadow:inset 0 0 0 4px #FFB020; } .anc { position:absolute; width:2px; height:2px; }
+  .tb tr.fora { opacity:1; } .tb tr.fora td { opacity:.38; } .tb tr.olha td { background:#FFF1D6; }
+
+  #crud .grade4 { top:280px; } #crud .card { cursor:pointer; } #crud .log { left:96px; top:620px; width:1408px; height:92px; font-size:20px; } #crud .nota { top:732px; font-size:24px; }
+  #insert .dica { padding:16px 22px; } #insert .dica2 { top:468px; padding:16px 22px; } #insert .log { left:1050px; top:625px; width:454px; height:205px; font-size:16px; }
+  #play .tb td, #play .tb th { font-size:19px; padding:8px 16px; } #play .bts .bt { font-size:17px; padding:11px 16px; } #play .linhasql { left:96px; top:602px; width:1408px; } #play .log { left:96px; top:672px; width:1408px; height:160px; font-size:15.5px; line-height:1.3; padding:11px 20px; }
+  #perigo h1 { top:112px; line-height:1.08; } #perigo .code { top:352px; } #perigo .caixas { left:96px; top:490px; width:700px; display:grid; grid-template-columns:repeat(20,1fr); gap:6px; position:absolute; } #perigo .caixas i { height:32px; background:var(--acento2); border-radius:3px; transition:transform .5s var(--ease), opacity .5s; } #perigo .caixas i.foi { transform:translateY(60px) rotate(40deg); opacity:0; }
+  #perigo .cmd { position:absolute; left:96px; top:578px; width:760px; } #perigo .cmd p { margin:0 0 12px; font:600 22px/1.3 var(--txt); min-height:29px; } #perigo .cmd div { display:flex; gap:10px; } #perigo .cmd .sbtn { font:700 17px/1 var(--mono); padding:13px 14px; } #perigo .dica { top:705px; width:740px; font-size:22px; }
+  #select .abas { position:absolute; left:96px; top:270px; display:flex; gap:8px; } #select .abas .sbtn { font-size:18px; padding:11px 14px; } #select .log { left:96px; top:335px; width:870px; height:495px; font-size:15.6px; }
+  #where .texto { top:285px; font-size:28px; } #where .code { top:510px; } #where .log { left:96px; top:675px; width:640px; height:150px; }
+  #peneira .pen { position:absolute; left:96px; top:590px; width:710px; display:flex; gap:10px; } #peneira .pen > * { flex:1; border:3px solid var(--tinta); background:#fff; padding:12px 10px; text-align:center; font:700 18px/1.2 var(--mono); border-radius:6px; } #peneira .pen b { display:block; font:400 52px/1.1 var(--tit); color:var(--acento); } #peneira .pen .off { opacity:.4; } #peneira .pen button { cursor:pointer; }
+  #peneira .sobra { left:96px; top:735px; width:760px; font:600 20px/1.4 var(--txt); }
+  #ops .grade4 { top:275px; } #ops .card { cursor:pointer; } #ops .log { left:96px; top:510px; width:1408px; height:205px; } #ops .nota { top:745px; }
+  #prec .log { left:96px; top:640px; width:1408px; height:180px; }
+  #divisao .passos { top:410px; } #divisao .nota { top:550px; } #divisao .linhasql { left:96px; top:700px; width:900px; align-items:center; font:700 24px/1 var(--mono); } #divisao .linhasql .campo { font-size:24px; } #divisao .log { left:1030px; top:665px; width:474px; height:150px; font-size:22px; }
+  #lab .form { gap:7px; font-size:16px; flex-wrap:nowrap; } #lab select, #lab input { font-size:16px; padding:9px 6px; } #lab input { width:112px; } #lab .sql { top:325px; } #lab .tb { top:400px; }
+  #aux .grade3 { top:275px; gap:16px; } #aux .card { cursor:pointer; padding:16px 22px; } #aux .log { left:96px; top:605px; width:1408px; height:225px; }
+  #likelab .lista2 mark { background:#FFD56B; color:inherit; }
+  #null h1 { line-height:1.1; top:170px; } #null .texto { top:425px; } #null .log { left:96px; top:640px; width:660px; height:185px; }
+  #enigmas .grade3 { top:262px; gap:12px; } #enigmas .card { min-height:104px; padding:14px 20px; transition:background .3s; } #enigmas .card h3 { font-size:19px; margin:0; } #enigmas .card pre, #enigmas .card .ver { display:none; } #enigmas .card.feito { background:#E2F5EC; } #enigmas .card.feito h3 { color:#0F8A4F; } #enigmas .linhasql { left:96px; top:505px; width:1408px; } #enigmas .log { left:96px; top:575px; width:1408px; height:255px; font-size:16.5px; }
+  #fim h1 { top:180px; line-height:1.12; font-size:150px; }
 </style>
 </head>
 <body data-titulo="Banco de Dados · Aula 05" data-tema="papel">
@@ -213,6 +241,7 @@
       <div class="card canto pop" style="--d:550"><b>D</b><h3>Delete</h3><p>Apagar.</p><code>DELETE</code></div>
     </div>
     <p class="nota" data-s="1">Cadastro de cliente, carrinho, likes, matrícula… <b>toda tela</b> de um sistema vira um desses 4 comandos por baixo. Isso é a <b>DML</b>.</p>
+    <div class="log en" style="--d:600" data-sem-clique></div>
   </section>
 
   <section class="slide" id="insert" data-nome="INSERT">
@@ -232,6 +261,7 @@
 <span class="k">COMMIT</span>;</pre>
     <div class="dica card canto" data-s="1"><h3>Aspas simples</h3><p>Texto e data vão entre <b>'aspas simples'</b>. Aspas duplas no Firebird são para <b>nomes</b> de tabelas e colunas.</p></div>
     <div class="dica2 card canto" data-s="2"><h3>RETURNING</h3><p>Recurso do Firebird: devolve o ID recém-criado sem precisar de outro SELECT.</p></div>
+    <div class="log en" style="--d:400"></div>
   </section>
 
   <section class="slide" id="play" data-nome="CRUD ao vivo">
@@ -244,7 +274,8 @@
       <button class="bt perigo" data-c="all">UPDATE ALUNO SET TURMA = '3DS';  ⚠ sem WHERE</button>
       <button class="bt" data-c="rb">ROLLBACK;</button>
     </div>
-    <div class="term en" style="--d:300" id="playterm"><span class="dim">-- clique num comando. Tudo aqui está numa transação: ROLLBACK desfaz.</span></div>
+    <div class="linhasql en" style="--d:280" data-sem-clique><input class="campo" id="plSql" spellcheck="false" autocomplete="off" aria-label="Seu comando SQL" value="SELECT NOME FROM ALUNO WHERE TURMA = '2DS-A' ORDER BY NOME;"><button class="sbtn prim" id="plGo">▶ Rodar</button></div>
+    <div class="log en" style="--d:300" id="playterm"></div>
   </section>
 
   <section class="slide quiz" id="q1" data-nome="Quiz 1">
@@ -268,22 +299,14 @@
     <h1 class="mega"><span class="en">Esqueceu o WHERE?</span><span class="en destaque" style="--d:200">Mudou tudo.</span></h1>
 <pre class="code en" style="--d:400"><span class="k">DELETE FROM</span> EMPRESTIMO;  <span class="c">-- 😱 apaga TODOS</span></pre>
     <p class="dica" data-s="1">Hábito de profissional: escreva o <b>WHERE primeiro</b>, teste com um <b>SELECT</b> igual e só então troque por UPDATE/DELETE. E nunca saia sem decidir entre <b>COMMIT</b> e <b>ROLLBACK</b>.</p>
+    <div class="caixas en" style="--d:450"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="cmd en" style="--d:500" data-sem-clique><p></p><div><button class="sbtn">DELETE sem WHERE</button><button class="sbtn">DELETE … WHERE ID = 7</button><button class="sbtn">ROLLBACK</button></div></div>
   </section>
 
   <section class="slide" id="select" data-nome="SELECT">
     <header class="cab"><span class="cod">// 04 · SELECT</span><h2 class="tit enx">Lendo dados</h2></header>
-<pre class="code en" style="--d:200"><span class="k">SELECT</span> * <span class="k">FROM</span> LIVRO;                  <span class="c">-- tudo</span>
-
-<span class="k">SELECT</span> TITULO, PRECO * <span class="n">0.9</span> <span class="k">AS</span> PRECO_PROMO
-  <span class="k">FROM</span> LIVRO;                         <span class="c">-- conta + apelido</span>
-
-<span class="k">SELECT DISTINCT</span> ID_EDITORA <span class="k">FROM</span> LIVRO;  <span class="c">-- sem repetir</span>
-
-<span class="k">SELECT</span> TITULO, ANO <span class="k">FROM</span> LIVRO
- <span class="k">ORDER BY</span> ANO <span class="k">DESC</span>;                  <span class="c">-- mais novos 1º</span>
-
-<span class="k">SELECT FIRST</span> <span class="n">3</span> <span class="k">SKIP</span> <span class="n">3</span> TITULO <span class="k">FROM</span> LIVRO
- <span class="k">ORDER BY</span> TITULO;                    <span class="c">-- página 2</span></pre>
+    <div class="abas en" style="--d:150" data-sem-clique><button class="sbtn">Tudo (*)</button><button class="sbtn">Conta + apelido</button><button class="sbtn">DISTINCT</button><button class="sbtn">ORDER BY</button><button class="sbtn">FIRST / SKIP</button></div>
+    <div class="log en" style="--d:250"></div>
     <div class="grade2">
       <div class="card canto" data-s="1"><h3>Evite o *</h3><p>Em sistemas reais, peça só as colunas que vai usar.</p></div>
       <div class="card canto" data-s="2"><h3>FIRST / SKIP</h3><p>Paginação do Firebird. O padrão SQL também funciona: <code>OFFSET 3 ROWS FETCH NEXT 3 ROWS ONLY</code>.</p></div>
@@ -302,7 +325,7 @@
     </div>
     <div class="sqlx en" style="--d:200" id="exSql"><span data-p="2">SELECT FIRST 3</span> <span data-p="2b">TITULO, PRECO</span> <span data-p="0">FROM LIVRO</span><br><span data-p="1">WHERE ANO &gt; 1900</span> <span data-p="3">ORDER BY PRECO DESC</span>;</div>
     <div class="tbw en" style="--d:250"><table class="tb" id="exTb"></table></div>
-    <p class="exp5 en" style="--d:300" id="exExp">A gente <b>escreve</b> começando pelo SELECT, mas o banco <b>executa</b> em outra ordem. Clique nas etapas →</p>
+    <p class="exp5 en" style="--d:300" id="exExp">A gente <b>escreve</b> começando pelo SELECT, mas o banco <b>executa</b> em outra ordem. Clique nas etapas.</p>
   </section>
 
   <section class="slide quiz" id="q2" data-nome="Quiz 2">
@@ -327,13 +350,15 @@
     <p class="texto en" style="--d:300">O WHERE testa uma condição em <b>cada linha</b>. Só passam as linhas em que o resultado é <b>verdadeiro</b>. Falso ou desconhecido (NULL)? Fica de fora.</p>
 <pre class="code en" style="--d:450"><span class="k">SELECT</span> TITULO <span class="k">FROM</span> LIVRO
  <span class="k">WHERE</span> PRECO &lt; <span class="n">30</span>;</pre>
+    <div class="log en" style="--d:600"></div><i class="anc" style="left:1140px;top:40px"></i><i class="anc" style="left:1140px;top:850px"></i><i class="anc" style="left:1480px;top:430px"></i>
   </section>
 
   <section class="slide liso" id="peneira" data-nome="Filtros em série">
     <img class="img-full zoom" src="img/peneira.jpg" alt="">
     <div class="veu"></div>
-    <h1 class="mega" style="left:96px;top:220px;width:800px;font-size:100px"><span class="en" style="display:block">Cada operador</span><span class="en destaque" style="--d:200;display:block">é uma peneira.</span></h1>
-    <p class="en" style="--d:400;left:96px;top:520px;width:700px;font:500 30px/1.4 var(--txt);color:var(--tinta2)">Combine várias e só passa exatamente o dado que você procura.</p>
+    <h1 class="mega" style="left:96px;top:150px;width:800px;font-size:100px;line-height:1.12"><span class="en" style="display:block">Cada operador</span><span class="en destaque" style="--d:200;display:block">é uma peneira.</span></h1>
+    <p class="en" style="--d:400;left:96px;top:440px;width:700px;font:500 30px/1.4 var(--txt);color:var(--tinta2)">Combine várias e só passa exatamente o dado que você procura.</p>
+    <div class="pen en" style="--d:500" data-sem-clique><div><b>12</b>livros</div><button><b>?</b>ANO &gt; 1900</button><button><b>?</b>PRECO &lt; 45</button><button><b>?</b>QTD &gt; 2</button></div><p class="sobra"></p><i class="anc" style="left:1115px;top:30px"></i><i class="anc" style="left:1115px;top:210px"></i><i class="anc" style="left:1115px;top:440px"></i><i class="anc" style="left:1115px;top:660px"></i><i class="anc" style="left:1115px;top:850px"></i><i class="anc" style="left:1520px;top:600px"></i>
   </section>
 
   <section class="slide" id="ops" data-nome="Operadores">
@@ -345,6 +370,7 @@
       <div class="card canto pop" style="--d:460"><h3>Auxiliares</h3><code>BETWEEN  IN</code><code>LIKE  IS NULL</code><p>Atalhos para filtros comuns.</p></div>
     </div>
     <p class="nota" data-s="1">⚠ <code>A OR B AND C</code> é lido como <code>A OR (B AND C)</code>. Na dúvida, parênteses sempre.</p>
+    <div class="log en" style="--d:600"></div>
   </section>
 
   <section class="slide" id="prec" data-nome="AND antes do OR">
@@ -355,6 +381,7 @@
     </div>
     <div class="tbw en" style="--d:200"><table class="tb" id="prTb"></table></div>
     <div class="exp5 en" style="--d:300" id="prExp"></div>
+    <div class="log en" style="--d:400"></div>
   </section>
 
   <section class="slide" id="divisao" data-nome="Divisão inteira">
@@ -365,6 +392,7 @@
       <div class="cx canto" data-s="3"><code>CAST(QTD AS NUMERIC(9,2)) / 2</code><small>com colunas inteiras, converta</small></div>
     </div>
     <p class="nota" data-s="4">Bug clássico em média de notas e porcentagens. No Firebird, inteiro dividido por inteiro <b>descarta as casas decimais</b>.</p>
+    <div class="linhasql en" style="--d:300" data-sem-clique>SELECT <input class="campo" id="dvSql" spellcheck="false" autocomplete="off" aria-label="Sua conta" placeholder="escreva uma conta"> FROM RDB$DATABASE; <button class="sbtn prim">▶</button></div><div class="log en" style="--d:350"></div>
   </section>
 
   <section class="slide" id="lab" data-nome="Laboratório WHERE">
@@ -406,6 +434,7 @@
       <div class="card canto pop" style="--d:500"><h3>STARTING WITH</h3><code>NOME STARTING WITH 'An'</code><p>Do Firebird: começa com. Pode usar índice.</p></div>
       <div class="card canto pop" style="--d:600"><h3>IS NULL</h3><code>DT_DEVOLUCAO IS NULL</code><p>Empréstimos <b>em aberto</b>. Nunca use <code>= NULL</code>.</p></div>
     </div>
+    <div class="log en" style="--d:700"></div>
   </section>
 
   <section class="slide" id="likelab" data-nome="Laboratório LIKE">
@@ -427,6 +456,7 @@
       <div class="lin">B = <button id="tvB" class="vN">NULL</button></div>
       <div class="res" id="tvRes"></div>
     </div>
+    <div class="log en" style="--d:600"></div>
   </section>
 
   <section class="slide jogo" id="jres" data-nome="Jogo: qual o resultado?">
@@ -467,8 +497,8 @@
  ORDER BY ANO;</pre></div>
       <div class="card canto pop" style="--d:200"><h3>2. Empréstimos ainda não devolvidos.</h3><span class="ver">👆 clique para ver</span><pre>SELECT * FROM EMPRESTIMO
  WHERE DT_DEVOLUCAO IS NULL;</pre></div>
-      <div class="card canto pop" style="--d:300"><h3>3. Livros com “amor” no título, ignorando maiúsculas.</h3><span class="ver">👆 clique para ver</span><pre>SELECT TITULO FROM LIVRO
- WHERE TITULO CONTAINING 'amor';</pre></div>
+      <div class="card canto pop" style="--d:300"><h3>3. Livros com “areia” no título, ignorando maiúsculas.</h3><span class="ver">👆 clique para ver</span><pre>SELECT TITULO FROM LIVRO
+ WHERE TITULO CONTAINING 'areia';</pre></div>
       <div class="card canto pop" style="--d:400"><h3>4. Os 3 livros mais caros.</h3><span class="ver">👆 clique para ver</span><pre>SELECT FIRST 3 TITULO, PRECO
   FROM LIVRO
  WHERE PRECO IS NOT NULL
@@ -476,10 +506,12 @@
       <div class="card canto pop" style="--d:500"><h3>5. Empréstimos atrasados hoje.</h3><span class="ver">👆 clique para ver</span><pre>SELECT * FROM EMPRESTIMO
  WHERE DT_DEVOLUCAO IS NULL
    AND DT_PREVISTA &lt; CURRENT_DATE;</pre></div>
-      <div class="card canto pop" style="--d:600"><h3>6. Aumente 10% o preço dos livros da editora 2.</h3><span class="ver">👆 clique para ver</span><pre>UPDATE LIVRO
+      <div class="card canto pop" style="--d:600"><h3>6. Aumente 10% o preço dos livros da editora Rocco.</h3><span class="ver">👆 clique para ver</span><pre>UPDATE LIVRO
    SET PRECO = PRECO * 1.10
- WHERE ID_EDITORA = 2;</pre></div>
+ WHERE EDITORA = 'Rocco';</pre></div>
     </div>
+    <div class="linhasql en" style="--d:500" data-sem-clique><input class="campo" id="enSql" spellcheck="false" autocomplete="off" aria-label="Sua consulta" placeholder="escolha um desafio e escreva o SQL aqui"><button class="sbtn prim">▶ Testar</button><button class="sbtn">👁 Resposta</button></div>
+    <div class="log en" style="--d:550" data-sem-clique></div>
   </section>
 
   <section class="slide quiz" id="q5" data-nome="Quiz 5">
@@ -510,7 +542,8 @@
   </section>
 
 </div>
-<script src="../deck/deck.js?v=3"></script>
+<script src="../deck/deck.js?v=4"></script>
+<script src="../deck/vivo.js?v=3"></script>
 <script>
 {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -547,27 +580,6 @@
     $("#msg-final").textContent = pontos === quizzes.length ? "Gabaritou! 🔥 WHERE nota = 5." : pontos >= 3 ? "Mandou bem! Revise os pontos que errou." : "Bora revisar: volte nos slides e tente de novo.";
   }});
 
-  // ---- CRUD ao vivo ----
-  const base = [[1, "Ana Souza", "2DS-A"], [2, "Beto Lima", "2DS-A"], [3, "Carla Dias", "2DS-B"]];
-  let al = base.map(r => r.slice()), prox = 4;
-  function desenhaAl(marca = {}) {
-    $("#tAl").innerHTML = `<caption>ALUNO</caption><tr><th>MATRICULA</th><th>NOME</th><th>TURMA</th></tr>` +
-      al.map(r => `<tr class="${marca[r[0]] || ""}"><td>${r[0]}</td><td>${esc(r[1])}</td><td class="m">${esc(r[2])}</td></tr>`).join("");
-  }
-  const pt = $("#playterm");
-  const diz = (sql, out, cls = "ok") => pt.innerHTML = `<span class="p">SQL&gt;</span> ${esc(sql)}<br><span class="${cls}">${out}</span>`;
-  $$("#play .bt").forEach(b => b.addEventListener("click", e => {
-    e.stopPropagation();
-    const c = b.dataset.c, sql = b.textContent.replace("  ⚠ sem WHERE", "");
-    if (c === "ins") { const m = prox++; al.push([m, "Duda Reis", "2DS-A"]); desenhaAl({ [m]: "novo" }); diz(sql, `✓ 1 linha inserida. RETURNING MATRICULA → ${m}`); }
-    if (c === "upd") { const r = al.find(r => r[0] === 2); if (r) { r[2] = "2DS-B"; desenhaAl({ 2: "mudou" }); diz(sql, "✓ 1 linha alterada."); } else diz(sql, "0 linhas alteradas (a matrícula 2 não existe).", "warn"); }
-    if (c === "del") { if (al.some(r => r[0] === 3)) { desenhaAl({ 3: "sai" }); setTimeout(() => { al = al.filter(r => r[0] !== 3); desenhaAl(); }, 900); diz(sql, "✓ 1 linha apagada."); } else diz(sql, "0 linhas apagadas.", "warn"); }
-    if (c === "all") { al.forEach(r => r[2] = "3DS"); const m = {}; al.forEach(r => m[r[0]] = "mudou"); desenhaAl(m); diz(sql, `⚠ ${al.length} linhas alteradas! Todo mundo foi para o 3DS. Corre pro ROLLBACK…`, "err"); }
-    if (c === "rb") { al = base.map(r => r.slice()); prox = 4; desenhaAl(); diz("ROLLBACK;", "✓ Transação desfeita. A tabela voltou ao estado do último COMMIT."); }
-  }));
-  desenhaAl();
-
-  // ---- Laboratório WHERE ----
   const LIV = [
     [1, "Dom Casmurro", 1899, 29.90, "Ática", 3], [2, "O Cortiço", 1890, 24.50, "Ática", 2],
     [3, "Memórias Póstumas de Brás Cubas", 1881, 32.00, "Penguin", 1], [4, "Capitães da Areia", 1937, 39.90, "Cia das Letras", 4],
@@ -576,6 +588,81 @@
     [9, "Torto Arado", 2019, 54.90, "Todavia", 3], [10, "Quarto de Despejo", 1960, null, "Ática", 1],
     [11, "Ensaio sobre a Cegueira", 1995, 49.90, "Cia das Letras", 2], [12, "O Pequeno Príncipe", 1943, 19.90, "Agir", 7]
   ];
+  // ---- Ferramentas das cenas ----
+  const S = id => { const r = document.getElementById(id); return [q => r.querySelector(q), q => [...r.querySelectorAll(q)], r]; };
+  const treme = el => el.animate([0, -10, 10, -10, 10, 0].map(x => ({ transform: `translateX(${x}px)` })), 500);
+  const dia = n => { const d = new Date(); d.setDate(d.getDate() + n); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
+  const novoBanco = () => { const b = new V.Banco(), q = v => v === null ? "NULL" : typeof v === "string" ? `'${v}'` : v;
+    b.roda("CREATE TABLE ALUNO (MATRICULA INTEGER GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY, NOME VARCHAR(40) NOT NULL, TURMA VARCHAR(10))");
+    [["Ana Souza", "2DS-A"], ["Beto Lima", "2DS-A"], ["Carla Dias", "2DS-B"]].forEach(r => b.roda(`INSERT INTO ALUNO (NOME, TURMA) VALUES (${r.map(q)})`));
+    b.roda("CREATE TABLE LIVRO (ID_LIVRO INTEGER PRIMARY KEY, TITULO VARCHAR(80) NOT NULL, ANO SMALLINT, PRECO NUMERIC(8,2), EDITORA VARCHAR(40), QTD SMALLINT)"); LIV.forEach(r => b.roda(`INSERT INTO LIVRO VALUES (${r.map(q)})`));
+    b.roda("CREATE TABLE EMPRESTIMO (ID INTEGER PRIMARY KEY, ALUNO VARCHAR(20), DT_PREVISTA DATE, DT_DEVOLUCAO DATE)"); [[1, "Ana", dia(-12), dia(-13)], [2, "Beto", dia(-5), null], [3, "Carla", dia(4), null], [4, "Duda", dia(-20), dia(-15)], [5, "Enzo", dia(-1), null], [6, "Ana", dia(9), null]].forEach(r => b.roda(`INSERT INTO EMPRESTIMO VALUES (${r.map(q)})`));
+    b.roda("COMMIT"); return b; };
+  const executa = async (t, g, db, sql, vel = 45) => { g.innerHTML = ""; await t.linha(g, `<span class="p">SQL&gt;</span> ${V.sql(sql)}`, "", vel); const r = db.roda(sql); await t.espera(200); for (const [x, c] of r) await t.linha(g, esc(x), c, 500); return r; };
+  // slides com vários exemplos: passam sozinhos até alguém clicar
+  const vitrine = (id, botoes, mostra, pausa) => { const [q, qa] = S(id), bs = qa(botoes), ve = (t, k) => { bs.forEach((b, j) => b.classList.toggle(b.classList.contains("card") ? "vez" : "on", j === k)); return mostra(t, k, q(".log")); };
+    bs.forEach((b, k) => b.addEventListener("click", e => { e.stopPropagation(); V.toca(id, ve, k); }));
+    V.cena(id, async t => { q(".log").innerHTML = ""; await t.espera(1300); for (;;) for (let k = 0; k < bs.length; k++) { await ve(t, k); await t.espera(pausa); } }); };
+
+  // ---- CRUD: a tela por fora, o SQL por dentro ----
+  const APP = [["📱 Você curtiu a foto da Ana.", "INSERT INTO CURTIDA (USUARIO, FOTO) VALUES ('voce', 881);"], ["📱 Você abriu o perfil da Ana.", "SELECT NOME, BIO FROM USUARIO WHERE LOGIN = 'ana';"], ["📱 Você trocou a sua frase do perfil.", "UPDATE USUARIO SET BIO = 'aprendendo SQL' WHERE LOGIN = 'voce';"], ["📱 Você descurtiu a foto.", "DELETE FROM CURTIDA WHERE USUARIO = 'voce' AND FOTO = 881;"]];
+  vitrine("crud", ".card", async (t, k, g) => { g.innerHTML = ""; await t.linha(g, APP[k][0], "y", 40); await t.espera(400); await t.linha(g, `<span class="p">SQL&gt;</span> ${V.sql(APP[k][1])}`, "", 45); }, 2200);
+
+  // ---- INSERT: aspas e RETURNING ----
+  { const [q] = S("insert"); V.cena("insert", async t => { const g = q(".log"); g.innerHTML = ""; await t.espera(2500); for (;;) for (const [c, vs, cl, r] of [["-- aspas duplas:", `VALUES ("Rocco")`, "er", "✖ Column unknown -Rocco"], ["-- aspas simples:", "VALUES ('Rocco')", "ok", "✔ 1 linha inserida"], ["-- pedindo o ID de volta:", "… RETURNING ID_LIVRO", "ok", "✔ ID_LIVRO = 13"]]) { g.innerHTML = ""; await t.linha(g, c, "dim", 40); await t.linha(g, V.sql(vs), "", 30); await t.espera(500); await t.linha(g, r, cl, 40); await t.espera(2400); } }); }
+
+  // ---- CRUD ao vivo ----
+  let plDb;
+  const desenhaAl = (marca = {}, linhas = plDb.t.ALUNO?.l || []) => { $("#tAl").innerHTML = `<caption>ALUNO (${linhas.length} linhas${linhas.length > 5 ? ", as 5 últimas" : ""})</caption><tr><th>MATRICULA</th><th>NOME</th><th>TURMA</th></tr>` + linhas.slice(-5).map(r => `<tr class="${marca[r.MATRICULA] || ""}"><td>${r.MATRICULA}</td><td>${esc(r.NOME)}</td><td class="m">${r.TURMA === null ? "null" : esc(r.TURMA)}</td></tr>`).join(""); };
+  const plRoda = async (t, sql, de) => { const g = $("#playterm"), antes = (plDb.t.ALUNO?.l || []).map(l => ({ ...l })), r = plDb.roda(sql), dep = plDb.t.ALUNO?.l || [], m = {};
+    try { desenhaAl({}, antes); g.innerHTML = ""; await t.linha(g, `<span class="p">SQL&gt;</span> ${V.sql(sql)}`, "", 70);
+      antes.forEach(l => { const d = dep.find(x => x.MATRICULA === l.MATRICULA); if (!d) m[l.MATRICULA] = "sai"; else if (JSON.stringify(d) !== JSON.stringify(l)) m[l.MATRICULA] = "mudou"; });
+      if (Object.values(m).includes("sai")) { desenhaAl(m, antes); await t.espera(900); }
+      dep.forEach(d => { if (!antes.some(l => l.MATRICULA === d.MATRICULA)) m[d.MATRICULA] = "novo"; });
+      if (Object.values(m).includes("novo")) { V.voa(de, $("#tAl"), "nova linha", 650); await t.espera(600); }
+      desenhaAl(m); if (r.some(x => x[1] === "er")) treme($("#tAl")); for (const [x, c] of r) await t.linha(g, esc(x), c, 300);
+    } finally { desenhaAl(m); } };
+  $$("#play .bts .bt").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); V.toca("play", plRoda, b.textContent.replace(/\s*⚠ sem WHERE/, ""), b); }));
+  const plMeu = () => { if ($("#plSql").value.trim()) V.toca("play", plRoda, $("#plSql").value.trim(), $("#plGo")); };
+  $("#plGo").addEventListener("click", plMeu); $("#plSql").addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") plMeu(); });
+  V.cena("play", async t => { plDb = novoBanco(); desenhaAl(); const g = $("#playterm"); g.innerHTML = ""; await t.espera(600); await t.linha(g, "-- Clique num comando ou escreva o seu. ROLLBACK desfaz tudo até o último COMMIT.", "dim", 50); });
+
+  // ---- Esqueceu o WHERE ----
+  { const [q, qa] = S("perigo"), cx = qa(".caixas i"), p = q(".cmd p"), n = () => cx.filter(c => !c.classList.contains("foi")).length, conta = () => (p.textContent = `EMPRESTIMO: ${n()} linhas`);
+    const F = [async t => { if (!n()) return t.escreve(p, "Não sobrou nada para apagar. Tente o ROLLBACK.", 45); for (const c of cx) { if (c.classList.contains("foi")) continue; c.classList.add("foi"); conta(); await t.espera(45); } await t.escreve(p, "😱 0 linhas. Apagou TODOS os empréstimos!", 45); },
+      async t => { if (cx[6].classList.contains("foi")) return t.escreve(p, "0 linhas apagadas: o 7 já não existe.", 45); cx[6].classList.add("foi"); await t.espera(400); await t.escreve(p, `✔ Só o empréstimo 7 saiu. Restam ${n()}.`, 45); },
+      async t => { for (const c of cx) if (c.classList.contains("foi")) { c.classList.remove("foi"); conta(); await t.espera(25); } await t.escreve(p, "Ufa! Voltaram os 40, porque ainda não tinha COMMIT.", 45); }];
+    qa(".cmd .sbtn").forEach((b, k) => b.addEventListener("click", () => V.toca("perigo", F[k])));
+    V.cena("perigo", async t => { cx.forEach(c => c.classList.remove("foi")); conta(); await t.espera(2600); await F[0](t); }); }
+
+  // ---- SELECT com resultado ----
+  const dbLiv = novoBanco();
+  const SEL = ["SELECT * FROM LIVRO;", "SELECT TITULO, PRECO * 0.9 AS PRECO_PROMO\n  FROM LIVRO;", "SELECT DISTINCT EDITORA FROM LIVRO;", "SELECT TITULO, ANO FROM LIVRO\n ORDER BY ANO DESC;", "SELECT FIRST 3 SKIP 3 TITULO FROM LIVRO\n ORDER BY TITULO;"];
+  vitrine("select", ".abas .sbtn", (t, k, g) => executa(t, g, dbLiv, SEL[k]), 3500);
+
+  // ---- WHERE: livro por livro no funil ----
+  { const [q, qa] = S("where"); V.cena("where", async t => { const g = q(".log"), [a, ok, no] = qa(".anc"); g.innerHTML = ""; await t.espera(1800); for (;;) { let n = 0; for (const [, ti, , pr] of LIV) { const x = pr === null ? null : pr < 30, ps = pr === null ? "NULL" : pr.toFixed(2); g.innerHTML = ""; V.voa(a, x ? ok : no, esc(ti.length > 20 ? ti.slice(0, 19) + "…" : ti), 1300); await t.linha(g, esc(ti), "dim", 60); await t.linha(g, `${ps} < 30 ?`, "", 30); await t.linha(g, x ? "✔ verdadeiro: passa" : x === null ? "? desconhecido: fica de fora" : "✖ falso: fica de fora", x ? "ok" : x === null ? "y" : "er", 60); if (x) n++; await t.espera(700); } g.innerHTML = ""; await t.linha(g, `Resultado: ${n} de 12 livros passaram.`, "ok", 40); await t.espera(5000); } }); }
+
+  // ---- Peneiras em série ----
+  { const [q, qa] = S("peneira"), bs = qa(".pen button"), F = [r => r[2] > 1900, r => r[3] !== null && r[3] < 45, r => r[5] > 2];
+    const roda = async t => { const an = qa(".anc"); let l = LIV; bs.forEach(b => (b.firstElementChild.textContent = b.classList.contains("off") ? "–" : "?")); q(".sobra").textContent = "";
+      for (let k = 0; k < 3; k++) { if (bs[k].classList.contains("off")) continue; const n = l.filter(F[k]); if (l.length - n.length) V.voa(an[k + 1], an[5], `✖ ${l.length - n.length} fora`, 900); V.voa(an[k], an[k + 2], `${n.length} passam`, 1100); await t.espera(1000); for (let x = l.length; x >= n.length; x--) { bs[k].firstElementChild.textContent = x; await t.espera(70); } l = n; await t.espera(300); }
+      await t.escreve(q(".sobra"), l.length > 5 ? `Sobraram ${l.length} livros. Ligue mais peneiras.` : "Sobraram: " + l.map(r => esc(r[1])).join(", ") + ".", 50); };
+    bs.forEach(b => b.addEventListener("click", () => { b.classList.toggle("off"); V.toca("peneira", roda); }));
+    V.cena("peneira", async t => { bs.forEach(b => b.classList.remove("off")); await t.espera(1200); await roda(t); }); }
+
+  // ---- Operadores e auxiliares em ação ----
+  const OPX = ["SELECT NOME || ' - ' || TURMA AS CRACHA FROM ALUNO;", "SELECT TITULO, ANO FROM LIVRO WHERE ANO >= 1995;", "SELECT TITULO, PRECO FROM LIVRO WHERE ANO < 1900 AND PRECO < 30;", "SELECT TITULO, ANO FROM LIVRO WHERE ANO BETWEEN 1930 AND 1950;"];
+  vitrine("ops", ".card", (t, k, g) => executa(t, g, dbLiv, OPX[k]), 2800);
+  const AUX = ["SELECT TITULO, ANO FROM LIVRO WHERE ANO BETWEEN 1937 AND 1943;", "SELECT TITULO, EDITORA FROM LIVRO WHERE EDITORA IN ('Agir', 'Rocco');", "SELECT TITULO FROM LIVRO WHERE TITULO LIKE '%Harry%';", "SELECT TITULO FROM LIVRO WHERE TITULO CONTAINING 'harry';", "SELECT TITULO FROM LIVRO WHERE TITULO STARTING WITH 'O ';", "SELECT ALUNO, DT_PREVISTA FROM EMPRESTIMO WHERE DT_DEVOLUCAO IS NULL;"];
+  vitrine("aux", ".card", (t, k, g) => executa(t, g, dbLiv, AUX[k]), 2800);
+
+  // ---- Divisão: faça a conta ----
+  { const [q] = S("divisao"), i = $("#dvSql"), faz = async t => { const g = q(".log"), r = dbLiv.roda(`SELECT ${i.value} FROM RDB$DATABASE`); g.innerHTML = ""; for (const [x, c] of r) await t.linha(g, esc(x), c, 60); }, vai = () => i.value.trim() && V.toca("divisao", faz);
+    q(".linhasql .sbtn").addEventListener("click", vai); i.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") vai(); });
+    V.passos("divisao", async (t, p) => { if (p > 3) return; const c = ["", "7 / 2", "7.0 / 2", "CAST(7 AS NUMERIC(9,2)) / 2"][p]; i.value = ""; q(".log").innerHTML = ""; await t.espera(400); for (let n = 1; n <= c.length; n++) { i.value = c.slice(0, n); await t.espera(45); } if (c) await faz(t); }); }
+
+  // ---- Laboratório WHERE ----
   const COLS = [["ID_LIVRO", "n"], ["TITULO", "s"], ["ANO", "n"], ["PRECO", "n"], ["EDITORA", "s"], ["QTD", "n"]];
   const OPS = ["=", "<>", ">", "<", ">=", "<=", "BETWEEN", "IN", "LIKE", "CONTAINING", "STARTING WITH", "IS NULL", "IS NOT NULL"];
   const opt = (sel, arr) => sel.innerHTML = arr.map(a => `<option>${esc(a)}</option>`).join("");
@@ -624,30 +711,32 @@
     const ord = g("ord");
     if (ord !== "—") {
       const [c, d] = ord.split(" "), ci = COLS.findIndex(x => x[0] === c);
-      linhas.sort((A, B) => { const x = A.r[ci], y = B.r[ci]; if (x === null) return 1; if (y === null) return -1; return (x > y ? 1 : x < y ? -1 : 0) * (d ? -1 : 1); });
+      linhas.sort((A, B) => { const x = A.r[ci], y = B.r[ci]; return (x === y ? 0 : x === null ? -1 : y === null ? 1 : x > y ? 1 : -1) * (d ? -1 : 1); });
     }
     let sql = `SELECT * FROM LIVRO WHERE ${txtCond(g("c1"), g("o1"), g("v1"), g("v1b"))}`;
     if (usa2) sql += ` ${lg} ${txtCond(g("c2"), g("o2"), g("v2"), g("v2b"))}`;
     if (ord !== "—") sql += ` ORDER BY ${ord}`;
-    $("#labsql").textContent = sql + ";";
-    $("#tLab").innerHTML = `<tr>${COLS.map(c => `<th>${c[0]}</th>`).join("")}</tr>` + linhas.map(({ r, ok }) => `<tr class="${ok ? "dentro" : "fora"}">${r.map(v => v === null ? `<td class="null">NULL</td>` : `<td>${esc(typeof v === "number" && v % 1 ? v.toFixed(2) : v)}</td>`).join("")}</tr>`).join("");
-    $("#labn").textContent = linhas.filter(l => l.ok).length;
+    const mudou = $("#labsql").textContent !== sql + ";"; $("#labsql").textContent = sql + ";";
+    $("#tLab").innerHTML = `<tr>${COLS.map(c => `<th>${c[0]}</th>`).join("")}</tr>` + linhas.map(({ r, ok }) => `<tr class="${ok ? "dentro" : "fora"}">${r.map((v, j) => v === null ? `<td class="null">NULL</td>` : `<td>${esc(j === 3 ? v.toFixed(2) : v)}</td>`).join("")}</tr>`).join("");
+    const total = linhas.filter(l => l.ok).length; $("#labn").textContent = total;
+    if (mudou) V.toca("lab", async t => { const tr = $$("#tLab tr").slice(1), cl = tr.map(r => r.className); let n = 0; try { tr.forEach(r => (r.className = "")); $("#labn").textContent = 0; for (let k = 0; k < tr.length; k++) { tr[k].className = "olha"; await t.espera(80); tr[k].className = cl[k]; if (linhas[k].ok) $("#labn").textContent = ++n; } } finally { tr.forEach((r, k) => (r.className = cl[k])); $("#labn").textContent = total; } });
   }
   $$("#lab select, #lab input").forEach(el => { el.addEventListener("input", lab); el.addEventListener("change", lab); el.addEventListener("keydown", e => e.stopPropagation()); el.addEventListener("click", e => e.stopPropagation()); });
+  V.cena("lab", async t => { await t.espera(900); $("#labsql").textContent = ""; lab(); });
   lab();
 
 
   // ===== NOVOS =====
-  const tbl = (cols, rows, cls) => `<tr>${cols.map(c => `<th>${c}</th>`).join("")}</tr>` + rows.map((r, i) => `<tr class="${cls ? cls(r, i) : ""}">${r.map(v => v === null ? `<td class="null">NULL</td>` : `<td>${esc(typeof v === "number" && !Number.isInteger(v) ? v.toFixed(2) : v)}</td>`).join("")}</tr>`).join("");
+  const tbl = (cols, rows, cls) => `<tr>${cols.map(c => `<th>${c}</th>`).join("")}</tr>` + rows.map((r, i) => `<tr class="${cls ? cls(r, i) : ""}">${r.map((v, j) => v === null ? `<td class="null">NULL</td>` : `<td>${esc(cols[j] === "PRECO" ? v.toFixed(2) : v)}</td>`).join("")}</tr>`).join("");
   // ---- Ordem de execução ----
   const EXP5 = [
     "<b>1 · FROM</b>: o banco começa pela tabela: as 12 linhas de LIVRO, todas as colunas.",
     "<b>2 · WHERE</b>: risca quem não passa (ANO &gt; 1900). Sobram 9.",
     "<b>3 · SELECT</b>: só agora escolhe as colunas. Por isso um apelido (AS) do SELECT <b>não</b> pode ser usado no WHERE.",
-    "<b>4 · ORDER BY</b>: ordena por preço, do maior para o menor. Os NULL vão para o fim no DESC.",
+    "<b>4 · ORDER BY</b>: ordena por preço, do maior para o menor. Os NULL vão para o fim no DESC (e para o começo no ASC).",
     "<b>5 · FIRST 3</b>: por último, corta. Os 3 livros mais caros do século XX em diante. 🎯"
   ];
-  function exMostra(e) {
+  function exMostra(e, t) {
     $$("#execo [data-e]").forEach(b => b.classList.toggle("on", +b.dataset.e <= e));
     $$("#exSql span").forEach(sp => sp.classList.toggle("on", sp.dataset.p === String(e) || (e === 2 && sp.dataset.p === "2b") || (e === 4 && sp.dataset.p === "2")));
     const C = ["ID", "TITULO", "ANO", "PRECO", "EDITORA", "QTD"];
@@ -659,9 +748,11 @@
       if (e >= 3) rows.sort((a, b) => (b[1] === null ? -1 : b[1]) - (a[1] === null ? -1 : a[1]));
       $("#exTb").innerHTML = tbl(["TITULO", "PRECO"], rows, (r, i) => e === 4 ? (i < 3 ? "sim" : "fora") : "");
     }
-    $("#exExp").innerHTML = EXP5[e];
+    $("#exExp").innerHTML = EXP5[e]; return t && exAnima(t, e);
   }
-  $$("#execo [data-e]").forEach(b => b.addEventListener("click", () => exMostra(+b.dataset.e)));
+  const exAnima = async (t, e) => { const tr = $$("#exTb tr").slice(1), cl = tr.map(r => r.className); try { if (e === 1 || e === 4) { tr.forEach(r => (r.className = "")); for (let k = 0; k < tr.length; k++) { tr[k].className = "olha"; await t.espera(110); tr[k].className = cl[k]; } } else tr.forEach((r, k) => r.animate([{ opacity: 0, transform: e === 3 ? `translateY(${k % 2 ? 60 : -60}px)` : "translateX(-30px)" }, { opacity: 1, transform: "none" }], { duration: 450, delay: k * 45, fill: "backwards" })); await t.escreve($("#exExp"), EXP5[e], 70); } finally { tr.forEach((r, k) => (r.className = cl[k])); } };
+  V.cena("execo", async t => { exMostra(0); await t.espera(1200); for (let e = 0; e < 5; e++) { await exMostra(e, t); await t.espera(2200); } });
+  $$("#execo [data-e]").forEach(b => b.addEventListener("click", () => V.toca("execo", t => exMostra(+b.dataset.e, t))));
   exMostra(0);
 
   // ---- Precedência ----
@@ -675,7 +766,10 @@
       ? "O AND vem <b>antes</b>: o banco lê <code>Ática OR (Rocco AND preço &lt; 40)</code>. Resultado: <b>todo</b> livro da Ática entra, até o de preço NULL!"
       : "Com parênteses: primeiro “Ática ou Rocco”, <b>depois</b> o filtro de preço vale para as duas. Era isso que a gente queria.");
   }
-  $$("#prec [data-pr]").forEach(b => b.addEventListener("click", () => prMostra(+b.dataset.pr)));
+  $$("#prec [data-pr]").forEach(b => b.addEventListener("click", () => V.toca("prec", prAnima, +b.dataset.pr)));
+  const prAnima = async (t, m) => { prMostra(m); const tr = $$("#prTb tr").slice(1), cl = tr.map(r => r.className), h = $("#prExp").innerHTML, g = $("#prec .log"), v = b => b === null ? "?" : b ? "✔" : "✖", rs = LIV.filter(r => r[4] === "Ática" || r[4] === "Rocco"); g.innerHTML = ""; $("#prExp").innerHTML = '<b class="n">…</b>'; tr.forEach(r => (r.className = ""));
+    try { for (let k = 0; k < tr.length; k++) { const r = rs[k], a = r[4] === "Ática", b = !a, c = r[3] === null ? null : r[3] < 40; tr[k].className = "olha"; const fecha = `  <span class="${cl[k] === "sim" ? "ok" : "er"}">→ ${esc(r[1])}: ${cl[k] === "sim" ? "entra" : "fica de fora"}</span>`; await t.linha(g, (m ? `(Ática ${v(a)} OR Rocco ${v(b)}) AND preço&lt;40 ${v(c)}` : `Ática ${v(a)} OR (Rocco ${v(b)} AND preço&lt;40 ${v(c)})`) + fecha, "", 60); tr[k].className = cl[k]; await t.espera(500); } } finally { tr.forEach((r, k) => (r.className = cl[k])); $("#prExp").innerHTML = h; } };
+  V.cena("prec", async t => { await t.espera(1000); await prAnima(t, 0); });
   prMostra(0);
 
   // ---- LIKE lab ----
@@ -684,7 +778,9 @@
     const op = $("#lkOp").value, v = $("#lkV").value;
     const re = op === "LIKE" ? new RegExp("^" + v.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/%/g, ".*").replace(/_/g, ".") + "$") : null;
     const ok = t => op === "LIKE" ? re.test(t) : op === "CONTAINING" ? t.toLowerCase().includes(v.toLowerCase()) : t.startsWith(v);
-    $("#lkLista").innerHTML = lkTitulos.map(t => `<div class="${ok(t) ? "sim" : "nao"}">${esc(t)}</div>`).join("");
+    const pedaco = v.replace(/^%+|%+$/g, ""), pinta = x => { const i = !pedaco || /[%_]/.test(pedaco) ? -1 : op === "CONTAINING" ? x.toLowerCase().indexOf(pedaco.toLowerCase()) : op === "LIKE" && v.endsWith(pedaco) ? x.lastIndexOf(pedaco) : x.indexOf(pedaco); return i < 0 ? esc(x) : esc(x.slice(0, i)) + "<mark>" + esc(x.slice(i, i + pedaco.length)) + "</mark>" + esc(x.slice(i + pedaco.length)); };
+    $("#lkLista").innerHTML = lkTitulos.map(t => `<div class="${ok(t) ? "sim" : "nao"}">${ok(t) ? pinta(t) : esc(t)}</div>`).join("");
+    [...$("#lkLista").children].forEach((d, k) => d.animate([{ transform: "scale(.94)", opacity: .2 }, { transform: "none", opacity: d.className === "sim" ? 1 : .35 }], { duration: 260, delay: k * 45, fill: "backwards" }));
     const n = lkTitulos.filter(ok).length;
     const dica = op === "LIKE" ? "<b>%</b> = qualquer sequência (até vazia) · <b>_</b> = exatamente 1 caractere · diferencia MAIÚSCULAS."
       : op === "CONTAINING" ? "CONTAINING (Firebird): “contém”, <b>sem</b> diferenciar maiúsculas." : "STARTING WITH (Firebird): começa com, diferencia maiúsculas e pode usar índice.";
@@ -692,7 +788,10 @@
   }
   $("#lkOp").addEventListener("change", lkTeste); $("#lkV").addEventListener("input", lkTeste);
   ["#lkOp", "#lkV"].forEach(q => $(q).addEventListener("click", e => e.stopPropagation()));
-  $$("#likelab [data-lk]").forEach(b => b.addEventListener("click", () => { const [o, v] = b.dataset.lk.split("|"); $("#lkOp").value = o; $("#lkV").value = v; lkTeste(); }));
+  $$("#likelab [data-lk]").forEach(b => b.addEventListener("click", () => { const [o, v] = b.dataset.lk.split("|"); V.toca("likelab", lkDigita, o, v); }));
+  const lkDigita = async (t, o, v) => { $("#lkOp").value = o; for (let n = 1; n <= v.length; n++) { $("#lkV").value = v.slice(0, n); await t.espera(90); } lkTeste(); };
+  V.cena("likelab", async t => { await t.espera(900); await lkDigita(t, "LIKE", "O %"); });
+  $("#lkV").addEventListener("keydown", e => e.stopPropagation());
   lkTeste();
 
   // ---- Jogos ----
@@ -730,12 +829,24 @@
   }
   ["#tvA", "#tvB"].forEach(id => $(id).addEventListener("click", e => {
     e.stopPropagation(); const b = e.currentTarget, n = cic[(cic.indexOf(b.textContent) + 1) % 3];
-    b.textContent = n; b.className = cls(val[n]); tv();
+    b.textContent = n; b.className = cls(val[n]); tv(); $$("#tvRes b").forEach((x, k) => x.animate([{ transform: "rotateX(90deg)" }, { transform: "none" }], { duration: 300, delay: k * 110, fill: "backwards" }));
   }));
   tv();
+  { const [q] = S("null"); V.cena("null", async t => { await t.espera(1500); for (;;) for (const c of ["PRECO = NULL", "PRECO <> NULL", "PRECO IS NULL"]) { await executa(t, q(".log"), dbLiv, `SELECT TITULO FROM LIVRO WHERE ${c};`); await t.espera(2600); } }); }
 
-  // ---- Enigmas ----
-  $$("#enigmas .card").forEach(c => { c.setAttribute("data-sem-clique", ""); c.addEventListener("click", e => { e.stopPropagation(); c.classList.toggle("aberto"); }); });
+  // ---- Enigmas: o aluno escreve, o banco confere ----
+  { const [q, qa] = S("enigmas"), cs = qa(".card"), i = $("#enSql"), g = q(".log"), [bT, bV] = qa(".linhasql .sbtn"); let at = 0;
+    const PISTA = ["Tabela LIVRO, coluna ANO. O século XX vai de 1901 a 2000.", "Tabela EMPRESTIMO: quem não devolveu está com DT_DEVOLUCAO vazia.", "Tabela LIVRO, coluna TITULO. Qual operador ignora maiúsculas?", "Tabela LIVRO, coluna PRECO. Ordene e corte.", "Tabela EMPRESTIMO: não devolvido E com DT_PREVISTA antes de hoje (CURRENT_DATE).", "Tabela LIVRO, colunas PRECO e EDITORA. Cuidado com o WHERE!"];
+    const escolhe = async (t, k) => { at = k; cs.forEach((c, j) => c.classList.toggle("vez", j === k)); i.value = ""; g.innerHTML = ""; await t.linha(g, "-- Desafio " + (k + 1) + ". " + PISTA[k], "y", 60); };
+    const testa = async t => { const sql = i.value.trim(), k = at; if (!sql) return i.focus(); const a = novoBanco(), b = novoBanco(), cer = cs[k].querySelector("pre").textContent; b.roda(cer); const ub = b.ult; const r = await executa(t, g, a, sql, 120), ua = a.ult;
+      if (r.some(x => x[1] === "er")) return;
+      const ord = /ORDER BY/i.test(cer), f = u => JSON.stringify(ord ? u.ids : [...u.ids].sort()), ok = ub ? !!ua && f(ua) === f(ub) : JSON.stringify(a.t) === JSON.stringify(b.t);
+      if (ok) { cs[k].classList.add("feito"); confete(cs[k]); const n = cs.filter(c => c.classList.contains("feito")).length; await t.linha(g, n === 6 ? "🏆 Os 6 desafios resolvidos!" : `✔ Acertou! ${n} de 6 resolvidos.`, "ok", 60); }
+      else { treme(cs[k]); await t.linha(g, ub && !ua ? "✖ Rodou, mas o desafio pede uma consulta (SELECT)." : ub && [...ua.ids].sort().join() === [...ub.ids].sort().join() ? "✖ As linhas estão certas, mas a ordem não." : ub ? `✖ Rodou, mas não é isso: vieram ${ua.ids.length} linha(s) e o esperado são ${ub.ids.length}.` : "✖ Rodou, mas a tabela não ficou como o desafio pede.", "er", 60); } };
+    cs.forEach((c, k) => { c.setAttribute("data-sem-clique", ""); c.addEventListener("click", e => { e.stopPropagation(); V.toca("enigmas", escolhe, k); i.focus(); }); });
+    bT.addEventListener("click", () => V.toca("enigmas", testa)); i.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") V.toca("enigmas", testa); });
+    bV.addEventListener("click", () => V.toca("enigmas", async t => { const r = cs[at].querySelector("pre").textContent.replace(/\s+/g, " "); for (let n = 1; n <= r.length; n++) { i.value = r.slice(0, n); await t.espera(28); } g.innerHTML = ""; await t.linha(g, "-- Uma resposta possível. Aperte Testar para ver o resultado.", "dim", 60); }));
+    V.cena("enigmas", async t => { await t.espera(900); await escolhe(t, at); }); }
 }
 </script>
 </body>
