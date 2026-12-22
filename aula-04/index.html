@@ -111,8 +111,8 @@
   #alter .tabs .bt { font-size:26px; padding:14px 20px; }
   #alter .code { left:96px; top:360px; width:900px; font-size:24px; min-height:200px; }
   #alter .exp { left:96px; top:620px; width:960px; font:500 26px/1.45 var(--txt); }
-  #alter .aviso { left:1170px; top:360px; width:334px; padding:26px; }
-  #alter .aviso h3 { font-size:32px; color:var(--acento); } #alter .aviso p { font-size:20px; }
+  #alter .cuid { left:1170px; top:360px; width:334px; padding:26px; }
+  #alter .cuid h3 { font-size:32px; color:var(--acento); } #alter .cuid p { font-size:20px; }
 
   #drop h1 { left:96px; top:180px; width:1408px; font-size:120px; }
   #drop .code { left:96px; top:470px; width:760px; font-size:24px; }
@@ -207,6 +207,32 @@
   #identsim .tbx { left:620px; top:300px; width:420px; }
   #identsim .tbx .tb td, #identsim .tbx .tb th { font-size:19px; padding:10px 14px; }
   #identsim .logt { left:1080px; top:300px; width:424px; height:500px; font-size:17px; }
+  /* ===== CENAS VIVAS ===== */
+  .log { font:500 19px/1.5 var(--mono); background:#111; color:#E8EAE3; padding:18px 22px; border-radius:8px; overflow:hidden; }
+  .log .ok { color:#5BD68F; } .log .er { color:#FF8A8A; } .log .dim { color:#9AA39D; } .log .y { color:#FFB020; }
+  .log p, .term p { margin:0; white-space:pre-wrap; min-height:1.5em; }
+  .term .k { color:#FF7A90; } .term .s { color:#C3E88D; } .term .f { color:#82AAFF; } .term .n { color:#F78C6C; } .term .y { color:#FFB020; } .term .er { color:#FF8A8A; }
+  .voador { position:absolute; z-index:25; background:var(--acento); color:#fff; font:700 22px/1 var(--mono); padding:12px 18px; border-radius:6px; white-space:nowrap; pointer-events:none; }
+  .campo { font:600 20px/1 var(--mono); padding:12px 14px; border:3px solid var(--tinta); background:#fff; color:var(--tinta); }
+  .tb .novo { background:#DDF3E6; color:#0B6335; animation:pisca .5s var(--ease); } .tb th.novo { background:#0B6335; color:#fff; } .tb .sai { background:#FCE3E4; color:var(--acento); text-decoration:line-through; } @keyframes pisca { 40% { transform:scale(1.14); } }
+
+  #criabanco .card { padding:18px 24px; gap:4px; } #criabanco .card .icw { display:none; } #criabanco .card h3 { font-size:28px; } #criabanco .card p { font-size:19px; line-height:1.35; } #criabanco .dica { top:520px; } #criabanco .dica2 { top:670px; }
+  #criabanco .pasta { left:1050px; top:280px; width:454px; height:220px; background:#fff; border:3px solid var(--tinta); } #criabanco .pasta > p { margin:0; padding:10px 16px; background:var(--tinta); color:#fff; font:600 18px/1.2 var(--mono); }
+  #criabanco .arq { height:104px; display:flex; align-items:center; gap:14px; padding:0 18px; font:700 22px/1.2 var(--mono); } #criabanco .arq span { font-size:50px; } #criabanco .arq small { display:block; font:600 17px/1.3 var(--txt); color:var(--acento2); min-height:22px; } #criabanco .arq.nasce { animation:brota .6s var(--mola); } #criabanco .arq.vazia { color:var(--cinza); font:500 20px/1.3 var(--txt); }
+  @keyframes brota { from { transform:scale(.2); opacity:0; } }
+  #criabanco .pasta div.b { display:flex; gap:8px; padding:0 16px; } #criabanco .pasta .sbtn { font:700 16px/1 var(--mono); padding:11px 12px; }
+  #anatomia .code { font-size:21px; } #anatomia .nas { left:96px; top:690px; width:860px; display:grid; grid-template-columns:repeat(4,1fr); font:600 17px/1 var(--mono); background:#fff; border:3px solid var(--tinta); } #anatomia .nas i { font-style:normal; padding:11px 12px; border-right:2px solid var(--linha); min-height:39px; opacity:0; transform:translateY(-14px); transition:.45s var(--ease); } #anatomia .nas i.on { opacity:1; transform:none; } #anatomia .nas .l0 { font-weight:700; color:var(--acento); } #anatomia .nas .l1 { color:var(--acento2); } #anatomia .nas .l2 { color:#9A5A00; font-size:15px; }
+  #montador .dica { padding:20px 22px; min-height:330px; justify-content:flex-start; } #montador .dica .log { width:100%; min-height:200px; font-size:17px; padding:14px 16px; margin-top:8px; }
+  #constraints .foto { height:190px; } #constraints .log { left:1100px; top:505px; width:404px; height:305px; font-size:18px; } #constraints .card { cursor:pointer; transition:box-shadow .3s, background .3s; } #constraints .card.vez { background:#FFF6DF; box-shadow:inset 0 0 0 4px #FFB020; }
+  #guarda .regras { top:516px; margin:0; } #guarda .term p { min-height:1.25em; } #guarda .term { top:645px; height:172px; font-size:16.5px; line-height:1.25; padding:12px 20px; } #guarda .meu { left:96px; top:584px; width:830px; display:flex; gap:10px; } #guarda .meu .campo { flex:1; min-width:0; font-size:17px; } #guarda .meu .sbtn { font-size:18px; padding:10px 16px; }
+  #ondelete .tb tr { transition:opacity .5s; }
+  #alter .code { min-height:150px; font-size:22px; } #alter .exp { top:596px; margin:0; font-size:23px; width:1408px; } #alter .tb { left:96px; top:670px; }
+  #drop h1 { width:900px; line-height:1.08; } #drop h1 span { display:block; } #drop .cofre { left:1010px; top:130px; width:494px; height:310px; background:#fff; border:3px solid var(--tinta); padding:20px 24px; } #drop .cofre .tb { transition:opacity .6s, transform .6s; } #drop .cofre .tb.foi { opacity:.12; transform:scale(.92) rotate(-3deg); } #drop .cofre p { margin:12px 0; font:600 20px/1.3 var(--txt); min-height:52px; } #drop .cofre div { display:flex; gap:10px; } #drop .cofre .sbtn { font:700 18px/1 var(--mono); padding:12px 14px; }
+  #identsim .gen b { display:inline-block; }
+  #corrida .acao label { font:600 24px/1 var(--txt); white-space:nowrap; } #corrida .acao .campo { width:90px; font-size:26px; } #corrida .acao p { width:860px; }
+  #isql .term { overflow-y:auto; scrollbar-width:none; }
+  #fim h1 { top:180px; line-height:1.12; font-size:140px; }
+  #montador .dica .log p { font-size:17px; color:#E8EAE3; } #montador .dica .log p.ok { color:#5BD68F; } #montador .dica .log p.er { color:#FF8A8A; } #montador .dica .log p.y { color:#FFB020; }
 </style>
 </head>
 <body data-titulo="Banco de Dados · Aula 04" data-tema="papel">
@@ -275,7 +301,8 @@
 <span class="c">-- apagar o banco inteiro (cuidado!)</span>
 <span class="k">DROP DATABASE</span>;</pre>
     <div class="dica card canto" data-s="1"><div class="icw" data-ic="terminal"></div><h3>E o USE?</h3><p>Firebird não tem <code>USE</code>. Cada banco é um arquivo: você <b>conecta</b> nele com <code>CONNECT</code>.</p></div>
-    <div class="dica2 card canto" data-s="2"><div class="icw" data-ic="pasta"></div><h3>Alias</h3><p>Em <code>databases.conf</code>: <code>biblioteca = C:\aulas\biblioteca.fdb</code> → conecte em <code>localhost:biblioteca</code>.</p></div>
+    <div class="dica2 card canto" data-s="2"><div class="icw" data-ic="pasta"></div><h3>Alias</h3><p>Em <code>databases.conf</code>, <code>biblioteca = C:\aulas\biblioteca.fdb</code>. Aí é só conectar em <code>localhost:biblioteca</code>.</p></div>
+    <div class="pasta en" style="--d:300" data-sem-clique><p>📁 C:\aulas</p><div class="arq vazia">pasta vazia</div><div class="b"><button class="sbtn">CREATE</button><button class="sbtn">CONNECT</button><button class="sbtn">DROP</button></div></div>
   </section>
 
   <section class="slide quiz" id="q1" data-nome="Quiz 1">
@@ -310,6 +337,7 @@
       <div class="card canto n3" data-s="3"><h3>3 · Regras da coluna</h3><p><code>NOT NULL</code>, <code>DEFAULT</code>, <code>CHECK</code>…</p></div>
       <div class="card canto" data-s="4"><h3>4 · Constraints com nome</h3><p>Nomeie (PK_, FK_, UQ_, CK_): o erro fica legível.</p></div>
     </div>
+    <div class="nas"><i class="l0">MATRICULA</i><i class="l0">NOME</i><i class="l0">EMAIL</i><i class="l0">ATIVO</i><i class="l1">INTEGER</i><i class="l1">VARCHAR(80)</i><i class="l1">VARCHAR(120)</i><i class="l1">BOOLEAN</i><i class="l2">obrigatório · PK</i><i class="l2">obrigatório</i><i class="l2">não repete</i><i class="l2">começa TRUE</i></div>
   </section>
 
   <section class="slide" id="montador" data-nome="Montador de tabela">
@@ -323,8 +351,8 @@
       <button data-o="df">DEFAULT na qtd</button>
       <button data-o="fk">FK para EDITORA</button>
     </div>
-<pre class="code en" style="--d:250" id="montcode"></pre>
-    <div class="dica card canto en" style="--d:350"><div class="icw" data-ic="lampada"></div><p>Ligue as opções e veja o SQL se reescrever. Pergunte à turma: <b>o que cada regra impede?</b></p></div>
+<pre class="code vivo en" style="--d:250" id="montcode"></pre>
+    <div class="dica card canto en" style="--d:350"><div class="icw" data-ic="lampada"></div><p>Ligue uma regra e veja <b>o que ela impede</b>:</p><div class="log"></div></div>
   </section>
 
   <section class="slide" id="constraints" data-nome="Constraints">
@@ -338,6 +366,7 @@
       <div class="card canto pop" style="--d:600"><h3>FOREIGN KEY</h3><p>Liga a outra tabela.</p><code>REFERENCES EDITORA</code></div>
     </div>
     <figure class="foto zoom" style="--d:300; margin:0"><img src="img/cadeado.jpg" alt=""><span class="tag">regras no banco</span></figure>
+    <div class="log en" style="--d:400"></div>
   </section>
 
   <section class="slide" id="guarda" data-nome="Teste as constraints">
@@ -358,6 +387,7 @@
       <button class="bt" data-t="ok">INSERT correto da Carla</button>
     </div>
     <div class="term en" style="--d:350" id="guardaterm">SQL&gt; <span class="dim">escolha um INSERT ao lado…</span></div>
+    <div class="meu en" style="--d:320" data-sem-clique><input class="campo" id="guSql" spellcheck="false" autocomplete="off" aria-label="Seu comando SQL" value="INSERT INTO ALUNO VALUES (2026004, 'Davi', 'davi@escola.br');"><button class="sbtn prim" id="guGo">▶ Rodar</button></div>
   </section>
 
   <section class="slide jogo" id="jcons" data-nome="Jogo: qual constraint?">
@@ -456,9 +486,10 @@
       <button class="bt" data-a="drop">DROP coluna</button>
       <button class="bt" data-a="cons">ADD CONSTRAINT</button>
     </div>
-<pre class="code en" style="--d:250" id="altcode"><span class="c">-- escolha uma reforma acima</span></pre>
+<pre class="code vivo en" style="--d:250" id="altcode"><span class="c">-- escolha uma reforma acima</span></pre>
     <p class="exp en" style="--d:300" id="altexp">A tabela já existe e tem dados? Não precisa apagar: <b>altere</b>.</p>
-    <div class="aviso card canto en" style="--d:400"><h3>Cuidado</h3><p>Diminuir o tamanho de um VARCHAR ou mudar o tipo pode falhar se já existirem dados incompatíveis. Teste antes em uma cópia do banco.</p></div>
+    <div class="cuid card canto en" style="--d:400"><h3>Cuidado</h3><p>Diminuir o tamanho de um VARCHAR ou mudar o tipo pode falhar se já existirem dados incompatíveis. Teste antes em uma cópia do banco.</p></div>
+    <table class="tb en" style="--d:350"></table>
   </section>
 
   <section class="slide" id="drop" data-nome="DROP TABLE">
@@ -471,6 +502,7 @@
       <li data-s="2">Tabela referenciada por FK? O DROP <b>falha</b>. Apague as dependentes primeiro.</li>
       <li data-s="3">Sempre faça <b>backup</b> (gbak) antes de mexer em produção.</li>
     </ul>
+    <div class="cofre en" style="--d:500" data-sem-clique><table class="tb"><caption>LIVRO_AUTOR</caption><tr><th>ID_LIVRO</th><th>ID_AUTOR</th></tr><tr><td>1</td><td>7</td></tr></table><p></p><div><button class="sbtn">DROP</button><button class="sbtn">ROLLBACK</button><button class="sbtn">COMMIT</button></div></div>
   </section>
 
   <section class="slide quiz" id="q4" data-nome="Quiz 4">
@@ -509,7 +541,7 @@
     <div class="pista p1 en" style="--d:100" id="p1"></div>
     <div class="rot r2 en" style="--d:150">COM ÍNDICE · leituras: <b id="c2">0</b></div>
     <div class="pista p2 en" style="--d:200" id="p2"></div>
-    <div class="acao en" style="--d:300"><button class="bt" id="corre">Buscar o livro 17</button><p id="cmsg">Com 20 linhas a diferença é pequena. Com 2 milhões, são ~2 milhões de leituras contra ~21.</p></div>
+    <div class="acao en" style="--d:300"><label>Livro nº <input class="campo" id="alvo" type="number" min="1" max="20" value="17"></label><button class="bt" id="corre">Buscar</button><p id="cmsg">Com 20 linhas a diferença é pequena. Com 2 milhões, são até 2 milhões de leituras contra ~21.</p></div>
   </section>
 
   <section class="slide" id="criaindice" data-nome="CREATE INDEX">
@@ -535,7 +567,7 @@
   <section class="slide" id="isql" data-nome="isql ao vivo">
     <header class="cab"><span class="cod">// 13 · terminal</span><h2 class="tit enx">Uma sessão no isql</h2></header>
     <div class="term en" style="--d:150" id="isqlterm"></div>
-    <div class="acao en" style="--d:250"><button class="bt" id="isqlprox">▶ Próximo comando</button><button class="bt" id="isqlzera">↺ Recomeçar</button><span>saída simplificada para a aula</span></div>
+    <div class="acao en" style="--d:250"><button class="bt" id="isqlprox">▶ Próximo comando</button><button class="bt" id="isqltudo">⏩ Rodar tudo</button><button class="bt" id="isqlzera">↺ Recomeçar</button><span>saída simplificada para a aula</span></div>
   </section>
 
   <section class="slide quiz" id="q5" data-nome="Quiz 5">
@@ -566,7 +598,8 @@
   </section>
 
 </div>
-<script src="../deck/deck.js?v=3"></script>
+<script src="../deck/deck.js?v=4"></script>
+<script src="../deck/vivo.js?v=2"></script>
 <script>
 {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -607,7 +640,9 @@
 
   // ===== NOVOS =====
   const $1 = q => document.querySelector(q);
-  const lg = (el, h, c) => { const p = document.createElement("p"); if (c) p.className = c; p.innerHTML = h; el.appendChild(p); while (el.scrollHeight > el.clientHeight && el.children.length > 1) el.firstElementChild.remove(); };
+  const lgZera = el => { el._v = (el._v || 0) + 1; el._q = Promise.resolve(); el.innerHTML = ""; };
+  const lg = (el, h, c) => { const v = el._v; el._q = (el._q || Promise.resolve()).then(async () => { if (v !== el._v) return; const p = document.createElement("p"); if (c) p.className = c; p.innerHTML = h; el.appendChild(p);
+    while (el.scrollHeight > el.clientHeight && el.children.length > 1) el.firstElementChild.remove(); if (!await V.toca("log-" + el.id, t => t.escreve(p, h, 110))) p.innerHTML = h; }); };
 
   // ---- Jogos ----
   document.querySelectorAll(".jogo").forEach(j => {
@@ -637,16 +672,16 @@
   let idS;
   const idDraw = () => { $1("#idGen").textContent = idS.gen; $1("#idTb").innerHTML = `<caption>EDITORA</caption><tr><th class="pk">ID_EDITORA</th><th>NOME</th></tr>` + (idS.rows.length ? idS.rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("") : `<tr><td colspan="2" style="color:var(--cinza)">(vazia)</td></tr>`); };
   const NOMES_ED = ["Ática", "Rocco", "Moderna", "Saraiva", "Globo", "Senac", "Novatec", "Érica"];
-  const idReset = () => { idS = { gen: 1, rows: [], n: 0 }; $1("#idLog").innerHTML = `<p class="dim">ID_EDITORA INTEGER GENERATED BY DEFAULT AS IDENTITY</p>`; idDraw(); };
+  const idReset = () => { idS = { gen: 1, rows: [], n: 0 }; lgZera($1("#idLog")); lg($1("#idLog"), "ID_EDITORA INTEGER GENERATED BY DEFAULT AS IDENTITY", "dim"); idDraw(); };
   const idIns = () => { const nome = NOMES_ED[idS.n++ % NOMES_ED.length], id = idS.gen++;
     lg($1("#idLog"), `INSERT INTO EDITORA (NOME) VALUES ('${nome}');`);
     if (idS.rows.some(r => r[0] === id)) { lg($1("#idLog"), `violation of PRIMARY or UNIQUE KEY constraint "PK_EDITORA" … ("ID_EDITORA" = ${id})`, "err");
       lg($1("#idLog"), "👉 O gerador chegou no 5 que você digitou na mão! Por isso: deixe o IDENTITY trabalhar sozinho.", "y"); idDraw(); return; }
-    idS.rows.push([id, nome]); lg($1("#idLog"), `✓ gerou ID ${id}`, "ok"); idDraw(); };
+    idS.rows.push([id, nome]); lg($1("#idLog"), `✓ gerou ID ${id}`, "ok"); V.voa($1("#idGen"), $1("#idTb"), "ID " + id, 700).then(() => { idDraw(); $1("#idTb tr:last-child").querySelectorAll("td").forEach(c => c.classList.add("novo")); }); };
   const ID = {
     ins: idIns,
     del() { if (!idS.rows.length) return; const r = idS.rows.pop(); lg($1("#idLog"), `DELETE FROM EDITORA WHERE ID_EDITORA = ${r[0]};`); lg($1("#idLog"), `O gerador <b>não volta</b>: o próximo continua ${idS.gen}. Buracos na numeração são normais.`, "y"); idDraw(); },
-    rb() { const id = idS.gen++; lg($1("#idLog"), `INSERT … (gerou ${id})`); lg($1("#idLog"), "ROLLBACK;"); lg($1("#idLog"), `A linha some, mas o ${id} já foi “gasto”. Gerador fica fora da transação.`, "y"); idDraw(); },
+    rb() { const id = idS.gen++; lg($1("#idLog"), `INSERT … (gerou ${id})`); lg($1("#idLog"), "ROLLBACK;"); lg($1("#idLog"), `A linha some, mas o ${id} já foi “gasto”. Gerador fica fora da transação.`, "y"); idDraw(); $1("#idGen").animate([{ transform: "scale(1.8)" }, { transform: "none" }], 500); },
     man() { if (idS.rows.some(r => r[0] === 5)) return lg($1("#idLog"), "Já existe ID 5.", "err"); lg($1("#idLog"), "INSERT INTO EDITORA (ID_EDITORA, NOME) VALUES (5, 'Manual');");
       idS.rows.push([5, "Manual"]); idS.rows.sort((a, b) => a[0] - b[0]); lg($1("#idLog"), "✓ BY DEFAULT aceita ID manual… mas o gerador não fica sabendo. Continue inserindo 😈", "ok"); idDraw(); },
     rst: idReset
@@ -659,7 +694,7 @@
   let orModo = "c", feitas = [];
   const orLog = $1("#orLog");
   function orInit() {
-    feitas = []; orLog.innerHTML = "";
+    feitas = []; lgZera(orLog);
     const lista = [...TABS].sort(() => Math.random() - .5);
     $1("#pecas").innerHTML = lista.map(([t, d]) => `<button class="sbtn" data-t="${t}">${t}<small>${d.length ? "FK → " + d.join(", ") : "sem FK"}</small></button>`).join("");
     if (orModo === "d") { TABS.forEach(([t]) => feitas.push(t)); lg(orLog, "-- banco completo com as 6 tabelas. Apague tudo!", "dim"); }
@@ -698,6 +733,8 @@
   });
 
   // ---- Montador ----
+  const PROVA = { id: ["INSERT sem informar o ID", "ok", "✔ o banco gera: 1, 2, 3…"], pk: ["outro livro com ID 1", "er", "✖ esse ID já existe"], nn: ["INSERT sem TITULO", "er", "✖ título é obrigatório"], isbn: ["o mesmo ISBN de novo", "er", "✖ ISBN repetido"], ck: ["livro do ano 1200", "er", "✖ ANO tem que ser 1450 ou mais"], df: ["INSERT sem QTD", "ok", "✔ entrou com QTD = 1"], fk: ["livro da editora 99", "er", "✖ não existe editora 99"] };
+  const montDiz = async (t, o) => { const g = $("#montador .log"); g.innerHTML = ""; if (!o) return t.linha(g, "Regra desligada: o banco não vigia mais isso.", "y", 45); const n = $("#montcode .novo"); if (n) await t.escreve(n, n.innerHTML, 60); await t.linha(g, "Tentando: " + PROVA[o][0], "", 40); await t.espera(400); await t.linha(g, PROVA[o][2], PROVA[o][1], 40); };
   const op = new Set(), novo = new Set();
   function monta() {
     const L = [];
@@ -717,11 +754,22 @@
     e.stopPropagation();
     const o = b.dataset.o; novo.clear();
     if (op.has(o)) op.delete(o); else { op.add(o); novo.add(o); }
-    b.classList.toggle("on", op.has(o)); monta();
+    b.classList.toggle("on", op.has(o)); monta(); V.toca("montador", montDiz, op.has(o) ? o : null);
   }));
   monta();
 
   // ---- Guarda das constraints ----
+  let guDb;
+  const guTab = () => { const l = guDb.t.ALUNO?.l || [], v = x => x === null ? '<td class="nulo">null</td>' : `<td>${esc(x)}</td>`; $("#guarda .tb").innerHTML = `<caption>ALUNO (${l.length} linhas${l.length > 4 ? ", as 4 últimas" : ""})</caption><tr><th>MATRICULA</th><th>NOME</th><th>EMAIL</th></tr>` + l.slice(-4).map(r => `<tr>${v(r.MATRICULA)}${v(r.NOME)}${v(r.EMAIL)}</tr>`).join(""); };
+  const guIni = () => { guDb = new V.Banco(); guDb.roda("CREATE TABLE ALUNO (MATRICULA INTEGER PRIMARY KEY, NOME VARCHAR(80) NOT NULL, EMAIL VARCHAR(120) UNIQUE)"); guDb.roda("INSERT INTO ALUNO VALUES (2026001, 'Ana Souza', 'ana@escola.br')"); guDb.roda("INSERT INTO ALUNO VALUES (2026002, 'Beto Lima', 'beto@escola.br')"); guTab(); };
+  const treme = el => el.animate([0, -10, 10, -10, 10, 0].map(x => ({ transform: `translateX(${x}px)` })), 500);
+  const guRoda = async (t, k, b) => { const [sql, tipo, msg] = G[k], g = $("#guardaterm"), alvo = $("#guarda .tb"); g.innerHTML = ""; await t.linha(g, `<span class="p">SQL&gt;</span> ${V.sql(sql)}`, "", 80); V.voa(b, alvo, "INSERT", 700).then(() => { if (tipo === "err") treme(alvo); }); await t.espera(750);
+    if (tipo === "err") return t.linha(g, "Statement failed, SQLSTATE = 23000<br>" + esc(msg), "err", 90);
+    if (guDb.t.ALUNO.l.some(l => l.MATRICULA === 2026003)) { treme(alvo); return t.linha(g, 'violation of PRIMARY or UNIQUE KEY constraint "PK_ALUNO" on table "ALUNO": a Carla já entrou.', "err", 90); }
+    guDb.roda(sql); guTab(); $$("#guarda .tb tr:last-child td").forEach(c => c.classList.add("novo")); await t.linha(g, esc(msg), "ok", 60); };
+  const guMeu = () => V.toca("guarda", async t => { const i = $("#guSql"), sql = i.value.trim(), g = $("#guardaterm"); if (!sql) return i.focus(); $$("#guarda .bts .bt").forEach(x => x.classList.remove("on")); g.innerHTML = ""; const r = guDb.roda(sql); await t.linha(g, `<span class="p">SQL&gt;</span> ${V.sql(sql)}`, "", 90); guTab(); if (r.some(x => x[1] === "er")) treme($("#guarda .tb")); for (const [x, c] of r) await t.linha(g, esc(x), c, 110); });
+  $("#guGo").addEventListener("click", guMeu); $("#guSql").addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") guMeu(); });
+  V.cena("guarda", async t => { guIni(); $$("#guarda .bts .bt").forEach(x => x.classList.remove("on")); $("#guardaterm").innerHTML = ""; await t.espera(500); await t.escreve($("#guardaterm"), '<span class="p">SQL&gt;</span> <span class="dim">escolha um INSERT ao lado, ou escreva o seu ali em cima…</span>', 50); });
   const G = {
     nn: ["INSERT INTO ALUNO (MATRICULA, EMAIL) VALUES (2026003, 'carla@escola.br');", 'err', 'validation error for column "ALUNO"."NOME", value "*** null ***"'],
     pk: ["INSERT INTO ALUNO VALUES (2026001, 'Ana Clara', 'clara@escola.br');", 'err', 'violation of PRIMARY or UNIQUE KEY constraint "PK_ALUNO" on table "ALUNO"'],
@@ -733,8 +781,7 @@
   $$("#guarda .bts .bt").forEach(b => b.addEventListener("click", e => {
     e.stopPropagation();
     $$("#guarda .bts .bt").forEach(x => x.classList.toggle("on", x === b));
-    const [sql, t, msg] = G[b.dataset.t];
-    $("#guardaterm").innerHTML = `<span class="p">SQL&gt;</span> ${esc(sql)}<br><span class="${t}">${t === "err" ? "Statement failed, SQLSTATE = 23000<br>" : ""}${esc(msg)}</span>`;
+    V.toca("guarda", guRoda, b.dataset.t, b);
   }));
 
   // ---- ON DELETE ----
@@ -756,9 +803,14 @@
   $$("#ondelete .bts .bt").forEach(b => b.addEventListener("click", e => {
     e.stopPropagation();
     $$("#ondelete .bts .bt").forEach(x => x.classList.toggle("on", x === b));
-    const m = b.dataset.m; tabelas(m);
-    $("#odterm").innerHTML = `<span class="p">SQL&gt;</span> -- FK_LIVRO_EDITORA ... ON DELETE ${m}<br><span class="p">SQL&gt;</span> DELETE FROM EDITORA WHERE ID_EDITORA = 1;<br><span class="${odmsg[m][0]}">${esc(odmsg[m][1])}</span>`;
+    V.toca("ondelete", odRoda, b.dataset.m);
   }));
+  const odRoda = async (t, m) => { const g = $("#odterm"), li = q => $$(q).slice(1); tabelas(null); g.innerHTML = "";
+    await t.linha(g, `<span class="p">SQL&gt;</span> -- FK_LIVRO_EDITORA ... ON DELETE ${m}`, "", 60); await t.linha(g, '<span class="p">SQL&gt;</span> DELETE FROM EDITORA WHERE ID_EDITORA = 1;', "", 50);
+    const ed = li("#tEd tr")[0], lv = li("#tLv tr").slice(0, 2); for (const l of lv) { V.voa(ed, l, "tem livro?", 600); await t.espera(420); } await t.espera(300);
+    if (m === "NO ACTION") treme($("#tEd")); else { ed.classList.add("some"); await t.espera(450); for (const l of lv) { if (m === "CASCADE") l.classList.add("some"); else { l.lastElementChild.className = "nulo"; l.lastElementChild.textContent = "NULL"; } await t.espera(400); } const some = [ed, ...(m === "CASCADE" ? lv : [])]; await t.espera(400); some.forEach(l => (l.style.opacity = 0)); await t.espera(500); some.forEach(l => l.remove()); }
+    await t.linha(g, esc(odmsg[m][1]), odmsg[m][0], 70); };
+  V.cena("ondelete", async t => { tabelas(null); $$("#ondelete .bts .bt").forEach(x => x.classList.remove("on")); $("#odterm").innerHTML = ""; await t.espera(500); await t.escreve($("#odterm"), '<span class="p">SQL&gt;</span> <span class="dim">escolha a regra da FK: o que acontece com os livros quando a editora 1 for apagada?</span>', 50); });
   tabelas(null);
 
   // ---- ALTER TABLE ----
@@ -772,9 +824,21 @@
   $$("#alter .tabs .bt").forEach(b => b.addEventListener("click", e => {
     e.stopPropagation();
     $$("#alter .tabs .bt").forEach(x => x.classList.toggle("on", x === b));
-    const [c, t] = A[b.dataset.a];
-    $("#altcode").innerHTML = c; $("#altexp").textContent = t;
+    V.toca("alter", altRoda, b.dataset.a);
   }));
+
+  const altRoda = async (t, k) => { $$("#alter .tabs .bt").forEach(x => x.classList.toggle("on", x.dataset.a === k)); const [c, tx] = A[k], T = $("#alter .tb"), al = k !== "cons";
+    const tab = (h, l) => (T.innerHTML = `<caption>${al ? "ALUNO" : "LIVRO"}</caption><tr>${h.map(x => `<th class="${x[1] || ""}">${x[0]}</th>`).join("")}</tr>` + l.map(r => `<tr>${r.map((v, j) => `<td class="${h[j][1] || ""}">${v}</td>`).join("")}</tr>`).join(""));
+    const N = [["MATRICULA"], ["NOME"], ["EMAIL"]], L = [["2026001", "Ana Souza", "ana@escola.br"], ["2026002", "Beto Lima", "beto@escola.br"]], F = [["TELEFONE"]], tel = ["9911-1111", "9733-3333"];
+    if (al) tab(k === "drop" ? [...N, ...F] : k === "type" ? [N[0], ["NOME VARCHAR(80)"], N[2]] : N, k === "drop" ? L.map((r, i) => [...r, tel[i]]) : L); else tab([["ID"], ["TITULO"], ["ANO"]], [["1", "Dom Casmurro", "1899"]]);
+    $("#altexp").textContent = ""; await t.escreve($("#altcode"), c, 40); await t.espera(300);
+    if (k === "add") tab([...N, ["TELEFONE", "novo"]], L.map(r => [...r, "null"]));
+    if (k === "type") tab([N[0], ["NOME VARCHAR(120)", "novo"], N[2]], L);
+    if (k === "ren") tab([N[0], N[1], ["EMAIL_PESSOAL", "novo"]], L);
+    if (k === "drop") { tab([...N, ["TELEFONE", "sai"]], L.map((r, i) => [...r, tel[i]])); await t.espera(900); tab(N, L); }
+    if (k === "cons") { tab([["ID"], ["TITULO"], ["ANO"]], [["1", "Dom Casmurro", "1899"], ['<span class="sai">2</span>', '<span class="sai">Livro do ano 1200</span>', '<span class="sai">1200 ✖</span>']]); }
+    await t.escreve($("#altexp"), tx, 60); };
+  V.cena("alter", async t => { await t.espera(600); await altRoda(t, "add"); });
 
   // ---- Família SQL ----
   {
@@ -828,23 +892,13 @@
   const p1 = $("#p1"), p2 = $("#p2");
   const cria = p => { p.innerHTML = Array.from({ length: 20 }, (_, i) => `<i>${i + 1}</i>`).join(""); };
   cria(p1); cria(p2);
-  let correndo = false;
-  $("#corre").addEventListener("click", e => {
-    e.stopPropagation(); if (correndo) return; correndo = true;
-    cria(p1); cria(p2); $("#c1").textContent = 0; $("#c2").textContent = 0;
-    const alvo = 17, c1 = [...p1.children], c2 = [...p2.children];
-    let i = 0;
-    const t1 = setInterval(() => {
-      c1[i].classList.add(i + 1 === alvo ? "achou" : "olhou"); $("#c1").textContent = i + 1;
-      if (i + 1 === alvo) { clearInterval(t1); correndo = false; } i++;
-    }, 160);
-    let lo = 1, hi = 20, n = 0;
-    const t2 = setInterval(() => {
-      const mid = Math.floor((lo + hi) / 2); n++; $("#c2").textContent = n;
-      c2[mid - 1].classList.add(mid === alvo ? "achou" : "olhou");
-      if (mid === alvo) clearInterval(t2); else if (mid < alvo) lo = mid + 1; else hi = mid - 1;
-    }, 420);
-  });
+  const corre = async t => { const i = $("#alvo"), alvo = Math.min(20, Math.max(1, Math.round(+i.value) || 17)); i.value = alvo; cria(p1); cria(p2); $("#c1").textContent = 0; $("#c2").textContent = 0; let lo = 1, hi = 20, n = 0, fim = false;
+    for (let k = 1; k <= alvo || !fim; k++) { if (k <= alvo) { p1.children[k - 1].classList.add(k === alvo ? "achou" : "olhou"); $("#c1").textContent = k; }
+      if (!fim && k % 3 === 1) { const m = (lo + hi) >> 1; $("#c2").textContent = ++n; p2.children[m - 1].classList.add(m === alvo ? "achou" : "olhou"); if (m === alvo) fim = true; else { const f = m < alvo; if (f) lo = m + 1; else hi = m - 1; [...p2.children].forEach((e, x) => (e.style.opacity = x + 1 < lo || x + 1 > hi ? .3 : 1)); } }
+      await t.espera(160); } };
+  $("#corre").addEventListener("click", e => { e.stopPropagation(); V.toca("corrida", corre); });
+  $("#alvo").addEventListener("click", e => e.stopPropagation()); $("#alvo").addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") V.toca("corrida", corre); });
+  V.cena("corrida", async t => { await t.espera(1000); await corre(t); });
 
   // ---- isql ----
   const passos = [
@@ -861,15 +915,53 @@
   let ps = 0;
   const term = $("#isqlterm");
   const zera = () => { ps = 0; term.innerHTML = `<span class="dim">C:\\Program Files\\Firebird\\Firebird_5_0&gt; isql</span><br><span class="dim">Use CONNECT or CREATE DATABASE to specify a database</span>`; };
-  $("#isqlprox").addEventListener("click", e => {
-    e.stopPropagation(); if (ps >= passos.length) return;
-    const [c, o] = passos[ps++];
-    term.innerHTML += `<br><span class="p">SQL&gt;</span> ${esc(c)}` + (o ? `<br><span class="ok">${esc(o).replace(/\n/g, "<br>")}</span>` : "");
-    while (term.scrollHeight > term.clientHeight && term.children.length) term.removeChild(term.firstChild);
-    term.scrollTop = term.scrollHeight;
-  });
-  $("#isqlzera").addEventListener("click", e => { e.stopPropagation(); zera(); });
+  const isPasso = async t => { if (ps >= passos.length) return; const [c, o] = passos[ps++], h = `<span class="p">SQL&gt;</span> ${V.sql(c)}`; let p; try { p = document.createElement("p"); term.append(p); term.scrollTop = 1e5; await t.escreve(p, h, 55); await t.espera(250); } finally { p.innerHTML = h; if (o) { const r = document.createElement("p"); r.className = "ok"; r.textContent = o; term.append(r); } term.scrollTop = 1e5; } };
+  $("#isqlprox").addEventListener("click", e => { e.stopPropagation(); V.toca("isql", isPasso); });
+  $("#isqltudo").addEventListener("click", e => { e.stopPropagation(); V.toca("isql", async t => { if (ps >= passos.length) zera(); while (ps < passos.length) { await isPasso(t); await t.espera(700); } }); });
+  V.cena("isql", async t => { zera(); await t.espera(900); await isPasso(t); });
+  $("#isqlzera").addEventListener("click", e => { e.stopPropagation(); V.toca("isql", async () => zera()); });
   zera();
+}
+</script>
+<script>
+{
+  const S = id => { const r = document.getElementById(id); return [q => r.querySelector(q), q => [...r.querySelectorAll(q)], r]; };
+
+  // ---- Cada banco é um arquivo ----
+  {
+    const [q, qa] = S("criabanco"), a = q(".arq"); let tem = false;
+    const poe = (h, vazia) => { a.className = "arq" + (vazia ? " vazia" : ""); a.innerHTML = h; };
+    const faz = { CREATE: async t => { if (tem) return t.escreve(a.querySelector("small"), "✖ esse arquivo já existe", 40); poe("<span>🗄️</span><div>biblioteca.fdb<small></small></div>"); a.classList.add("nasce"); tem = true; await t.espera(700); await t.escreve(a.querySelector("small"), "arquivo criado, e você já está conectado", 40); },
+      CONNECT: async t => { if (!tem) return t.escreve(a, "✖ não há nenhum banco para conectar", 40); await t.escreve(a.querySelector("small"), "🟢 conectado", 30); },
+      DROP: async t => { if (!tem) return t.escreve(a, "✖ não há nada para apagar", 40); tem = false; await a.animate([{}, { transform: "translateY(60px) rotate(12deg) scale(.4)", opacity: 0 }], 600).finished; poe("", true); await t.escreve(a, "o arquivo sumiu, com tudo dentro", 40); } };
+    qa(".pasta .sbtn").forEach(b => b.addEventListener("click", () => V.toca("criabanco", faz[b.textContent])));
+    V.cena("criabanco", async t => { tem = false; poe("pasta vazia", true); await t.espera(4200); await faz.CREATE(t); });
+  }
+
+  // ---- A tabela nasce junto com a explicação ----
+  { const [, qa] = S("anatomia"); V.passos("anatomia", async (t, p) => { for (let l = 0; l < 3; l++) { const c = qa(".nas .l" + l); if (l + 1 !== p) { c.forEach(x => x.classList.toggle("on", l < p)); continue; } for (const x of c) { x.classList.add("on"); await t.espera(170); } } }); }
+
+  // ---- Montador liga as duas primeiras regras ----
+  { const [, qa, r] = S("montador"); let feito = false; r.addEventListener("click", e => { if (e.isTrusted && e.target.closest("button")) feito = true; }, true);
+    V.cena("montador", async t => { if (feito || qa(".chips .on").length) return; await t.espera(1500); if (!feito) qa(".chips button")[0].click(); }); }
+
+  // ---- As regras em serviço ----
+  {
+    const [q, qa] = S("constraints"), P = [["aluno sem nome", "er", "✖ NOME é obrigatório"], ["empréstimo sem data", "ok", "✔ data de hoje, sozinha"], ["outro livro com ID 1", "er", "✖ o ID 1 já existe"], ["o e-mail da Ana de novo", "er", "✖ esse e-mail já tem dono"], ["livro do ano 1200", "er", "✖ antes de 1450 não vale"], ["livro da editora 99", "er", "✖ essa editora não existe"]];
+    const ve = async (t, k) => { const c = qa(".card"), g = q(".log"); c.forEach((x, j) => x.classList.toggle("vez", j === k)); g.innerHTML = ""; await t.linha(g, "-- " + c[k].querySelector("h3").textContent, "dim", 50); await t.linha(g, "Chegou: " + P[k][0], "", 36); await t.espera(400); await t.linha(g, P[k][2], P[k][1], 36); };
+    qa(".card").forEach((c, k) => c.addEventListener("click", e => { e.stopPropagation(); V.toca("constraints", ve, k); }));
+    V.cena("constraints", async t => { q(".log").innerHTML = ""; await t.espera(1300); for (;;) for (let k = 0; k < 6; k++) { await ve(t, k); await t.espera(1900); } });
+  }
+
+  // ---- DROP, ROLLBACK, COMMIT ----
+  {
+    const [q, qa] = S("drop"), tb = q(".cofre .tb"), p = q(".cofre p"); let e = "ok"; const diz = (t, h) => t.escreve(p, h, 45);
+    const F = { DROP: t => { if (e !== "ok") return diz(t, "A tabela já foi apagada."); e = "pend"; tb.classList.add("foi"); return diz(t, "Apagada, mas <b>ainda não confirmada</b>. E agora?"); },
+      ROLLBACK: t => { if (e === "fim") return diz(t, "😱 Tarde demais: o COMMIT já confirmou."); if (e === "ok") return diz(t, "Nada para desfazer."); e = "ok"; tb.classList.remove("foi"); return diz(t, "Ufa! A tabela voltou."); },
+      COMMIT: t => { if (e === "ok") return diz(t, "Nada pendente."); if (e === "fim") return diz(t, "Já estava confirmado."); e = "fim"; tb.style.opacity = 0; return diz(t, "💥 Confirmado. Agora só o backup salva."); } };
+    qa(".cofre .sbtn").forEach(b => b.addEventListener("click", () => V.toca("drop", F[b.textContent])));
+    V.cena("drop", async t => { e = "ok"; tb.classList.remove("foi"); tb.style.opacity = ""; p.textContent = ""; await t.espera(900); await diz(t, "Com <b>SET AUTODDL OFF</b>. Aperte o DROP… 😬"); });
+  }
 }
 </script>
 </body>
