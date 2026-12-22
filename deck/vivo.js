@@ -8,7 +8,7 @@
 (() => {
   const PAROU = Symbol("parou"), fichas = {}, cenas = {}, passos = {};
   const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-  const CHAVES = /^(CREATE|DATABASE|TABLE|INSERT|INTO|VALUES|SELECT|FROM|WHERE|UPDATE|SET|DELETE|DROP|ALTER|ADD|COMMIT|ROLLBACK|CONNECT|USER|PASSWORD|DEFAULT|CHARACTER|PRIMARY|FOREIGN|KEY|REFERENCES|NOT|NULL|AND|OR|LIKE|IS|IN|BETWEEN|ORDER|GROUP|BY|HAVING|ASC|DESC|CHECK|CONSTRAINT|UNIQUE|SHOW|TABLES|TRUE|FALSE|JOIN|ON|AS|COUNT|DISTINCT|FIRST|SKIP|CONTAINING|STARTING|WITH|RETURNING|OFFSET|FETCH|NEXT|ROWS|ONLY|CAST|IDENTITY|GRANT|REVOKE|TO)$/i;
+  const CHAVES = /^(CREATE|DATABASE|TABLE|INSERT|INTO|VALUES|SELECT|FROM|WHERE|UPDATE|SET|DELETE|DROP|ALTER|ADD|COMMIT|ROLLBACK|CONNECT|USER|PASSWORD|DEFAULT|CHARACTER|PRIMARY|FOREIGN|KEY|REFERENCES|NOT|NULL|AND|OR|LIKE|IS|IN|BETWEEN|ORDER|GROUP|BY|HAVING|ASC|DESC|CHECK|CONSTRAINT|UNIQUE|SHOW|TABLES|TRUE|FALSE|JOIN|ON|AS|COUNT|DISTINCT|FIRST|SKIP|CONTAINING|STARTING|WITH|RETURNING|OFFSET|FETCH|NEXT|ROWS|ONLY|CAST|IDENTITY|UNION|ALL|CASE|WHEN|THEN|ELSE|END|IIF|COALESCE|NULLIF|SUM|AVG|MIN|MAX|LIST|EXTRACT|YEAR|MONTH|DAY|DATEADD|DATEDIFF|CURRENT_DATE|CURRENT_TIMESTAMP|UPPER|LOWER|TRIM|SUBSTRING|POSITION|REPLACE|CHAR_LENGTH|ROUND|TRUNC|CEILING|FLOOR|ABS|MOD|LPAD|GRANT|REVOKE|TO)$/i;
   const TIPOS = /^(SMALLINT|INTEGER|INT|BIGINT|NUMERIC|DECIMAL|FLOAT|DOUBLE|CHAR|VARCHAR|BLOB|DATE|TIME|TIMESTAMP|BOOLEAN)$/i;
   const sql = s => String(s).replace(/('(?:[^']|'')*'?)|(--.*)|([A-Za-z_]\w*)|(\d+(?:\.\d+)?)|([\s\S])/g, (m, str, com, pal, num) =>
     str ? `<span class="s">${esc(str)}</span>` : com ? `<span class="c">${esc(com)}</span>` : num ? `<span class="n">${num}</span>`
@@ -70,9 +70,43 @@
   const casas = c => (/^(?:NUM|DEC)/.test(c.t) ? +(/,\s*(\d+)/.exec(c.t)?.[1] || 0) : /^(FLO|DOU)/.test(c.t) ? 2 : 0);
   const emTexto = (v, e) => typeof v === "number" && e ? v.toFixed(e) : String(v);
   const hojeISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`; };
-  const FUNCOES = { UPPER: x => x === null ? null : String(x).toUpperCase(), LOWER: x => x === null ? null : String(x).toLowerCase(), CHAR_LENGTH: x => x === null ? null : String(x).length, COALESCE: (...a) => a.find(x => x !== null) ?? null };
+  const FUNCOES = { UPPER: x => x === null ? null : String(x).toUpperCase(), LOWER: x => x === null ? null : String(x).toLowerCase(), CHAR_LENGTH: x => x === null ? null : String(x).length, COALESCE: (...a) => a.find(x => x !== null) ?? null,
+    NULLIF: (a, b) => a === b ? null : a, ROUND: (x, c = 0) => x === null ? null : arred(x, c), TRUNC: (x, c = 0) => x === null ? null : corta(x, c), CEILING: x => x === null ? null : Math.ceil(x - 1e-9), CEIL: x => x === null ? null : Math.ceil(x - 1e-9), FLOOR: x => x === null ? null : Math.floor(x + 1e-9), ABS: x => x === null ? null : Math.abs(x), MOD: (a, b) => a === null || b === null ? null : arred(a, 0) % arred(b, 0),
+    REPLACE: (s, a, b) => s === null || a === null || b === null ? null : String(s).split(a).join(b), LEFT: (s, n) => s === null ? null : String(s).slice(0, n), RIGHT: (s, n) => s === null ? null : n ? String(s).slice(-n) : "", LPAD: (s, n, c = " ") => s === null ? null : String(s).slice(0, n).padStart(n, c), RPAD: (s, n, c = " ") => s === null ? null : String(s).slice(0, n).padEnd(n, c), REVERSE: s => s === null ? null : [...String(s)].reverse().join("") };
+  const GRUPO = Symbol("grupo"), AGREGA = /^(COUNT|SUM|AVG|MIN|MAX|LIST)$/;
+  const emDia = v => { if (!dataOk(String(v).slice(0, 10))) falha("Data se escreve 'AAAA-MM-DD'.", `conversion error from string "${v}"`); const [a, m, d] = String(v).slice(0, 10).split("-").map(Number); return new Date(Date.UTC(a, m - 1, d)); };
+  const deDia = d => d.toISOString().slice(0, 10);
+  const somaData = (v, n, u) => { const d = emDia(v); if (u === "DAY" || u === "WEEK") d.setUTCDate(d.getUTCDate() + n * (u === "WEEK" ? 7 : 1)); else { const k = d.getUTCDate(); d.setUTCDate(1); d.setUTCMonth(d.getUTCMonth() + n * (u === "YEAR" ? 12 : 1)); d.setUTCDate(Math.min(k, new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate())); } return deDia(d); };
+  const difData = (a, b, u) => { const x = emDia(a), y = emDia(b), m = (y.getUTCFullYear() - x.getUTCFullYear()) * 12 + y.getUTCMonth() - x.getUTCMonth(); return u === "YEAR" ? y.getUTCFullYear() - x.getUTCFullYear() : u === "MONTH" ? m : Math.trunc((y - x) / 864e5 / (u === "WEEK" ? 7 : 1)); };
+  const parteData = (v, u) => { const d = emDia(v); return u === "YEAR" ? d.getUTCFullYear() : u === "MONTH" ? d.getUTCMonth() + 1 : u === "DAY" ? d.getUTCDate() : u === "WEEKDAY" ? d.getUTCDay() : falha("Aqui funcionam YEAR, MONTH, DAY e WEEKDAY.", "Dynamic SQL Error", "-SQL error code = -104", "-Token unknown", "-" + u); };
+  const arred = (x, c) => { const p = 10 ** c; return Math.sign(x) * Math.round(Math.abs(x) * p + 1e-9) / p; }, corta = (x, c) => { const p = 10 ** c; return Math.trunc(x * p + Math.sign(x) * 1e-9) / p; };
   class Leitor {
-    constructor(db, t, f) { this.db = db; this.t = t; this.f = f; this.i = 0; }
+    constructor(db, t, f, onde) { this.db = db; this.t = t; this.f = f; this.i = 0; this.onde = onde; this.livres = []; this.agg = false; this.dentro = 0; }
+    mede(fn) { const l = this.livres, a = this.agg, i = this.i; this.livres = []; this.agg = false; const x = fn(), r = { x, livres: this.livres, agg: this.agg, txt: this.f.slice(i, this.i).map(y => y.k === "s" ? y.v : y.u).join(" ") }; this.livres = l; this.agg = a; return r; }
+    agrega(fn) {
+      if (this.onde !== "SELECT") falha("Os grupos ainda não existem no WHERE. Filtro com " + fn + " vai no HAVING.", "Dynamic SQL Error", "-SQL error code = -104", "-Cannot use an aggregate or window function in a WHERE clause, use HAVING (for aggregate only) instead");
+      if (this.dentro) this.erro("Não dá para pôr uma agregação dentro de outra."); this.agg = true;
+      if (fn === "COUNT" && this.come("*")) { this.quer(")"); return { n: fn, e: 0, f: l => l[GRUPO].length }; }
+      const dist = this.come("DISTINCT"); this.dentro++; const a = this.expr(); let sep = ","; if (fn === "LIST" && this.come(",")) { const b = this.expr(); sep = b.f({}); } this.dentro--; this.quer(")");
+      return { n: fn, e: fn === "COUNT" || fn === "LIST" ? 0 : a.e, d: /M(IN|AX)/.test(fn) && a.d, f: l => { let v = l[GRUPO].map(a.f).filter(x => x !== null); if (dist) v = [...new Set(v)]; if (fn === "COUNT") return v.length; if (!v.length) return null;
+        if (fn === "LIST") return v.map(x => emTexto(x, a.e)).join(sep); if (fn === "MIN" || fn === "MAX") return v.reduce((x, y) => (fn === "MIN" ? y < x : y > x) ? y : x);
+        if (v.some(x => typeof x !== "number")) falha("Só dá para somar números.", `conversion error from string "${v.find(x => typeof x !== "number")}"`); const s = v.reduce((x, y) => x + y, 0); return fn === "SUM" ? +s.toFixed(a.e) : corta(s / v.length, a.e); } };
+    }
+    unidade() { const u = this.come("DAY", "WEEK", "MONTH", "YEAR", "WEEKDAY"); return u || this.erro("Aqui vai a unidade: DAY, WEEK, MONTH ou YEAR."); }
+    especial(fn) { // funções com sintaxe própria; devolve null se não for uma delas
+      const nulo = (as, f) => l => { const v = as.map(a => a.f(l)); return v.includes(null) ? null : f(...v); }, fecha = r => (this.quer(")"), r), tx = String; let a, b, c, u;
+      switch (fn) {
+        case "EXTRACT": u = this.unidade(); this.quer("FROM"); a = this.expr(); return fecha({ n: fn, e: 0, f: nulo([a], v => parteData(v, u)) });
+        case "DATEADD": if (this.ve("DAY", "WEEK", "MONTH", "YEAR")) { u = this.unidade(); this.quer(","); a = this.expr(); this.quer(","); } else { a = this.expr(); u = this.unidade(); this.quer("TO"); } b = this.expr(); return fecha({ n: fn, e: 0, d: true, f: nulo([a, b], (n, v) => somaData(v, n, u)) });
+        case "DATEDIFF": u = this.unidade(); if (this.come(",")) { a = this.expr(); this.quer(","); } else { this.quer("FROM"); a = this.expr(); this.quer("TO"); } b = this.expr(); return fecha({ n: fn, e: 0, f: nulo([a, b], (x, y) => difData(x, y, u)) });
+        case "SUBSTRING": a = this.expr(); this.quer("FROM"); b = this.expr(); c = this.come("FOR") ? this.expr() : { f: () => 1e6 }; return fecha({ n: fn, e: 0, f: nulo([a, b, c], (s, i, n) => tx(s).slice(Math.max(0, i - 1), Math.max(0, i - 1 + n))) });
+        case "POSITION": a = this.expr(); this.come("IN") || this.quer(","); b = this.expr(); return fecha({ n: fn, e: 0, f: nulo([a, b], (x, s) => tx(s).indexOf(x) + 1) });
+        case "TRIM": u = this.come("BOTH", "LEADING", "TRAILING"); if (u) this.come("FROM"); a = this.expr(); return fecha({ n: fn, e: 0, f: nulo([a], s => u === "LEADING" ? tx(s).replace(/^ +/, "") : u === "TRAILING" ? tx(s).replace(/ +$/, "") : tx(s).replace(/^ +| +$/g, "")) });
+        case "IIF": { const q = this.ou(); this.quer(","); a = this.expr(); this.quer(","); b = this.expr(); return fecha({ n: "CASE", e: Math.max(a.e, b.e), d: a.d && b.d, f: l => (q(l) === true ? a : b).f(l) }); }
+      }
+      return null;
+    }
+    caso() { const base = this.ve("WHEN") ? null : this.expr(), ws = []; let s = null; while (this.come("WHEN")) { let q; if (base) { const c = this.compara(base, this.expr()); q = l => c(l) === 0; } else q = this.ou(); this.quer("THEN"); ws.push([q, this.expr()]); } if (!ws.length) this.erro(); if (this.come("ELSE")) s = this.expr(); this.quer("END"); const e = Math.max(...ws.map(w => w[1].e), s ? s.e : 0); return { n: "CASE", e, f: l => { const w = ws.find(w => w[0](l) === true); return w ? w[1].f(l) : s ? s.f(l) : null; } }; }
     ve(...us) { const x = this.f[this.i]; return !!x && (x.k === "w" || x.k === "o") && us.includes(x.u); }
     come(...us) { return this.ve(...us) ? this.f[this.i++].u : ""; }
     erro(dica) { const x = this.f[this.i]; falha(dica || "Confira o comando perto daqui.", "Dynamic SQL Error", "-SQL error code = -104", ...(x ? ["-Token unknown", "-" + x.v] : ["-Unexpected end of command"])); }
@@ -81,6 +115,7 @@
     conta(op, a, b) {
       const e = op === "*" || op === "/" ? a.e + b.e : Math.max(a.e, b.e), n = { "+": "ADD", "-": "SUBTRACT", "*": "MULTIPLY", "/": "DIVIDE", "||": "CONCATENATION" }[op];
       if (op === "||") return { n, e: 0, f: l => { const x = a.f(l), y = b.f(l); return x === null || y === null ? null : emTexto(x, a.e) + emTexto(y, b.e); } };
+      if ((a.d || b.d) && (op === "+" || op === "-")) return a.d && b.d ? { n, e: 0, f: l => { const x = a.f(l), y = b.f(l); return x === null || y === null ? null : difData(y, x, "DAY"); } } : { n, e: 0, d: true, f: l => { const x = a.f(l), y = b.f(l); return x === null || y === null ? null : a.d ? somaData(x, op === "+" ? +y : -y, "DAY") : somaData(y, +x, "DAY"); } };
       return { n, e, f: l => { let x = a.f(l), y = b.f(l); if (x === null || y === null) return null;
         for (const v of [x, y]) if (typeof v === "boolean" || isNaN(Number(v))) falha("Só dá para fazer conta com número.", `conversion error from string "${v}"`);
         x = +x; y = +y; if (op === "/") { if (!y) falha("Não existe divisão por zero.", "arithmetic exception, numeric overflow, or string truncation", "-Integer divide by zero."); const p = 10 ** e, r = x / y * p; return Math.trunc(r + Math.sign(r) * 1e-9) / p; }
@@ -97,17 +132,19 @@
       if (x.k === "n") return k(+x.v, (x.v.split(".")[1] || "").length);
       if (x.k === "q") { const c = this.t.c.find(c => c.n === x.v.slice(1, -1)); if (!c) falha("Aspas duplas são para nomes de colunas. Texto vai entre 'aspas simples'.", "Dynamic SQL Error", "-SQL error code = -206", "-Column unknown", "-" + x.v); this.i++; return { n: c.n, e: casas(c), c, f: l => l[c.n] }; }
       if (x.k !== "w") this.erro();
-      if (x.u === "NULL") return k(null); if (x.u === "TRUE") return k(true); if (x.u === "FALSE") return k(false); if (x.u === "CURRENT_DATE") return k(hojeISO());
+      if (x.u === "NULL") return k(null); if (x.u === "TRUE") return k(true); if (x.u === "FALSE") return k(false); if (x.u === "CURRENT_DATE") return { ...k(hojeISO()), n: x.u, d: true }; if (x.u === "CURRENT_TIMESTAMP") return { ...k(hojeISO() + " " + new Date().toTimeString().slice(0, 8)), n: x.u, d: true };
+      if (x.u === "CASE") { this.i++; return this.caso(); }
       const prox = this.f[this.i + 1];
-      if (x.u === "DATE" && prox?.k === "s") { this.i++; return this.fator(); }
+      if (x.u === "DATE" && prox?.k === "s") { this.i++; return { ...this.fator(), d: true }; }
       if (prox?.v === "(") {
         this.i += 2;
         if (x.u === "CAST") { const a = this.expr(); this.quer("AS"); let tp = ""; for (let n = 0; this.f[this.i] && (n || !this.ve(")")); this.i++) { const y = this.f[this.i].u; n += y === "(" ? 1 : y === ")" ? -1 : 0; tp += y; } this.quer(")"); const c = { n: "CAST", t: tp }; return { n: "CAST", e: casas(c), f: l => this.db.encaixa("", c, a.f(l)) }; }
+        if (AGREGA.test(x.u)) return this.agrega(x.u); const es = this.especial(x.u); if (es) return es;
         const fn = FUNCOES[x.u]; if (!fn) falha("Essa função não funciona aqui no simulador.", "Dynamic SQL Error", "-SQL error code = -804", "-Function unknown", "-" + x.u);
-        const as = [this.expr()]; while (this.come(",")) as.push(this.expr()); this.quer(")"); return { n: x.u, e: x.u === "COALESCE" ? Math.max(...as.map(a => a.e)) : 0, f: l => fn(...as.map(a => a.f(l))) };
+        const as = [this.expr()]; while (this.come(",")) as.push(this.expr()); this.quer(")"); return { n: x.u, e: x.u === "COALESCE" ? Math.max(...as.map(a => a.e)) : /^(ROUND|TRUNC|ABS|NULLIF)$/.test(x.u) ? as[0].e : 0, d: x.u === "COALESCE" && as[0].d, f: l => fn(...as.map(a => a.f(l))) };
       }
       const c = this.t.c.find(c => c.n === x.u) || falha("Essa coluna não existe na tabela. Se for um texto, faltaram as 'aspas simples'.", "Dynamic SQL Error", "-SQL error code = -206", "-Column unknown", "-" + x.u);
-      this.i++; return { n: c.n, e: casas(c), c, f: l => l[c.n] };
+      if (!this.dentro) this.livres.push(c.n); this.i++; return { n: c.n, e: casas(c), c, d: c.t === "DATE", f: l => l[c.n] };
     }
     compara(a, b) { return l => { let x = a.f(l), y = b.f(l); if (x === null || y === null) return null;
       for (const [c, v] of [[a.c, y], [b.c, x]]) if (c?.t === "DATE" && !dataOk(String(v))) falha("Data se escreve 'AAAA-MM-DD'.", `conversion error from string "${v}"`);
@@ -149,7 +186,7 @@
     encaixa(tn, c, v) {
       if (v === null) { if (c.nn) falha(`${c.n} é obrigatório (NOT NULL).`, `validation error for column "${tn}"."${c.n}", value "*** null ***"`); return v; }
       const conv = () => falha(`O tipo de ${c.n} é ${c.t}: esse valor não serve.`, `conversion error from string "${v}"`);
-      if (/INT/.test(c.t)) { const x = Number(v); if (typeof v === "boolean" || v === "" || isNaN(x)) conv(); if (c.t !== "BIGINT" && Math.abs(x) > 2147483647) falha("Passou do limite do INTEGER.", "arithmetic exception, numeric overflow, or string truncation"); return Math.round(x); }
+      if (/INT/.test(c.t)) { const x = Number(v); if (typeof v === "boolean" || v === "" || isNaN(x)) conv(); if (c.t !== "BIGINT" && Math.abs(x) > 2147483647) falha("Passou do limite do INTEGER.", "arithmetic exception, numeric overflow, or string truncation"); return arred(x, 0); }
       if (/^(NUM|DEC|FLO|DOU)/.test(c.t)) { const x = Number(v); if (typeof v === "boolean" || v === "" || isNaN(x)) conv(); const e = /,\s*(\d+)/.exec(c.t); return e ? +x.toFixed(+e[1]) : x; }
       if (/CHAR/.test(c.t)) { v = typeof v === "boolean" ? String(v).toUpperCase() : String(v); const m = +/\((\d+)/.exec(c.t)?.[1] || 1; if (v.length > m) falha(`Só cabem ${m} letras em ${c.n}.`, "arithmetic exception, numeric overflow, or string truncation", "-string right truncation", `-expected length ${m}, actual ${v.length}`); return v; }
       if (c.t === "DATE") return dataOk(String(v)) ? v : conv();
@@ -162,31 +199,56 @@
     }
     onde(t, w) { if (!w) return () => true; const L = new Leitor(this, t, fichasSQL(w)), c = L.ou(); L.acabou(); return l => c(l) === true; }
     select(s) {
-      const f = fichasSQL(s); let n = 0; const k = f.findIndex(x => (x.v === "(" ? n++ : x.v === ")" && n--, x.u === "FROM" && !n));
+      const f = fichasSQL(s), ps = [[]], tds = []; let n = 0, r, ord = [];
+      f.forEach((x, i) => { if (x.v === "(") n++; if (x.v === ")") n--; if (!n && x.u === "UNION") { tds.push(f[i + 1]?.u === "ALL"); ps.push([]); } else if (!(x.u === "ALL" && f[i - 1]?.u === "UNION")) ps.at(-1).push(x); });
+      if (ps.length === 1) r = this.consulta(ps[0]);
+      else {
+        const ul = ps.at(-1), k = ul.findIndex((x, i) => x.u === "ORDER" && ul[i + 1]?.u === "BY"), or = k < 0 ? [] : ul.splice(k).slice(2);
+        ps.forEach((p, i) => { if (i < ps.length - 1 && p.some(x => x.u === "ORDER")) falha("O ORDER BY vai só no final, depois da última consulta.", "Dynamic SQL Error", "-SQL error code = -104", "-Token unknown", "-UNION"); if (p[0]?.u !== "SELECT") falha("Depois do UNION vem outro SELECT.", "Dynamic SQL Error", "-SQL error code = -104", "-Unexpected end of command"); });
+        const ordena = (l, cs) => [...l].sort((a, b) => { for (const [c, d] of cs) { const x = a[c], y = b[c], q = x === y ? 0 : x === null ? -1 : y === null ? 1 : x > y ? 1 : -1; if (q) return q * d; } return 0; });
+        ps.map(p => this.consulta(p)).forEach((q, i) => { if (!i) return (r = q); if (q.cab.length !== r.cab.length) falha(`A 1ª consulta tem ${r.cab.length} coluna(s) e a outra tem ${q.cab.length}. Precisam ter o mesmo número.`, "Dynamic SQL Error", "-SQL error code = -104", "-Invalid command");
+          r.lin = [...r.lin, ...q.lin]; if (!tds[i - 1]) { const v = new Set(); r.lin = ordena(r.lin.filter(x => { const j = JSON.stringify(x); return !v.has(j) && v.add(j); }), r.cab.map((_, c) => [c, 1])); } });
+        for (let i = 0; i < or.length; i++) { const x = or[i], c = x.k === "n" ? +x.v - 1 : r.cab.indexOf(x.u); if (!r.cab[c]) falha("No UNION, ordene pelo número da coluna: ORDER BY 1.", "Dynamic SQL Error", "-SQL error code = -104", "-Invalid ORDER BY clause"); const d = /^(ASC|DESC)$/.test(or[i + 1]?.u) ? or[++i].u : ""; ord.push([c, d === "DESC" ? -1 : 1]); if (or[i + 1]?.v === ",") i++; }
+        if (ord.length) r.lin = ordena(r.lin, ord); r.ids = r.lin.map(x => x[0]);
+      }
+      this.ult = { cab: r.cab, lin: r.lin, ids: r.ids };
+      return r.lin.length ? this.grade(r.cab, r.lin, r.es) : [["-- nenhuma linha encontrada", "dim"]];
+    }
+    consulta(f) {
+      let n = 0; const k = f.findIndex(x => (x.v === "(" ? n++ : x.v === ")" && n--, x.u === "FROM" && !n));
       if (k < 0) falha("Faltou o FROM: de qual tabela?", "Dynamic SQL Error", "-SQL error code = -104", "-Unexpected end of command");
       const nome = f[k + 1]; if (!nome || nome.k !== "w") falha("Depois do FROM vem o nome da tabela.", "Dynamic SQL Error", "-SQL error code = -104", nome ? "-Token unknown" : "-Unexpected end of command");
-      const t = nome.u === "RDB$DATABASE" ? { c: [], l: [{}] } : this.tab(nome.u), A = new Leitor(this, t, f.slice(1, k)), D = new Leitor(this, t, f.slice(k + 2));
+      const t = nome.u === "RDB$DATABASE" ? { c: [], l: [{}] } : this.tab(nome.u), A = new Leitor(this, t, f.slice(1, k), "SELECT"), D = new Leitor(this, t, f.slice(k + 2), "WHERE");
       const num = L => { const x = L.f[L.i]; if (x?.k !== "n") L.erro("Aqui vai um número."); L.i++; return +x.v; };
-      let first = Infinity, skip = 0, conta = false; if (A.come("FIRST")) first = num(A); if (A.come("SKIP")) skip = num(A); const dist = A.come("DISTINCT"), it = [];
+      let first = Infinity, skip = 0; if (A.come("FIRST")) first = num(A); if (A.come("SKIP")) skip = num(A); const dist = A.come("DISTINCT"), it = [];
       do {
-        if (A.ve("*")) { A.i++; t.c.forEach(c => it.push({ n: c.n, e: casas(c), f: l => l[c.n] })); }
-        else if (A.ve("COUNT") && A.f[A.i + 1]?.v === "(" && A.f[A.i + 2]?.v === "*") { A.i += 3; A.quer(")"); conta = true; it.push({ n: "COUNT", e: 0, f: null }); if (A.come("AS")) it.at(-1).n = A.f[A.i++]?.u || A.erro(); }
-        else { const x = A.expr(); if (A.come("AS") || A.f[A.i]?.k === "w") x.n = A.f[A.i++]?.u || A.erro(); it.push(x); }
+        if (A.ve("*")) { A.i++; t.c.forEach(c => it.push({ n: c.n, e: casas(c), f: l => l[c.n], livres: [c.n], txt: c.n })); }
+        else { const { x, ...m } = A.mede(() => A.expr()), i = { ...x, ...m }; if (A.come("AS") || A.f[A.i]?.k === "w") i.n = A.f[A.i++]?.u || A.erro(); it.push(i); }
       } while (A.come(","));
       A.acabou();
       let l = t.l; if (D.come("WHERE")) { const c = D.ou(); l = l.filter(x => c(x) === true); }
-      const ord = [];
-      if (D.come("ORDER")) { D.quer("BY"); do { const x = D.f[D.i], so = !D.f[D.i + 1] || D.f[D.i + 1].k === "w" || D.f[D.i + 1].v === ","; let e;
-        if (so && x?.k === "n") { e = it[+x.v - 1] || D.erro("Não há coluna com esse número."); D.i++; } else if (so && x && (e = it.find(y => y.n === x.u))) D.i++; else e = D.expr();
-        ord.push([e, D.come("DESC", "ASC") === "DESC" ? -1 : 1]); } while (D.come(",")); }
+      D.onde = "SELECT"; const gr = [], ord = []; let hav = null;
+      const item = L => { const x = L.f[L.i], so = !L.f[L.i + 1] || L.f[L.i + 1].k === "w" || L.f[L.i + 1].v === ","; let e; if (so && x?.k === "n") { e = it[+x.v - 1] || L.erro("Não há coluna com esse número."); L.i++; return e; } if (so && x && (e = it.find(y => y.n === x.u))) { L.i++; return e; } const { x: y, ...m } = L.mede(() => L.expr()); return { ...y, ...m }; };
+      const agrupa = D.come("GROUP"); if (agrupa) { D.quer("BY"); do gr.push(item(D)); while (D.come(",")); if (gr.some(g => g.agg)) falha("No GROUP BY vão só colunas, sem COUNT, SUM, AVG…", "Dynamic SQL Error", "-SQL error code = -104", "-Cannot use an aggregate or window function in a GROUP BY clause"); }
+      if (D.come("HAVING")) hav = D.mede(() => D.ou());
+      if (D.ve("WHERE")) D.erro("O WHERE vem antes do GROUP BY.");
+      if (D.come("ORDER")) { D.quer("BY"); do { const e = item(D); ord.push([e, D.come("DESC", "ASC") === "DESC" ? -1 : 1]); } while (D.come(",")); }
       if (D.come("OFFSET")) { skip = num(D); D.come("ROWS", "ROW"); } if (D.come("FETCH")) { D.come("NEXT", "FIRST"); first = num(D); D.come("ROWS", "ROW"); D.quer("ONLY"); }
       D.acabou();
-      if (conta) { if (it.length > 1) falha("Para misturar COUNT com colunas é preciso GROUP BY.", "Dynamic SQL Error", "-SQL error code = -104", "-Invalid expression in the select list (not contained in either an aggregate function or the GROUP BY clause)"); this.ult = { cab: [it[0].n], lin: [[l.length]], ids: [l.length] }; return this.grade([it[0].n], [[l.length]]); }
-      if (ord.length) l = [...l].sort((a, b) => { for (const [e, d] of ord) { const x = e.f(a), y = e.f(b), r = x === y ? 0 : x === null ? -1 : y === null ? 1 : x > y ? 1 : -1; if (r) return r * d; } return 0; });
-      let lin = l.map(x => [it.map(c => c.f(x)), t.c.length ? x[t.c[0].n] : 0]);
+      const cmp = (x, y) => x === y ? 0 : x === null ? -1 : y === null ? 1 : x > y ? 1 : -1, junta = agrupa || hav || it.some(i => i.agg) || ord.some(o => o[0].agg);
+      if (junta) {
+        const pode = i => i.livres.every(c => gr.some(g => g.txt === c)) || gr.some(g => g.txt === i.txt), nao = (i, onde) => falha(gr.length ? `${i.livres.find(c => !gr.some(g => g.txt === c))} não está no GROUP BY nem dentro de uma função (COUNT, SUM, AVG, MIN, MAX, LIST).` : "Para misturar COUNT com colunas é preciso GROUP BY.", "Dynamic SQL Error", "-SQL error code = -104", onde);
+        it.forEach(i => pode(i) || nao(i, "-Invalid expression in the select list (not contained in either an aggregate function or the GROUP BY clause)"));
+        if (hav && !pode(hav)) nao(hav, "-Invalid expression in the HAVING clause (neither an aggregate function nor a part of the GROUP BY clause)");
+        ord.forEach(([o]) => pode(o) || nao(o, "-Invalid expression in the ORDER BY clause (not contained in either an aggregate function or the GROUP BY clause)"));
+        const m = new Map(); if (!gr.length) m.set("", [[], l]); else l.forEach(x => { const v = gr.map(g => g.f(x)), j = JSON.stringify(v); if (!m.has(j)) m.set(j, [v, []]); m.get(j)[1].push(x); });
+        l = [...m.values()].sort((a, b) => { for (let i = 0; i < gr.length; i++) { const r = cmp(a[0][i], b[0][i]); if (r) return r; } return 0; }).map(([, ls]) => ({ ...ls[0], [GRUPO]: ls })); if (hav) l = l.filter(x => hav.x(x) === true);
+      }
+      if (ord.length) l = [...l].sort((a, b) => { for (const [e, d] of ord) { const r = cmp(e.f(a), e.f(b)); if (r) return r * d; } return 0; });
+      let lin = l.map(x => { const v = it.map(c => c.f(x)); return [v, junta ? v[0] : t.c.length ? x[t.c[0].n] : 0]; });
       if (dist) { const v = new Set(); lin = lin.filter(([r]) => { const j = JSON.stringify(r); return !v.has(j) && v.add(j); }); }
-      lin = lin.slice(skip, skip + first); this.ult = { cab: it.map(c => c.n), lin: lin.map(x => x[0]), ids: lin.map(x => x[1]) };
-      return lin.length ? this.grade(this.ult.cab, this.ult.lin, it.map(c => c.e)) : [["-- nenhuma linha encontrada", "dim"]];
+      lin = lin.slice(skip, skip + first);
+      return { cab: it.map(c => c.n), es: it.map(c => c.e), lin: lin.map(x => x[0]), ids: lin.map(x => x[1]) };
     }
     exec(s) {
       s = s.replace(/--.*$/gm, "").trim().replace(/;\s*$/, "").replace(/\s+/g, " "); let m; this.ult = null;

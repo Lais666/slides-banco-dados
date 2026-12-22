@@ -217,6 +217,32 @@
   .jogo .jexp.on { opacity:1; }
   .jogo .jprox { position:absolute; right:96px; top:776px; }
   .jogo .pontos { color:var(--acento); }
+
+  /* ===== CENAS VIVAS ===== */
+  .log { position:absolute; font:500 18px/1.42 var(--mono); background:#111; color:#E8EAE3; padding:16px 22px; border-radius:8px; overflow:hidden; }
+  .log .k { color:#FF7A90; } .log .s { color:#C3E88D; } .log .f { color:#82AAFF; } .log .n { color:#F78C6C; } .log .c, .log .dim { color:#9AA39D; } .log .y { color:#FFB020; } .log .er { color:#FF8A8A; } .log .ok { color:#5BD68F; } .log .p { color:#7FD1D8; }
+  .slide .log p { margin:0; white-space:pre-wrap; min-height:1.42em; font:inherit; } .slide .log p:not([class]), .slide .log p[class=""] { color:#E8EAE3; }
+  .voador { position:absolute; z-index:25; background:var(--acento); color:#fff; font:700 20px/1 var(--mono); padding:11px 16px; border-radius:6px; white-space:nowrap; pointer-events:none; } .voador .v { color:#B9FFD9; }
+  .campo { font:600 20px/1 var(--mono); padding:13px 14px; border:3px solid var(--tinta); background:#fff; color:var(--tinta); border-radius:4px; min-width:0; }
+  .linhasql { position:absolute; display:flex; gap:10px; } .linhasql .campo { flex:1; } .linhasql .sbtn { font-size:19px; padding:11px 16px; white-space:nowrap; }
+  .card.vez { background:#FFF6DF; box-shadow:inset 0 0 0 4px #FFB020; } .anc { position:absolute; width:2px; height:2px; }
+
+  .abas { position:absolute; display:flex; gap:8px; } .abas .sbtn { font:600 18px/1 var(--mono); padding:12px 15px; }
+  #caixa h1 { top:140px; line-height:1.1; } #caixa .fam { top:385px; } #caixa .fam .cx { cursor:pointer; transition:background .3s; } #caixa .fam .on { background:#FFF6DF; box-shadow:inset 0 0 0 3px #FFB020; } #caixa .fam .cx > b { margin-bottom:6px; } #caixa .log { left:96px; top:590px; width:760px; height:200px; }
+  #texto .fita { position:absolute; left:810px; top:570px; width:694px; display:flex; gap:3px; } #texto .fita i { flex:1; max-width:44px; height:58px; background:#fff; border:2px solid var(--linha); font:700 21px/1 var(--mono); font-style:normal; display:flex; flex-direction:column; align-items:center; justify-content:space-between; padding:9px 0 5px; transition:.3s; } #texto .fita small { font:600 11px/1 var(--mono); color:var(--cinza); } #texto .fita i.on { background:#FFD56B; border-color:#FFB020; transform:translateY(-8px); } #texto .fita i.x { opacity:.25; } #texto .saida { padding:22px 26px; min-height:205px; }
+  #datas .abas, #nulos .abas { left:96px; top:262px; } #datas .log { left:96px; top:330px; width:640px; height:330px; font-size:17px; } #datas .linhasql { left:96px; top:685px; width:860px; align-items:center; font:700 22px/1 var(--mono); }
+  #datas .folha { position:absolute; left:756px; top:330px; width:200px; height:220px; background:#fff; border:3px solid var(--tinta); text-align:center; } #datas .folha b { display:block; background:var(--acento); color:#fff; font:700 22px/1 var(--mono); padding:13px 0; } #datas .folha span { display:block; font:400 120px/1.15 var(--tit); } #datas .soma { position:absolute; left:756px; top:565px; width:200px; text-align:center; font:700 20px/1.3 var(--mono); color:var(--acento2); }
+  #mat .g6 { top:345px; gap:12px; } #mat .g6 .cx { padding:11px 18px; cursor:pointer; transition:background .3s; } #mat .g6 .cx > b { font-size:42px; margin-top:3px; } #mat .g6 .cx.on { background:#FFF6DF; box-shadow:inset 0 0 0 3px #FFB020; }
+  #mat .reta { position:absolute; left:176px; top:675px; width:1248px; height:4px; background:var(--tinta); } #mat .reta i { position:absolute; top:-9px; width:4px; height:22px; background:var(--tinta); font:700 20px/1 var(--mono); font-style:normal; } #mat .reta i span { position:absolute; top:28px; left:-30px; width:64px; text-align:center; } #mat .reta u { position:absolute; top:-13px; width:28px; height:28px; margin-left:-13px; border-radius:50%; background:var(--acento); text-decoration:none; } #mat .reta u.o { background:none; border:4px solid var(--acento2); } #mat .nota { top:765px; font-size:20px; }
+  #nulos .log { left:96px; top:330px; width:900px; height:490px; font-size:16.5px; }
+  #casesim .codebox div.testa { background:#3A4A6B; }
+  #caixas h1, #uniao h1 { line-height:1.1; top:150px; } #caixas p { top:415px; } #caixas .rot { position:absolute; width:150px; margin-left:-75px; text-align:center; font:700 17px/1.15 var(--mono); color:#111; } #caixas .rot b { display:block; font:400 34px/1 var(--tit); color:var(--acento); } #caixas .rot { text-shadow:0 0 8px #fff; }
+  #uniao p { top:500px; } #uniao .log { left:96px; top:620px; width:640px; height:195px; } #uniao .log p { position:static; width:auto; font:inherit; } #uniao .log p:not([class]), #uniao .log p[class=""] { color:#E8EAE3; } #uniao .log p.dim { color:#9AA39D; } #uniao .log p.y { color:#FFB020; } #uniao .log p.ok { color:#5BD68F; }
+  #having .pipe .cx p b { display:inline; font:700 16px/1.35 var(--txt); margin:0; } #having .code { line-height:1.5; } #having .code span.l { opacity:.22; transition:opacity .3s; } #having .code span.l.on { opacity:1; } #having .code span.l.vez { background:rgba(255,176,32,.25); } #having .pipe .cx.vez { background:#FFF6DF; }
+  #erro .log { left:96px; top:458px; width:900px; height:296px; font-size:16px; padding:10px 22px; } #erro .abas { left:96px; top:765px; }
+  #union .lst div { transition:.3s; } #union .lst div.vai { background:#FFD56B; } #union .lst div.ja { opacity:.35; text-decoration:line-through; } #union .diz { left:96px; top:650px; width:700px; font:600 24px/1.4 var(--txt); }
+  #enigmas .grade2 { top:262px; gap:12px; } #enigmas .card { min-height:92px; padding:14px 20px; transition:background .3s; } #enigmas .card h3 { font-size:20px; margin:0; } #enigmas .card pre, #enigmas .card .ver { display:none; } #enigmas .card.feito { background:#E2F5EC; } #enigmas .card.feito h3 { color:#0F8A4F; } #enigmas .linhasql { left:96px; top:478px; width:1408px; } #enigmas .linhasql .campo { font-size:17px; } #enigmas .log { left:96px; top:548px; width:1408px; height:282px; font-size:16px; line-height:1.36; }
+  #fim h1 { top:180px; line-height:1.12; }
 </style>
 </head>
 <body data-titulo="Banco de Dados · Aula 06" data-tema="papel">
@@ -236,12 +262,13 @@
     <img class="img-full zoom" src="img/calculadora.jpg" alt="">
     <div class="veu"></div>
     <h1 class="mega"><span class="en">Funções são</span><span class="en destaque" style="--d:200">ferramentas.</span></h1>
-    <div class="fam">
+    <div class="fam" data-sem-clique>
       <div class="cx pop" style="--d:400"><b>Texto</b><code>UPPER · TRIM · SUBSTRING · ||</code></div>
       <div class="cx pop" style="--d:520"><b>Data e hora</b><code>CURRENT_DATE · EXTRACT · DATEDIFF</code></div>
       <div class="cx pop" style="--d:640"><b>Números</b><code>ROUND · TRUNC · ABS · MOD</code></div>
       <div class="cx pop" style="--d:760"><b>Agregação</b><code>COUNT · SUM · AVG · MIN · MAX</code></div>
     </div>
+    <div class="log en" style="--d:900"></div>
   </section>
 
   <section class="slide" id="texto" data-nome="Funções de texto">
@@ -250,6 +277,7 @@
     <div class="fbs en" style="--d:250" id="txFbs"></div>
     <div class="saida card canto en" style="--d:350"><div class="q" id="txQ"></div><div class="r" id="txR"></div><p id="txP"></p></div>
     <p class="nota" data-s="1">Funções <b>não alteram a tabela</b>: elas transformam o valor só no resultado da consulta. Para gravar, use dentro de um UPDATE: <code>UPDATE ALUNO SET NOME = UPPER(NOME);</code></p>
+    <div class="fita en" style="--d:400"></div>
   </section>
 
   <section class="slide quiz" id="q1" data-nome="Quiz 1">
@@ -269,19 +297,10 @@
 
   <section class="slide" id="datas" data-nome="Datas">
     <header class="cab"><span class="cod">// 02 · data e hora</span><h2 class="tit enx">Calendário no SQL</h2></header>
-<pre class="code en" style="--d:200"><span class="k">SELECT</span> <span class="k">CURRENT_DATE</span>, <span class="k">CURRENT_TIMESTAMP</span>
-  <span class="k">FROM</span> RDB$DATABASE;            <span class="c">-- tabela de 1 linha</span>
-
-<span class="k">SELECT</span> <span class="k">EXTRACT</span>(<span class="k">YEAR</span> <span class="k">FROM</span> DT_EMPRESTIMO),
-       <span class="k">EXTRACT</span>(<span class="k">MONTH</span> <span class="k">FROM</span> DT_EMPRESTIMO)
-  <span class="k">FROM</span> EMPRESTIMO;
-
-<span class="c">-- soma / diferença de datas</span>
-<span class="k">SELECT</span> <span class="k">DATEADD</span>(<span class="n">7</span> <span class="k">DAY TO</span> DT_EMPRESTIMO),
-       <span class="k">DATEDIFF</span>(<span class="k">DAY FROM</span> DT_PREVISTA <span class="k">TO</span> <span class="k">CURRENT_DATE</span>)
-  <span class="k">FROM</span> EMPRESTIMO;
-
-<span class="k">SELECT</span> <span class="k">CURRENT_DATE</span> + <span class="n">30</span> <span class="k">FROM</span> RDB$DATABASE;</pre>
+    <div class="abas en" style="--d:150" data-sem-clique><button class="sbtn">HOJE</button><button class="sbtn">EXTRACT</button><button class="sbtn">DATEADD</button><button class="sbtn">DATEDIFF</button><button class="sbtn">DATA + 30</button></div>
+    <div class="log en" style="--d:300"></div>
+    <div class="folha en" style="--d:350"><b></b><span></span></div><div class="soma"></div>
+    <div class="linhasql en" style="--d:400" data-sem-clique>SELECT <input class="campo" id="dtSql" spellcheck="false" autocomplete="off" aria-label="Sua conta com datas" value="CURRENT_DATE - DATE '2026-01-01'"> <button class="sbtn prim">▶ Testar</button></div>
     <div class="grade2">
       <div class="card canto" data-s="1"><h3>RDB$DATABASE</h3><p>Tabela de sistema com exatamente 1 linha. Usada para testar funções sem tocar em tabelas.</p></div>
       <div class="card canto" data-s="2"><h3>Data + número</h3><p>Em DATE, somar um inteiro soma <b>dias</b>. Data − data devolve o número de dias.</p></div>
@@ -294,7 +313,7 @@
     <div class="ctl en" style="--d:150">Devolvido em: <input type="range" id="atDia" min="1" max="30" value="12"> <span id="atTxt"></span></div>
     <div class="linha en" style="--d:250" id="atLinha"></div>
     <div class="leg en" style="--d:300"><span style="color:var(--acento2)">■ empréstimo</span><span style="color:#0F8A4F">■ prazo (7 dias)</span><span style="color:var(--acento)">■ atraso</span><span>▲ devolução</span></div>
-    <pre class="code en" style="--d:350" id="atCode"></pre>
+    <pre class="code vivo en" style="--d:350" id="atCode"></pre>
     <div class="multa card canto en" style="--d:400"><p>Multa (R$ 0,50 por dia)</p><b id="atMulta">R$ 0</b><p id="atDias"></p></div>
   </section>
 
@@ -304,6 +323,7 @@
       <button class="fb" data-v="2.50">2.50</button><button class="fb" data-v="-2.50">-2.50</button><button class="fb" data-v="7.45">7.45</button><button class="fb" data-v="3.99">3.99</button></div>
     <div class="g6 en" style="--d:250" id="mG"></div>
     <p class="nota" data-s="1">No Firebird, <b>ROUND</b> e <b>TRUNC</b> mantêm as casas do valor original: <code>ROUND(123.654, 1)</code> devolve <b>123.700</b>. E <b>CAST para INTEGER arredonda</b>, não corta.</p>
+    <div class="reta en" style="--d:350"></div>
   </section>
 
   <section class="slide jogo" id="jfun" data-nome="Jogo: qual função?">
@@ -338,20 +358,8 @@
 
   <section class="slide" id="nulos" data-nome="COALESCE e CASE">
     <header class="cab"><span class="cod">// 05 · decisões</span><h2 class="tit enx">Tratando NULL e condições</h2></header>
-<pre class="code en" style="--d:200"><span class="c">-- primeiro valor que não é NULL</span>
-<span class="k">SELECT</span> TITULO, <span class="k">COALESCE</span>(PRECO, <span class="n">0</span>) <span class="k">FROM</span> LIVRO;
-
-<span class="c">-- IIF: o "se" curto do Firebird</span>
-<span class="k">SELECT</span> TITULO,
-       <span class="k">IIF</span>(QTD = <span class="n">0</span>, <span class="s">'esgotado'</span>, <span class="s">'disponível'</span>)
-  <span class="k">FROM</span> LIVRO;
-
-<span class="c">-- CASE: várias faixas</span>
-<span class="k">SELECT</span> TITULO,
-  <span class="k">CASE WHEN</span> PRECO &lt; <span class="n">30</span> <span class="k">THEN</span> <span class="s">'barato'</span>
-       <span class="k">WHEN</span> PRECO &lt; <span class="n">50</span> <span class="k">THEN</span> <span class="s">'médio'</span>
-       <span class="k">ELSE</span> <span class="s">'caro'</span> <span class="k">END AS</span> FAIXA
-  <span class="k">FROM</span> LIVRO;</pre>
+    <div class="abas en" style="--d:150" data-sem-clique><button class="sbtn">COALESCE</button><button class="sbtn">IIF</button><button class="sbtn">CASE</button><button class="sbtn">NULLIF</button></div>
+    <div class="log en" style="--d:300"></div>
     <div class="grade2">
       <div class="card canto" data-s="1"><h3>COALESCE</h3><p>Troca NULL por um valor padrão. Aceita vários: <code>COALESCE(CEL, FONE, 'sem')</code>.</p></div>
       <div class="card canto" data-s="2"><h3>NULLIF(a, b)</h3><p>Devolve NULL se a = b. Evita divisão por zero: <code>X / NULLIF(Y, 0)</code>.</p></div>
@@ -398,6 +406,7 @@
     <div class="veu"></div>
     <h1 class="mega"><span class="en">GROUP BY</span><span class="en destaque" style="--d:200">separa em caixas.</span></h1>
     <p class="en" style="--d:400">Cada valor diferente da coluna vira uma caixa. A função de agregação roda <b>dentro de cada caixa</b> e devolve <b>uma linha por grupo</b>.</p>
+    <div class="rot" style="left:649px;top:712px" data-e="Ática">Ática<b>0</b></div><div class="rot" style="left:924px;top:712px" data-e="Rocco">Rocco<b>0</b></div><div class="rot" style="left:1206px;top:712px" data-e="Cia das Letras">Cia das Letras<b>0</b></div><div class="rot" style="left:1475px;top:712px" data-e="Agir">Agir<b>0</b></div><i class="anc" style="left:1090px;top:130px"></i>
   </section>
 
   <section class="slide" id="grupo" data-nome="GROUP BY ao vivo">
@@ -421,12 +430,7 @@
       <div class="cx" data-s="5"><small>5</small><b>SELECT</b><p>calcula colunas</p><span class="n">3</span><p>linhas</p></div>
       <div class="cx" data-s="6"><small>6</small><b>ORDER BY</b><p>ordena</p><span class="n">↓</span><p>por média</p></div>
     </div>
-<pre class="code en" style="--d:200"><span class="k">SELECT</span> EDITORA, <span class="k">COUNT</span>(*), <span class="k">AVG</span>(PRECO)
-  <span class="k">FROM</span> LIVRO
- <span class="k">WHERE</span> PRECO <span class="k">IS NOT NULL</span>      <span class="c">-- linhas</span>
- <span class="k">GROUP BY</span> EDITORA
-<span class="k">HAVING</span> <span class="k">COUNT</span>(*) &gt; <span class="n">1</span>            <span class="c">-- grupos</span>
- <span class="k">ORDER BY</span> <span class="n">3</span> <span class="k">DESC</span>;</pre>
+<pre class="code vivo en" style="--d:200"></pre>
     <div class="nota card canto" data-s="7"><h3>Regra de bolso</h3><p>Condição com <b>COUNT/SUM/AVG…</b> vai no <b>HAVING</b>. Condição sobre a linha vai no <b>WHERE</b>, que é mais rápido porque descarta antes de agrupar.</p></div>
   </section>
 
@@ -435,7 +439,8 @@
 <pre class="code en" style="--d:200"><span class="k">SELECT</span> EDITORA, TITULO, <span class="k">COUNT</span>(*)
   <span class="k">FROM</span> LIVRO
  <span class="k">GROUP BY</span> EDITORA;</pre>
-    <div class="term en" style="--d:400">Invalid expression in the select list (not contained in either an aggregate function or the GROUP BY clause)</div>
+    <div class="log en" style="--d:400"></div>
+    <div class="abas en" style="--d:150" data-sem-clique><button class="sbtn">Com o erro</button><button class="sbtn">Tirar TITULO</button><button class="sbtn">LIST(TITULO)</button><button class="sbtn">GROUP BY os dois</button></div>
     <div class="card canto" data-s="1"><h3>Por quê?</h3><p>A caixa “Ática” tem 3 títulos. Qual dos 3 o banco deveria mostrar numa linha só? Ele não adivinha.</p><p><b>Regra:</b> toda coluna do SELECT ou está no GROUP BY ou está dentro de uma função de agregação.</p></div>
   </section>
 
@@ -473,6 +478,7 @@
     <div class="veu"></div>
     <h1 class="mega"><span class="en">UNION</span><span class="en destaque" style="--d:200">empilha resultados.</span></h1>
     <p class="en" style="--d:400">Duas consultas, uma lista só. Por padrão, os repetidos se fundem.</p>
+    <div class="log en" style="--d:700"></div><i class="anc" style="left:960px;top:60px"></i><i class="anc" style="left:1470px;top:60px"></i><i class="anc" style="left:1200px;top:760px"></i>
   </section>
 
   <section class="slide" id="union" data-nome="UNION ao vivo">
@@ -484,6 +490,7 @@
     <div class="seta en" style="--d:350">→</div>
     <div class="res" id="uR"></div>
     <div class="regras card canto en" style="--d:400"><h3>Regras</h3><p>1. Mesmo <b>número</b> de colunas.</p><p>2. Tipos <b>compatíveis</b>, na mesma ordem.</p><p>3. Nomes vêm da 1ª consulta.</p><p>4. <b>ORDER BY</b> só no final.</p></div>
+    <p class="diz"></p>
   </section>
 
   <section class="slide quiz" id="q5" data-nome="Quiz 5">
@@ -504,11 +511,11 @@
   <section class="slide liso" id="enigmas" data-nome="Desafios">
     <header class="cab"><span class="cod">// 11 · desafios</span><h2 class="tit enx">Escreva a consulta</h2></header>
     <div class="grade2">
-      <div class="card canto pop" style="--d:100"><h3>1. Alunos que pegaram 3 ou mais livros emprestados.</h3><span class="ver">👆 clique para ver</span><pre>SELECT ID_ALUNO, COUNT(*) AS QTD
+      <div class="card canto pop" style="--d:100"><h3>1. ID_ALUNO e quantidade, só de quem pegou 3 ou mais livros emprestados.</h3><span class="ver">👆 clique para ver</span><pre>SELECT ID_ALUNO, COUNT(*) AS QTD
   FROM EMPRESTIMO
  GROUP BY ID_ALUNO
 HAVING COUNT(*) &gt;= 3;</pre></div>
-      <div class="card canto pop" style="--d:200"><h3>2. Quantos empréstimos houve em cada mês de 2026.</h3><span class="ver">👆 clique para ver</span><pre>SELECT EXTRACT(MONTH FROM DT_EMPRESTIMO) AS MES, COUNT(*)
+      <div class="card canto pop" style="--d:200"><h3>2. O mês e quantos empréstimos houve em cada mês de 2026.</h3><span class="ver">👆 clique para ver</span><pre>SELECT EXTRACT(MONTH FROM DT_EMPRESTIMO) AS MES, COUNT(*)
   FROM EMPRESTIMO
  WHERE EXTRACT(YEAR FROM DT_EMPRESTIMO) = 2026
  GROUP BY EXTRACT(MONTH FROM DT_EMPRESTIMO);</pre></div>
@@ -520,6 +527,8 @@ UNION
 SELECT NOME FROM AUTOR
 ORDER BY 1;</pre></div>
     </div>
+    <div class="linhasql en" style="--d:500" data-sem-clique><input class="campo" id="enSql" spellcheck="false" autocomplete="off" aria-label="Sua consulta" placeholder="escolha um desafio e escreva o SQL aqui"><button class="sbtn prim">▶ Testar</button><button class="sbtn">👁 Resposta</button></div>
+    <div class="log en" style="--d:550" data-sem-clique></div>
   </section>
 
   <section class="slide" id="final" data-nome="Placar e desafio">
@@ -535,7 +544,8 @@ ORDER BY 1;</pre></div>
   </section>
 
 </div>
-<script src="../deck/deck.js?v=3"></script>
+<script src="../deck/deck.js?v=4"></script>
+<script src="../deck/vivo.js?v=4"></script>
 <script>
 {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -573,6 +583,48 @@ ORDER BY 1;</pre></div>
     $("#msg-final").textContent = pontos === quizzes.length ? "Gabaritou! 🔥 COUNT(acertos) = 5." : pontos >= 3 ? "Mandou bem! Revise os pontos que errou." : "Bora revisar: volte nos slides e tente de novo.";
   }});
 
+  // ---- Ferramentas das cenas ----
+  const LIV = [
+    ["Dom Casmurro", 1899, 29.90, "Ática", 3], ["O Cortiço", 1890, 24.50, "Ática", 2],
+    ["Memórias Póstumas", 1881, 32.00, "Penguin", 1], ["Capitães da Areia", 1937, 39.90, "Cia das Letras", 4],
+    ["Vidas Secas", 1938, null, "Record", 2], ["A Hora da Estrela", 1977, 35.00, "Rocco", 0],
+    ["O Alquimista", 1988, 42.00, "Paralela", 5], ["Harry Potter", 1997, 59.90, "Rocco", 6],
+    ["Torto Arado", 2019, 54.90, "Todavia", 3], ["Quarto de Despejo", 1960, null, "Ática", 1],
+    ["Ensaio sobre a Cegueira", 1995, 49.90, "Cia das Letras", 2], ["O Pequeno Príncipe", 1943, 19.90, "Agir", 7]
+  ];
+  const S = id => { const r = document.getElementById(id); return [q => r.querySelector(q), q => [...r.querySelectorAll(q)], r]; };
+  const treme = el => el.animate([0, -10, 10, -10, 10, 0].map(x => ({ transform: `translateX(${x}px)` })), 500);
+  const novoBanco = () => { const b = new V.Banco(), q = v => v === null ? "NULL" : typeof v === "string" ? `'${v}'` : v, poe = (t, ls) => ls.forEach(r => b.roda(`INSERT INTO ${t} VALUES (${r.map(q)})`));
+    b.roda("CREATE TABLE LIVRO (ID_LIVRO INTEGER PRIMARY KEY, TITULO VARCHAR(80) NOT NULL, ANO SMALLINT, PRECO NUMERIC(8,2), EDITORA VARCHAR(40), QTD SMALLINT)"); poe("LIVRO", LIV.map((r, i) => [i + 1, ...r]));
+    b.roda("CREATE TABLE ALUNO (ID_ALUNO INTEGER PRIMARY KEY, NOME VARCHAR(40), CIDADE VARCHAR(40))"); poe("ALUNO", [[1, "Ana Souza", "Porto Alegre"], [2, "Beto Lima", "Canoas"], [3, "Carla Dias", "Porto Alegre"], [4, "Duda Reis", "Novo Hamburgo"]]);
+    b.roda("CREATE TABLE AUTOR (ID_AUTOR INTEGER PRIMARY KEY, NOME VARCHAR(40))"); poe("AUTOR", [[1, "Machado de Assis"], [2, "Jorge Amado"], [3, "Clarice Lispector"], [4, "Paulo Coelho"]]);
+    b.roda("CREATE TABLE EMPRESTIMO (ID_EMPRESTIMO INTEGER PRIMARY KEY, ID_ALUNO INTEGER, DT_EMPRESTIMO DATE, DT_PREVISTA DATE, DT_DEVOLUCAO DATE)");
+    poe("EMPRESTIMO", [[1, 1, "2025-11-20", "2025-11-27", "2025-11-25"], [2, 1, "2026-02-10", "2026-02-17", "2026-02-22"], [3, 2, "2026-02-12", "2026-02-19", "2026-02-19"], [4, 1, "2026-03-03", "2026-03-10", "2026-03-09"], [5, 3, "2026-03-05", "2026-03-12", "2026-03-20"], [6, 3, "2026-05-18", "2026-05-25", "2026-05-24"], [7, 3, "2026-05-20", "2026-05-27", null], [8, 4, "2026-05-21", "2026-05-28", null]]);
+    b.roda("COMMIT"); return b; };
+  const dbA = novoBanco();
+  const executa = async (t, g, db, sql, vel = 45) => { g.innerHTML = ""; await t.linha(g, `<span class="p">SQL&gt;</span> ${V.sql(sql)}`, "", vel); const r = db.roda(sql); await t.espera(200); for (const [x, c] of r) await t.linha(g, esc(x), c, 500); return r; };
+  // slides com vários exemplos: passam sozinhos até alguém clicar
+  const vitrine = (id, botoes, mostra, pausa) => { const [q, qa] = S(id), bs = qa(botoes), ve = (t, k) => { bs.forEach((b, j) => b.classList.toggle(b.classList.contains("card") ? "vez" : "on", j === k)); return mostra(t, k, q(".log")); };
+    bs.forEach((b, k) => b.addEventListener("click", e => { e.stopPropagation(); V.toca(id, ve, k); }));
+    V.cena(id, async t => { q(".log").innerHTML = ""; await t.espera(1300); for (;;) for (let k = 0; k < bs.length; k++) { await ve(t, k); await t.espera(pausa); } }); };
+
+  // ---- As quatro famílias ----
+  const FAM = ["SELECT UPPER(TITULO) FROM LIVRO WHERE ID_LIVRO = 1;", "SELECT DATEADD(7 DAY TO CURRENT_DATE) FROM RDB$DATABASE;", "SELECT ROUND(29.90, 0) FROM RDB$DATABASE;", "SELECT COUNT(*), AVG(PRECO) FROM LIVRO;"];
+  vitrine("caixa", ".fam .cx", (t, k, g) => executa(t, g, dbA, FAM[k]), 2600);
+
+  // ---- Calendário ----
+  { const [q, qa] = S("datas"), g = q(".log"), M = ["JAN", "FEV", "MAR", "ABR", "MAI", "JUN", "JUL", "AGO", "SET", "OUT", "NOV", "DEZ"], fo = q(".folha"), so = q(".soma"), i = $("#dtSql");
+    const poe = d => { fo.children[0].textContent = M[d.getMonth()] + " " + d.getFullYear(); fo.children[1].textContent = d.getDate(); }, hoje = n => { const d = new Date(); d.setDate(d.getDate() + n); return d; };
+    const vira = async (t, n) => { poe(hoje(0)); so.textContent = "hoje"; for (let k = 1; k <= n; k++) { await t.espera(n > 10 ? 70 : 200); poe(hoje(k)); so.textContent = `+ ${k} dia${k > 1 ? "s" : ""}`; fo.children[1].animate([{ transform: "rotateX(-80deg)", transformOrigin: "top" }, { transform: "none", transformOrigin: "top" }], 160); } };
+    const DT = ["SELECT CURRENT_DATE, CURRENT_TIMESTAMP\n  FROM RDB$DATABASE;", "SELECT DT_EMPRESTIMO,\n       EXTRACT(YEAR FROM DT_EMPRESTIMO) AS ANO,\n       EXTRACT(MONTH FROM DT_EMPRESTIMO) AS MES\n  FROM EMPRESTIMO WHERE ID_ALUNO = 1;", "SELECT CURRENT_DATE,\n       DATEADD(7 DAY TO CURRENT_DATE) AS PRAZO\n  FROM RDB$DATABASE;", "SELECT DT_PREVISTA, DT_DEVOLUCAO,\n  DATEDIFF(DAY FROM DT_PREVISTA TO DT_DEVOLUCAO) AS DIAS\n  FROM EMPRESTIMO WHERE DT_DEVOLUCAO IS NOT NULL;", "SELECT CURRENT_DATE + 30 FROM RDB$DATABASE;"];
+    vitrine("datas", ".abas .sbtn", async (t, k, g) => { await vira(t, 0); await executa(t, g, dbA, DT[k]); await vira(t, [0, 0, 7, 0, 30][k]); }, 2600);
+    const vai = () => i.value.trim() && V.toca("datas", async t => { qa(".abas .sbtn").forEach(b => b.classList.remove("on")); await executa(t, g, dbA, `SELECT ${i.value.trim().replace(/;$/, "")}\n  FROM RDB$DATABASE;`); });
+    q(".linhasql .sbtn").addEventListener("click", vai); i.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") vai(); }); }
+
+  // ---- NULL e condições ----
+  const NU = ["SELECT TITULO, PRECO, COALESCE(PRECO, 0) AS SEM_NULL\n  FROM LIVRO;", "SELECT TITULO, QTD, IIF(QTD = 0, 'esgotado', 'disponível') AS SITUACAO\n  FROM LIVRO;", "SELECT TITULO, PRECO,\n  CASE WHEN PRECO < 30 THEN 'barato'\n       WHEN PRECO < 50 THEN 'médio'\n       ELSE 'caro' END AS FAIXA\n  FROM LIVRO;", "SELECT TITULO, PRECO, QTD, PRECO / NULLIF(QTD, 0) AS CONTA\n  FROM LIVRO WHERE EDITORA = 'Rocco';"];
+  vitrine("nulos", ".abas .sbtn", (t, k, g) => executa(t, g, dbA, NU[k], 60), 4200);
+
   // ---- Máquina de texto ----
   const FT = [
     ["UPPER(TITULO)", s => s.toUpperCase(), "Tudo em maiúsculas."],
@@ -595,9 +647,13 @@ ORDER BY 1;</pre></div>
     $("#txR").textContent = typeof r === "number" ? r : `'${r}'`;
     $("#txP").textContent = f[2];
   }
-  $$("#txFbs .fb").forEach(b => { para(b); b.addEventListener("click", () => { ftSel = +b.dataset.i; tx(); }); });
-  para($("#txIn")); $("#txIn").addEventListener("input", tx);
-  tx();
+  const fita = () => { const s = $("#txIn").value, tr = s.length - s.trimStart().length, f = s.trimEnd().length, p = s.indexOf("Cas"), M = [i => s[i] !== s[i].toUpperCase(), i => s[i] !== s[i].toLowerCase(), i => i >= tr && i < f, () => true, i => i >= 2 && i < 5, i => p >= 0 && i >= p && i < p + 3, i => s[i] === "o", i => i >= tr && i < tr + 3 && i < f, i => i >= tr && i < f, i => i >= tr && i < f][ftSel], corte = [2, 7, 8, 9].includes(ftSel);
+    $("#texto .fita").innerHTML = [...s].slice(0, 24).map((c, i) => `<i class="${corte && (i < tr || i >= f) ? "x" : ""}" data-m="${M(i) ? 1 : 0}">${c === " " ? "␣" : esc(c)}<small>${i + 1}</small></i>`).join(""); };
+  const txAnima = async (t, i) => { ftSel = i; tx(); const q = $("#txQ").textContent, r = $("#txR").textContent; fita(); $("#txR").textContent = ""; $("#txP").style.opacity = 0; try { await t.escreve($("#txQ"), V.sql(q), 45); for (const l of $$('#texto .fita i[data-m="1"]')) { l.classList.add("on"); await t.espera(55); } await t.escreve($("#txR"), esc(r), 25); } finally { $("#txQ").textContent = q; $("#txR").textContent = r; $("#txP").style.opacity = 1; } };
+  $$("#txFbs .fb").forEach(b => { para(b); b.addEventListener("click", () => V.toca("texto", txAnima, +b.dataset.i)); });
+  V.cena("texto", async t => { await t.espera(1000); for (;;) for (let i = 0; i < FT.length; i++) { await txAnima(t, i); await t.espera(2300); } });
+  para($("#txIn")); $("#txIn").addEventListener("input", () => V.toca("texto", async () => { tx(); fita(); $$('#texto .fita i[data-m="1"]').forEach(l => l.classList.add("on")); }));
+  tx(); fita();
 
   // ---- Atraso ----
   const D0 = new Date(2026, 10, 2), dd = d => String(d.getDate()).padStart(2, "0") + "/" + String(d.getMonth() + 1).padStart(2, "0");
@@ -623,7 +679,8 @@ ORDER BY 1;</pre></div>
     $("#atMulta").textContent = "R$ " + multa.replace(".", ",");
     $("#atDias").textContent = dias ? `${dias} dia(s) de atraso` : n - 7 < 0 ? `Devolvido ${7 - n} dia(s) antes do prazo. DATEDIFF dá negativo!` : "Devolvido no último dia do prazo.";
   }
-  para($("#atDia")); $("#atDia").addEventListener("input", atr); atr();
+  para($("#atDia")); $("#atDia").addEventListener("input", () => V.toca("atraso", async () => atr())); atr();
+  V.cena("atraso", async t => { $("#atDia").value = 1; atr(); await t.espera(1300); for (let n = 2; n <= 15; n++) { $("#atDia").value = n; atr(); if (n > 7) $("#atMulta").animate([{ transform: "scale(1.15)" }, { transform: "none" }], 250); await t.espera(n === 7 ? 1500 : 420); } });
 
   // ---- Funções numéricas ----
   const rnd = (x, c = 0) => { const p = 10 ** c; return Math.sign(x) * Math.round(Math.abs(x) * p + 1e-9) / p; };
@@ -641,21 +698,18 @@ ORDER BY 1;</pre></div>
   function mat() {
     const x = +$("#mR").value / 100;
     $("#mX").textContent = f2(x);
-    $$("#mG .cx b").forEach((b, i) => b.textContent = FN[i][1](x));
+    $$("#mG .cx b").forEach((b, i) => b.textContent = FN[i][1](x)); reta(x);
   }
-  para($("#mR")); $("#mR").addEventListener("input", mat);
-  $$("#mat .ctl .fb").forEach(b => { para(b); b.addEventListener("click", () => { $("#mR").value = Math.round(+b.dataset.v * 100); mat(); }); });
+  let rA = 0; const reta = x => { rA = Math.floor(x) - 1; $("#mat .reta").innerHTML = [0, 1, 2, 3, 4].map(k => `<i style="left:${k * 25}%"><span>${rA + k}</span></i>`).join("") + `<u class="o" style="left:${(x - rA) * 25}%"></u><u style="left:${(x - rA) * 25}%"></u>`; };
+  const pula = async (t, k) => { const x = +$("#mR").value / 100, y = +FN[k][1](x), u = $("#mat .reta u:last-child"), px = v => (v - rA) * 25; $$("#mG .cx").forEach((c, j) => c.classList.toggle("on", j === k)); u.style.left = px(x) + "%"; await t.espera(350); u.style.left = px(y) + "%"; u.animate([{ left: px(x) + "%", transform: "none" }, { left: (px(x) + px(y)) / 2 + "%", transform: "translateY(-42px)" }, { left: px(y) + "%", transform: "none" }], { duration: 650, easing: "ease-in-out" }); $$("#mG .cx b")[k].animate([{ transform: "scale(1.35)", transformOrigin: "left" }, { transform: "none", transformOrigin: "left" }], 500); await t.espera(700); };
+  const matCena = async t => { for (;;) for (let k = 0; k < 6; k++) { await pula(t, k); await t.espera(1300); } };
+  $$("#mG .cx").forEach((c, k) => { para(c); c.addEventListener("click", () => V.toca("mat", pula, k)); });
+  V.cena("mat", async t => { await t.espera(1000); await matCena(t); });
+  para($("#mR")); $("#mR").addEventListener("input", () => V.toca("mat", async t => { mat(); await t.espera(700); await matCena(t); }));
+  $$("#mat .ctl .fb").forEach(b => { para(b); b.addEventListener("click", () => { $("#mR").value = Math.round(+b.dataset.v * 100); V.toca("mat", async t => { mat(); await matCena(t); }); }); });
   mat();
 
   // ---- Dados dos livros ----
-  const LIV = [
-    ["Dom Casmurro", 1899, 29.90, "Ática", 3], ["O Cortiço", 1890, 24.50, "Ática", 2],
-    ["Memórias Póstumas", 1881, 32.00, "Penguin", 1], ["Capitães da Areia", 1937, 39.90, "Cia das Letras", 4],
-    ["Vidas Secas", 1938, null, "Record", 2], ["A Hora da Estrela", 1977, 35.00, "Rocco", 0],
-    ["O Alquimista", 1988, 42.00, "Paralela", 5], ["Harry Potter", 1997, 59.90, "Rocco", 6],
-    ["Torto Arado", 2019, 54.90, "Todavia", 3], ["Quarto de Despejo", 1960, null, "Ática", 1],
-    ["Ensaio sobre a Cegueira", 1995, 49.90, "Cia das Letras", 2], ["O Pequeno Príncipe", 1943, 19.90, "Agir", 7]
-  ];
   const br = v => v === null ? "NULL" : v.toFixed(2);
   const media = a => { const v = a.filter(x => x !== null); return v.length ? Math.trunc(v.reduce((s, x) => s + x, 0) / v.length * 100 + 1e-9) / 100 : null; };
 
@@ -672,22 +726,21 @@ ORDER BY 1;</pre></div>
   $("#agCol").innerHTML = `<div class="v" style="background:var(--tinta);color:#fff;border-color:var(--tinta)"><span>TITULO</span><span>PRECO</span></div>` +
     LIV.map(r => `<div class="v${r[2] === null ? " null" : ""}"><span>${esc(r[0].slice(0, 16))}</span><span>${br(r[2])}</span></div>`).join("");
   $("#agFbs").innerHTML = AG.map((a, i) => `<button class="fb" data-i="${i}">${a[0]}</button>`).join("");
-  let agT;
-  function ag(i) {
+  const ag = async (t, i) => {
     $$("#agFbs .fb").forEach((b, j) => b.classList.toggle("on", i === j));
-    const vs = $$("#agCol .v").slice(1);
-    const val = [12, nn.length, nn.reduce((s, x) => s + x, 0), media(precos), Math.min(...nn), Math.max(...nn)][i];
-    vs.forEach((v, k) => {
-      const p = precos[k];
-      v.className = "v" + (p === null ? " null" : "") + (i === 0 ? " usa" : p === null ? " ign" : " usa") + ((i === 4 && p === val) || (i === 5 && p === val) ? " mx" : "");
-    });
-    $("#agQ").textContent = `SELECT ${AG[i][0]} FROM LIVRO;`;
-    $("#agP").textContent = AG[i][1];
-    clearInterval(agT); let t = 0; const el = $("#agR"), dec = i >= 2;
-    agT = setInterval(() => { t++; const v = val * Math.min(1, t / 15); el.textContent = dec ? v.toFixed(2) : Math.round(v); if (t >= 15) clearInterval(agT); }, 40);
-  }
-  $$("#agFbs .fb").forEach(b => { para(b); b.addEventListener("click", () => ag(+b.dataset.i)); });
-  ag(0);
+    const vs = $$("#agCol .v").slice(1), el = $("#agR"), dec = i >= 2, val = [12, nn.length, nn.reduce((s, x) => s + x, 0), media(precos), Math.min(...nn), Math.max(...nn)][i];
+    const fim = () => { vs.forEach((v, k) => { const p = precos[k]; v.className = "v" + (p === null ? " null" : "") + (i === 0 || p !== null ? " usa" : " ign") + (i >= 4 && p === val ? " mx" : ""); }); el.textContent = dec ? val.toFixed(2) : val; $("#agP").textContent = AG[i][1]; };
+    try { vs.forEach((v, k) => (v.className = "v" + (precos[k] === null ? " null" : ""))); el.textContent = dec ? "0.00" : 0; $("#agP").textContent = ""; await t.escreve($("#agQ"), V.sql(`SELECT ${AG[i][0]} FROM LIVRO;`), 45);
+      let n = 0, s = 0, m = null; for (let k = 0; k < 12; k++) { const p = precos[k], v = vs[k]; if (i && p === null) { v.classList.add("ign"); $("#agP").textContent = "NULL: pula!"; await t.espera(500); $("#agP").textContent = ""; continue; } n++; s += p || 0; v.classList.add("usa");
+        if (i >= 4 && (m === null || (i === 4 ? p < m : p > m))) { m = p; vs.forEach(x => x.classList.remove("mx")); v.classList.add("mx"); }
+        el.textContent = i < 2 ? n : (i >= 4 ? m : s).toFixed(2); if (i === 3) $("#agP").textContent = `soma ${s.toFixed(2)} de ${n} preços`; await t.espera(170); }
+      if (i === 3) { $("#agP").textContent = `${s.toFixed(2)} ÷ ${n}`; await t.espera(1100); }
+    } finally { fim(); } };
+  $$("#agFbs .fb").forEach(b => { para(b); b.addEventListener("click", () => V.toca("agreg", ag, +b.dataset.i)); });
+  V.cena("agreg", async t => { await t.espera(800); for (;;) for (let i = 0; i < 6; i++) { await ag(t, i); await t.espera(3000); } });
+
+  // ---- Livros caindo nas caixas ----
+  { const [q, qa] = S("caixas"); V.cena("caixas", async t => { const rs = qa(".rot"), n = {}; rs.forEach(r => (r.lastElementChild.textContent = 0)); await t.espera(1300); for (const [ti, , , ed] of LIV) { const r = rs.find(x => x.dataset.e === ed); if (!r) continue; V.voa(q(".anc"), r, esc(ti), 1100).then(() => { r.lastElementChild.textContent = n[ed] = (n[ed] || 0) + 1; r.animate([{ transform: "scale(1.3)" }, { transform: "none" }], 300); }); await t.espera(850); } }); }
 
   // ---- GROUP BY ao vivo ----
   let gG = "EDITORA", gF = "COUNT", gH = false;
@@ -695,14 +748,14 @@ ORDER BY 1;</pre></div>
   const chaves = { "": () => "(tudo)", EDITORA: r => r[3], SECULO: r => "século " + ["XIX", "XX", "XXI"][seculo(r[1]) - 19] };
   const calc = (rs, f) => f === "COUNT" ? rs.length : f === "SUM" ? rs.reduce((s, r) => s + r[4], 0) : f === "AVG" ? br(media(rs.map(r => r[2]))) : br(rs.map(r => r[2]).filter(x => x !== null).reduce((m, x) => Math.max(m, x), -1) < 0 ? null : Math.max(...rs.map(r => r[2]).filter(x => x !== null)));
   const FTX = { COUNT: "COUNT(*)", SUM: "SUM(QTD)", AVG: "AVG(PRECO)", MAX: "MAX(PRECO)" };
-  function grupo() {
+  function grupo(soSql) {
     $$("#grupo [data-g]").forEach(b => b.classList.toggle("on", b.dataset.g === gG));
     $$("#grupo [data-f]").forEach(b => b.classList.toggle("on", b.dataset.f === gF));
     $("#grupo [data-h]").classList.toggle("on", gH);
     const col = gG === "SECULO" ? "ANO / 100 + 1 AS SECULO" : gG;
     let sql = gG ? `SELECT ${col}, ${FTX[gF]} FROM LIVRO GROUP BY ${gG === "SECULO" ? "ANO / 100 + 1" : gG}` : `SELECT ${FTX[gF]} FROM LIVRO`;
     if (gH) sql += " HAVING COUNT(*) > 1";
-    $("#gSql").textContent = sql + ";";
+    V.toca("grupo-sql", t => t.escreve($("#gSql"), V.sql(sql + ";"), 60)); if (soSql) return;
     // FLIP: guarda posições
     const area = $("#gArea"), antes = {};
     area.querySelectorAll(".chip").forEach(c => antes[c.dataset.k] = c.getBoundingClientRect());
@@ -720,25 +773,25 @@ ORDER BY 1;</pre></div>
     });
   }
   $$("#grupo .fb").forEach(b => { para(b); b.addEventListener("click", () => {
-    if ("g" in b.dataset) gG = b.dataset.g; if (b.dataset.f) gF = b.dataset.f; if (b.dataset.h) gH = !gH; grupo();
+    V.toca("grupo", async () => {}); if ("g" in b.dataset) gG = b.dataset.g; if (b.dataset.f) gF = b.dataset.f; if (b.dataset.h) gH = !gH; grupo();
   }); });
-  grupo();
+  gG = ""; grupo();
+  V.cena("grupo", async t => { gG = ""; gF = "COUNT"; gH = false; grupo(); await t.espera(2200); gG = "EDITORA"; grupo(); });
 
   // ---- UNION ----
   const UA = ["Porto Alegre", "Canoas", "Porto Alegre", "Novo Hamburgo"], UB = ["São Paulo", "Rio de Janeiro", "Porto Alegre", "São Paulo"];
   $("#uA").innerHTML = `<h4>ALUNO.CIDADE</h4>` + UA.map(c => `<div>${c}</div>`).join("");
   $("#uB").innerHTML = `<h4>EDITORA.CIDADE</h4>` + UB.map(c => `<div>${c}</div>`).join("");
-  function uni(tipo) {
-    $$("#union [data-u]").forEach(b => b.classList.toggle("on", b.dataset.u === tipo));
-    $("#uSql").textContent = `SELECT CIDADE FROM ALUNO ${tipo} SELECT CIDADE FROM EDITORA ORDER BY 1;`;
-    let lista = [...UA, ...UB].sort((a, b) => a.localeCompare(b));
-    const cont = {}; lista.forEach(c => cont[c] = (cont[c] || 0) + 1);
-    if (tipo === "UNION") lista = [...new Set(lista)];
-    $("#uR").innerHTML = `<h4>${tipo} → ${lista.length} linhas</h4>` + lista.map((c, i) => `<div class="${tipo === "UNION ALL" && cont[c] > 1 ? "dup" : ""}" style="animation-delay:${i * 70}ms">${c}</div>`).join("");
-  }
-  $$("#union [data-u]").forEach(b => { para(b); b.addEventListener("click", () => uni(b.dataset.u)); });
-  uni("UNION");
-
+  const uni = async (t, tipo) => {
+    $$("#union [data-u]").forEach(b => b.classList.toggle("on", b.dataset.u === tipo)); const D = $("#union .diz"), el = [...$$("#uA div"), ...$$("#uB div")], R = $("#uR"), visto = {}; let n = 0; el.forEach(x => (x.className = "")); D.textContent = ""; R.innerHTML = "<h4>RESULTADO</h4>";
+    await t.escreve($("#uSql"), V.sql(`SELECT CIDADE FROM ALUNO ${tipo} SELECT CIDADE FROM EDITORA ORDER BY 1;`), 60);
+    for (const x of [...el].sort((a, b) => a.textContent.localeCompare(b.textContent))) { const c = x.textContent; x.className = "vai"; await t.espera(250);
+      if (visto[c] && tipo === "UNION") { x.className = "ja"; x.animate([0, -8, 8, 0].map(v => ({ transform: `translateX(${v}px)` })), 350); D.textContent = `${c} já está na lista: não repete.`; await t.espera(850); continue; }
+      V.voa(x, R, c, 600); await t.espera(520); n++; R.insertAdjacentHTML("beforeend", `<div class="${visto[c] ? "dup" : ""}">${c}</div>`); R.firstElementChild.textContent = `${tipo} → ${n} linhas`; visto[c] = 1; x.className = ""; await t.espera(180); }
+    await t.escreve(D, tipo === "UNION" ? "UNION: 8 cidades entraram, 5 diferentes ficaram." : "UNION ALL: as 8 linhas passam, com as repetidas. É mais rápido, porque não compara.", 50); };
+  $$("#union [data-u]").forEach(b => { para(b); b.addEventListener("click", () => V.toca("union", uni, b.dataset.u)); });
+  V.cena("union", async t => { await t.espera(900); await uni(t, "UNION"); });
+  { const [q, qa] = S("uniao"); V.cena("uniao", async t => { const g = q(".log"), [a, b, f] = qa(".anc"); g.innerHTML = ""; await t.espera(1200); for (const [c, de] of [["Porto Alegre", a], ["São Paulo", b], ["Canoas", a], ["Rio de Janeiro", b]]) { V.voa(de, f, c, 1200); await t.espera(900); await t.linha(g, "+ " + c, "ok", 40); } V.voa(a, f, "Porto Alegre", 1300); V.voa(b, f, "Porto Alegre", 1300); await t.espera(1100); await t.linha(g, "= Porto Alegre de novo: já tem, funde", "y", 40); }); }
 
   // ===== NOVOS =====
   // ---- CASE ----
@@ -764,11 +817,20 @@ ORDER BY 1;</pre></div>
     $("#csOut").innerHTML = msg;
     if (!nul) $("#csR").value = csVal;
   }
-  $("#csR").addEventListener("input", e => { csVal = +(+e.target.value).toFixed(2); csDraw(); });
+  const csAnima = async t => { csDraw(); const ds = $$("#csCode div"), cl = ds.map(d => d.className), msg = $("#csOut").innerHTML, al = cl.indexOf("on"), nul = csVal === null; try { ds.forEach(d => (d.className = "")); $("#csOut").innerHTML = ""; for (let k = 1; k <= al; k++) { ds[k].className = "testa"; const w = /WHEN PRECO (.+?) THEN/.exec(ds[k].textContent); await t.escreve($("#csOut"), w ? (w[1] === "IS NULL" ? `${nul ? "NULL" : csVal.toFixed(2)} é NULL?` : `${nul ? "NULL" : csVal.toFixed(2)} ${esc(w[1])} ?`) + (k === al ? " <b>Verdadeiro!</b>" : nul && w[1] !== "IS NULL" ? " <b>Desconhecido…</b> próximo" : " <b>Falso.</b> Próximo") : "Nenhum WHEN serviu: <b>ELSE</b>", 38); await t.espera(700); ds[k].className = k === al ? "on" : "skip"; } ds.forEach((d, k) => (d.className = cl[k])); await t.escreve($("#csOut"), msg, 70); } finally { ds.forEach((d, k) => (d.className = k < al && k ? "skip" : cl[k])); $("#csOut").innerHTML = msg; } };
+  V.cena("casesim", async t => { await t.espera(1000); for (const v of [29.9, 59.9, null]) { csVal = v; await csAnima(t); await t.espera(2600); } });
+  $("#csR").addEventListener("input", e => { csVal = +(+e.target.value).toFixed(2); V.toca("casesim", async () => csDraw()); });
   $("#csR").addEventListener("click", e => e.stopPropagation());
-  $$("#casesim [data-cv]").forEach(b => b.addEventListener("click", () => { csVal = b.dataset.cv === "null" ? null : +b.dataset.cv; csDraw(); }));
-  $$("#casesim [data-ct]").forEach(b => b.addEventListener("click", () => { csT = +b.dataset.ct; $$("#casesim [data-ct]").forEach(x => x.classList.toggle("on", x === b)); csDraw(); }));
+  $$("#casesim [data-cv]").forEach(b => b.addEventListener("click", () => { csVal = b.dataset.cv === "null" ? null : +b.dataset.cv; V.toca("casesim", csAnima); }));
+  $$("#casesim [data-ct]").forEach(b => b.addEventListener("click", () => { csT = +b.dataset.ct; $$("#casesim [data-ct]").forEach(x => x.classList.toggle("on", x === b)); V.toca("casesim", csAnima); }));
   csDraw();
+
+  // ---- O SQL na ordem em que o banco pensa ----
+  { const [q, qa] = S("having"), LN = [[5, "SELECT EDITORA, COUNT(*), AVG(PRECO)"], [1, "  FROM LIVRO"], [2, " WHERE PRECO IS NOT NULL      -- linhas"], [3, " GROUP BY EDITORA"], [4, "HAVING COUNT(*) > 1            -- grupos"], [6, " ORDER BY 3 DESC;"]], N = [0, 12, 10, 7, 3, 3]; q(".code").innerHTML = LN.map(([o, x]) => `<span class="l" data-o="${o}">${V.sql(x)}</span>`).join("\n");
+    V.passos("having", async (t, p) => { qa(".code .l").forEach(l => { l.innerHTML = V.sql(LN.find(x => x[0] === +l.dataset.o)[1]); l.className = "l" + (+l.dataset.o <= p ? " on" : "") + (+l.dataset.o === p ? " vez" : ""); }); qa(".pipe .cx").forEach((c, k) => { c.classList.toggle("vez", k + 1 === p); if (N[k + 1]) c.querySelector(".n").textContent = N[k + 1]; });
+      if (!p || p > 6) return; const l = q(`.code [data-o="${p}"]`), n = qa(".pipe .cx")[p - 1].querySelector(".n"), h = l.innerHTML; try { if (p < 6 && p > 1) n.textContent = N[p - 1]; await t.escreve(l, h, 40); if (p < 6) for (let x = p > 1 ? N[p - 1] : 0; x !== N[p]; x += Math.sign(N[p] - x)) { n.textContent = x; await t.espera(110); } } finally { l.innerHTML = h; if (p < 6) n.textContent = N[p]; } }); }
+  const ERR = ["SELECT EDITORA, TITULO, COUNT(*)\n  FROM LIVRO GROUP BY EDITORA;", "SELECT EDITORA, COUNT(*)\n  FROM LIVRO GROUP BY EDITORA;", "SELECT EDITORA, COUNT(*), LIST(TITULO, ', ')\n  FROM LIVRO GROUP BY EDITORA;", "SELECT EDITORA, TITULO, COUNT(*)\n  FROM LIVRO GROUP BY EDITORA, TITULO;"];
+  vitrine("erro", ".abas .sbtn", (t, k, g) => executa(t, g, dbA, ERR[k], 55), 4000);
 
   // ---- Jogos ----
   $$(".jogo").forEach(j => {
@@ -794,8 +856,19 @@ ORDER BY 1;</pre></div>
     mostra();
   });
 
-  // ---- Enigmas ----
-  $$("#enigmas .card").forEach(c => { c.setAttribute("data-sem-clique", ""); c.addEventListener("click", e => { e.stopPropagation(); c.classList.toggle("aberto"); }); });
+  // ---- Enigmas: o aluno escreve, o banco confere ----
+  { const [q, qa] = S("enigmas"), cs = qa(".card"), i = $("#enSql"), g = q(".log"), [bT, bV] = qa(".linhasql .sbtn"); let at = 0;
+    const PISTA = ["Tabela EMPRESTIMO (ID_ALUNO, DT_EMPRESTIMO…). Agrupe por aluno e filtre o grupo.", "Tabela EMPRESTIMO. Use EXTRACT para o mês e para o ano (só 2026).", "Tabela LIVRO. Duas colunas: UPPER e CHAR_LENGTH do TITULO.", "Tabelas ALUNO e AUTOR, coluna NOME. Uma lista só, sem repetir."];
+    const escolhe = async (t, k) => { at = k; cs.forEach((c, j) => c.classList.toggle("vez", j === k)); i.value = ""; g.innerHTML = ""; await t.linha(g, "-- Desafio " + (k + 1) + ". " + PISTA[k], "y", 60); };
+    const testa = async t => { const sql = i.value.trim(), k = at; if (!sql) return i.focus(); const a = novoBanco(), b = novoBanco(), cer = cs[k].querySelector("pre").textContent; b.roda(cer); const ub = b.ult; const r = await executa(t, g, a, sql, 120), ua = a.ult;
+      if (r.some(x => x[1] === "er")) return;
+      const ord = /ORDER BY/i.test(cer), ch = u => u.lin.map(r => r.map(String).sort().join("¦")), f = u => JSON.stringify(ord ? ch(u) : ch(u).sort()), ok = ub ? !!ua && f(ua) === f(ub) : JSON.stringify(a.t) === JSON.stringify(b.t);
+      if (ok) { cs[k].classList.add("feito"); confete(cs[k]); const n = cs.filter(c => c.classList.contains("feito")).length; await t.linha(g, n === 4 ? "🏆 Os 4 desafios resolvidos!" : `✔ Acertou! ${n} de 4 resolvidos.`, "ok", 60); }
+      else { treme(cs[k]); await t.linha(g, ub && !ua ? "✖ Rodou, mas o desafio pede uma consulta (SELECT)." : ub && ua.cab.length !== ub.cab.length ? `✖ Rodou, mas o desafio pede ${ub.cab.length} coluna(s) e vieram ${ua.cab.length}.` : ub && ch(ua).sort().join() === ch(ub).sort().join() ? "✖ As linhas estão certas, mas a ordem não." : ub ? `✖ Rodou, mas não é isso: vieram ${ua.ids.length} linha(s) e o esperado são ${ub.ids.length}. Compare os valores.` : "✖ Rodou, mas a tabela não ficou como o desafio pede.", "er", 60); } };
+    cs.forEach((c, k) => { c.setAttribute("data-sem-clique", ""); c.addEventListener("click", e => { e.stopPropagation(); V.toca("enigmas", escolhe, k); i.focus(); }); });
+    bT.addEventListener("click", () => V.toca("enigmas", testa)); i.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") V.toca("enigmas", testa); });
+    bV.addEventListener("click", () => V.toca("enigmas", async t => { const r = cs[at].querySelector("pre").textContent.replace(/\s+/g, " "); for (let n = 1; n <= r.length; n++) { i.value = r.slice(0, n); await t.espera(28); } g.innerHTML = ""; await t.linha(g, "-- Uma resposta possível. Aperte Testar para ver o resultado.", "dim", 60); }));
+    V.cena("enigmas", async t => { await t.espera(900); await escolhe(t, at); }); }
 }
 </script>
 </body>
