@@ -32,12 +32,33 @@
   #gancho h1 span { display:block; }
   #gancho .resp { left:96px; top:560px; width:720px; font:500 30px/1.4 var(--txt); color:var(--tinta2); }
 
-  #familia .grade4 { left:96px; top:300px; width:1408px; }
-  #familia .card b { display:block; font:400 90px/1 var(--tit); }
-  #familia .card h3 { font-size:26px; } #familia .card p { font-size:21px; }
-  #familia .card code { font:600 17px/1.5 var(--mono); color:var(--acento2); }
-  #familia .ddl { border:4px solid var(--acento); } #familia .ddl b { color:var(--acento); }
-  #familia .nota { left:96px; top:730px; width:1408px; font:500 26px/1.4 var(--txt); color:var(--tinta2); }
+  #familia .abas { left:96px; top:284px; width:1408px; display:grid; grid-template-columns:repeat(4,1fr); gap:20px; }
+  #familia .aba { display:grid; grid-template-columns:auto 1fr; column-gap:20px; align-items:center; text-align:left; padding:20px 24px; background:var(--branco); border:3px solid var(--linha); cursor:pointer; transition:background .25s, color .25s, border-color .25s; }
+  #familia .aba .sigla { font:400 68px/1.1 var(--tit); }
+  #familia .aba .nome { font:700 22px/1.25 var(--txt); }
+  #familia .aba .nome small { display:block; font:500 19px/1.3 var(--txt); color:var(--cinza); }
+  #familia .aba:hover { border-color:var(--tinta); }
+  #familia .aba.on { background:var(--acento); border-color:var(--acento); color:#fff; }
+  #familia .aba.on small { color:#fff; }
+  #familia .painel { left:96px; top:420px; width:1408px; height:330px; background:var(--branco); border:3px solid var(--tinta); display:grid; grid-template-columns:560px 1fr; }
+  #familia .lado { padding:28px 32px; border-right:3px solid var(--tinta); }
+  #familia .lado p { margin:0; font:500 26px/1.4 var(--txt); color:var(--tinta2); min-height:110px; }
+  #familia .lado .rot { font:600 18px/1 var(--mono); color:var(--cinza); margin:22px 0 14px; }
+  #familia .cmds { display:flex; flex-wrap:wrap; gap:12px; }
+  #familia .cmds button { font:700 20px/1 var(--mono); padding:14px 16px; background:#fff; border:3px solid var(--tinta); cursor:pointer; }
+  #familia .cmds button.on { background:var(--tinta); color:#fff; }
+  #familia .cena { display:flex; flex-direction:column; min-width:0; }
+  #familia .linha { background:var(--tinta); color:#fff; font:600 21px/1.4 var(--mono); padding:16px 26px; min-height:62px; white-space:pre; }
+  #familia .area { flex:1; padding:18px 26px 0; }
+  #familia .area .tb td, #familia .area .tb th { padding:8px 18px; }
+  #familia .area .novo { background:#DDF3E6; color:#0B6335; }
+  #familia .area .pend { background:#FFF1D6; color:#7A4700; }
+  #familia .area .sai { background:#FCE3E4; color:var(--acento); text-decoration:line-through; }
+  #familia .area .vazio { font:500 22px/1.4 var(--txt); color:var(--cinza); border:3px dashed var(--linha); padding:34px; text-align:center; }
+  #familia .area .fala { font:600 21px/1.4 var(--mono); padding:18px 22px; border-left:6px solid var(--linha); background:var(--papel); }
+  #familia .area .fala.sim { border-color:var(--ok); } #familia .area .fala.nao { border-color:var(--acento); }
+  #familia .res { padding:0 26px 18px; font:600 21px/1.35 var(--txt); min-height:46px; }
+  #familia .nota { left:96px; top:768px; width:1408px; margin:0; font:500 24px/1.4 var(--txt); color:var(--tinta2); }
 
   #criabanco .code { left:96px; top:280px; width:900px; font-size:22px; }
   #criabanco .dica, #criabanco .dica2 { left:1050px; width:454px; padding:24px 28px; gap:8px; }
@@ -210,11 +231,15 @@
 
   <section class="slide" id="familia" data-nome="A família SQL">
     <header class="cab"><span class="cod">// 01 · SQL</span><h2 class="tit enx">A família SQL</h2></header>
-    <div class="grade4">
-      <div class="card canto ddl pop" style="--d:100"><b>DDL</b><h3>Definição</h3><p>Cria e muda a <b>estrutura</b>.</p><code>CREATE · ALTER · DROP</code></div>
-      <div class="card canto pop" style="--d:250"><b>DML</b><h3>Manipulação</h3><p>Mexe nos <b>dados</b>.</p><code>INSERT · UPDATE · DELETE · SELECT</code></div>
-      <div class="card canto pop" style="--d:400"><b>DCL</b><h3>Controle</h3><p>Quem pode o quê.</p><code>GRANT · REVOKE</code></div>
-      <div class="card canto pop" style="--d:550"><b>TCL</b><h3>Transação</h3><p>Confirma ou desfaz.</p><code>COMMIT · ROLLBACK</code></div>
+    <div class="abas en" style="--d:100">
+      <button class="aba on" data-f="DDL"><span class="sigla">DDL</span><span class="nome">Definição<small>a estrutura</small></span></button>
+      <button class="aba" data-f="DML"><span class="sigla">DML</span><span class="nome">Manipulação<small>os dados</small></span></button>
+      <button class="aba" data-f="DCL"><span class="sigla">DCL</span><span class="nome">Controle<small>as permissões</small></span></button>
+      <button class="aba" data-f="TCL"><span class="sigla">TCL</span><span class="nome">Transação<small>salvar ou desfazer</small></span></button>
+    </div>
+    <div class="painel en" style="--d:250" data-sem-clique>
+      <div class="lado"><p class="desc"></p><div class="rot">Clique em um comando:</div><div class="cmds"></div></div>
+      <div class="cena"><div class="linha"></div><div class="area"></div><div class="res"></div></div>
     </div>
     <p class="nota" data-s="1">SQL = <b>S</b>tructured <b>Q</b>uery <b>L</b>anguage. Hoje é dia de <b style="color:var(--acento)">DDL</b>: é ela que constrói as “paredes” do banco.</p>
   </section>
@@ -750,6 +775,54 @@
     const [c, t] = A[b.dataset.a];
     $("#altcode").innerHTML = c; $("#altexp").textContent = t;
   }));
+
+  // ---- Família SQL ----
+  {
+    const F = $("#familia"), q = x => F.querySelector(x);
+    const L1 = ["1", "Iracema"], L2 = ["2", "Dom Casmurro"];
+    // tabela: colunas, linhas; célula ou linha pode levar uma classe
+    const tab = (cols, lins) => `<table class="tb"><caption>LIVRO</caption><tr>${cols.map(c => Array.isArray(c) ? `<th class="${c[1]}">${c[0]}</th>` : `<th>${c}</th>`).join("")}</tr>${lins.map(([l, k = ""]) => `<tr>${l.map(c => Array.isArray(c) ? `<td class="${c[1]}">${c[0]}</td>` : `<td class="${k}">${c}</td>`).join("")}</tr>`).join("")}</table>`;
+    const C = ["ID", "TITULO"], vazio = t => `<div class="vazio">${t}</div>`, base = tab(C, [[L1], [L2]]);
+    const fala = (k, t) => `<div class="fala ${k}">${t}</div>`;
+    const pend = tab(C, [[L1], [L2, "pend"]]);
+    const D = {
+      DDL: ["Cria, altera e apaga a <b>estrutura</b>: tabelas, colunas e regras.", {
+        CREATE: ["CREATE TABLE LIVRO (ID INTEGER, TITULO VARCHAR(80));", vazio("O banco ainda não tem a tabela LIVRO."), tab([["ID", "novo"], ["TITULO", "novo"]], []), "A tabela nasceu, ainda sem nenhuma linha."],
+        ALTER: ["ALTER TABLE LIVRO ADD ANO INTEGER;", base, tab([...C, ["ANO", "novo"]], [[[...L1, ["NULL", "novo"]]], [[...L2, ["NULL", "novo"]]]]), "Ganhou uma coluna. Os livros antigos ficam com ANO vazio."],
+        DROP: ["DROP TABLE LIVRO;", base, vazio("A tabela LIVRO não existe mais."), "Foi embora tudo: a estrutura e os dados."] }],
+      DML: ["Trabalha com os <b>dados</b>: as linhas que ficam dentro da tabela.", {
+        INSERT: ["INSERT INTO LIVRO VALUES (2, 'Dom Casmurro');", tab(C, [[L1]]), tab(C, [[L1], [L2, "novo"]]), "Entrou uma linha. As colunas continuam iguais."],
+        UPDATE: ["UPDATE LIVRO SET TITULO = 'Senhora' WHERE ID = 1;", base, tab(C, [[["1", ["Senhora", "novo"]]], [L2]]), "Só o livro de ID 1 mudou, por causa do WHERE."],
+        DELETE: ["DELETE FROM LIVRO WHERE ID = 2;", base, tab(C, [[L1], [L2, "sai"]]), "A linha 2 é apagada. A tabela continua existindo."],
+        SELECT: ["SELECT TITULO FROM LIVRO;", base, tab(C, [[["1", ["Iracema", "novo"]]], [["2", ["Dom Casmurro", "novo"]]]]), "Só consulta: mostra os títulos e não muda nada."] }],
+      DCL: ["Decide <b>quem pode</b> fazer o quê no banco.", {
+        GRANT: ["GRANT SELECT ON LIVRO TO ANA;", fala("nao", "ANA: SELECT * FROM LIVRO;<br>→ sem permissão"), fala("sim", "ANA: SELECT * FROM LIVRO;<br>→ 1 Iracema<br>→ 2 Dom Casmurro"), "Agora a Ana pode ler a tabela. Só ler."],
+        REVOKE: ["REVOKE SELECT ON LIVRO FROM ANA;", fala("sim", "ANA: SELECT * FROM LIVRO;<br>→ 1 Iracema<br>→ 2 Dom Casmurro"), fala("nao", "ANA: SELECT * FROM LIVRO;<br>→ sem permissão"), "A permissão foi retirada. Os dados continuam lá."] }],
+      TCL: ["<b>Confirma ou desfaz</b> o que você acabou de fazer. Em amarelo, o que ainda não foi salvo.", {
+        COMMIT: ["COMMIT;", pend, tab(C, [[L1], [L2, "novo"]]), "Confirmado: a linha nova está salva de vez."],
+        ROLLBACK: ["ROLLBACK;", pend, tab(C, [[L1]]), "Desfeito: a linha que não estava salva sumiu."] }]
+    };
+    let vez = 0;
+    const roda = (f, c) => {
+      const eu = ++vez, [cod, antes, depois, msg] = D[f][1][c], lin = q(".linha");
+      F.querySelectorAll(".cmds button").forEach(b => b.classList.toggle("on", b.textContent === c));
+      q(".area").innerHTML = antes; q(".res").textContent = ""; lin.textContent = "";
+      const fim = () => { lin.textContent = cod; q(".area").innerHTML = depois; q(".res").textContent = msg; };
+      let i = 0;
+      const passo = () => { if (eu !== vez) return; if (i < cod.length) { lin.textContent = cod.slice(0, ++i); setTimeout(passo, 28); } else setTimeout(() => eu === vez && fim(), 500); };
+      setTimeout(passo, 500);
+    };
+    const abre = f => {
+      F.querySelectorAll(".aba").forEach(b => b.classList.toggle("on", b.dataset.f === f));
+      q(".desc").innerHTML = D[f][0];
+      q(".cmds").innerHTML = Object.keys(D[f][1]).map(c => `<button>${c}</button>`).join("");
+      F.querySelectorAll(".cmds button").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); roda(f, b.textContent); }));
+      roda(f, Object.keys(D[f][1])[0]);
+    };
+    F.querySelectorAll(".aba").forEach(b => b.addEventListener("click", e => { e.stopPropagation(); abre(b.dataset.f); }));
+    abre("DDL");
+    addEventListener("deck:entra", e => { if (e.detail.slide === F) abre("DDL"); });
+  }
 
   // ---- Corrida do índice ----
   const p1 = $("#p1"), p2 = $("#p2");

@@ -237,5 +237,5 @@
     }
     requestAnimationFrame(quadro);
   }
-  addEventListener("deck:entra", e => e.detail.slide.querySelectorAll("pre.code").forEach(escreve));
+  addEventListener("deck:entra", e => e.detail.slide.querySelectorAll("pre.code:not(.vivo)").forEach(escreve));
 })();
