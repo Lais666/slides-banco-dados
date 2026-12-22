@@ -197,6 +197,39 @@
   .jogo .jexp.on { opacity:1; }
   .jogo .jprox { position:absolute; right:96px; top:776px; }
   .jogo .pontos { color:var(--acento); }
+
+  /* ===== CENAS VIVAS ===== */
+  .log { position:absolute; font:500 18px/1.42 var(--mono); background:#111; color:#E8EAE3; padding:16px 22px; border-radius:8px; overflow:hidden; }
+  .log .k { color:#FF7A90; } .log .s { color:#C3E88D; } .log .f { color:#82AAFF; } .log .n { color:#F78C6C; } .log .c, .log .dim { color:#9AA39D; } .log .y { color:#FFB020; } .log .er { color:#FF8A8A; } .log .ok { color:#5BD68F; } .log .p { color:#7FD1D8; }
+  .slide .log p { margin:0; white-space:pre-wrap; min-height:1.42em; font:inherit; } .slide .log p:not([class]), .slide .log p[class=""] { color:#E8EAE3; }
+  .voador { position:absolute; z-index:25; background:var(--acento); color:#fff; font:700 20px/1 var(--mono); padding:11px 16px; border-radius:6px; white-space:nowrap; pointer-events:none; } .voador .v { color:#B9FFD9; }
+  .campo { font:600 20px/1 var(--mono); padding:13px 14px; border:3px solid var(--tinta); background:#fff; color:var(--tinta); border-radius:4px; min-width:0; }
+  .linhasql { position:absolute; display:flex; gap:10px; } .linhasql .campo { flex:1; } .linhasql .sbtn { font-size:19px; padding:11px 16px; white-space:nowrap; }
+  .card.vez { background:#FFF6DF; box-shadow:inset 0 0 0 4px #FFB020; } .anc { position:absolute; width:2px; height:2px; }
+
+  .abas { position:absolute; display:flex; gap:8px; } .abas .sbtn { font:600 18px/1 var(--mono); padding:12px 15px; }
+  #enigmas .grade2 { top:262px; gap:12px; } #enigmas .card { min-height:92px; padding:14px 20px; transition:background .3s; } #enigmas .card h3 { font-size:20px; margin:0; } #enigmas .card pre, #enigmas .card .ver { display:none; } #enigmas .card.feito { background:#E2F5EC; } #enigmas .card.feito h3 { color:#0F8A4F; } #enigmas .linhasql { left:96px; top:478px; width:1408px; } #enigmas .linhasql .campo { font-size:17px; } #enigmas .log { left:96px; top:548px; width:1408px; height:282px; font-size:16px; line-height:1.36; }
+  #fim h1 { top:180px; line-height:1.12; }
+  .tb tr.fora { opacity:1; } .tb tr.fora td { opacity:.25; } .tb tr.cai td { background:#FCE3E4; color:var(--acento); text-decoration:line-through; }
+  #espalhado .log { left:96px; top:560px; width:900px; height:185px; } #espalhado .nota { top:762px; font-size:23px; width:1408px; }
+  #cross .grade i { cursor:pointer; } #cross .grade i.vez { background:#FFD56B; border-color:#FFB020; } #cross.mostra .grade i.vez { opacity:1; }
+  #ponte h1, #solitarios h1 { line-height:1.1; top:150px; } #ponte p, #solitarios p { top:400px; width:640px; } #ponte .log, #solitarios .log { left:96px; top:600px; width:600px; height:215px; } #ponte .log p, #solitarios .log p { position:static; width:auto; font:inherit; } #ponte .log p.ok, #solitarios .log p.ok { color:#5BD68F; } #ponte .log p.er { color:#FF8A8A; } #solitarios .log p.y { color:#FFB020; }
+  #inner .log { left:96px; top:570px; width:880px; height:240px; }
+  #lab .tE { left:560px; } #lab .linhasql { left:96px; top:590px; width:850px; align-items:stretch; } #lab textarea { font:600 17px/1.4 var(--mono); height:98px; resize:none; } #lab .exp { top:705px; min-height:90px; } #lab .res { left:1010px; }
+  #outer .abas { left:96px; top:262px; } #outer .log { left:96px; top:330px; width:880px; height:480px; font-size:18px; }
+  #onwhere .tb .log { display:none; } #onwhere .conta { left:96px; top:600px; width:800px; font:600 24px/1.4 var(--txt); background:#fff; border-left:8px solid var(--acento2); padding:18px 24px; min-height:104px; }
+  #multi .code span.l { opacity:.22; transition:opacity .3s; } #multi .code span.l.on { opacity:1; } #multi .code span.l.vez { background:rgba(255,176,32,.25); } #multi .cadeia { top:270px; } #multi .code { top:410px; line-height:1.5; } #multi .card { top:410px; } #multi .log { left:96px; top:665px; width:960px; height:165px; }
+  #espelho h1 { line-height:1.1; } #espelho .log { left:96px; top:690px; width:760px; height:150px; font-size:16px; padding:10px 22px; line-height:1.35; } #espelho .log p { position:static; width:auto; font:inherit; }
+  #atalhos .card { cursor:pointer; transition:background .3s; } #atalhos .log { left:96px; top:590px; width:1408px; height:240px; font-size:17px; }
+  #contagem .code { line-height:1.5; }
+  #cross .code { font-size:17px; } #cross .card { top:645px; }
+  #ponte .log p.dim { color:#9AA39D; }
+  #inner .code .hl.on { color:#111; } #inner .log { top:590px; height:232px; font-size:17px; }
+  #lab textarea { padding:12px 14px; height:104px; overflow:hidden; } #lab .res caption { white-space:nowrap; }
+  #multi .cab .cod { position:relative; top:-16px; } #multi .cadeia { top:262px; } #multi .code { top:392px; } #multi .card { top:392px; } #multi .log { top:685px; height:150px; padding:10px 22px; }
+  #espelho h1 { width:1000px; top:170px; } #espelho h1.mega { font-size:84px !important; } #espelho .log { top:680px; height:156px; }
+  #atalhos .log { top:530px; height:280px; font-size:19px; }
+  #fim h1.mega { font-size:128px; line-height:1.36; width:1420px; }
 </style>
 </head>
 <body data-titulo="Banco de Dados · Aula 07" data-tema="papel">
@@ -215,15 +248,16 @@
   <section class="slide" id="espalhado" data-nome="Dados espalhados">
     <header class="cab"><span class="cod">// 01 · problema</span><h2 class="tit enx">Quem pegou o quê?</h2></header>
     <table class="tb tA en" style="--d:150"><caption>ALUNO</caption><tr><th>MATRICULA</th><th>NOME</th></tr><tr><td class="pk">1</td><td>Ana</td></tr><tr><td class="pk">2</td><td>Beto</td></tr><tr><td class="pk">3</td><td>Carla</td></tr><tr><td class="pk">4</td><td>Duda</td></tr></table>
-    <table class="tb tE en" style="--d:250"><caption>EMPRESTIMO</caption><tr><th>ID</th><th>LIVRO</th><th>MATRICULA</th></tr><tr><td>101</td><td>Dom Casmurro</td><td class="pk">1</td></tr><tr><td>102</td><td>O Cortiço</td><td class="pk">1</td></tr><tr><td>103</td><td>Torto Arado</td><td class="pk">3</td></tr><tr><td>104</td><td>Vidas Secas</td><td class="null">NULL</td></tr></table>
+    <table class="tb tE en" style="--d:250"><caption>EMPRESTIMO</caption><tr><th>ID_EMPRESTIMO</th><th>LIVRO</th><th>MATRICULA</th></tr><tr><td>101</td><td>Dom Casmurro</td><td class="pk">1</td></tr><tr><td>102</td><td>O Cortiço</td><td class="pk">1</td></tr><tr><td>103</td><td>Torto Arado</td><td class="pk">3</td></tr><tr><td>104</td><td>Vidas Secas</td><td class="null">NULL</td></tr></table>
     <div class="card canto" data-s="1"><h3>A pista é a chave</h3><p>EMPRESTIMO.MATRICULA é a <b>chave estrangeira</b> que aponta para ALUNO.MATRICULA. O JOIN usa essa igualdade para formar pares.</p></div>
     <p class="nota" data-s="2">O empréstimo 104 foi feito no balcão, sem aluno cadastrado. Guarde esse caso: ele vai fazer diferença.</p>
+    <div class="log en" style="--d:400"></div>
   </section>
 
   <section class="slide" id="cross" data-nome="CROSS JOIN">
     <header class="cab"><span class="cod">// 02 · produto cartesiano</span><h2 class="tit enx">Todo mundo com todo mundo</h2></header>
-    <div class="grade" id="crGrade"></div>
-    <div class="conta en" style="--d:500">4 × 4 = 16<small>linhas no CROSS JOIN. Só 3 pares fazem sentido.</small></div>
+    <div class="grade" id="crGrade" data-sem-clique></div>
+    <div class="conta en" style="--d:500"><span id="crN">4 × 4 = 16</span><small id="crT">linhas no CROSS JOIN. Só 3 pares fazem sentido.</small></div>
 <pre class="code en" style="--d:300"><span class="c">-- moderno</span>
 <span class="k">SELECT</span> * <span class="k">FROM</span> ALUNO <span class="k">CROSS JOIN</span> EMPRESTIMO;
 
@@ -256,6 +290,7 @@
     <div class="veu"></div>
     <h1 class="mega"><span class="en">INNER JOIN</span><span class="en destaque" style="--d:200">só forma pares.</span></h1>
     <p class="en" style="--d:400">Só atravessa a ponte quem tem par do outro lado. Quem não tem correspondência fica de fora do resultado.</p>
+    <div class="log en" style="--d:700"></div><i class="anc" style="left:760px;top:470px"></i><i class="anc" style="left:1380px;top:330px"></i>
   </section>
 
   <section class="slide" id="inner" data-nome="Anatomia do INNER">
@@ -272,6 +307,7 @@
       <div class="card canto" data-s="2"><h3>2 · Tabela que entra</h3><p>A segunda tabela da junção vem depois do JOIN.</p></div>
       <div class="card canto" data-s="3"><h3>3 · ON = a ponte</h3><p>A condição que liga as duas. Quase sempre: <b>FK = PK</b>.</p></div>
     </div>
+    <div class="log en" style="--d:500"></div>
   </section>
 
   <section class="slide" id="passo" data-nome="JOIN passo a passo">
@@ -280,7 +316,7 @@
     <table class="tb ta en" style="--d:200" id="ppA"></table>
     <table class="tb te en" style="--d:250" id="ppE"></table>
     <table class="tb tr en" style="--d:300" id="ppR"></table>
-    <p class="narr en" style="--d:350" id="ppN">Para cada aluno, o banco procura empréstimos com a mesma MATRICULA. Clique em “próximo passo”.</p>
+    <p class="narr en" style="--d:350" id="ppN">Para cada aluno, o banco procura empréstimos com a mesma MATRICULA. Anda sozinho; clique em “próximo passo” para controlar.</p>
   </section>
 
   <section class="slide" id="lab" data-nome="Laboratório de JOIN">
@@ -290,7 +326,7 @@
     <table class="tb tA en" style="--d:200" id="lA"></table>
     <table class="tb tE en" style="--d:250" id="lE"></table>
     <svg class="fios" id="fios"></svg>
-    <div class="sqlbar en" style="--d:300" id="lSql"></div>
+    <div class="linhasql en" style="--d:300" data-sem-clique><textarea class="campo" id="lSql" spellcheck="false" aria-label="Sua consulta"></textarea><button class="sbtn prim">▶ Testar</button></div>
     <p class="exp en" style="--d:350" id="lExp"></p>
     <table class="tb res" id="lRes"></table>
   </section>
@@ -315,20 +351,13 @@
     <div class="veu"></div>
     <h1 class="mega"><span class="en">OUTER JOIN</span><span class="en destaque" style="--d:200">não deixa ninguém.</span></h1>
     <p class="en" style="--d:400">Quem ficou sem par também aparece, e as colunas do outro lado vêm preenchidas com <b>NULL</b>.</p>
+    <div class="log en" style="--d:700"></div><i class="anc" style="left:1020px;top:210px"></i><i class="anc" style="left:1020px;top:380px"></i><i class="anc" style="left:1020px;top:550px"></i><i class="anc" style="left:1380px;top:230px"></i><i class="anc" style="left:1390px;top:445px"></i><i class="anc" style="left:1395px;top:665px"></i>
   </section>
 
   <section class="slide" id="outer" data-nome="LEFT RIGHT FULL">
     <header class="cab"><span class="cod">// 05 · outer join</span><h2 class="tit enx">LEFT, RIGHT e FULL</h2></header>
-<pre class="code en" style="--d:200"><span class="c">-- todos os alunos, com ou sem empréstimo</span>
-<span class="k">SELECT</span> A.NOME, E.ID_EMPRESTIMO
-  <span class="k">FROM</span> ALUNO A
-  <span class="k">LEFT JOIN</span> EMPRESTIMO E <span class="k">ON</span> E.MATRICULA = A.MATRICULA;
-
-<span class="c">-- só quem NUNCA pegou livro</span>
-<span class="k">SELECT</span> A.NOME
-  <span class="k">FROM</span> ALUNO A
-  <span class="k">LEFT JOIN</span> EMPRESTIMO E <span class="k">ON</span> E.MATRICULA = A.MATRICULA
- <span class="k">WHERE</span> E.ID_EMPRESTIMO <span class="k">IS NULL</span>;</pre>
+    <div class="abas en" style="--d:150" data-sem-clique><button class="sbtn">LEFT</button><button class="sbtn">RIGHT</button><button class="sbtn">FULL</button><button class="sbtn">Quem NUNCA pegou livro</button></div>
+    <div class="log en" style="--d:300"></div>
     <div class="grade2">
       <div class="card canto" data-s="1"><h3>LEFT</h3><p>Todos da tabela da <b>esquerda</b> (antes do JOIN).</p></div>
       <div class="card canto" data-s="2"><h3>RIGHT</h3><p>Todos da tabela da <b>direita</b>. É o LEFT com as tabelas trocadas; na prática, prefira o LEFT.</p></div>
@@ -339,9 +368,10 @@
   <section class="slide" id="onwhere" data-nome="ON × WHERE">
     <header class="cab"><span class="cod">// 06 · pegadinha</span><h2 class="tit enx">ON ou WHERE?</h2></header>
     <div class="ctl en" style="--d:150"><button class="fb on" data-w="ON">filtro no ON</button><button class="fb" data-w="WHERE">filtro no WHERE</button></div>
-    <pre class="code en" style="--d:200" id="owCode"></pre>
+    <pre class="code vivo en" style="--d:200" id="owCode"></pre>
     <table class="tb en" style="--d:250" id="owTb"></table>
     <div class="card canto en" style="--d:300"><h3 id="owT"></h3><p id="owP"></p></div>
+    <div class="conta en" style="--d:350" id="owN"></div>
   </section>
 
   <section class="slide quiz" id="q3" data-nome="Quiz 3">
@@ -370,12 +400,8 @@
       <div class="k" data-s="3">ID_EDITORA</div>
       <div class="t" data-s="3">EDITORA<small>ED</small></div>
     </div>
-<pre class="code en" style="--d:200"><span class="k">SELECT</span> A.NOME, L.TITULO, ED.NOME <span class="k">AS</span> EDITORA, E.DT_EMPRESTIMO
-  <span class="k">FROM</span> ALUNO A
-  <span class="k">JOIN</span> EMPRESTIMO E <span class="k">ON</span> E.MATRICULA  = A.MATRICULA
-  <span class="k">JOIN</span> LIVRO L      <span class="k">ON</span> L.ID_LIVRO   = E.ID_LIVRO
-  <span class="k">JOIN</span> EDITORA ED   <span class="k">ON</span> ED.ID_EDITORA = L.ID_EDITORA
- <span class="k">ORDER BY</span> E.DT_EMPRESTIMO <span class="k">DESC</span>;</pre>
+<pre class="code vivo en" style="--d:200"></pre>
+    <div class="log en" style="--d:400"></div>
     <div class="card canto" data-s="4"><h3>Um JOIN por ligação</h3><p>N tabelas precisam de <b>N − 1</b> condições de junção. Faltou uma? Volta o produto cartesiano.</p></div>
   </section>
 
@@ -393,7 +419,7 @@
   <section class="slide" id="contagem" data-nome="Contando com JOIN">
     <header class="cab"><span class="cod">// 08 · contando</span><h2 class="tit enx">Ranking de leitores</h2></header>
     <div class="ctl en" style="--d:150"><button class="fb on" data-c="E">COUNT(E.ID_EMPRESTIMO)</button><button class="fb" data-c="X">COUNT(*)</button></div>
-    <pre class="code en" style="--d:200" id="ctCode"></pre>
+    <pre class="code vivo en" style="--d:200" id="ctCode"></pre>
     <div class="barras en" style="--d:250" id="ctBar"></div>
     <div class="card canto en" style="--d:300"><p id="ctP"></p></div>
   </section>
@@ -421,12 +447,12 @@
 <span class="k">SELECT</span> C.NOME <span class="k">AS</span> CALOURO, V.NOME <span class="k">AS</span> PADRINHO
   <span class="k">FROM</span> ALUNO C
   <span class="k">LEFT JOIN</span> ALUNO V <span class="k">ON</span> V.MATRICULA = C.ID_PADRINHO;</pre>
-    <table class="tb en" style="--d:550"><tr><th>CALOURO</th><th>PADRINHO</th></tr><tr><td>Duda</td><td>Ana</td></tr><tr><td>Beto</td><td>Carla</td></tr><tr><td>Ana</td><td class="null">NULL</td></tr></table>
+    <div class="log en" style="--d:700"></div>
   </section>
 
   <section class="slide" id="atalhos" data-nome="Atalhos e erros">
     <header class="cab"><span class="cod">// 09 · atalhos</span><h2 class="tit enx">Atalhos e um erro clássico</h2></header>
-    <div class="grade3">
+    <div class="grade3" data-sem-clique>
       <div class="card canto pop" style="--d:100"><h3>USING</h3><code>FROM ALUNO
 JOIN EMPRESTIMO
   USING (MATRICULA)</code><p>Quando a coluna tem o <b>mesmo nome</b> nas duas tabelas.</p></div>
@@ -436,7 +462,7 @@ NATURAL JOIN EMPRESTIMO</code><p>Liga por <b>todas</b> as colunas de mesmo nome.
   FROM ALUNO A
   JOIN EMPRESTIMO E ON …</code><p>MATRICULA existe nas duas tabelas. De qual delas? Use <b>A.MATRICULA</b>.</p></div>
     </div>
-    <div class="term" data-s="1">Dynamic SQL Error · SQL error code = -204 · Ambiguous field name between table ALUNO and table EMPRESTIMO · MATRICULA</div>
+    <div class="log en" style="--d:500"></div>
   </section>
 
   <section class="slide jogo" id="jjoin" data-nome="Jogo: qual JOIN?">
@@ -478,16 +504,18 @@ NATURAL JOIN EMPRESTIMO</code><p>Liga por <b>todas</b> as colunas de mesmo nome.
   FROM EDITORA ED
   LEFT JOIN LIVRO L ON L.ID_EDITORA = ED.ID_EDITORA
  WHERE L.ID_LIVRO IS NULL;</pre></div>
-      <div class="card canto pop" style="--d:300"><h3>3. Empréstimos em aberto com o nome do aluno e o título.</h3><span class="ver">👆 clique para ver</span><pre>SELECT A.NOME, L.TITULO, E.DT_PREVISTA
+      <div class="card canto pop" style="--d:300"><h3>3. Nome do aluno, título e data prevista dos empréstimos em aberto.</h3><span class="ver">👆 clique para ver</span><pre>SELECT A.NOME, L.TITULO, E.DT_PREVISTA
   FROM EMPRESTIMO E
   JOIN ALUNO A ON A.MATRICULA = E.MATRICULA
   JOIN LIVRO L ON L.ID_LIVRO = E.ID_LIVRO
  WHERE E.DT_DEVOLUCAO IS NULL;</pre></div>
-      <div class="card canto pop" style="--d:400"><h3>4. Quantos livros cada autor escreveu, incluindo quem tem zero.</h3><span class="ver">👆 clique para ver</span><pre>SELECT AU.NOME, COUNT(LA.ID_LIVRO)
+      <div class="card canto pop" style="--d:400"><h3>4. Nome de cada autor e quantos livros escreveu, incluindo quem tem zero.</h3><span class="ver">👆 clique para ver</span><pre>SELECT AU.NOME, COUNT(LA.ID_LIVRO)
   FROM AUTOR AU
   LEFT JOIN LIVRO_AUTOR LA ON LA.ID_AUTOR = AU.ID_AUTOR
  GROUP BY AU.NOME;</pre></div>
     </div>
+    <div class="linhasql en" style="--d:500" data-sem-clique><input class="campo" id="enSql" spellcheck="false" autocomplete="off" aria-label="Sua consulta" placeholder="escolha um desafio e escreva o SQL aqui"><button class="sbtn prim">▶ Testar</button><button class="sbtn">👁 Resposta</button></div>
+    <div class="log en" style="--d:550" data-sem-clique></div>
   </section>
 
   <section class="slide" id="final" data-nome="Placar e desafio">
@@ -503,7 +531,8 @@ NATURAL JOIN EMPRESTIMO</code><p>Liga por <b>todas</b> as colunas de mesmo nome.
   </section>
 
 </div>
-<script src="../deck/deck.js?v=3"></script>
+<script src="../deck/deck.js?v=4"></script>
+<script src="../deck/vivo.js?v=5"></script>
 <script>
 {
   const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
@@ -543,19 +572,68 @@ NATURAL JOIN EMPRESTIMO</code><p>Liga por <b>todas</b> as colunas de mesmo nome.
 
   const AL = [[1, "Ana"], [2, "Beto"], [3, "Carla"], [4, "Duda"]];
   const EM = [[101, "Dom Casmurro", 1, "2026-10-20"], [102, "O Cortiço", 1, "2026-11-05"], [103, "Torto Arado", 3, "2026-11-12"], [104, "Vidas Secas", null, "2026-11-20"]];
+  const S = id => { const r = document.getElementById(id); return [q => r.querySelector(q), q => [...r.querySelectorAll(q)], r]; };
+  const treme = el => el.animate([0, -10, 10, -10, 10, 0].map(x => ({ transform: `translateX(${x}px)` })), 500);
+  const q0 = v => v === null ? "NULL" : typeof v === "string" ? `'${v}'` : v, poe = (b, t, ls) => ls.forEach(r => b.roda(`INSERT INTO ${t} VALUES (${r.map(q0)})`));
+  const PAD = { 2: 3, 4: 1 };
+  // banco pequeno: as mesmas tabelas que aparecem nos slides
+  const dbS = new V.Banco();
+  dbS.roda("CREATE TABLE ALUNO (MATRICULA INTEGER PRIMARY KEY, NOME VARCHAR(40), ID_PADRINHO INTEGER)"); poe(dbS, "ALUNO", AL.map(a => [...a, PAD[a[0]] || null]));
+  dbS.roda("CREATE TABLE EMPRESTIMO (ID_EMPRESTIMO INTEGER PRIMARY KEY, LIVRO VARCHAR(40), MATRICULA INTEGER, DT_EMPRESTIMO DATE)"); poe(dbS, "EMPRESTIMO", EM); dbS.roda("COMMIT");
+  // banco completo: biblioteca com editoras e autores
+  const novoBanco = () => { const b = new V.Banco();
+    b.roda("CREATE TABLE ALUNO (MATRICULA INTEGER PRIMARY KEY, NOME VARCHAR(40), ID_PADRINHO INTEGER)"); poe(b, "ALUNO", AL.map(a => [...a, PAD[a[0]] || null]));
+    b.roda("CREATE TABLE EDITORA (ID_EDITORA INTEGER PRIMARY KEY, NOME VARCHAR(40))"); poe(b, "EDITORA", [[1, "Ática"], [2, "Todavia"], [3, "Record"], [4, "Rocco"], [5, "Agir"]]);
+    b.roda("CREATE TABLE LIVRO (ID_LIVRO INTEGER PRIMARY KEY, TITULO VARCHAR(80), ID_EDITORA INTEGER)"); poe(b, "LIVRO", [[1, "Dom Casmurro", 1], [2, "O Cortiço", 1], [3, "Torto Arado", 2], [4, "Vidas Secas", 3], [5, "Iracema", 1]]);
+    b.roda("CREATE TABLE AUTOR (ID_AUTOR INTEGER PRIMARY KEY, NOME VARCHAR(40))"); poe(b, "AUTOR", [[1, "Machado de Assis"], [2, "Aluísio Azevedo"], [3, "Itamar Vieira"], [4, "Graciliano Ramos"], [5, "José de Alencar"], [6, "Clarice Lispector"]]);
+    b.roda("CREATE TABLE LIVRO_AUTOR (ID_LIVRO INTEGER, ID_AUTOR INTEGER)"); poe(b, "LIVRO_AUTOR", [[1, 1], [2, 2], [3, 3], [4, 4], [5, 5]]);
+    b.roda("CREATE TABLE EMPRESTIMO (ID_EMPRESTIMO INTEGER PRIMARY KEY, MATRICULA INTEGER, ID_LIVRO INTEGER, DT_EMPRESTIMO DATE, DT_PREVISTA DATE, DT_DEVOLUCAO DATE)");
+    poe(b, "EMPRESTIMO", [[101, 1, 1, "2026-10-20", "2026-10-27", "2026-10-26"], [102, 1, 2, "2026-11-05", "2026-11-12", null], [103, 3, 3, "2026-11-12", "2026-11-19", null], [104, null, 4, "2026-11-20", "2026-11-27", "2026-11-25"]]);
+    b.roda("COMMIT"); return b; };
+  const dbA = novoBanco();
+  const executa = async (t, g, db, sql, vel = 45) => { g.innerHTML = ""; await t.linha(g, `<span class="p">SQL&gt;</span> ${V.sql(sql)}`, "", vel); const r = db.roda(sql); await t.espera(200); for (const [x, c] of r) await t.linha(g, esc(x), c, 500); return r; };
+  // slides com vários exemplos: passam sozinhos até alguém clicar
+  const vitrine = (id, botoes, mostra, pausa) => { const [q, qa] = S(id), bs = qa(botoes), ve = (t, k) => { bs.forEach((b, j) => b.classList.toggle(b.classList.contains("card") ? "vez" : "on", j === k)); return mostra(t, k, q(".log")); };
+    bs.forEach((b, k) => b.addEventListener("click", e => { e.stopPropagation(); V.toca(id, ve, k); }));
+    V.cena(id, async t => { q(".log").innerHTML = ""; await t.espera(1300); for (;;) for (let k = 0; k < bs.length; k++) { await ve(t, k); await t.espera(pausa); } }); };
+
+
+  // ---- Quem pegou o quê ----
+  { const [q, qa] = S("espalhado"), g = q(".log"), la = () => qa(".tA tr").slice(1), le = () => qa(".tE tr").slice(1);
+    V.cena("espalhado", async t => { g.innerHTML = ""; [...la(), ...le()].forEach(r => (r.className = "")); await t.espera(1300); await t.linha(g, "Quem pegou cada livro? Vamos seguir a MATRICULA.", "dim", 45);
+      for (const [k, e] of EM.entries()) { le()[k].className = "vez"; await t.espera(450); const n = AL.findIndex(a => a[0] === e[2]);
+        if (n < 0) { treme(le()[k]); le()[k].className = "nao"; await t.linha(g, `${e[0]} ${e[1].padEnd(13)}→ MATRICULA é NULL: não aponta para ninguém`, "y", 45); }
+        else { V.voa(le()[k].lastElementChild, la()[n].firstElementChild, `MATRICULA ${e[2]}`, 1000); await t.espera(950); la()[n].className = "casa"; await t.linha(g, `${e[0]} ${e[1].padEnd(13)}→ ${AL[n][1]}`, "ok", 45); await t.espera(400); la()[n].className = "par"; le()[k].className = "par"; } } }); }
+
   const td = v => v === null ? `<td class="null">NULL</td>` : `<td>${esc(v)}</td>`;
 
   // ---- CROSS ----
   $("#crGrade").innerHTML = AL.map(a => EM.map(e => `<i class="pop${a[0] === e[2] ? " ok" : ""}" style="--d:${(a[0] * 4 + EM.indexOf(e)) * 40}">${a[1]} × ${e[0]}<small>${e[1]}</small></i>`).join("")).join("");
   addEventListener("deck:passo", e => {
     const { slide, passo } = e.detail;
-    if (slide.id === "cross") slide.classList.toggle("mostra", passo >= 1);
     if (slide.id === "inner") ["h2", "h3", "h4"].forEach((h, k) => $("#" + h).classList.toggle("on", passo === k + 1));
   });
 
+  { const [q, qa, raiz] = S("cross"), cs = qa(".grade i"), N = $("#crN"), T = $("#crT");
+    cs.forEach((c, k) => c.addEventListener("click", () => V.toca("cross", async () => { const a = AL[k >> 2], e = EM[k & 3], ok = a[0] === e[2]; cs.forEach(x => x.classList.toggle("vez", x === c)); if (!ok) treme(c); N.textContent = ok ? "É par!" : "Sem sentido"; T.textContent = `${a[1]} tem MATRICULA ${a[0]} e o empréstimo ${e[0]} tem MATRICULA ${e[2] === null ? "NULL" : e[2]}.`; })));
+    V.passos("cross", async (t, p) => { cs.forEach(c => c.classList.remove("vez")); raiz.classList.toggle("mostra", p >= 1);
+      if (p) { N.textContent = "16 → 3"; T.textContent = "Com a condição, sobram só os pares com a mesma MATRICULA."; return; }
+      N.textContent = "0"; T.textContent = "O banco combina cada aluno com cada empréstimo…"; await t.espera(1400);
+      for (const [k, c] of cs.entries()) { cs.forEach(x => x.classList.toggle("vez", x === c)); N.textContent = k + 1; await t.espera(260); }
+      cs[15].classList.remove("vez"); N.textContent = "4 × 4 = 16"; T.textContent = "linhas no CROSS JOIN. Só 3 pares fazem sentido. Clique em um par para conferir."; }); }
+
+  // ---- A ponte e os solitários ----
+  { const [q, qa] = S("ponte"); V.cena("ponte", async t => { const g = q(".log"), [a, b] = qa(".anc"); g.innerHTML = ""; await t.espera(1300);
+      for (const [n, l] of [["Ana", "Dom Casmurro"], ["Ana", "O Cortiço"], ["Beto", ""], ["Carla", "Torto Arado"], ["Duda", ""]]) { if (l) { V.voa(a, b, `${n} · ${l}`, 1700); await t.espera(1200); await t.linha(g, `✔ ${n.padEnd(6)} ${l}`, "ok", 50); } else { await t.linha(g, `✖ ${n.padEnd(6)} não tem par: fica de fora`, "er", 50); await t.espera(400); } }
+      await t.linha(g, "= 3 linhas no resultado", "dim", 50); }); }
+  { const [q, qa] = S("solitarios"); V.cena("solitarios", async t => { const g = q(".log"), A = qa(".anc"); g.innerHTML = ""; await t.espera(1300);
+      for (const [k, x] of ["Ana    Dom Casmurro", "Ana    O Cortiço", "Carla  Torto Arado"].entries()) { V.voa(A[k], g, x, 900); await t.espera(700); await t.linha(g, "✔ " + x, "ok", 70); }
+      for (const [k, x] of ["Beto   NULL", "Duda   NULL", "NULL   Vidas Secas"].entries()) { V.voa(A[k + 3], g, x, 1300); await t.espera(1100); await t.linha(g, "+ " + x, "y", 50); } }); }
+  { const [q] = S("inner"); V.cena("inner", async t => { q(".log").innerHTML = ""; await t.espera(4200); await executa(t, q(".log"), dbS, "SELECT A.NOME, E.ID_EMPRESTIMO\n  FROM ALUNO A JOIN EMPRESTIMO E ON E.MATRICULA = A.MATRICULA\n ORDER BY A.NOME;", 60); }); }
+
   // ---- Laboratório ----
   $("#lA").innerHTML = `<caption>ALUNO A</caption><tr><th>MATRICULA</th><th>NOME</th></tr>` + AL.map(a => `<tr>${td(a[0])}${td(a[1])}</tr>`).join("");
-  $("#lE").innerHTML = `<caption>EMPRESTIMO E</caption><tr><th>ID</th><th>LIVRO</th><th>MATRICULA</th></tr>` + EM.map(e => `<tr>${td(e[0])}${td(e[1])}${td(e[2])}</tr>`).join("");
+  $("#lE").innerHTML = `<caption>EMPRESTIMO E</caption><tr><th>ID_EMPRESTIMO</th><th>LIVRO</th><th>MATRICULA</th></tr>` + EM.map(e => `<tr>${td(e[0])}${td(e[1])}${td(e[2])}</tr>`).join("");
   const VENN = { INNER: [0, 1, 0], LEFT: [1, 1, 0], RIGHT: [0, 1, 1], FULL: [1, 1, 1], CROSS: [1, 1, 1] };
   const EXP = {
     INNER: "Só os 3 pares. Beto, Duda e o empréstimo de balcão (104) ficam de fora.",
@@ -573,16 +651,17 @@ NATURAL JOIN EMPRESTIMO</code><p>Liga por <b>todas</b> as colunas de mesmo nome.
   function lab(j) {
     $$("#lab [data-j]").forEach(b => b.classList.toggle("on", b.dataset.j === j));
     venn(j);
-    const sql = j === "CROSS" ? "SELECT A.NOME, E.ID, E.LIVRO FROM ALUNO A CROSS JOIN EMPRESTIMO E;" : `SELECT A.NOME, E.ID, E.LIVRO FROM ALUNO A ${j === "INNER" ? "INNER" : j + " OUTER"} JOIN EMPRESTIMO E ON E.MATRICULA = A.MATRICULA;`;
-    $("#lSql").textContent = sql; $("#lExp").textContent = EXP[j];
+    const sql = j === "CROSS" ? "SELECT A.NOME, E.ID_EMPRESTIMO, E.LIVRO\n  FROM ALUNO A\n  CROSS JOIN EMPRESTIMO E;" : `SELECT A.NOME, E.ID_EMPRESTIMO, E.LIVRO\n  FROM ALUNO A\n  ${j === "INNER" ? "INNER" : j + " OUTER"} JOIN EMPRESTIMO E ON E.MATRICULA = A.MATRICULA;`;
+    $("#lSql").value = sql; $("#lExp").textContent = EXP[j];
     let rows = [];
+    $("#lab .exp").style.color = "";
     if (j === "CROSS") AL.forEach(a => EM.forEach(e => rows.push([a[1], e[0], e[1], a[0] === e[2]])));
     else {
       AL.forEach(a => { const ps = EM.filter(e => e[2] === a[0]); ps.forEach(e => rows.push([a[1], e[0], e[1], true])); if (!ps.length && (j === "LEFT" || j === "FULL")) rows.push([a[1], null, null, false]); });
       if (j === "RIGHT" || j === "FULL") EM.filter(e => !AL.some(a => a[0] === e[2])).forEach(e => rows.push([null, e[0], e[1], false]));
       if (j === "RIGHT") rows = EM.map(e => rows.find(r => r[1] === e[0]));
     }
-    $("#lRes").innerHTML = `<caption>RESULTADO · ${rows.length} linhas</caption><tr><th>NOME</th><th>ID</th><th>LIVRO</th></tr>` +
+    $("#lRes").innerHTML = `<caption>RESULTADO · ${rows.length} linhas</caption><tr><th>NOME</th><th>ID_EMPRESTIMO</th><th>LIVRO</th></tr>` +
       rows.map((r, i) => `<tr class="${j === "CROSS" ? (r[3] ? "par" : "") : r[3] ? "par" : "solo"}" style="animation-delay:${i * 45}ms">${td(r[0])}${td(r[1])}${td(r[2])}</tr>`).join("");
     // linhas das tabelas
     const lin = (t, i) => $(t).rows[i + 1];
@@ -599,33 +678,53 @@ NATURAL JOIN EMPRESTIMO</code><p>Liga por <b>todas</b> as colunas de mesmo nome.
     }));
     svg.innerHTML = out;
   }
-  let jAtual = "INNER";
-  $$("#lab [data-j]").forEach(b => { para(b); b.addEventListener("click", () => { jAtual = b.dataset.j; lab(jAtual); }); });
-  Deck.on("lab", { entra() { setTimeout(() => lab(jAtual), 700); } });
-  lab("INNER");
+  const labA = async (t, j) => { lab(j); const sql = $("#lSql").value; $("#lSql").value = ""; $("#lRes").innerHTML = ""; const fios = $("#fios").innerHTML; $("#fios").innerHTML = "";
+    try { for (let n = 3; n < sql.length + 3; n += 3) { $("#lSql").value = sql.slice(0, n); await t.espera(28); } } finally { $("#lSql").value = sql; } $("#fios").innerHTML = fios; await t.espera(700); lab(j); };
+  const labSql = async t => { const sql = $("#lSql").value, r = dbS.roda(sql), u = dbS.ult; $$("#lab [data-j]").forEach(b => b.classList.remove("on")); $("#fios").innerHTML = ""; $("#venn").innerHTML = ""; $$("#lab .tA tr, #lab .tE tr").forEach(x => (x.className = "")); $("#lRes").innerHTML = "";
+    if (!u) { treme($("#lSql")); $("#lExp").innerHTML = `<b style="color:var(--acento)">${esc(r.filter(x => x[1] === "er").slice(3).map(x => x[0].slice(1)).join(": ") || r.find(x => x[1] === "er")?.[0] || "Aqui o laboratório roda SELECT.")}</b><br>${esc(r.find(x => x[1] === "y")?.[0] || "")}`; return; }
+    $("#lExp").textContent = `Seu SELECT devolveu ${u.lin.length} linha(s)${u.lin.length > 18 ? ", mostrando 18" : ""}.`; await t.espera(200);
+    $("#lRes").innerHTML = `<caption>RESULTADO · ${u.lin.length} linhas</caption><tr>${u.cab.slice(0, 4).map(c => `<th>${esc(c)}</th>`).join("")}</tr>` + u.lin.slice(0, 18).map((l, i) => `<tr class="${l.includes(null) ? "solo" : "par"}" style="animation-delay:${i * 45}ms">${l.slice(0, 4).map(td).join("")}</tr>`).join(""); };
+  $$("#lab [data-j]").forEach(b => { para(b); b.addEventListener("click", () => V.toca("lab", labA, b.dataset.j)); });
+  para($("#lSql")); $("#lSql").addEventListener("focus", () => V.toca("lab", async () => {}));
+  $("#lSql").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); V.toca("lab", labSql); } });
+  $("#lab .linhasql .sbtn").addEventListener("click", () => V.toca("lab", labSql));
+  V.cena("lab", async t => { await t.espera(900); for (;;) for (const j of ["INNER", "LEFT", "RIGHT", "FULL", "CROSS"]) { await labA(t, j); await t.espera(4200); } });
+
+  // ---- LEFT, RIGHT, FULL ----
+  const OUT = ["LEFT", "RIGHT", "FULL"].map(j => `SELECT A.NOME, E.ID_EMPRESTIMO, E.LIVRO\n  FROM ALUNO A\n  ${j} JOIN EMPRESTIMO E ON E.MATRICULA = A.MATRICULA;`);
+  OUT.push("SELECT A.NOME\n  FROM ALUNO A\n  LEFT JOIN EMPRESTIMO E ON E.MATRICULA = A.MATRICULA\n WHERE E.ID_EMPRESTIMO IS NULL;");
+  vitrine("outer", ".abas .sbtn", async (t, k, g) => { await executa(t, g, dbS, OUT[k], 55); [...g.children].forEach(p => p.textContent.includes("<null>") && (p.className = "y")); await t.linha(g, ["-- os 4 alunos aparecem; sem par, vem NULL", "-- os 4 empréstimos aparecem; o 104 não tem aluno", "-- todo mundo dos dois lados", "-- o IS NULL deixa só quem ficou sem par"][k], "dim", 60); }, 3600);
 
   // ---- ON × WHERE ----
-  function ow(m) {
+  const owA = async (t, m) => {
     $$("#onwhere [data-w]").forEach(b => b.classList.toggle("on", b.dataset.w === m));
-    const k = s => `<span class="k">${s}</span>`, d = `<span class="s">'2026-11-01'</span>`;
-    $("#owCode").innerHTML = `${k("SELECT")} A.NOME, E.ID, E.DT_EMPRESTIMO
-  ${k("FROM")} ALUNO A
-  ${k("LEFT JOIN")} EMPRESTIMO E
-    ${k("ON")} E.MATRICULA = A.MATRICULA` + (m === "ON" ? `
-   ${k("AND")} <mark>E.DT_EMPRESTIMO &gt;= ${d}</mark>;` : `;
- ${k("WHERE")} <mark>E.DT_EMPRESTIMO &gt;= ${d}</mark>;`);
-    let rows;
-    if (m === "ON") rows = AL.map(a => { const e = EM.filter(e => e[2] === a[0] && e[3] >= "2026-11-01"); return e.length ? e.map(x => [a[1], x[0], x[3]]) : [[a[1], null, null]]; }).flat();
-    else rows = AL.flatMap(a => EM.filter(e => e[2] === a[0]).map(e => [a[1], e[0], e[3]])).filter(r => r[2] >= "2026-11-01");
-    $("#owTb").innerHTML = `<caption>${rows.length} linhas</caption><tr><th>NOME</th><th>ID</th><th>DT_EMPRESTIMO</th></tr>` + rows.map(r => `<tr class="${r[1] === null ? "solo" : "par"}">${td(r[0])}${td(r[1])}${td(r[2])}</tr>`).join("");
+    const k = s => `<span class="k">${s}</span>`, d = `<span class="s">'2026-11-01'</span>`, N = $("#owN"), C = $("#owCode"), T = $("#owTb"), card = $("#onwhere .card");
+    const base = `${k("SELECT")} A.NOME, E.ID_EMPRESTIMO, E.DT_EMPRESTIMO\n  ${k("FROM")} ALUNO A\n  ${k("LEFT JOIN")} EMPRESTIMO E\n    ${k("ON")} E.MATRICULA = A.MATRICULA`;
+    const filtro = m === "ON" ? `\n   ${k("AND")} <mark>E.DT_EMPRESTIMO &gt;= ${d}</mark>;` : `\n ${k("WHERE")} <mark>E.DT_EMPRESTIMO &gt;= ${d}</mark>;`;
+    const todas = AL.flatMap(a => { const e = EM.filter(e => e[2] === a[0]); return e.length ? e.map(x => [a[1], x[0], x[3]]) : [[a[1], null, null]]; });
+    const on = AL.flatMap(a => { const e = EM.filter(e => e[2] === a[0] && e[3] >= "2026-11-01"); return e.length ? e.map(x => [a[1], x[0], x[3]]) : [[a[1], null, null]]; });
+    const tab = (ls, cap) => (T.innerHTML = `<caption>${cap}</caption><tr><th>NOME</th><th>ID_EMPRESTIMO</th><th>DT_EMPRESTIMO</th></tr>` + ls.map(r => `<tr class="${r[1] === null ? "solo" : "par"}">${r.map(td).join("")}</tr>`).join(""));
     $("#owT").textContent = m === "ON" ? "Continua LEFT" : "Virou INNER!";
     $("#owP").innerHTML = m === "ON" ? "O filtro só escolhe quais empréstimos formam par. Todos os alunos ficam, mesmo sem empréstimo em novembro." : "Para Beto e Duda, DT_EMPRESTIMO é NULL, e <code>NULL &gt;= data</code> é desconhecido. O WHERE descarta essas linhas, e o LEFT perde o sentido.";
-  }
-  $$("#onwhere [data-w]").forEach(b => { para(b); b.addEventListener("click", () => ow(b.dataset.w)); });
-  ow("ON");
+    card.style.visibility = "hidden"; N.innerHTML = "Primeiro, o LEFT JOIN sem filtro: todos os alunos aparecem."; C.innerHTML = base + ";"; tab(todas, "LEFT JOIN · 5 linhas");
+    try { await t.espera(1800); C.innerHTML = `${base}<span class="nv"></span>`; await t.escreve(C.querySelector(".nv"), filtro, 32); } finally { C.innerHTML = base + filtro; }
+    if (m === "ON") { N.innerHTML = "No ON, a data decide quem forma par. <b>101</b> é de outubro: deixa de ser par."; T.rows[1].className = "cai"; await t.espera(2200); tab(on, "4 linhas"); N.innerHTML = "Ana ainda tem o 102. Beto e Duda continuam na lista, com NULL. <b>Os 4 alunos ficaram.</b>"; }
+    else { let n = 5; for (const [i, r] of todas.entries()) { const L = T.rows[i + 1]; L.className = "vez"; const ok = r[2] !== null && r[2] >= "2026-11-01"; N.innerHTML = `${r[0]}: <code>${r[2] === null ? "NULL" : r[2]} &gt;= 2026-11-01</code> → ${ok ? "<b style='color:#0F8A4F'>verdadeiro, fica</b>" : r[2] === null ? "<b style='color:var(--acento)'>desconhecido, sai</b>" : "<b style='color:var(--acento)'>falso, sai</b>"}`; await t.espera(1300); L.className = ok ? "casa" : "cai"; if (!ok) n--; T.caption.textContent = `${n} linhas`; }
+      N.innerHTML = "Sobraram <b>2 linhas</b>. Beto e Duda sumiram do relatório."; }
+    card.style.visibility = ""; };
+  $$("#onwhere [data-w]").forEach(b => { para(b); b.addEventListener("click", () => V.toca("onwhere", owA, b.dataset.w)); });
+  V.cena("onwhere", async t => { for (;;) for (const m of ["ON", "WHERE"]) { await owA(t, m); await t.espera(5500); } });
+
+  // ---- Cadeia de tabelas ----
+  { const [q, qa] = S("multi"), LN = [[4, "SELECT A.NOME, L.TITULO, ED.NOME AS EDITORA, E.DT_EMPRESTIMO"], [0, "  FROM ALUNO A"], [1, "  JOIN EMPRESTIMO E ON E.MATRICULA   = A.MATRICULA"], [2, "  JOIN LIVRO L      ON L.ID_LIVRO    = E.ID_LIVRO"], [3, "  JOIN EDITORA ED   ON ED.ID_EDITORA = L.ID_EDITORA"], [4, " ORDER BY E.DT_EMPRESTIMO DESC;"]];
+    q(".code").innerHTML = LN.map(([o, x]) => `<span class="l" data-o="${o}">${V.sql(x)}</span>`).join("\n");
+    const PARC = ["SELECT NOME FROM ALUNO;", "SELECT A.NOME, E.ID_LIVRO FROM ALUNO A JOIN EMPRESTIMO E ON E.MATRICULA = A.MATRICULA;", "SELECT A.NOME, L.TITULO, L.ID_EDITORA FROM ALUNO A JOIN EMPRESTIMO E ON E.MATRICULA = A.MATRICULA JOIN LIVRO L ON L.ID_LIVRO = E.ID_LIVRO;", "SELECT A.NOME, L.TITULO, ED.NOME AS EDITORA FROM ALUNO A JOIN EMPRESTIMO E ON E.MATRICULA = A.MATRICULA JOIN LIVRO L ON L.ID_LIVRO = E.ID_LIVRO JOIN EDITORA ED ON ED.ID_EDITORA = L.ID_EDITORA;", LN.map(x => x[1]).join("\n")];
+    V.passos("multi", async (t, p) => { const g = q(".log"), ls = qa(".code .l"); g.innerHTML = ""; ls.forEach((l, k) => { l.innerHTML = V.sql(LN[k][1]); l.className = "l" + (LN[k][0] <= p ? " on" : "") + (LN[k][0] === p ? " vez" : ""); }); await t.espera(p ? 300 : 1000);
+      for (const [k, l] of ls.entries()) if (LN[k][0] === p) try { await t.escreve(l, V.sql(LN[k][1]), 55); } finally { l.innerHTML = V.sql(LN[k][1]); }
+      for (const [x, c] of dbA.roda(PARC[p])) await t.linha(g, esc(x), c, 160); }); }
 
   // ---- Contagem ----
-  function ct(m) {
+  const ctA = async (t, m) => {
     $$("#contagem [data-c]").forEach(b => b.classList.toggle("on", b.dataset.c === m));
     const f = m === "E" ? "COUNT(E.ID_EMPRESTIMO)" : "COUNT(*)";
     $("#ctCode").innerHTML = `<span class="k">SELECT</span> A.NOME, <mark>${f}</mark> <span class="k">AS</span> QTD
@@ -634,24 +733,27 @@ NATURAL JOIN EMPRESTIMO</code><p>Liga por <b>todas</b> as colunas de mesmo nome.
     <span class="k">ON</span> E.MATRICULA = A.MATRICULA
  <span class="k">GROUP BY</span> A.NOME
  <span class="k">ORDER BY</span> <span class="n">2</span> <span class="k">DESC</span>;`;
-    const v = AL.map(a => { const n = EM.filter(e => e[2] === a[0]).length; return [a[1], m === "E" ? n : Math.max(1, n), n]; }).sort((x, y) => y[1] - x[1]);
-    $("#ctBar").innerHTML = v.map(r => `<div class="b"><span>${r[0]}</span><span class="f${r[2] === 0 ? " z" : ""}" style="width:0"></span><b>${r[1]}</b></div>`).join("");
-    requestAnimationFrame(() => requestAnimationFrame(() => $$("#ctBar .f").forEach((s, i) => s.style.width = (v[i][1] / 2 * 100) + "%")));
+    const cod = $("#ctCode").innerHTML; dbS.roda(`SELECT A.NOME, ${f} AS QTD FROM ALUNO A LEFT JOIN EMPRESTIMO E ON E.MATRICULA = A.MATRICULA GROUP BY A.NOME ORDER BY 2 DESC`); const v = dbS.ult.lin.map(r => [...r, EM.some(e => e[2] === AL.find(a => a[1] === r[0])[0]) ? 1 : 0]);
+    $("#ctBar").innerHTML = v.map(r => `<div class="b"><span>${r[0]}</span><span class="f${r[2] === 0 ? " z" : ""}" style="width:0"></span><b>0</b></div>`).join(""); $("#ctP").innerHTML = "";
+    try { await t.escreve($("#ctCode"), cod, 60); } finally { $("#ctCode").innerHTML = cod; }
+    const bs = $$("#ctBar .b"); for (const [i, r] of v.entries()) for (let n = 1; n <= r[1]; n++) { bs[i].children[1].style.width = n / 2 * 100 + "%"; bs[i].children[2].textContent = n; await t.espera(450); } await t.espera(300);
     $("#ctP").innerHTML = m === "E" ? "COUNT(E.ID_EMPRESTIMO) ignora o NULL que o LEFT colocou: Beto e Duda ficam com <b>0</b>. ✔" : "COUNT(*) conta a linha que o LEFT criou com NULL: Beto e Duda aparecem com <b>1 empréstimo</b> que não existe. ✘";
   }
-  $$("#contagem [data-c]").forEach(b => { para(b); b.addEventListener("click", () => ct(b.dataset.c)); });
-  ct("E");
-
+  $$("#contagem [data-c]").forEach(b => { para(b); b.addEventListener("click", () => V.toca("contagem", ctA, b.dataset.c)); });
+  V.cena("contagem", async t => { await t.espera(700); for (;;) for (const m of ["E", "X"]) { await ctA(t, m); await t.espera(5000); } });
+  { const [q] = S("espelho"); V.cena("espelho", async t => { const g = q(".log"); g.innerHTML = ""; await t.espera(4200); for (const [x] of dbS.roda("SELECT C.NOME AS CALOURO, V.NOME AS PADRINHO FROM ALUNO C LEFT JOIN ALUNO V ON V.MATRICULA = C.ID_PADRINHO")) await t.linha(g, esc(x), x.includes("<null>") ? "y" : "", 60); }); }
+  const AT = ["SELECT NOME, LIVRO, MATRICULA\n  FROM ALUNO JOIN EMPRESTIMO USING (MATRICULA);", "SELECT NOME, LIVRO\n  FROM ALUNO NATURAL JOIN EMPRESTIMO;", "SELECT MATRICULA\n  FROM ALUNO A JOIN EMPRESTIMO E ON E.MATRICULA = A.MATRICULA;"];
+  vitrine("atalhos", ".card", (t, k, g) => executa(t, g, dbS, AT[k], 55), 3600);
 
   // ===== NOVOS =====
   // ---- JOIN passo a passo ----
   let ppTipo = "INNER", ppI = -1, ppJ = -1, ppRes = [], ppAchou = false, ppFim = false;
   const ppDraw = (hlA, hlE) => {
     $("#ppA").innerHTML = `<caption>ALUNO A</caption><tr><th>MATRICULA</th><th>NOME</th></tr>` + AL.map((a, i) => `<tr class="${i === hlA ? "vez" : ""}">${td(a[0])}${td(a[1])}</tr>`).join("");
-    $("#ppE").innerHTML = `<caption>EMPRESTIMO E</caption><tr><th>ID</th><th>LIVRO</th><th>MATRICULA</th></tr>` + EM.map((e, j) => `<tr class="${hlE && hlE[0] === j ? hlE[1] : ""}">${td(e[0])}${td(e[1])}${td(e[2])}</tr>`).join("");
+    $("#ppE").innerHTML = `<caption>EMPRESTIMO E</caption><tr><th>ID_EMPRESTIMO</th><th>LIVRO</th><th>MATRICULA</th></tr>` + EM.map((e, j) => `<tr class="${hlE && hlE[0] === j ? hlE[1] : ""}">${td(e[0])}${td(e[1])}${td(e[2])}</tr>`).join("");
     $("#ppR").innerHTML = `<caption>RESULTADO (${ppRes.length})</caption><tr><th>NOME</th><th>LIVRO</th></tr>` + ppRes.map((r, k) => `<tr class="${k === ppRes.length - 1 && r.novo ? "nasce casa" : ""}">${td(r[0])}${td(r[1])}</tr>`).join("");
   };
-  const ppZera = () => { ppI = -1; ppJ = -1; ppRes = []; ppFim = false; ppDraw(); $("#ppN").innerHTML = `Para cada aluno, o banco procura empréstimos com a mesma MATRICULA. Clique em “próximo passo”.`; };
+  const ppZera = () => { ppI = -1; ppJ = -1; ppRes = []; ppFim = false; ppDraw(); $("#ppN").innerHTML = `Para cada aluno, o banco procura empréstimos com a mesma MATRICULA. Anda sozinho; clique em “próximo passo” para controlar.`; };
   function ppPasso() {
     if (ppFim) return false;
     ppRes.forEach(r => r.novo = false);
@@ -672,10 +774,13 @@ NATURAL JOIN EMPRESTIMO</code><p>Liga por <b>todas</b> as colunas de mesmo nome.
     $("#ppN").innerHTML = `${a[1]} (${a[0]}) × empréstimo ${e[0]} (MATRICULA ${e[2] === null ? "NULL" : e[2]}): ` + (ok ? `<b style="color:#0F8A4F">casou!</b> vira uma linha do resultado.` : e[2] === null ? `NULL não é igual a nada. ✗` : `${a[0]} ≠ ${e[2]}. ✗`);
     return true;
   }
-  $("#ppPasso").addEventListener("click", ppPasso);
-  $("#ppTudo").addEventListener("click", () => { let n = 0; while (ppPasso() && n++ < 60); });
-  $("#ppZera").addEventListener("click", ppZera);
-  $$("#passo [data-pt]").forEach(b => b.addEventListener("click", () => { ppTipo = b.dataset.pt; $$("#passo [data-pt]").forEach(x => x.classList.toggle("on", x === b)); ppZera(); }));
+  const ppAuto = async t => { ppZera(); await t.espera(1500); while (ppPasso()) { const c = $("#ppE tr.casa"), r = $("#ppR tr.nasce"); if (c && r) V.voa(c, r, c.children[1].textContent, 700); await t.espera(c ? 1500 : 850); } };
+  const ppMao = f => () => V.toca("passo", async () => f());
+  $("#ppPasso").addEventListener("click", ppMao(ppPasso));
+  $("#ppTudo").addEventListener("click", ppMao(() => { let n = 0; while (ppPasso() && n++ < 60); }));
+  $("#ppZera").addEventListener("click", () => V.toca("passo", ppAuto));
+  $$("#passo [data-pt]").forEach(b => b.addEventListener("click", () => { ppTipo = b.dataset.pt; $$("#passo [data-pt]").forEach(x => x.classList.toggle("on", x === b)); V.toca("passo", ppAuto); }));
+  V.cena("passo", ppAuto);
   ppZera();
 
   // ---- Cadeia: esqueci o ON ----
@@ -690,10 +795,12 @@ NATURAL JOIN EMPRESTIMO</code><p>Liga por <b>todas</b> as colunas de mesmo nome.
       CL.forEach(l => { if (on[1] && l[0] !== e[2]) return;
         CD.forEach(d => { if (on[2] && d[0] !== l[2]) return; res.push([a[1], e[0], l[1], d[1]]); }); }); }));
     const falta = on.filter(x => !x).length;
-    $("#cdCont").innerHTML = `<b class="n">${res.length} linhas</b>` + (falta ? `⚠️ Faltou ${falta} condição(ões): cada linha casou com <b>todas</b> as linhas da outra tabela. Produto cartesiano escondido!` : `✅ 4 tabelas, 3 condições (N − 1). Só os 3 empréstimos reais.`);
+    $("#cdCont").innerHTML = `<b class="n"><span>${res.length}</span> linhas</b>` + (falta ? `⚠️ Faltou ${falta} condição(ões): cada linha casou com <b>todas</b> as linhas da outra tabela. Produto cartesiano escondido!` : `✅ 4 tabelas, 3 condições (N − 1). Só os 3 empréstimos reais.`);
     $("#cdTb").innerHTML = `<tr><th>ALUNO</th><th>EMP</th><th>LIVRO</th><th>EDITORA</th></tr>` + res.slice(0, 18).map(r => `<tr>${r.map(td).join("")}</tr>`).join("") + (res.length > 18 ? `<tr><td colspan="4" class="null">… mais ${res.length - 18} linhas</td></tr>` : "");
   }
-  $$("#cadsim [data-on]").forEach(c => c.addEventListener("change", cad));
+  const cadA = async (t, mexe) => { const de = +$("#cdCont span").textContent; if (mexe) mexe(); cad(); const n = $("#cdCont span"), ate = +n.textContent; try { for (let k = 1; k <= 12; k++) { n.textContent = Math.round(de + (ate - de) * k / 12); await t.espera(45); } } finally { n.textContent = ate; } };
+  $$("#cadsim [data-on]").forEach(c => c.addEventListener("change", () => V.toca("cadsim", cadA)));
+  V.cena("cadsim", async t => { const cs = $$("#cadsim [data-on]"); cs.forEach(c => (c.checked = true)); cad(); await t.espera(2200); for (const k of [2, 1, 0]) { await cadA(t, () => (cs[k].checked = false)); await t.espera(2600); } for (const k of [0, 1, 2]) { await cadA(t, () => (cs[k].checked = true)); await t.espera(900); } });
   $$("#cadsim label").forEach(l => l.addEventListener("click", e => e.stopPropagation()));
   cad();
 
@@ -722,7 +829,18 @@ NATURAL JOIN EMPRESTIMO</code><p>Liga por <b>todas</b> as colunas de mesmo nome.
   });
 
   // ---- Enigmas ----
-  $$("#enigmas .card").forEach(c => { c.setAttribute("data-sem-clique", ""); c.addEventListener("click", e => { e.stopPropagation(); c.classList.toggle("aberto"); }); });
+  { const [q, qa] = S("enigmas"), cs = qa(".card"), i = $("#enSql"), g = q(".log"), [bT, bV] = qa(".linhasql .sbtn"); let at = 0;
+    const PISTA = ["Tabelas LIVRO (TITULO, ID_EDITORA) e EDITORA (ID_EDITORA, NOME).", "Tabelas EDITORA e LIVRO. Mostre o NOME de quem ficou sem par.", "Tabelas EMPRESTIMO (MATRICULA, ID_LIVRO, DT_PREVISTA, DT_DEVOLUCAO), ALUNO e LIVRO. Em aberto = sem DT_DEVOLUCAO.", "Tabelas AUTOR (ID_AUTOR, NOME) e LIVRO_AUTOR (ID_LIVRO, ID_AUTOR). Cuidado com o COUNT(*)."];
+    const escolhe = async (t, k) => { at = k; cs.forEach((c, j) => c.classList.toggle("vez", j === k)); i.value = ""; g.innerHTML = ""; await t.linha(g, "-- Desafio " + (k + 1) + ". " + PISTA[k], "y", 60); };
+    const testa = async t => { const sql = i.value.trim(), k = at; if (!sql) return i.focus(); const a = novoBanco(), b = novoBanco(), cer = cs[k].querySelector("pre").textContent; b.roda(cer); const ub = b.ult; const r = await executa(t, g, a, sql, 120), ua = a.ult;
+      if (r.some(x => x[1] === "er")) return;
+      const ord = /ORDER BY/i.test(cer), ch = u => u.lin.map(r => r.map(String).sort().join("¦")), f = u => JSON.stringify(ord ? ch(u) : ch(u).sort()), ok = ub ? !!ua && f(ua) === f(ub) : JSON.stringify(a.t) === JSON.stringify(b.t);
+      if (ok) { cs[k].classList.add("feito"); confete(cs[k]); const n = cs.filter(c => c.classList.contains("feito")).length; await t.linha(g, n === 4 ? "🏆 Os 4 desafios resolvidos!" : `✔ Acertou! ${n} de 4 resolvidos.`, "ok", 60); }
+      else { treme(cs[k]); await t.linha(g, ub && !ua ? "✖ Rodou, mas o desafio pede uma consulta (SELECT)." : ub && ua.cab.length !== ub.cab.length ? `✖ Rodou, mas o desafio pede ${ub.cab.length} coluna(s) e vieram ${ua.cab.length}.` : ub && ch(ua).sort().join() === ch(ub).sort().join() ? "✖ As linhas estão certas, mas a ordem não." : ub ? `✖ Rodou, mas não é isso: vieram ${ua.ids.length} linha(s) e o esperado são ${ub.ids.length}. Compare os valores.` : "✖ Rodou, mas a tabela não ficou como o desafio pede.", "er", 60); } };
+    cs.forEach((c, k) => { c.setAttribute("data-sem-clique", ""); c.addEventListener("click", e => { e.stopPropagation(); V.toca("enigmas", escolhe, k); i.focus(); }); });
+    bT.addEventListener("click", () => V.toca("enigmas", testa)); i.addEventListener("keydown", e => { e.stopPropagation(); if (e.key === "Enter") V.toca("enigmas", testa); });
+    bV.addEventListener("click", () => V.toca("enigmas", async t => { const r = cs[at].querySelector("pre").textContent.replace(/\s+/g, " "); for (let n = 1; n <= r.length; n++) { i.value = r.slice(0, n); await t.espera(28); } g.innerHTML = ""; await t.linha(g, "-- Uma resposta possível. Aperte Testar para ver o resultado.", "dim", 60); }));
+    V.cena("enigmas", async t => { await t.espera(900); await escolhe(t, at); }); }
 }
 </script>
 </body>
