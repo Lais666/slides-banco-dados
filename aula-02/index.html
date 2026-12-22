@@ -29,25 +29,8 @@
 
   #caso .texto { left:96px; top:300px; width:620px; font-size:34px; line-height:1.4; }
   #conex h1 span { display:block; }
-  #gancho h1 { left:96px; top:200px; width:760px; font-size:104px; }
-  #gancho .resp { left:96px; top:560px; width:700px; font:500 32px/1.4 var(--txt); color:var(--tinta2); }
 
-  #niveis .passo { top:300px; width:400px; min-height:330px; padding:34px; }
-  #niveis .passo h3 { font:400 46px/1 var(--tit); margin:16px 0 12px; }
-  #niveis .passo p { font-size:23px; line-height:1.4; color:var(--tinta2); }
-  #niveis .passo .ex { font:500 18px/1.4 var(--mono); color:var(--acento2); margin-top:8px; }
-  #niveis .p1 { left:96px; border:3px solid var(--acento); } #niveis .p2 { left:600px; } #niveis .p3 { left:1104px; }
-  #niveis .seta { top:450px; font:700 60px/1 var(--mono); color:var(--acento); }
-  #niveis .s1 { left:516px; } #niveis .s2 { left:1020px; }
-  #niveis .rodape { left:96px; top:700px; width:1408px; font:500 28px/1.4 var(--txt); }
 
-  #merder .col { top:300px; width:600px; min-height:420px; padding:40px; }
-  #merder .col h3 { font:400 64px/1 var(--tit); margin:0 0 8px; }
-  #merder .col .nome { font:600 22px/1.3 var(--mono); color:var(--cinza); margin-bottom:22px; }
-  #merder .col p { font-size:27px; line-height:1.45; margin:0; }
-  #merder .mer { left:96px; } #merder .der { left:824px; }
-  #merder .mer h3 { color:var(--acento); } #merder .der h3 { color:var(--acento2); }
-  #merder .rodape { left:96px; top:760px; width:1408px; font:500 26px/1.4 var(--txt); color:var(--tinta2); }
 
   #entidade svg { left:96px; top:290px; width:820px; height:500px; }
   #entidade .lado { left:980px; top:300px; width:524px; display:flex; flex-direction:column; gap:20px; }
@@ -185,7 +168,60 @@
   #final .desafio { left:960px; top:260px; width:544px; padding:34px; }
   #final .desafio h3 { font:400 44px/1 var(--tit); margin:12px 0; }
   #final .desafio li { font-size:22px; line-height:1.45; }
-  #fim h1 { left:96px; top:220px; }
+  #fim h1 { left:96px; top:180px; line-height:1.12; }
+  /* ===== CENAS VIVAS ===== */
+  .log { font:500 21px/1.55 var(--mono); background:#111; color:#E8EAE3; padding:20px 26px; border-radius:8px; overflow:hidden; }
+  .log .k { color:#FF7A90; } .log .s { color:#C3E88D; } .log .c, .log .dim { color:#9AA39D; } .log .f { color:#82AAFF; } .log .n { color:#F78C6C; } .log .ok { color:#5BD68F; } .log .er { color:#FF8A8A; } .log .y { color:#FFB020; }
+  .log p { margin:0; white-space:pre-wrap; min-height:1.55em; }
+  .voador { position:absolute; z-index:25; background:var(--acento); color:#fff; font:700 22px/1 var(--mono); padding:12px 18px; border-radius:6px; white-space:nowrap; pointer-events:none; }
+  .campo { font:600 23px/1 var(--mono); padding:14px 16px; border:3px solid var(--tinta); background:#fff; color:var(--tinta); }
+  .slide [data-s] .er-lin { stroke-dasharray:900; stroke-dashoffset:900; transition:stroke-dashoffset 1.1s var(--ease) .15s; } .slide [data-s].on .er-lin { stroke-dashoffset:0; }
+  .slide svg [data-s].on .er-ent, .slide svg [data-s].on .er-rel, .slide svg [data-s].on .er-att { animation:brota .6s var(--mola) both; transform-box:fill-box; transform-origin:center; }
+  @keyframes brota { from { transform:scale(.3); opacity:0; } }
+
+  #gancho h1 { left:96px; top:150px; width:760px; font-size:100px; line-height:1.06; } #gancho h1 span { display:block; }
+  #gancho .resp { left:96px; top:640px; width:760px; margin:0; font:500 29px/1.4 var(--txt); color:var(--tinta2); }
+  #gancho .obra { left:920px; top:140px; width:584px; height:560px; background:#fff; border:3px solid var(--tinta); overflow:hidden; }
+  #gancho .obra svg { width:100%; height:100%; } #gancho .chao { stroke:var(--tinta); stroke-width:6; }
+  #gancho .pl { fill:none; stroke:var(--acento2); stroke-width:4; stroke-dasharray:2600; stroke-dashoffset:2600; transition:stroke-dashoffset 1.8s ease-in-out; } #gancho .pl.on { stroke-dashoffset:0; }
+  #gancho .tj { stroke:var(--tinta); stroke-width:3; opacity:0; transform-box:fill-box; transform-origin:center; transition:transform .5s cubic-bezier(.5,0,.7,1), opacity .2s; }
+  #gancho .bts { left:920px; top:722px; display:flex; gap:14px; } #gancho .aviso2 { position:absolute; left:20px; top:16px; margin:0; font:700 25px/1.3 var(--txt); }
+
+  #niveis .passo { top:284px; width:440px; height:440px; padding:26px 28px; } #niveis .p1 { left:96px; } #niveis .p2 { left:580px; } #niveis .p3 { left:1064px; }
+  #niveis .passo h3 { font:400 46px/1 var(--tit); margin:0 0 8px; color:var(--acento); } #niveis .passo > p { margin:0; font:500 22px/1.36 var(--txt); color:var(--tinta2); height:62px; } #niveis .passo small { position:absolute; right:26px; top:34px; font:600 18px/1 var(--mono); color:var(--acento2); }
+  #niveis .mini { position:absolute; left:28px; right:28px; top:166px; height:246px; } #niveis .mini svg { width:100%; height:100%; } #niveis .mini.log { padding:18px 20px; font-size:20px; margin:0; }
+  #niveis .lt div { display:flex; justify-content:space-between; font:600 22px/1 var(--mono); padding:15px 18px; border:2px solid var(--linha); border-top:0; opacity:0; transform:translateX(30px); transition:.45s var(--ease); } #niveis .lt div:first-child { background:var(--tinta); color:#fff; } #niveis .lt div.on { opacity:1; transform:none; } #niveis .lt b { color:var(--acento); }
+  #niveis .rodape { left:96px; top:752px; width:1408px; margin:0; font:500 27px/1.4 var(--txt); }
+
+  #merder .bts { left:96px; top:284px; display:flex; gap:14px; }
+  #merder .col { width:690px; height:340px; top:374px; padding:26px 30px; } #merder .mer { left:96px; } #merder .der { left:814px; }
+  #merder .col h3 { font:400 54px/1 var(--tit); margin:0 0 4px; } #merder .mer h3 { color:var(--acento); } #merder .der h3 { color:var(--acento2); }
+  #merder .nome { font:600 20px/1.3 var(--mono); color:var(--cinza); margin-bottom:24px; } #merder .regra { margin:0; font:600 33px/1.4 var(--txt); min-height:140px; } #merder .regra .e { background:var(--tinta); color:#fff; padding:0 8px; } #merder .regra .r { background:#FCE3E4; color:var(--acento); padding:0 8px; }
+  #merder .der svg { width:630px; height:190px; } #merder .des { opacity:0; transform-box:fill-box; transform-origin:center; transform:scale(.3); transition:.55s var(--mola); } #merder .des.on { opacity:1; transform:none; } #merder .ln { stroke-dasharray:200; stroke-dashoffset:200; transition:stroke-dashoffset .5s; } #merder .ln.on { stroke-dashoffset:0; }
+  #merder .rodape { left:96px; top:742px; width:1408px; margin:0; font:500 25px/1.42 var(--txt); color:var(--tinta2); }
+
+  #caso .texto { top:270px; } #caso .bal { left:96px; top:540px; width:680px; display:flex; flex-direction:column; gap:14px; }
+  #caso .bal p { margin:0; background:#fff; border:3px solid var(--tinta); border-radius:4px 22px 22px 22px; padding:16px 22px; font:600 25px/1.35 var(--txt); animation:brota .4s var(--mola) both; transform-origin:left top; align-self:flex-start; }
+
+  #entidade .some { transition:opacity .7s, transform .7s; } #entidade .foi { opacity:0; transform:translateY(40px); }
+  #inst .molde { top:272px; padding:20px 28px; } #inst .bt { top:540px; gap:10px; } #inst .bt .campo { width:100%; }
+  #atributos .val { left:586px; top:268px; width:428px; padding:18px 22px; min-height:150px; background:#fff; border:3px solid var(--tinta); margin:0; font:600 22px/1.45 var(--mono); }
+  #atributos .val small { display:block; font:500 20px/1.35 var(--txt); color:var(--tinta2); margin-top:6px; }
+  #relac .texto { top:650px; } #relac svg [data-e] { transition:opacity .4s; } #relac svg.le [data-e]:not(.lendo) { opacity:.28; }
+  #relac .bola { fill:#FFB020; stroke:var(--tinta); stroke-width:3; transition:cx .9s var(--ease), opacity .3s; } #relac .frase { left:96px; top:575px; width:1408px; margin:0; font:400 54px/1.1 var(--tit); color:var(--acento); min-height:60px; }
+  #card .pt, #card .pt2 { cursor:pointer; transition:r .2s; } #card .pt:hover, #card .pt2:hover { r:25px; } #card .esc { stroke:#FFB020; stroke-width:9; }
+  #card .msg { margin:16px 0 0 !important; font-weight:600 !important; min-height:70px; } #card .msg.er { color:var(--acento); } #card .msg.ok { color:#0B6B3A; }
+  #nn .conta { left:96px; top:700px; width:1408px; margin:0; font:600 27px/1.45 var(--txt); } #nn .nota { top:752px; margin:0; } #nn h1 { line-height:1.04; top:130px; } #nn h1 span { display:block; }
+  #notacoes .pn { width:680px; }
+  #cacador .req { padding:30px 36px; font-size:30px; min-height:430px; margin:0; } #cacador .req span { cursor:pointer; } #cacador .req span:hover { outline:3px dashed var(--cinza); }
+  #cacador .req .achou.e { background:var(--tinta); color:#fff; } #cacador .req .achou.a { background:#D7F0F2; color:#066; } #cacador .req .achou.r { background:#FCE3E4; color:var(--acento); }
+  #cacador .btns button { min-height:134px; } #cacador .btns small { display:block; margin-top:8px; font:500 18px/1.3 var(--txt); } #cacador .dica { top:744px; left:96px; width:1000px; margin:0; }
+  #der .log { left:96px; top:500px; width:500px; height:290px; font-size:20px; }
+  #der .aceso { fill:#FFE08A !important; }
+  #ferram .grade3 { top:284px; } #ferram .card { padding:20px 24px; gap:8px; } #ferram .card h3 { font-size:36px; } #ferram .card p { font-size:20px; line-height:1.35; } #ferram .icw { width:40px; height:40px; }
+  #ferram .log { left:96px; top:530px; width:690px; height:250px; font-size:18px; line-height:1.45; padding:16px 22px; margin:0; white-space:pre; }
+  #ferram .dg { left:820px; top:530px; width:684px; height:250px; background:#fff; border:3px solid var(--tinta); } #ferram .dg svg { width:100%; height:100%; } #ferram .dg g { opacity:0; transform:translateY(-16px); transition:.45s var(--ease); } #ferram .dg g.on { opacity:1; transform:none; } #ferram .dg .er-lin { stroke-dasharray:400; stroke-dashoffset:400; transition:stroke-dashoffset .9s .2s; } #ferram .dg .on .er-lin { stroke-dashoffset:0; } #ferram .dg text { font:600 18px var(--mono); }
+  #ferram .nota { top:796px; margin:0; font-size:23px; }
 </style>
 </head>
 <body data-titulo="Banco de Dados · Aula 02" data-tema="papel">
@@ -201,28 +237,31 @@
     <div class="term en term-cursor" style="--d:800">&gt; ENTIDADE ─◇─ RELACIONAMENTO</div>
   </section>
 
-  <section class="slide liso" id="gancho" data-nome="Pergunta">
-    <img class="img-full zoom" src="img/planta.jpg" alt="">
-    <div class="veu"></div>
+  <section class="slide" id="gancho" data-nome="Pergunta">
     <h1 class="mega"><span class="en">Você construiria</span><span class="en destaque" style="--d:200">uma casa sem planta?</span></h1>
+    <div class="obra en" style="--d:300"><p class="aviso2"></p><svg viewBox="0 0 584 560">
+      <path class="chao" d="M20 500 H564"/><path class="pl" d="M132 500 V260 H452 V500 M100 260 L292 120 L484 260 Z M262 500 V390 H332 V500 M168 310 H228 V370 H168 Z M362 310 H422 V370 H362 Z"/>
+      <rect class="tj" x="132" y="260" width="80" height="240" fill="#F2B8A0"/><rect class="tj" x="372" y="260" width="80" height="240" fill="#F2B8A0"/><rect class="tj" x="212" y="260" width="160" height="240" fill="#F7D3C2"/><path class="tj" d="M100 260 L292 120 L484 260 Z" fill="#D7141D"/><rect class="tj" x="262" y="390" width="70" height="110" fill="#0A8A94"/><rect class="tj" x="146" y="310" width="52" height="60" fill="#BFE6EA"/><rect class="tj" x="386" y="310" width="52" height="60" fill="#BFE6EA"/></svg></div>
+    <div class="bts en" style="--d:400"><button class="sbtn" data-o="sem">🔨 Sem planta</button><button class="sbtn" data-o="com">📐 Com planta</button></div>
     <p class="resp" data-s="1">Banco sem modelagem é igual: <b>retrabalho</b>, dados duplicados e tabelas que não conversam. Primeiro a planta, depois o tijolo.</p>
   </section>
 
   <section class="slide" id="niveis" data-nome="Níveis de modelagem">
     <header class="cab"><span class="cod">// 01 · níveis</span><h2 class="tit enx">Do papel ao banco</h2></header>
-    <div class="passo card canto p1 en" style="--d:150"><div class="icw" data-ic="lampada"></div><h3>CONCEITUAL</h3><p>O <b>quê</b> guardar. Fala a língua do cliente.</p><div class="ex">MER / DER ← hoje</div></div>
-    <div class="seta s1 en" style="--d:300">→</div>
-    <div class="passo card canto p2" data-s="1"><div class="icw" data-ic="quadro"></div><h3>LÓGICO</h3><p><b>Como</b> organizar: tabelas, chaves PK e FK.</p><div class="ex">Aula 03</div></div>
-    <div class="seta s2" data-s="2">→</div>
-    <div class="passo card canto p3" data-s="2"><div class="icw" data-ic="banco"></div><h3>FÍSICO</h3><p>O SQL de verdade no <b>Firebird</b>: tipos, índices.</p><div class="ex">Aula 04</div></div>
-    <p class="rodape" data-s="3">Cada nível <b>detalha</b> o anterior. Errar no conceitual custa caro lá no físico.</p>
+
+    <div class="passo cx canto p1 en" style="--d:150"><small>hoje</small><h3>CONCEITUAL</h3><p>O <b>quê</b> guardar, na língua do cliente.</p><div class="mini"><svg viewBox="0 0 384 246"><path class="er-lin" d="M192 150 L80 60 M192 150 L310 60"/><rect class="er-ent" x="102" y="140" width="180" height="80"/><text class="er-t" x="192" y="181">ALUNO</text><ellipse class="er-att" cx="80" cy="44" rx="76" ry="34"/><text class="er-ts" x="80" y="45" style="text-decoration:underline">matricula</text><ellipse class="er-att" cx="310" cy="44" rx="70" ry="34"/><text class="er-ts" x="310" y="45">nome</text></svg></div></div>
+    <div class="passo cx canto p2" data-s="1"><small>aula 03</small><h3>LÓGICO</h3><p><b>Como</b> organizar: tabelas e chaves.</p><div class="mini lt"><div>ALUNO</div><div>MATRICULA <b>PK</b></div><div>NOME</div><div>ID_CURSO <b>FK</b></div></div></div>
+    <div class="passo cx canto p3" data-s="2"><small>aula 04</small><h3>FÍSICO</h3><p>O SQL de verdade no <b>Firebird</b>.</p><div class="mini log"></div></div>
+    <p class="rodape" data-s="3">É o <b>mesmo ALUNO</b> nos três, cada vez com mais detalhe. Errar no conceitual custa caro lá no físico.</p>
   </section>
 
   <section class="slide" id="merder" data-nome="MER × DER">
     <header class="cab"><span class="cod">// 02 · siglas</span><h2 class="tit enx">MER × DER</h2></header>
-    <div class="col cx canto mer enx" style="--d:150"><h3>MER</h3><div class="nome">Modelo Entidade-Relacionamento</div><p>O <b>conceito</b>: as regras e ideias de como os dados se relacionam. Criado por <b>Peter Chen</b> em 1976.</p></div>
-    <div class="col cx canto der enr" data-s="1"><h3>DER</h3><div class="nome">Diagrama Entidade-Relacionamento</div><p>O <b>desenho</b>: a representação gráfica do MER com retângulos, losangos e linhas.</p></div>
-    <p class="rodape" data-s="2">MER é a ideia, DER é o desenho dela. Nas empresas, as duas siglas costumam ser usadas como sinônimos.</p>
+
+    <div class="bts en" style="--d:100"><button class="sbtn" data-r="0">Aluno e empréstimo</button><button class="sbtn" data-r="1">Livro e autor</button><button class="sbtn" data-r="2">Pessoa e CPF</button></div>
+    <div class="col cx canto mer enx" style="--d:150"><h3>MER: a ideia</h3><div class="nome">Modelo Entidade-Relacionamento</div><p class="regra"></p></div>
+    <div class="col cx canto der enr" style="--d:250"><h3>DER: o desenho</h3><div class="nome">Diagrama Entidade-Relacionamento</div><svg viewBox="0 0 630 190"></svg></div>
+    <p class="rodape" data-s="1">MER é o conjunto de regras, criado por <b>Peter Chen</b> em 1976. DER é o desenho delas, com retângulos, losangos e linhas. Nas empresas, as duas siglas costumam ser usadas como sinônimos.</p>
   </section>
 
   <section class="slide quiz" id="q1" data-nome="Quiz 1">
@@ -245,6 +284,7 @@
     <div class="veu"></div>
     <header class="cab"><span class="cod">// caso da aula</span><h2 class="tit enx">A biblioteca da escola</h2></header>
     <p class="texto en" style="--d:300">Livros, autores, alunos e empréstimos. Vamos <b>modelar</b> esse sistema juntos, e ele vai nos acompanhar até a última aula.</p>
+    <div class="bal"></div>
   </section>
 
   <section class="slide" id="entidade" data-nome="Entidade">
@@ -252,12 +292,10 @@
     <svg viewBox="0 0 820 500">
       <g class="desenha"><rect class="er-ent" x="230" y="80" width="360" height="130"/></g>
       <text class="er-t en" x="410" y="145" style="font-size:40px;--d:300">ALUNO</text>
-      <g data-s="2">
-        <rect class="er-ent" x="230" y="300" width="360" height="130"/>
-        <rect class="er-ent" x="242" y="312" width="336" height="106" style="stroke-width:2"/>
-        <text class="er-t" x="410" y="365" style="font-size:34px">DEPENDENTE</text>
-        <text class="er-cap" x="410" y="470">ENTIDADE FRACA (borda dupla)</text>
-      </g>
+      <g data-s="1"><rect class="er-att" x="20" y="70" width="150" height="46" rx="8"/><text class="er-ts" x="95" y="94">Ana</text><rect class="er-att" x="20" y="180" width="150" height="46" rx="8"/><text class="er-ts" x="95" y="204">Beto</text><rect class="er-att" x="650" y="70" width="150" height="46" rx="8"/><text class="er-ts" x="725" y="94">Carla</text><rect class="er-att" x="650" y="180" width="150" height="46" rx="8"/><text class="er-ts" x="725" y="204">Davi</text><path class="er-lin" d="M170 93 L230 120 M170 203 L230 170 M650 93 L590 120 M650 203 L590 170"/></g>
+      <g data-s="2"><g class="some" id="enF"><path class="er-lin" d="M260 365 H520"/><rect class="er-ent" x="10" y="310" width="250" height="110"/><text class="er-t" x="135" y="366">FUNCIONARIO</text><polygon class="er-rel" points="390,315 470,365 390,415 310,365"/><text class="er-ts" x="390" y="366">tem</text></g>
+        <g class="some" id="enD"><rect class="er-ent" x="520" y="310" width="290" height="110"/><rect class="er-ent" x="532" y="322" width="266" height="86" style="stroke-width:2"/><text class="er-t" x="665" y="366">DEPENDENTE</text></g>
+        <text class="er-cap" id="enT" x="410" y="470" style="font-size:20px">ENTIDADE FRACA (borda dupla)</text></g>
     </svg>
     <div class="lado">
       <div class="card canto en" style="--d:400"><h3>O que é?</h3><p>Algo do mundo real sobre o qual queremos <b>guardar dados</b>: pessoa, objeto, evento. Sempre um substantivo.</p></div>
@@ -269,7 +307,7 @@
   <section class="slide" id="inst" data-nome="Entidade × instância">
     <header class="cab"><span class="cod">// 03b · na prática</span><h2 class="tit enx">Um molde, muitas instâncias</h2></header>
     <div class="molde en" style="--d:150"><h3>ALUNO</h3><ul><li><u>matricula</u></li><li>nome</li><li>email</li><li>curso</li></ul></div>
-    <div class="bt en" style="--d:250"><button class="sbtn prim" id="instAdd">+ Matricular um aluno</button><button class="sbtn" id="instDup">😈 Matricular repetido</button><button class="sbtn" id="instZero">↺ Limpar</button></div>
+    <div class="bt en" style="--d:250" data-sem-clique><input class="campo" id="instNome" maxlength="16" placeholder="digite um nome" aria-label="Nome do aluno" autocomplete="off"><button class="sbtn prim" id="instAdd">+ Matricular</button><button class="sbtn" id="instDup">😈 Matricular repetido</button><button class="sbtn" id="instZero">↺ Limpar</button></div>
     <div class="pilha" id="pilha" data-sem-clique></div>
     <p class="cont en" style="--d:300" id="instMsg">A <b>entidade</b> é o molde (retângulo do DER). Clique para criar <b>instâncias</b>: cada aluno real.</p>
   </section>
@@ -287,6 +325,7 @@
       <g data-s="5"><path class="er-lin" d="M824 300 L990 450"/><ellipse class="er-att" cx="1080" cy="470" rx="120" ry="44" style="stroke-dasharray:10 8"/><text class="er-ts" x="1080" y="470">idade</text><text class="er-cap" x="1080" y="540">DERIVADO (tracejado)</text></g>
       <g data-s="5"><path class="er-lin" d="M584 300 L420 450"/><ellipse class="er-att" cx="300" cy="470" rx="120" ry="44"/><text class="er-ts" x="300" y="470">nascimento</text><text class="er-cap" x="300" y="540">a idade sai daqui →</text></g>
     </svg>
+    <p class="val en" style="--d:300"></p>
   </section>
 
   <section class="slide quiz" id="q2" data-nome="Quiz 2">
@@ -308,11 +347,13 @@
     <header class="cab"><span class="cod">// 05 · relacionamento</span><h2 class="tit enx">Relacionamento = losango</h2></header>
     <svg viewBox="0 0 1408 300">
       <g class="desenha"><path class="er-lin" d="M330 150 H590 M820 150 H1080"/></g>
-      <rect class="er-ent en" style="--d:100" x="40" y="95" width="290" height="110"/><text class="er-t en" style="--d:100;font-size:32px" x="185" y="150">ALUNO</text>
-      <g class="pop" style="--d:400"><polygon class="er-rel" points="705,70 820,150 705,230 590,150"/><text class="er-t" x="705" y="150">realiza</text></g>
-      <rect class="er-ent en" style="--d:200" x="1080" y="95" width="290" height="110"/><text class="er-t en" style="--d:200;font-size:30px" x="1225" y="150">EMPRESTIMO</text>
+      <g data-e="a"><rect class="er-ent" x="40" y="95" width="290" height="110"/><text class="er-t" style="font-size:32px" x="185" y="150">ALUNO</text></g>
+      <g data-e="r"><polygon class="er-rel" points="705,70 820,150 705,230 590,150"/><text class="er-t" x="705" y="150">realiza</text></g>
+      <g data-e="b"><rect class="er-ent" x="1080" y="95" width="290" height="110"/><text class="er-t" style="font-size:30px" x="1225" y="150">EMPRESTIMO</text></g>
+      <circle class="bola" cx="185" cy="60" r="15"/>
       <g data-s="1"><text class="er-card" x="380" y="130">1</text><text class="er-card" x="1040" y="130">N</text></g>
     </svg>
+    <p class="frase"></p>
     <p class="texto en" style="--d:500">O relacionamento é a <b>ação</b> que liga entidades, quase sempre um <b>verbo</b>. Leia em voz alta: “Aluno <b>realiza</b> empréstimo”.</p>
   </section>
 
@@ -328,6 +369,7 @@
       <button data-v="11">1 : 1</button>
       <button data-v="1n">1 : N</button>
       <button data-v="nn">N : N</button>
+      <button data-v="eu" style="font-size:32px">🖐️ Ligar eu mesmo</button>
     </div>
     <svg viewBox="0 0 700 400" id="cardsvg"></svg>
     <div class="exp card canto en" style="--d:300" id="cardexp"><h3>Clique em um tipo</h3><p>Veja como as instâncias se ligam de cada lado.</p></div>
@@ -382,6 +424,7 @@
       <g data-s="1"><path class="er-lin" d="M320 130 H520 M888 130 H1088"/><rect class="er-ent" x="520" y="60" width="368" height="140" style="stroke:var(--acento)"/><polygon class="er-rel" points="704,76 860,130 704,184 548,130"/><text class="er-t" x="704" y="130" style="font-size:22px">LIVRO_AUTOR</text>
         <text class="er-card" x="360" y="112">1</text><text class="er-card" x="480" y="112">N</text><text class="er-card" x="928" y="112">N</text><text class="er-card" x="1048" y="112">1</text></g>
     </svg>
+    <p class="conta"></p>
     <p class="nota" data-s="2">Essa é a <b>entidade associativa</b>: ela quebra o N:N em dois 1:N. Você vai usar isso no modelo lógico da próxima aula.</p>
   </section>
 
@@ -429,11 +472,11 @@
     <header class="cab"><span class="cod">// 08 · da conversa ao DER</span><h2 class="tit enx">Caçador de entidades</h2></header>
     <p class="req cx canto en" style="--d:150">A escola quer controlar os <span class="e">empréstimos</span> da biblioteca. Cada <span class="e">aluno</span> tem <span class="a">matrícula</span>, <span class="a">nome</span> e <span class="a">e-mail</span>. Cada <span class="e">livro</span> tem <span class="a">ISBN</span>, <span class="a">título</span> e <span class="a">ano</span>, e é <span class="r">escrito por</span> um ou mais <span class="e">autores</span>. Um aluno pode <span class="r">realizar</span> vários empréstimos, e cada empréstimo <span class="r">contém</span> um livro, com <span class="a">data de retirada</span> e <span class="a">data de devolução</span>.</p>
     <div class="btns en" style="--d:300">
-      <button data-v="e">Substantivos → ENTIDADES</button>
-      <button data-v="a">Características → ATRIBUTOS</button>
-      <button data-v="r">Verbos → RELACIONAMENTOS</button>
+      <button data-v="e">Substantivos → ENTIDADES<small></small></button>
+      <button data-v="a">Características → ATRIBUTOS<small></small></button>
+      <button data-v="r">Verbos → RELACIONAMENTOS<small></small></button>
     </div>
-    <p class="dica en" style="--d:500">👆 Pergunte para a turma antes de clicar: o que é entidade aqui?</p>
+    <p class="dica en" style="--d:500">👆 Clique em uma palavra do texto e veja para onde ela voa. Ou clique em um grupo para caçar todas.</p>
   </section>
 
   <section class="slide jogo" id="jera" data-nome="Jogo: E, A ou R?">
@@ -461,10 +504,12 @@
         <rect class="er-ent" x="1140" y="60" width="240" height="90"/><text class="er-t" x="1260" y="105">LIVRO</text><text class="er-card" x="860" y="90">N</text><text class="er-card" x="1110" y="90">1</text></g>
       <g data-s="3"><path class="er-lin" d="M1260 150 V230 M1260 320 V400"/><polygon class="er-rel" points="1260,230 1350,275 1260,320 1170,275"/><text class="er-ts" x="1260" y="275" style="font-size:16px">escrito por</text>
         <rect class="er-ent" x="1140" y="400" width="240" height="90"/><text class="er-t" x="1260" y="445">AUTOR</text><text class="er-card" x="1290" y="190">N</text><text class="er-card" x="1290" y="380">N</text></g>
-      <g data-s="4"><path class="er-lin" d="M1170 150 L980 230 M900 320 L790 400"/><polygon class="er-rel" points="940,230 1030,275 940,320 850,275"/><text class="er-ts" x="940" y="275">publica</text>
-        <rect class="er-ent" x="560" y="400" width="260" height="90"/><text class="er-t" x="690" y="445">EDITORA</text><text class="er-card" x="1110" y="200">N</text><text class="er-card" x="830" y="380">1</text></g>
-      <g data-s="5"><text class="er-cap" x="130" y="185">matrícula · nome · e-mail</text><text class="er-cap" x="690" y="185">retirada · devolução</text><text class="er-cap" x="1260" y="185" style="text-anchor:end" dx="-30">ISBN · título · ano</text><text class="er-cap" x="1260" y="525">nome · nacionalidade</text><text class="er-cap" x="690" y="525">nome · cidade</text></g>
+      <g data-s="4"><path class="er-lin" d="M1170 150 L940 230 M940 320 L790 400"/><polygon class="er-rel" points="940,230 1030,275 940,320 850,275"/><text class="er-ts" x="940" y="275">publica</text>
+        <rect class="er-ent" x="560" y="400" width="260" height="90"/><text class="er-t" x="690" y="445">EDITORA</text><text class="er-card" x="1120" y="205">N</text><text class="er-card" x="868" y="392">1</text></g>
+      <g data-s="5"><text class="er-cap" x="130" y="185">matrícula · nome · e-mail</text><text class="er-cap" x="690" y="185">retirada · devolução</text><text class="er-cap" x="1260" y="42">ISBN · título · ano</text><text class="er-cap" x="1260" y="525">nome · nacionalidade</text><text class="er-cap" x="690" y="525">nome · cidade</text></g>
     </svg>
+    <i data-s="6" hidden></i>
+    <div class="log en" style="--d:300"></div>
   </section>
 
   <section class="slide" id="ferram" data-nome="Ferramentas">
@@ -474,6 +519,8 @@
       <div class="card canto pop" style="--d:250"><div class="icw" data-ic="quadro"></div><h3>draw.io</h3><p>No navegador, tem bibliotecas de ER (Chen e pé de galinha).</p><code>app.diagrams.net</code></div>
       <div class="card canto pop" style="--d:400"><div class="icw" data-ic="codigo"></div><h3>dbdiagram.io</h3><p>Desenha o diagrama a partir de texto. Ótimo para o modelo lógico.</p><code>dbdiagram.io</code></div>
     </div>
+    <pre class="log en" style="--d:500"></pre>
+    <div class="dg en" style="--d:600"><svg viewBox="0 0 684 250"><g data-m="Table aluno"><rect class="er-ent" x="40" y="46" width="230" height="44" style="fill:var(--tinta)"/><text x="58" y="75" fill="#fff">aluno</text></g><g data-m="id int [pk]"><rect class="er-ent" x="40" y="90" width="230" height="44"/><text x="58" y="119">id 🔑</text></g><g data-m="nome varchar"><rect class="er-ent" x="40" y="134" width="230" height="44"/><text x="58" y="163">nome</text></g><g data-m="Table emprestimo"><rect class="er-ent" x="414" y="46" width="230" height="44" style="fill:var(--tinta)"/><text x="432" y="75" fill="#fff">emprestimo</text></g><g data-m="numero int [pk]"><rect class="er-ent" x="414" y="90" width="230" height="44"/><text x="432" y="119">numero 🔑</text></g><g data-m="aluno.id]"><rect class="er-ent" x="414" y="134" width="230" height="44"/><text x="432" y="163">aluno_id</text><path class="er-lin" d="M270 112 H340 V156 H414 M414 156 L390 142 M414 156 L390 170 M286 100 V124"/></g></svg></div>
     <p class="nota" data-s="1">💡 Na prática de hoje: papel e lápis primeiro, depois passe a limpo no <b>brModelo</b>.</p>
   </section>
 
@@ -505,7 +552,8 @@
   </section>
 
 </div>
-<script src="../deck/deck.js?v=3"></script>
+<script src="../deck/deck.js?v=4"></script>
+<script src="../deck/vivo.js?v=2"></script>
 <script>
 {
   // ---- Quiz ----
@@ -542,6 +590,7 @@
   }});
 
   // ---- Cardinalidade interativa ----
+  window.CARD = () => ({ modos, L, R });
   const svg = document.getElementById("cardsvg"), exp = document.getElementById("cardexp");
   const L = [80, 200, 320], R = [80, 200, 320];
   const modos = {
@@ -549,22 +598,6 @@
     "1n": { lig: [[0,0],[0,1],[0,2],[2,2]], a: "ALUNO", b: "EMPRÉSTIMO", t: "1 : N — um para muitos", p: "Um aluno faz <b>vários</b> empréstimos, mas cada empréstimo é de <b>um</b> aluno só.", ex: "ALUNO 1 ─ realiza ─ N EMPRÉSTIMO" },
     "nn": { lig: [[0,0],[0,1],[1,1],[1,2],[2,0],[2,2]], a: "LIVRO", b: "AUTOR", t: "N : N — muitos para muitos", p: "Um livro tem <b>vários</b> autores, e um autor escreve <b>vários</b> livros.", ex: "LIVRO N ─ escrito por ─ N AUTOR" }
   };
-  function desenha(m) {
-    const d = modos[m];
-    let h = `<text class="rot" x="120" y="30">${d.a}</text><text class="rot" x="580" y="30">${d.b}</text>`;
-    d.lig.forEach(([i, j], n) => { h += `<line class="lk" x1="140" y1="${L[i]}" x2="560" y2="${R[j]}" style="animation-delay:${n * 120}ms"/>`; });
-    L.forEach(y => h += `<circle class="pt" cx="120" cy="${y}" r="20"/>`);
-    R.forEach(y => h += `<circle class="pt2" cx="580" cy="${y}" r="20"/>`);
-    svg.innerHTML = h;
-    exp.innerHTML = `<h3>${d.t}</h3><p>${d.p}</p><div class="ex">${d.ex}</div>`;
-  }
-  document.querySelectorAll("#card .btns button").forEach(b => b.addEventListener("click", e => {
-    e.stopPropagation();
-    document.querySelectorAll("#card .btns button").forEach(x => x.classList.toggle("on", x === b));
-    desenha(b.dataset.v);
-  }));
-
-
   // ===== NOVOS =====
   const $1 = q => document.querySelector(q);
   // instâncias
@@ -573,10 +606,10 @@
   let insts = [];
   const pilha = $1("#pilha"), iMsg = $1("#instMsg");
   const ficha = (m, n, c, dup) => { const d = document.createElement("div"); d.className = "ficha"; if (dup) d.style.borderColor = "var(--acento)";
-    d.innerHTML = `<b>matricula</b> = ${m}<br>nome = '${n}'<br>email = '${n.split(" ")[0].toLowerCase()}@escola.br'<br>curso = '${c}'`; pilha.appendChild(d); return d; };
+    d.innerHTML = `<b>matricula</b> = ${m}<br>nome = '${V.esc(n)}'<br>email = '${V.esc(n.split(" ")[0].toLowerCase())}@escola.br'<br>curso = '${c}'`; pilha.appendChild(d); return d; };
   $1("#instAdd").addEventListener("click", () => {
     if (insts.length >= 6) { iMsg.innerHTML = "6 instâncias já mostram a ideia: o molde é <b>um só</b>, as instâncias podem ser <b>milhares</b>."; return; }
-    const m = 2026001 + insts.length; insts.push(m); ficha(m, NOMES[insts.length - 1], CURSOS[insts.length % 3]);
+    const m = 2026001 + insts.length; insts.push(m); const dig = $1("#instNome").value.trim(); $1("#instNome").value = ""; ficha(m, dig || NOMES[insts.length - 1], CURSOS[insts.length % 3]);
     iMsg.innerHTML = `<b>${insts.length}</b> instância(s) de ALUNO. Todas têm os <b>mesmos atributos</b>, com <b>valores diferentes</b>.`;
   });
   $1("#instDup").addEventListener("click", () => {
@@ -633,6 +666,7 @@
     const meio = [...document.querySelectorAll(`#nndados tr[data-${livro ? "l" : "a"}="${k}"]`)];
     meio.forEach(m => { m.classList.add("on2"); document.querySelector(`#nndados tr[data-k="${livro ? m.dataset.a : m.dataset.l}"]`).classList.add("on"); });
     const outros = meio.map(m => livro ? NNA[m.dataset.a] : NNL[m.dataset.l]);
+    meio.forEach(m => { const d = document.querySelector(`#nndados tr[data-k="${livro ? m.dataset.a : m.dataset.l}"]`); V.voa(tr, m, k, 500).then(() => V.voa(m, d, m.textContent.replace(/(\d)([A-Z])/, "$1 · $2"), 550)); });
     $1("#nnLeg").innerHTML = livro ? `<b>${NNL[k]}</b> tem ${outros.length} autor(es): ${outros.join(", ")}. A tabela do meio guarda <b>um par por linha</b>.`
       : `<b>${NNA[k]}</b> escreveu ${outros.length} livro(s): ${outros.join(", ")}. Mesmos dados, lidos pelo outro lado.`;
   }));
@@ -661,13 +695,146 @@
     mostra();
   });
 
-  // ---- Caçador de entidades ----
-  const req = document.querySelector("#cacador .req");
-  document.querySelectorAll("#cacador .btns button").forEach(b => b.addEventListener("click", e => {
-    e.stopPropagation();
-    b.classList.toggle("on");
-    req.classList.toggle("v" + b.dataset.v, b.classList.contains("on"));
-  }));
+}
+</script>
+<script>
+{
+  const S = id => { const r = document.getElementById(id); return [q => r.querySelector(q), q => [...r.querySelectorAll(q)], r]; };
+  const liga = (bs, b) => bs.forEach(x => x.classList.toggle("on", x === b));
+
+  // ---- Casa com e sem planta ----
+  {
+    const [q, qa] = S("gancho"), tj = qa(".tj");
+    const obra = async (t, m) => {
+      liga(qa(".bts button"), q(`[data-o=${m}]`)); const av = q(".aviso2"); av.textContent = ""; q(".pl").style.transition = "none"; q(".pl").classList.remove("on"); void q(".obra").offsetWidth; q(".pl").style.transition = "";
+      tj.forEach(e => { e.style.transition = "none"; e.style.opacity = 0; e.style.transform = "translateY(-420px)"; }); void q(".obra").offsetWidth; tj.forEach(e => (e.style.transition = ""));
+      await t.espera(300);
+      if (m === "com") { await t.escreve(av, "Primeiro a planta…"); q(".pl").classList.add("on"); await t.espera(1900); }
+      const torto = ["rotate(-7deg)", "translate(26px,0) rotate(9deg)", "translate(-14px,0) rotate(-4deg)", "translate(38px,14px) rotate(13deg)", "translate(-44px,0) rotate(-12deg)", "translate(20px,-30px) rotate(20deg)", "translate(-30px,24px) rotate(-16deg)"];
+      for (let k = 0; k < tj.length; k++) { tj[k].style.opacity = 1; tj[k].style.transform = m === "com" ? "none" : torto[k]; await t.espera(280); }
+      await t.espera(500);
+      if (m === "com") return t.escreve(av, "✔ Cada peça no lugar. Ficou de pé!");
+      await t.escreve(av, "Ficou meio torto…"); await t.espera(500);
+      tj.forEach((e, k) => (e.style.transform = `translate(${[-90, 80, -10, 60, -120, -60, 110][k]}px, ${[130, 140, 170, 290, 60, 160, 150][k]}px) rotate(${[-82, 78, 88, 168, -70, 50, -40][k]}deg)`)); await t.espera(500);
+      await t.escreve(av, "💥 Caiu! Vai ter que refazer tudo.");
+    };
+    qa("[data-o]").forEach(b => b.addEventListener("click", () => V.toca("gancho", obra, b.dataset.o)));
+    V.cena("gancho", async t => { await t.espera(900); await obra(t, "sem"); });
+  }
+
+  // ---- O mesmo ALUNO em três níveis ----
+  {
+    const [q, qa] = S("niveis");
+    V.passos("niveis", async (t, p) => {
+      const l = qa(".lt div"), g = q(".mini.log"); if (p < 1) l.forEach(x => x.classList.remove("on")); if (p < 2) g.innerHTML = "";
+      if (p === 1) { l.forEach(x => x.classList.remove("on")); for (const x of l) { await t.espera(260); x.classList.add("on"); } } else if (p > 1) l.forEach(x => x.classList.add("on"));
+      if (p === 2) { await t.espera(300); await t.escreve(g, V.sql("CREATE TABLE ALUNO (\n  MATRICULA INTEGER\n    PRIMARY KEY,\n  NOME VARCHAR(80),\n  ID_CURSO INTEGER\n    REFERENCES CURSO\n);").replace(/\n/g, "<br>").replace(/  /g, "&nbsp; "), 38); } else if (p > 2 && g.textContent.length < 100) g.innerHTML = V.sql("CREATE TABLE ALUNO (\n  MATRICULA INTEGER\n    PRIMARY KEY,\n  NOME VARCHAR(80),\n  ID_CURSO INTEGER\n    REFERENCES CURSO\n);").replace(/\n/g, "<br>").replace(/  /g, "&nbsp; ");
+    });
+  }
+
+  // ---- A regra vira desenho ----
+  {
+    const [q, qa] = S("merder"), E = [["Um <i>ALUNO</i> <u>realiza</u> vários <i>EMPRÉSTIMOS</i>, e cada empréstimo é de um aluno.", "ALUNO", "realiza", "EMPRÉSTIMO", "1", "N"], ["Um <i>LIVRO</i> é <u>escrito por</u> vários <i>AUTORES</i>, e um autor escreve vários livros.", "LIVRO", "escrito por", "AUTOR", "N", "N"], ["Uma <i>PESSOA</i> <u>possui</u> um <i>CPF</i>, e cada CPF é de uma pessoa.", "PESSOA", "possui", "CPF", "1", "1"]];
+    const roda = async (t, k) => { const [f, a, r, b, x, y] = E[k]; liga(qa("[data-r]"), q(`[data-r="${k}"]`));
+      q("svg").innerHTML = `<path class="er-lin ln" d="M180 95 H220"/><path class="er-lin ln" d="M410 95 H450"/><g class="des"><rect class="er-ent" x="4" y="55" width="176" height="80"/><text class="er-ts" x="92" y="96">${a}</text></g><g class="des"><polygon class="er-rel" points="315,40 410,95 315,150 220,95"/><text class="er-ts" x="315" y="96">${r}</text></g><g class="des"><rect class="er-ent" x="450" y="55" width="176" height="80"/><text class="er-ts" x="538" y="96">${b}</text></g><g class="des"><text class="er-card" x="200" y="82">${x}</text><text class="er-card" x="430" y="82">${y}</text></g>`;
+      const d = qa(".des"), l = qa(".ln"), on = async (e, ms = 420) => { e.classList.add("on"); await t.espera(ms); };
+      await t.escreve(q(".regra"), f.replace(/<i>/g, '<span class="e">').replace(/<u>/g, '<span class="r">').replace(/<\/[iu]>/g, "</span>"), 34); await t.espera(250);
+      await on(d[0]); await on(l[0], 250); await on(d[1]); await on(l[1], 250); await on(d[2]); await on(d[3]); };
+    qa("[data-r]").forEach(b => b.addEventListener("click", () => V.toca("merder", roda, +b.dataset.r))); V.cena("merder", async t => { q(".regra").textContent = ""; await t.espera(700); await roda(t, 0); });
+  }
+
+  // ---- A bibliotecária conta o problema ----
+  {
+    const [q] = S("caso");
+    V.cena("caso", async t => { q(".bal").innerHTML = ""; await t.espera(1000); for (const f of ["👩‍🏫 Quem está com o Dom Casmurro?", "👩‍🏫 O Beto já devolveu o livro dele?", "👩‍🏫 Quais livros a gente tem da Carla Dias?"]) { const p = document.createElement("p"); q(".bal").append(p); await t.escreve(p, f, 30); await t.espera(700); } });
+  }
+
+  // ---- Entidade fraca some junto ----
+  {
+    const [q] = S("entidade"), F = q("#enF"), D = q("#enD"), T = q("#enT");
+    V.passos("entidade", async (t, p) => { F.classList.remove("foi"); D.classList.remove("foi"); T.textContent = "ENTIDADE FRACA (borda dupla)"; if (p < 2) return;
+      await t.espera(2600); T.textContent = "O funcionário saiu da empresa…"; F.classList.add("foi"); await t.espera(1400); T.textContent = "…e o dependente some junto."; D.classList.add("foi"); await t.espera(2000); F.classList.remove("foi"); D.classList.remove("foi"); T.textContent = "ENTIDADE FRACA: só existe com a outra"; });
+  }
+
+  // ---- Instâncias começam sozinhas ----
+  {
+    const [q] = S("inst"); const add = () => q("#instAdd").click();
+    V.cena("inst", async t => { q("#instZero").click(); await t.espera(1000); for (let k = 0; k < 2; k++) { add(); await t.espera(900); } });
+    q("#instNome").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); add(); } });
+    document.getElementById("inst").addEventListener("click", e => { if (e.isTrusted) V.toca("inst", async () => {}); }, true);
+  }
+
+  // ---- Atributos com valores da Ana ----
+  {
+    const [q] = S("atributos"), P = ["ALUNO: Ana<small>Avance: cada característica dela é um atributo.</small>", "matricula = 2026001<small>Não repete: identifica a Ana.</small>", "nome = 'Ana Souza'<small>Um valor só, que não se divide.</small>", "rua = 'das Flores, 10'<br>cidade = 'Mariana'<small>O endereço se divide em partes.</small>", "telefones = 9999-1111<br>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; 9888-2222<small>Vários valores para a mesma pessoa.</small>", ""];
+    V.passos("atributos", async (t, p) => { await t.espera(350); if (p < 5) return t.escreve(q(".val"), P[p], 46);
+      const h = new Date(), a = h.getFullYear() - 2008 - (h.getMonth() < 3 || (h.getMonth() === 3 && h.getDate() < 12) ? 1 : 0); await t.escreve(q(".val"), `nascimento = 12/04/2008<br>idade = hoje − nascimento<br>idade = <span style="color:var(--acento)">${a}</span><small>Calculada: não precisa guardar.</small>`, 40); });
+  }
+
+  // ---- Ler o relacionamento em voz alta ----
+  {
+    const [q, qa] = S("relac"), sv = q("svg"), bola = q(".bola"), X = { a: 185, r: 705, b: 1225 };
+    const le = async (t, seq) => { q(".frase").textContent = ""; sv.classList.add("le"); let f = ""; for (const [e, pal] of seq) { qa("[data-e]").forEach(g => g.classList.toggle("lendo", g.dataset.e === e)); bola.setAttribute("cx", X[e]); bola.style.cx = X[e] + "px"; await t.espera(500); f += (f ? " " : "") + pal; q(".frase").textContent = f; await t.espera(650); } sv.classList.remove("le"); await t.espera(1500); };
+    V.cena("relac", async t => { await t.espera(1500); for (;;) { await le(t, [["a", "Um aluno"], ["r", "realiza"], ["b", "vários empréstimos"]]); await le(t, [["b", "Cada empréstimo"], ["r", "é realizado por"], ["a", "um só aluno"]]); } });
+  }
+
+  // ---- Cardinalidade: mostra e deixa ligar ----
+  {
+    const [q, qa] = S("card"), sv = q("#cardsvg"), exp = q("#cardexp"), { modos, L, R } = CARD(); let m = "11", lig = [], sel = null, livre = false;
+    const base = () => { const d = modos[m]; sv.innerHTML = `<text class="rot" x="120" y="30">${d.a}</text><text class="rot" x="580" y="30">${d.b}</text><g class="ls"></g>` + L.map((y, i) => `<circle class="pt" data-i="${i}" cx="120" cy="${y}" r="20"/>`).join("") + R.map((y, i) => `<circle class="pt2" data-j="${i}" cx="580" cy="${y}" r="20"/>`).join(""); };
+    const lin = (i, j) => { const l = document.createElementNS("http://www.w3.org/2000/svg", "line"); for (const [k, v] of Object.entries({ class: "lk", x1: 140, y1: L[i], x2: 560, y2: R[j] })) l.setAttribute(k, v); sv.querySelector(".ls").append(l); return l; };
+    const msg = (h, c = "") => { const e = exp.querySelector(".msg"); e.className = "msg " + c; e.innerHTML = h; };
+    const mostra = async (t, k) => { m = k; livre = false; sel = null; lig = []; liga(qa(".btns button"), q(`[data-v="${k}"]`)); base(); const d = modos[k]; exp.innerHTML = `<h3>${d.t.replace(" — ", ": ")}</h3><p class="x"></p><div class="ex">${d.ex}</div><p class="msg"></p>`; const w = t.escreve(exp.querySelector(".x"), d.p, 55); w.catch(() => {}); for (const [i, j] of d.lig) { await t.espera(420); lin(i, j); } await w; };
+    const eu = () => { livre = true; exp.querySelector(".x").innerHTML = modos[m].p; lig = []; sel = null; q("[data-v=eu]").classList.add("on"); base(); msg("Regra valendo: <b>" + modos[m].t.slice(0, 5) + "</b>. Clique em uma bolinha de cada lado."); };
+    qa(".btns button").forEach(b => b.addEventListener("click", () => b.dataset.v === "eu" ? V.toca("card", async t => { if (!exp.querySelector(".msg")) { t.vivo = true; await mostra(t, m); } eu(); }) : V.toca("card", mostra, b.dataset.v)));
+    sv.addEventListener("click", e => { const c = e.target.closest("circle"); if (!c) return; e.stopPropagation(); if (!livre) return msg("Clique em 🖐️ <b>Ligar eu mesmo</b> para tentar.");
+      const lado = "i" in c.dataset ? "i" : "j", n = +c.dataset[lado]; if (!sel || sel.lado === lado) { sv.querySelectorAll(".esc").forEach(x => x.classList.remove("esc")); c.classList.add("esc"); sel = { lado, n }; return; }
+      const i = lado === "i" ? n : sel.n, j = lado === "j" ? n : sel.n, d = modos[m]; sel = null; sv.querySelectorAll(".esc").forEach(x => x.classList.remove("esc"));
+      if (lig.some(l => l[0] === i && l[1] === j)) return msg("Esses dois já estão ligados.");
+      const er = m !== "nn" && lig.some(l => l[1] === j) ? `✖ Em ${d.t.slice(0, 5)}, esse ${d.b} já tem ${d.a}. Não pode ter outro.` : m === "11" && lig.some(l => l[0] === i) ? `✖ Em 1 : 1, essa ${d.a} já tem ${d.b}.` : "";
+      const l = lin(i, j); if (er) { l.style.stroke = "#999"; l.style.opacity = .6; setTimeout(() => l.remove(), 1100); return msg(er, "er"); } lig.push([i, j]); msg(`✔ Pode! ${lig.length} ligação(ões).`, "ok"); });
+    V.cena("card", async t => { await t.espera(700); for (const k of ["11", "1n", "nn"]) { await mostra(t, k); await t.espera(2600); } });
+  }
+
+  // ---- Leitura: responde o primeiro exemplo sozinha ----
+  {
+    const [q, qa, r] = S("leitura"), ex = q("#leEx"); let feito = false;
+    r.addEventListener("click", e => { if (e.isTrusted) { feito = true; V.toca("leitura", async () => {}); } }, true);
+    V.cena("leitura", async t => { if (feito) return; ex.value = "0"; ex.dispatchEvent(new Event("change")); await t.espera(1500);
+      for (const [a, v] of [["bmin", 0], ["bmax", "N"], ["amin", 1], ["amax", 1]]) { q(`[data-q=${a}][data-v="${v}"]`).click(); await t.espera(1500); }
+      q("#leRes").innerHTML += "<br>👆 Agora troque o exemplo e responda você."; });
+  }
+
+  // ---- Por que o N:N precisa da tabela do meio ----
+  {
+    const [q] = S("nn");
+    V.passos("nn", async (t, p) => { const c = q(".conta"); if (p > 1) return; c.innerHTML = ""; await t.espera(900); await t.escreve(c, ["O “Guia de SQL” tem dois autores: Carla e Rui. Na tabela LIVRO cabe <b>um</b> ID_AUTOR. E o segundo, vai onde? 🤔", "Cada par ganha <b>uma linha</b> no meio: (Guia de SQL, Carla) e (Guia de SQL, Rui)."][p], 44); });
+    const [, qa, r] = S("nndados"); r.addEventListener("click", e => { if (e.isTrusted) V.toca("nndados", async () => {}); }, true);
+    V.cena("nndados", async t => { await t.espera(1200); for (const k of ["L2", "A2"]) { qa(`tr[data-k=${k}]`)[0].dispatchEvent(new MouseEvent("click")); await t.espera(4200); } });
+  }
+
+  // ---- Caçador: as palavras voam para o grupo ----
+  {
+    const [q, qa] = S("cacador"), rq = q(".req"), html = rq.innerHTML, cheio = rq.textContent;
+    const pega = sp => { if (sp.classList.contains("achou")) return; const k = ["e", "a", "r"].find(c => sp.classList.contains(c)), b = q(`.btns [data-v=${k}]`), sm = b.querySelector("small"), tx = sp.textContent; sp.classList.add("achou"); b.classList.add("on"); V.voa(sp, b, tx, 700).then(() => { if (sp.isConnected) sm.textContent += (sm.textContent ? ", " : "") + tx; }); };
+    rq.addEventListener("click", e => { const sp = e.target.closest("span"); if (sp) { e.stopPropagation(); pega(sp); } });
+    qa(".btns button").forEach(b => b.addEventListener("click", () => V.toca("cacador", async t => { if (rq.textContent !== cheio) rq.innerHTML = html; for (const sp of rq.querySelectorAll(`span.${b.dataset.v}:not(.achou)`)) { pega(sp); await t.espera(330); } })));
+    V.cena("cacador", async t => { qa(".btns button").forEach(b => { b.classList.remove("on"); b.querySelector("small").textContent = ""; }); rq.innerHTML = ""; await t.espera(700); await t.escreve(rq, html, 75); });
+  }
+
+  // ---- DER contado passo a passo ----
+  {
+    const [q, qa] = S("der"), g = q(".log"), F = ["Tudo começa com quem pega o livro: o ALUNO.", "Um aluno realiza vários empréstimos.", "Cada empréstimo contém um livro.", "Um livro tem vários autores, e um autor escreve vários livros: N : N.", "Uma editora publica vários livros.", "Agora os atributos de cada entidade."];
+    V.passos("der", async (t, p) => { g.innerHTML = ""; const rs = qa(".er-ent"); rs.forEach(r => r.classList.remove("aceso")); await t.espera(400); if (p < 6) return t.linha(g, F[p], "", 38);
+      await t.linha(g, "Quem escreveu o livro que a Ana pegou?", "y", 40); const cx = n => qa(".er-t").find(x => x.textContent === n).previousElementSibling, ent = n => qa(".er-ent").find((r, k) => qa(".er-t")[k].textContent === n);
+      for (const [n, f] of [["ALUNO", "ALUNO: Ana Souza"], ["EMPRESTIMO", "→ EMPRESTIMO: 77"], ["LIVRO", "→ LIVRO: Dom Casmurro"], ["AUTOR", "→ AUTOR: Machado de Assis ✔"]]) { ent(n).classList.add("aceso"); await t.linha(g, f, n === "AUTOR" ? "ok" : "", 34); await t.espera(450); } });
+  }
+
+  // ---- Texto que vira diagrama (dbdiagram) ----
+  {
+    const [q, qa] = S("ferram");
+    V.cena("ferram", async t => { const g = q(".log"), ms = qa(".dg g"); g.textContent = ""; ms.forEach(m => m.classList.remove("on")); await t.espera(1100); let fim = false; const w = t.escreve(g, V.esc("Table aluno {\n  id int [pk]\n  nome varchar\n}\nTable emprestimo {\n  numero int [pk]\n  aluno_id int [ref: > aluno.id]\n}"), 26).finally(() => (fim = true)); w.catch(() => {}); const ve = () => ms.forEach(m => g.textContent.includes(m.dataset.m) && m.classList.add("on")); while (!fim) { await t.espera(80); ve(); } ve(); });
+  }
 }
 </script>
 </body>

@@ -16,7 +16,7 @@
 
   class Ficha {
     vivo = true;
-    async espera(ms) { await new Promise(r => setTimeout(r, ms)); if (!this.vivo) throw PAROU; }
+    async espera(ms) { await new Promise(r => setTimeout(r, ms / V.ritmo)); if (!this.vivo) throw PAROU; }
     async escreve(el, html, vel = 42) {
       el.innerHTML = html;
       const nos = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
@@ -27,7 +27,7 @@
       try {
         for (let q = 0; q < total;) {
           await this.espera(16);
-          q = Math.min(total, Math.floor((performance.now() - t0) / 1000 * vel));
+          q = Math.min(total, Math.floor((performance.now() - t0) / 1000 * vel * V.ritmo));
           let r = q, ult = nos[0][0];
           for (const [n, s] of nos) { const v = Math.max(0, Math.min(s.length, r)); if (n.nodeValue.length !== v) n.nodeValue = s.slice(0, v); if (v) ult = n; r -= s.length; }
           ult.after(cur);
@@ -151,5 +151,5 @@
     }
     roda(s) { try { return this.exec(s); } catch (e) { if (!(e instanceof ErroSQL)) throw e; return [["Statement failed", "er"], ...e.linhas.map(l => [l, "er"]), ["👉 " + e.dica, "y"]]; } }
   }
-  window.V = { cena: (id, f) => (cenas[id] = f), passos: (id, f) => (passos[id] = f), toca, voa, sql, esc, Banco };
+  window.V = { ritmo: 1, cena: (id, f) => (cenas[id] = f), passos: (id, f) => (passos[id] = f), toca, voa, sql, esc, Banco };
 })();
